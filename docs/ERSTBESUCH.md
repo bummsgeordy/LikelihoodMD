@@ -4,7 +4,7 @@
 
 ## Beobachtung und Änderung
 
-Auf der Startseite führt „Zum Rechner“ zur letzten Auswahl. Die drei Praxisbeispiele öffnen dagegen den jeweiligen Test mit passendem Setting direkt am Nomogramm. Die folgende Übersicht bezieht sich auf den Rechner.
+Die Kopfzeile markiert den aktuellen Bereich. Auf kleinen Bildschirmen öffnet der Bereichsname das Menü. „Zurück“ folgt dem Browserverlauf. Auf der Startseite führt „Zum Rechner“ zur letzten Auswahl, die vier Praxisbeispiele direkt zum Nomogramm des jeweiligen Labortests oder Untersuchungsbefunds. Die folgende Übersicht bezieht sich auf den Rechner.
 
 Beurteilung mit leeren Browserprofilen auf Desktop und Smartphone, ergänzt um automatisierte Tests in Chromium und WebKit. Dies ist eine Prüfung der Oberfläche, keine Befragung von Anwenderinnen und Anwendern.
 

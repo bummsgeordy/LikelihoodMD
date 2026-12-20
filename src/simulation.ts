@@ -1,5 +1,5 @@
 import "./simulation.css";
-import { registerOffline } from "./registerOffline";
+import { thirdHeartSoundId } from "./app/physicalExam";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
 import {
@@ -282,9 +282,14 @@ document.querySelectorAll("input").forEach((i) =>
 );
 select("exampleSelect").addEventListener("change", selectExample);
 let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
-let findingId = "herzinsuffizienz-s-3-detecting-consensus-diagnosis-of-heart-failure";
+let findingId = thirdHeartSoundId;
 
 async function switchWorkbench(compare: boolean) {
+  const url = new URL(location.href);
+  if (compare) url.searchParams.set("ansicht", "untersuchung");
+  else url.searchParams.delete("ansicht");
+  url.hash = "";
+  history.replaceState(history.state, "", url);
   const status = $("examStatus");
   $("testMode").setAttribute("aria-pressed", String(!compare));
   $("examMode").setAttribute("aria-pressed", String(compare));
@@ -355,7 +360,8 @@ $("resetCase").addEventListener("click", () => {
 });
 window.addEventListener("resize", schedule);
 window.addEventListener("beforeprint", render);
-registerOffline("../sw.js");
-select("exampleSelect").value = "ntprobnp-400";
+select("exampleSelect").value = "";
 selectExample();
+if (new URLSearchParams(location.search).get("ansicht") === "untersuchung")
+  void switchWorkbench(true);
 renderCase();

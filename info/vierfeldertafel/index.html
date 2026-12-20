@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diagnostische Kennzahlen verstehen</title>
+    <title>Hintergrund: Diagnostische Kennzahlen verstehen | LikelihoodMD</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <style>
       :root {
         color-scheme: light;
@@ -62,19 +63,7 @@
         margin-bottom: 18px;
       }
 
-      .top-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 34px;
-        margin-bottom: 16px;
-        padding: 6px 10px;
-        border: 1px solid #b7d8ff;
-        border-radius: 8px;
-        background: #f8fbff;
-        color: #064d94;
-        font-weight: 750;
-        text-decoration: none;
-      }
+      .diagnostic-info-page { overflow-wrap: anywhere; hyphens: auto; }
 
       h1,
       h2,
@@ -84,12 +73,12 @@
       }
 
       h1 {
-        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-size: 2.35rem;
       }
 
       h2 {
         margin-bottom: 10px;
-        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        font-size: 1.55rem;
       }
 
       h3 {
@@ -243,6 +232,9 @@
       }
 
       @media (max-width: 720px) {
+        h1 { font-size: 1.8rem; text-wrap: balance; hyphens: manual; }
+        h2 { font-size: 1.25rem; text-wrap: balance; }
+        .table-scroll table { min-width: 440px; }
         .diagnostic-info-page {
           width: min(100% - 20px, 1040px);
           padding-top: 18px;
@@ -264,9 +256,9 @@
     </style>
   </head>
   <body>
+    <!-- navigation -->
     <main class="diagnostic-info-page">
       <section class="info-hero">
-        <a class="top-link" href="../../rechner/">← Zum Rechner</a>
         <h1>Diagnostische Kennzahlen verstehen</h1>
         <p class="lead">
           Diagnostische Tests verändern Wahrscheinlichkeiten. Die Vierfeldertafel zeigt, wie Testergebnis

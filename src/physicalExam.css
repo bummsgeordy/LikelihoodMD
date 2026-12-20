@@ -358,7 +358,7 @@
 }
 .exam .exam-detail {
   position: sticky;
-  top: 10px;
+  top: calc(var(--site-height) + 10px);
 }
 .exam .exam-path {
   color: var(--blue);

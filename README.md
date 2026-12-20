@@ -1,6 +1,6 @@
 # LikelihoodMD
 
-[Startseite](https://likelihood.engert.me/) · [Direkt zum Rechner](https://likelihood.engert.me/rechner/) · [Simulation und Vortrag](https://likelihood.engert.me/simulation/)
+[Startseite](https://likelihood.engert.me/) · [Rechner](https://likelihood.engert.me/rechner/) · [Hintergrund](https://likelihood.engert.me/info/vierfeldertafel/) · [CKD-Risiko](https://likelihood.engert.me/info/ckd-risiko/) · [Simulation / Vortrag](https://likelihood.engert.me/simulation/)
 
 ## Die Idee
 
@@ -10,7 +10,7 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 ## Benutzung
 
-Auf der Startseite führen drei Praxisfragen zu den Nomogrammen für Cushing-Syndrom, Morbus Basedow und Zöliakie. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl. Wer zunächst mögliche Ursachen eines Symptoms sucht, findet sie im Schwesterprojekt [TANTE PIAV](https://piav.engert.me/).
+Auf der Startseite führen vier Praxisfragen direkt zum Nomogramm: drei Labortests bei Cushing-Syndrom, Morbus Basedow und Zöliakie sowie der dritte Herzton bei Verdacht auf Herzinsuffizienz. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl. Wer zunächst mögliche Ursachen eines Symptoms sucht, findet sie im Schwesterprojekt [TANTE PIAV](https://piav.engert.me/).
 
 1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
 2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
@@ -26,7 +26,7 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** Der LR-Vergleich stellt die Testprofile einer Erkrankung bei gleichem Prätest gegenüber. Eine Zeile öffnet die passenden Nomogramme, ohne den gemeinsamen Ausgangswert zu wechseln. Die reguläre Testauswahl berücksichtigt dagegen den jeweiligen Quellenkontext. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
 - **Körperliche Untersuchung:** Suche nach Befund, Erkrankung oder Kürzel (z. B. „TVT“) oder über sechs Körpersysteme. Der LR-Vergleich zeigt die einzelnen Befunde einer Fragestellung bei gleicher Prätestwahrscheinlichkeit. Die Auswahl aktualisiert die Nomogramme. Auf kleinen Displays schalten die beiden Ergebnisfelder zwischen LR+ und LR− um.
-- **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Testsimulation mit Katalogprofilen, Szenarien und Häufigkeitsbäumen oder optionaler LR-Vergleich körperlicher Befunde. Beide Ansichten teilen den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
+- **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Freie Testsimulation ohne vorgegebenen Test, wahlweise mit Katalogprofilen, Szenarien und Häufigkeitsbäumen. Der [LR-Vergleich körperlicher Befunde](https://likelihood.engert.me/simulation/?ansicht=untersuchung) ist direkt erreichbar und übernimmt beim Umschalten den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
 - **Hintergrund:** diagnostische Kennzahlen und Einordnung der Prätestwahrscheinlichkeit.
 - **CKD-Risiko:** qualitative KDIGO-Klassifikation und belegte, endpunktspezifische Hazard Ratios. Prognostische HR sind keine diagnostischen LR.
 - **Administration:** filterbarer Datenkatalog mit 50 Einträgen je Seite, lokale Ergänzungen und JSON-Import/-Export.

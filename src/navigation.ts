@@ -1,0 +1,49 @@
+import { ArrowLeft, ChevronDown, createElement } from "lucide";
+import { registerOffline } from "./registerOffline";
+import "./navigation.css";
+
+const header = document.querySelector<HTMLElement>(".site-header")!;
+const home = header.querySelector<HTMLAnchorElement>(".site-home")!;
+const menu = header.querySelector<HTMLButtonElement>(".site-menu")!;
+const back = header.querySelector<HTMLButtonElement>(".site-back")!;
+const icon = { width: "18", height: "18", "aria-hidden": "true" };
+menu.append(createElement(ChevronDown, icon));
+back.prepend(createElement(ArrowLeft, icon));
+header.classList.add("ready");
+registerOffline(new URL("sw.js", home.href).href);
+
+function setOpen(open: boolean) {
+  menu.setAttribute("aria-expanded", String(open));
+}
+
+menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setOpen(false);
+    menu.focus();
+  }
+});
+function closeOutside(event: Event) {
+  if (!header.contains(event.target as Node)) setOpen(false);
+}
+document.addEventListener("click", closeOutside);
+document.addEventListener("focusin", closeOutside);
+window.addEventListener("pageshow", () => setOpen(false));
+
+// The home link is a destination. Back is only offered after an internal visit.
+if (history.length > 1 && document.referrer && new URL(document.referrer).href.startsWith(home.href)) {
+  back.hidden = false;
+  back.addEventListener("click", () => history.back());
+}
+
+header.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    setOpen(false);
+    if (link.pathname === location.pathname.replace(/index\.html$/, "")) {
+      event.preventDefault();
+      window.scrollTo(0, 0);
+      if (menu.offsetWidth) menu.focus();
+    }
+  });
+});

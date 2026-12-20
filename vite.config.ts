@@ -1,10 +1,49 @@
 import { defineConfig } from "vite";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { relative } from "node:path";
+
+const pages = [
+  { id: "start", path: "", label: "Startseite" },
+  { id: "main", path: "rechner/", label: "Rechner" },
+  { id: "background", path: "info/vierfeldertafel/", label: "Hintergrund" },
+  { id: "ckd", path: "info/ckd-risiko/", label: "CKD-Risiko" },
+  { id: "simulation", path: "simulation/", label: "Simulation / Vortrag" },
+];
+
+// Generate ordinary relative links, including the active page, even without JavaScript.
+function navigation(current: typeof pages[number]) {
+  const root = "../".repeat(current.path.split("/").length - 1) || "./";
+  const links = pages.map(page =>
+    `<a href="${root}${page.path}"${page === current ? ' aria-current="page"' : ""}>${page.label}</a>`
+  ).join("\n");
+  return `<header class="site-header">
+    <nav aria-label="Hauptnavigation">
+      <a class="site-home" href="${root}" aria-label="LikelihoodMD" title="Zur Startseite">
+        <img src="${root}favicon.svg" alt="" width="31" height="31"><span>LikelihoodMD</span>
+      </a>
+      <button class="site-menu" type="button" aria-controls="siteLinks" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
+      <div id="siteLinks">${links}</div>
+      <button class="site-back" type="button" hidden>Zurück</button>
+    </nav>
+  </header>
+  <script type="module" src="/src/navigation.ts"></script>`;
+}
 
 export default defineConfig({
   base: "./",
   plugins: [
+    {
+      name: "shared-navigation",
+      transformIndexHtml: {
+        order: "pre",
+        handler(html, context) {
+          const file = relative(process.cwd(), context.filename).replaceAll("\\", "/");
+          const page = pages.find(item => file === item.path + "index.html");
+          return page ? html.replace("<!-- navigation -->", navigation(page)) : html;
+        },
+      },
+    },
     {
       name: "revisioned-offline-assets",
       writeBundle() {
@@ -13,11 +52,7 @@ export default defineConfig({
           .sort()
           .map((name) => "./assets/" + name);
         const shell = [
-          "index.html",
-          "rechner/index.html",
-          "simulation/index.html",
-          "info/ckd-risiko/index.html",
-          "info/vierfeldertafel/index.html",
+          ...pages.map(page => page.path + "index.html"),
           "favicon.svg",
           "manifest.webmanifest",
           "icons/icon-192.png",
@@ -43,7 +78,7 @@ export default defineConfig({
   build: {
     manifest: true,
     rollupOptions: {
-      input: { start: "index.html", main: "rechner/index.html", simulation: "simulation/index.html" },
+      input: Object.fromEntries(pages.map(page => [page.id, page.path + "index.html"])),
     },
     chunkSizeWarningLimit: 600,
     sourcemap: false,

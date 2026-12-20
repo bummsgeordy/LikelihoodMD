@@ -183,7 +183,6 @@
 }
 @media (max-width: 980px) {
   .hero-top { flex-wrap: wrap; gap: 10px; }
-  .hero-actions { flex: 1 1 auto; justify-content: flex-start; }
   .hero h1 { font-size: 1.75rem; }
   .finder-back, .finder-jump { display: inline-flex; min-height: 38px; align-items: center; font-size: 14px; font-weight: 650; }
   .finder-list { max-height: 228px; }
@@ -198,7 +197,6 @@
   .app { margin-top: 10px; }
   .hero h1 { font-size: 1.55rem; }
   .hero-top { gap: 9px; }
-  .hero-actions { display: grid; width: 100%; grid-template-columns: 1.35fr 1fr; gap: 5px; }
   .hero-actions :is(a,button) { justify-content: center; text-align:center; font-size: 13px; padding: 5px; }
   .disclaimer-summary { padding: 8px 10px; gap: 4px; font-size: 13px; }
   .disclaimer-box, .hero { margin-block: 8px; }

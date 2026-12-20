@@ -19,14 +19,16 @@ body {
   max-width: 1560px;
   margin: auto;
   padding: 20px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
-header {
+.learning-app > header {
   display: flex;
   gap: 18px;
   align-items: center;
   flex-wrap: wrap;
-  padding-bottom: 20px;
 }
+.sim-intro { margin: 8px 0 16px; color: #435773; }
 h1 {
   font-size: 26px;
   margin: 0;
@@ -262,7 +264,7 @@ body.lecture .muted {
   .sim-controls {
     grid-row: 1/3;
     position: sticky;
-    top: 16px;
+    top: calc(var(--site-height) + 10px);
     align-self: start;
   }
   .scenario-grid {
@@ -270,8 +272,19 @@ body.lecture .muted {
   }
 }
 @media (max-width: 650px) {
+  .sim-heading h2 {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .sim-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .sim-switch button {
-    padding: 9px;
+    padding: 7px 4px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     font-size: 14px;
   }
   .learning-app {
@@ -294,7 +307,7 @@ body.lecture .muted {
     grid-column: 1;
     grid-row: 2;
     display: grid;
-    grid-template-columns: 1fr 90px;
+    grid-template-columns: minmax(0, 1fr) 90px;
     gap: 6px 12px;
   }
   .sim-controls label,
@@ -313,6 +326,7 @@ body.lecture .muted {
   }
   .header-tools {
     margin-left: 0;
+    flex-wrap: wrap;
   }
   h1 {
     font-size: 23px;
@@ -328,7 +342,7 @@ body.lecture .muted {
   }
 }
 @media print {
-  .sim-switch, .sim-heading a {
+  .sim-switch, .sim-heading a, .sim-intro {
     display: none;
   }
   body {

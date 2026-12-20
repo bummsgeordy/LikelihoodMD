@@ -6,15 +6,11 @@
 }
 
 body, p, h1, h2 { margin: 0; }
-nav, main { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
-header { border-bottom: 1px solid var(--rule); background: #f6f9fc; }
-nav, nav strong, nav a, .open, aside, aside a { display: flex; align-items: center; gap: .6rem; }
-nav { gap: 1.5rem; min-height: 4.5rem; }
-nav strong { margin-right: auto; font-size: 1.4rem; color: #151d28; }
-nav a { min-height: 44px; font-size: .95rem; }
+main { width: min(52rem, 100% - 2.5rem); margin-inline: auto; }
+.open, aside, aside a { display: flex; align-items: center; gap: .6rem; }
 a { font-weight: 650; color: var(--link); text-decoration: none; text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid #0a84ff; outline-offset: 3px; }
-nav a:hover, section a:hover strong, aside a { text-decoration: underline; }
+section a:hover strong, aside a { text-decoration: underline; }
 main { padding-block: 2rem; }
 h1, h2 { color: #141d29; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: 2.35rem; }
@@ -29,10 +25,11 @@ main > p { font-size: 1.1rem; margin-top: .9rem; }
 }
 .open:hover { background: #004591; }
 h2 { font-size: 1.25rem; padding-bottom: .8rem; }
+section + section { margin-top: 2rem; }
 section a {
   display: grid;
   align-items: center;
-  grid-template-columns: 10rem 1fr auto;
+  grid-template-columns: 11rem 1fr auto;
   gap: 1rem;
   padding: .8rem 0;
   border-top: 1px solid var(--rule);
@@ -46,12 +43,7 @@ aside a { display: inline-flex; gap: .25rem; }
 aside a svg { width: .9em; height: .9em; }
 
 @media (max-width: 42rem) {
-  nav, main { width: calc(100% - 2rem); }
-  nav { min-height: 3.6rem; gap: .8rem; }
-  nav strong { gap: .35rem; font-size: 1.05rem; }
-  nav img { width: 26px; height: 26px; }
-  nav a { font-size: .85rem; }
-  main { padding-block: 1.35rem; overflow-wrap: anywhere; }
+  main { width: calc(100% - 2rem); padding-block: 1.35rem; overflow-wrap: anywhere; }
   h1 { font-size: 1.8rem; }
   main > p { font-size: 1rem; margin-top: .7rem; }
   .open { margin: 1rem 0 1.55rem; }
@@ -60,8 +52,4 @@ aside a svg { width: .9em; height: .9em; }
   section span { grid-column: 1; font-size: .95rem; }
   section svg { grid-area: 1 / 2 / 3; }
   aside { margin-top: 1rem; font-size: .95rem; }
-}
-@media (max-width: 23rem) {
-  nav { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; padding-top: .7rem; }
-  nav strong { width: 100%; }
 }

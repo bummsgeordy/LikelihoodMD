@@ -149,6 +149,8 @@ test("Gemeinsame Simulation, Häufigkeiten und Vortrag reagieren ohne Überlauf"
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/simulation/");
+  await expect(page.locator("#simulationProfile")).toHaveText("Freies LR-Szenario");
+  await page.locator("#exampleSelect").selectOption("ntprobnp-400");
   await page.locator("#pretestNumber").fill("0,006");
   await expect(page.locator("#resultLine")).toContainText("0,006");
   await expect(page.locator("#treeA")).toContainText("0,06 erkrankt");
@@ -256,10 +258,10 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     );
     await stop();
     if (info.project.name === "desktop-1440") await context.setOffline(true);
-    await page.goto(origin + "/simulation/");
+    await page.goto(origin + "/simulation/?ansicht=untersuchung");
     await expect(page.locator("#exampleSelect")).toContainText("NT-proBNP");
-    await page.locator("#examMode").click();
     await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");
+    await expect(page.locator("#siteLinks [aria-current]")).toHaveText("Simulation / Vortrag");
     await page.goto(origin + "/info/ckd-risiko/");
     await expect(page.locator("#verifiedHazards")).toContainText("12,7");
     await page.goto(origin + "/");

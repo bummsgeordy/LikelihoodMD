@@ -6,6 +6,8 @@ import type {
   PhysicalSystem,
 } from "../types";
 
+export const thirdHeartSoundId = "herzinsuffizienz-s-3-detecting-consensus-diagnosis-of-heart-failure";
+
 export function formatPhysicalLr(lr: PhysicalLikelihoodRatio): string {
   if (lr.notReported || lr.value == null) return "nicht berichtet";
   const ci =

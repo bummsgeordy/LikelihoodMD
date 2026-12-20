@@ -187,7 +187,7 @@ test("Rechner, Workflow-Zustand und Untersuchungsmodus funktionieren ohne Konsol
 
   await page.goto("/rechner/");
   await expect(
-    page.getByRole("heading", { name: "LikelihoodMD" }),
+    page.getByRole("heading", { name: "Likelihood-Ratio-Rechner" }),
   ).toBeVisible();
   await page.locator("#pretestNumber").fill("12,3");
   await expect(page.locator("#postPositiveValue")).not.toHaveText("–");

@@ -1,6 +1,5 @@
 import "./styles.css";
 import "./practice.css";
-import { registerOffline } from "./registerOffline";
 import {
   applicableQuestion,
   applicableTests,
@@ -17,7 +16,7 @@ import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
 
 import curatedTestsRaw from "./data/tests.json";
-import { formatPhysicalLr, formatPhysicalPretestRange } from "./app/physicalExam";
+import { formatPhysicalLr, formatPhysicalPretestRange, thirdHeartSoundId } from "./app/physicalExam";
 
 import {
   calculateResult,
@@ -161,7 +160,9 @@ const examples = [
 ];
 const requestedExample = new URLSearchParams(location.search).get("beispiel");
 const example = examples.find(item => item.slug === requestedExample);
+const heartSoundExample = requestedExample === "herzton";
 if (example) state.appMode = "diagnostic-tests";
+if (heartSoundExample) state.appMode = "physical-exam";
 let lastFocusBeforeDrawer: HTMLElement | null = null;
 let selectedCatalogRowKey = "";
 let catalogFiltersLoaded = false;
@@ -180,12 +181,9 @@ app.innerHTML = `
   <main class="app">
     <header class="hero">
       <div class="hero-top">
-        <h1><a href="../" aria-label="LikelihoodMD" title="Zur Startseite"><img src="../favicon.svg" alt="" width="32" height="32">LikelihoodMD</a></h1>
+        <h1>Likelihood-Ratio-Rechner</h1>
         <div class="hero-actions">
-          <a class="secondary-button info-link" href="../info/vierfeldertafel/index.html">Hintergrund / Erklärung</a>
-          <a class="secondary-button info-link" href="../info/ckd-risiko/">CKD-Risiko</a>
-          <a class="secondary-button info-link" href="../simulation/">Simulation / Vortrag</a>
-          <button id="drawerOpenButton" class="menu-button" type="button" aria-controls="adminDrawer" aria-expanded="false">☰ Administration</button>
+          <button id="drawerOpenButton" class="menu-button" type="button" aria-controls="adminDrawer" aria-expanded="false">Administration</button>
         </div>
       </div>
       <section class="disclaimer-box" aria-labelledby="disclaimerTitle">
@@ -490,7 +488,7 @@ app.innerHTML = `
           </table>
         </div>
         <div class="catalog-pagination" aria-label="Seitennavigation des Datenkatalogs">
-          <button id="catalogPreviousPageButton" type="button">Zurück</button>
+          <button id="catalogPreviousPageButton" type="button">Vorherige Seite</button>
           <span id="catalogPageStatus"></span>
           <button id="catalogNextPageButton" type="button">Weiter</button>
         </div>
@@ -598,7 +596,6 @@ app.innerHTML = `
   </main>
 `;
 
-registerOffline("../sw.js");
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const element = document.getElementById(id);
@@ -4847,17 +4844,24 @@ void Promise.all([
       state.selectedFindingCategory = undefined;
       setCondition(example.conditionId);
       selectChart(example.negative ? "nomogramNegative" : "nomogramPositive");
+    } else if (heartSoundExample) {
+      const finding = physicalFindings.find(item => item.id === thirdHeartSoundId);
+      if (!finding) throw new Error("Beispielbefund zum dritten Herzton fehlt.");
+      state.selectedPhysicalSystemId = finding.systemId;
+      state.selectedPhysicalConditionId = finding.conditionId;
+      state.selectedPhysicalFindingId = finding.id;
+      state.physicalPretestPercent = 30;
     }
     syncDiagnosticChain();
     render();
     $("loadingStatus").hidden = true;
-    if (example) {
+    if (example || heartSoundExample) {
       // Consume the shortcut once so a reload keeps subsequent manual changes.
       saveState(state);
       const url = new URL(location.href);
       url.searchParams.delete("beispiel");
       history.replaceState(history.state, "", url);
-      jumpTo(controls.nomogramCard);
+      jumpTo(heartSoundExample ? $("physicalDetail") : controls.nomogramCard);
     }
   })
   .catch((error) => {

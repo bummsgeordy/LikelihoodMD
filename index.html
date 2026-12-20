@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Was sagt ein Laborwert wirklich aus? An drei Beispielen aus der Praxis zeigt LikelihoodMD, wie Befunde die Wahrscheinlichkeit einer Erkrankung verändern."
+      content="Was sagt ein Befund wirklich aus? Vier Beispiele aus Labor und körperlicher Untersuchung zeigen, wie sich die Wahrscheinlichkeit einer Erkrankung verändert."
     />
     <meta name="theme-color" content="#0a84ff" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -16,27 +16,26 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./src/start.css" />
-    <title>LikelihoodMD | Was sagt ein Laborwert wirklich aus?</title>
+    <title>LikelihoodMD | Was sagt ein Befund wirklich aus?</title>
   </head>
   <body>
-    <header>
-      <nav aria-label="Hauptnavigation">
-        <strong><img src="./favicon.svg" width="34" height="34" alt="" />LikelihoodMD</strong>
-        <a href="./info/vierfeldertafel/">Hintergrund</a>
-        <a href="./simulation/">Simulation</a>
-      </nav>
-    </header>
+    <!-- navigation -->
     <main>
-      <h1>Was sagt ein Laborwert wirklich aus?</h1>
+      <h1>Was sagt ein Befund wirklich aus?</h1>
       <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten wirklich weiter? Und welche kann ich ihnen ersparen?</p>
-      <p>Ich wollte mein Bauchgefühl bei der Beurteilung von Laborwerten mit Zahlen abgleichen. So entstand LikelihoodMD. Hier siehst du, wie stark ein Test oder ein körperlicher Befund die Wahrscheinlichkeit einer Erkrankung verändert. Das soll ein Gefühl für Größenordnungen vermitteln und zum Nachdenken anregen, ohne feste Regeln vorzugeben.</p>
+      <p>Ich wollte mein Bauchgefühl mit Zahlen abgleichen. So entstand LikelihoodMD. Der Rechner zeigt, wie stark ein Laborwert oder ein Befund der körperlichen Untersuchung die Wahrscheinlichkeit einer Erkrankung verändert. Mir geht es um ein Gefühl für Größenordnungen, nicht um feste Regeln.</p>
       <a class="open" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
 
       <section aria-labelledby="examples">
-        <h2 id="examples">Drei Fragen aus der Praxis</h2>
+        <h2 id="examples">Vier Fragen aus der Praxis</h2>
         <a href="./rechner/?beispiel=cushing">
           <strong>Cushing-Syndrom</strong>
           <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./rechner/?beispiel=herzton">
+          <strong>Herzinsuffizienz</strong>
+          <span>Bei der körperlichen Untersuchung höre ich einen dritten Herzton. Wie verändert das meinen Verdacht, wenn ich vorher von 30&nbsp;% ausgehe?</span>
           <i data-icon="ChevronRight"></i>
         </a>
         <a href="./rechner/?beispiel=basedow">
@@ -47,6 +46,29 @@
         <a href="./rechner/?beispiel=zoeliakie">
           <strong>Zöliakie</strong>
           <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+      </section>
+      <section aria-labelledby="explore">
+        <h2 id="explore">Zum Vertiefen und Vorführen</h2>
+        <a href="./info/vierfeldertafel/">
+          <strong>Hintergrund</strong>
+          <span>Wie hängen Testgüte, Ausgangswahrscheinlichkeit und die Aussagekraft eines Befunds zusammen?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./info/ckd-risiko/">
+          <strong>CKD-Risiko</strong>
+          <span>Ein eigener Bereich zur chronischen Nierenkrankheit: Was sagen eGFR und Albuminurie über die Prognose aus?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./simulation/">
+          <strong>Simulation / Vortrag</strong>
+          <span>Zeige im Vortrag interaktiv, wie sich die Wahrscheinlichkeit vor und nach einem Test verändert. Ausgangswert und Teststärke sind frei wählbar.</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./simulation/?ansicht=untersuchung">
+          <strong>Körperliche Untersuchung</strong>
+          <span>Vergleiche in der Simulation direkt, wie aussagekräftig einzelne Untersuchungsbefunde sind, ohne zuerst ein Symptom auszuwählen.</span>
           <i data-icon="ChevronRight"></i>
         </a>
       </section>

@@ -4,7 +4,7 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   await page.goto("/");
   const home = page.getByRole("link", { name: "LikelihoodMD", exact: true });
   const calculator = page.getByRole("link", { name: "Zum Rechner" });
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was sagt ein Laborwert wirklich aus?");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was sagt ein Befund wirklich aus?");
   await expect(page.getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("href", "https://piav.engert.me/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
@@ -31,4 +31,11 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   await home.click();
   await calculator.click();
   await expect(page.locator("#pretestNumber")).toHaveValue("12,5");
+  await home.click();
+  await page.getByRole("link", { name: /dritten Herzton/ }).click();
+  await expect(page.locator("#physicalModeTab")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#physicalFindingHint")).toContainText("3. Herzton");
+  await expect(page.locator("#physicalBaseline")).toHaveText("30,0 %");
+  await expect(page.locator("#physicalNomogramPositive")).toBeInViewport();
+  await expect(page).toHaveURL(/\/rechner\/$/);
 });

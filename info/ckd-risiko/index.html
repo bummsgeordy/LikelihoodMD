@@ -49,13 +49,10 @@
         padding: 24px 0 48px;
       }
 
-      .top-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        margin-bottom: 16px;
-        text-decoration: none;
-      }
+      .page { overflow-wrap: anywhere; hyphens: auto; }
+      .table-scroll { overflow-x: auto; }
+      .risk-table { min-width: 660px; }
+      #verifiedHazards table { min-width: 420px; }
 
       .hero,
       .card {
@@ -79,11 +76,11 @@
 
       h1 {
         max-width: 860px;
-        font-size: clamp(2.3rem, 6vw, 4.2rem);
+        font-size: 2.35rem;
       }
 
       h2 {
-        font-size: clamp(1.45rem, 3vw, 2rem);
+        font-size: 1.55rem;
       }
 
       h3 {
@@ -94,12 +91,12 @@
         max-width: 900px;
         margin: 0;
         color: var(--muted);
-        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        font-size: 1.08rem;
       }
 
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
         gap: 16px;
         margin-top: 16px;
       }
@@ -554,9 +551,10 @@
           width: min(100% - 20px, 1120px);
         }
 
-        .risk-table {
-          min-width: 680px;
-        }
+        h1 { font-size: 1.8rem; }
+        h2 { font-size: 1.25rem; }
+        .hero, .card { padding: 14px; }
+        .category-table { font-size: .9rem; }
 
         .hazard-table {
           min-width: 900px;
@@ -571,11 +569,6 @@
           display: none;
         }
 
-        .table-scroll {
-          overflow-x: auto;
-          -webkit-overflow-scrolling: touch;
-        }
-
         th,
         td {
           padding: 0.65rem;
@@ -584,9 +577,8 @@
     </style>
   </head>
   <body>
+    <!-- navigation -->
     <main class="page">
-      <a class="top-link" href="../../rechner/">← Zum Rechner</a>
-
       <section class="hero">
         <h1>CKD-Risiko nach eGFR und Albuminurie</h1>
         <p class="lead">
