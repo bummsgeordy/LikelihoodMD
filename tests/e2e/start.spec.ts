@@ -81,6 +81,30 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   await expect(page).toHaveURL(/\/rechner\/$/);
 });
 
+test("PIAV: Direktlinks öffnen den passenden Katalog, ohne Vorwerte zu übernehmen", async ({ page }) => {
+  await page.goto("/rechner/#untersuchung=appendizitis");
+  await expect(page.locator("#physicalTopic")).toHaveText("Appendizitis");
+  await expect(page.locator("#physicalRows")).not.toBeEmpty();
+  await expect(page).toHaveURL("/rechner/");
+  await page.goto("/rechner/#erkrankung=morbus-basedow");
+  await expect(page.locator("#testSelect")).toHaveValue("trab-graves");
+  await page.locator("#pretestNumber").fill("12,5");
+  await page.goto("/rechner/#erkrankung=cushing-syndrom-hyperkortisolismus");
+  await expect(page.locator("#testSelect")).toHaveValue("dst-1mg");
+  await expect(page.locator("#pretestNumber")).not.toHaveValue("12,5");
+  await expect(page.locator("#nomogramPositive")).toBeVisible();
+  await page.goto("/rechner/#frage=central-ai");
+  await expect(page.locator("#questionSelect")).toHaveValue("central-ai");
+  await expect(page.locator("#testRows")).toContainText("ACTH");
+  await page.goto("/rechner/#frage=steroid-recovery");
+  await expect(page.locator("#testSelect")).toHaveValue("morning-cortisol-recovery");
+  await expect(page.locator("#contextSelect")).toHaveValue("follow-up");
+  await expect(page).toHaveURL("/rechner/");
+  await page.goto("/rechner/#erkrankung=unbekannt");
+  await expect(page.locator("#loadingStatus")).toContainText("nicht verfügbar");
+  await expect(page.locator("#testSelect")).toHaveValue("morning-cortisol-recovery");
+});
+
 test("Die Vorschau verwendet die Werte der freien Simulation", async ({ page }) => {
   await page.goto("/");
   const preview = await page.locator("#previewBars strong").allTextContents();

@@ -223,8 +223,8 @@ export function mountTestFinder(
   }
   return {
     update,
-    reset() {
-      mode = "areas";
+    reset(initialMode: "areas" | "questions" = "areas") {
+      mode = initialMode;
       search.value = "";
       compact = false;
       if (input) populateHits();

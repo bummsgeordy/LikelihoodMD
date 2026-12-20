@@ -16,7 +16,7 @@ import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
 
 import curatedTestsRaw from "./data/tests.json";
-import { formatPhysicalLr, formatPhysicalPretestRange, thirdHeartSoundId } from "./app/physicalExam";
+import { formatPhysicalLr, formatPhysicalPretestRange, groupFindings, thirdHeartSoundId } from "./app/physicalExam";
 
 import {
   calculateResult,
@@ -211,7 +211,7 @@ app.innerHTML = `
       <div class="calculator-column calculator-column-primary">
       <section class="card settings-card" aria-labelledby="settingsTitle">
         <div class="section-heading-row finder-title">
-          <h2 id="settingsTitle">Testauswahl</h2>
+          <h2 id="settingsTitle" tabindex="-1">Testauswahl</h2>
           <a class="finder-jump" href="#nomogramCard" id="jumpResult">Nomogramm ↓</a>
           <button type="button" class="secondary-button compact-button" id="toTestCompare">LR-Vergleich ↓</button>
         </div>
@@ -4834,11 +4834,46 @@ window.addEventListener("resize", () => {
   });
 });
 
+// Only public catalogue IDs travel in the fragment, never inputs or test results.
+function topicLink() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const kind = (["erkrankung", "frage", "untersuchung"] as const).find(key => params.has(key));
+  return kind && { kind, id: params.size === 1 ? params.get(kind) : null };
+}
+
+function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
+  if (!id) return;
+  if (kind === "untersuchung") {
+    const topic = physicalConditions.find(item => item.id === id);
+    const finding = topic && groupFindings(physicalFindings, topic)[0]?.[1][0];
+    if (!finding) return;
+    state.appMode = "physical-exam";
+    state.selectedPhysicalSystemId = finding.systemId;
+    state.selectedPhysicalConditionId = finding.conditionId;
+    state.selectedPhysicalFindingId = finding.id;
+    state.physicalPretestPercent = defaultState.physicalPretestPercent;
+    return "physicalCompare";
+  }
+  const question = kind === "frage" ? practiceQuestions.find(item => item.id === id) : undefined;
+  const conditionId = kind === "frage" ? question?.conditionId : id;
+  if (!conditionId || !clinicalConditions.some(item => item.id === conditionId)) return;
+  state.appMode = "diagnostic-tests";
+  state.clinicalContext = "suspicion";
+  state.selectedFindingCategory = undefined;
+  if (!clinicalSettings.some(setting => setting.id === state.selectedSettingId))
+    state.selectedSettingId = defaultState.selectedSettingId;
+  finder.reset(question ? "questions" : "areas");
+  setCondition(conditionId, question);
+  return "settingsTitle";
+}
+
+const topic = !example && !heartSoundExample ? topicLink() : undefined;
 void Promise.all([
   ensureContextData(),
-  state.appMode === "physical-exam" ? ensurePhysicalFindings() : undefined,
+  state.appMode === "physical-exam" || topic?.kind === "untersuchung" ? ensurePhysicalFindings() : undefined,
 ])
   .then(() => {
+    const destination = topic && openTopic(topic);
     if (example) {
       state.selectedSettingId = example.settingId;
       state.selectedFindingCategory = undefined;
@@ -4854,15 +4889,22 @@ void Promise.all([
     }
     syncDiagnosticChain();
     render();
-    $("loadingStatus").hidden = true;
-    if (example || heartSoundExample) {
+    if (topic && !destination) {
+      $("loadingStatus").textContent = "Das verlinkte Thema ist nicht verfügbar. Die bisherige Auswahl bleibt bestehen.";
+    } else {
+      $("loadingStatus").hidden = true;
+    }
+    if (example || heartSoundExample || destination) {
       // Consume the shortcut once so a reload keeps subsequent manual changes.
       saveState(state);
       const url = new URL(location.href);
-      url.searchParams.delete("beispiel");
+      if (destination) url.hash = "";
+      else url.searchParams.delete("beispiel");
       history.replaceState(history.state, "", url);
-      jumpTo(heartSoundExample ? $("physicalDetail") : controls.nomogramCard);
+      jumpTo(destination ? $(destination) : heartSoundExample ? $("physicalDetail") : controls.nomogramCard);
     }
+    // Pasting a different topic into an already open calculator only changes the fragment.
+    window.addEventListener("hashchange", () => { if (topicLink()) location.reload(); });
   })
   .catch((error) => {
     console.error(error);

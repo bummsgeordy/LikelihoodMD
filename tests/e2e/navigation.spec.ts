@@ -6,7 +6,6 @@ const routes = [
   ["Hintergrund", "/info/vierfeldertafel/"],
   ["CKD-Risiko", "/info/ckd-risiko/"],
   ["Simulation / Vortrag", "/simulation/"],
-  ["Über", "/ueber/"],
 ];
 
 test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echten Rückweg", async ({ page }) => {
@@ -45,8 +44,6 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
     if (i < routes.length - 1) await links.nth(i + 1).click();
   }
   await back.click();
-  await expect(page).toHaveURL("/simulation/");
-  await back.click();
   await expect(page).toHaveURL("/info/ckd-risiko/");
   await back.click();
   await expect(page).toHaveURL("/info/vierfeldertafel/");
@@ -57,6 +54,9 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
 test("Diagnoseweg unterscheidet Symptom und Verdacht, der Fußbereich führt zum Projekt", async ({ page }) => {
   await page.goto("/");
   const path = page.getByRole("region", { name: "Zwei Werkzeuge, ein Diagnoseweg" });
+  await expect(page.locator(".start-intro p").first()).toContainText("Internist, Endokrinologe und Diabetologe");
+  await expect(page.getByText("Mehr über das Projekt")).toHaveAttribute("href", "./ueber/");
+  await expect(path.locator(".path-step img")).toHaveCount(2);
   await expect(path.locator(".path-stop strong")).toHaveText(["Symptom", "Verdachtsdiagnose", "Diagnose oder Ausschluss"]);
   await expect(path.locator('[aria-current="step"]')).toContainText("LikelihoodMD");
   await expect(path.getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("referrerpolicy", "no-referrer");

@@ -154,7 +154,7 @@ export function mountPhysicalExam(
         </div>
         <div id="physicalListHead"></div>
         <div class="exam-scroll" id="physicalRows"></div>
-        <p>Jeder Befund wird einzeln betrachtet. Unterschiedliche Zielgrößen und Studiengruppen sind nicht direkt vergleichbar.</p>
+        <p>Der Startwert ist ein Rechenbeispiel. Jeder Befund wird einzeln betrachtet. Unterschiedliche Zielgrößen und Studiengruppen sind nicht direkt vergleichbar.</p>
       </section>
     </div>
     <section class="exam-detail" id="physicalDetail" aria-labelledby="physicalFindingHint" tabindex="-1">

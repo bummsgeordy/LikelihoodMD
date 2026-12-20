@@ -8,7 +8,7 @@
 .diagnostic-start *, .diagnostic-start *::after { box-sizing: border-box; }
 .diagnostic-start :is(h1,h2,p,figure) { margin: 0; }
 .diagnostic-start :is(h1,h2) { line-height: 1.18; text-wrap: balance; color: var(--diagnostic-ink); }
-.diagnostic-start h1 { font-size: 2.45rem; font-weight: 750; margin: .55rem 0 1rem; }
+.diagnostic-start h1 { font-size: 2.45rem; font-weight: 750; margin: 0 0 1rem; }
 .diagnostic-start h2 { font-size: 1.35rem; font-weight: 700; }
 .diagnostic-start :is(a,button) {
   color: var(--brand);
@@ -42,7 +42,7 @@
 .start-intro > p + p { margin-top: .65rem; }
 .start-subject, .diagnostic-start .start-action, .diagnostic-start .start-preview,
 .start-lines :is(button,a) strong { display: inline-flex; gap: .55rem; align-items: center; }
-.start-subject { font-size: .96rem; font-weight: 700; color: var(--brand); }
+.start-subject { margin-block: 1.05rem .25rem; font-size: .96rem; font-weight: 700; color: var(--brand); }
 .start-actions { display: flex; gap: .4rem 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
 .diagnostic-start .start-action {
   padding: .65rem 1.05rem;
@@ -124,6 +124,7 @@
   transform: translateY(-50%) rotate(45deg);
 }
 .path-step span { display: flex; gap: .25rem; align-items: center; justify-content: center; }
+.path-step img { flex: none; width: 20px; height: 20px; margin-right: .15rem; }
 a.path-step span { text-decoration: underline; text-underline-offset: .18em; }
 a.path-step:hover span { color: var(--brand); }
 .path-step[aria-current]::before { height: 4px; }
@@ -134,7 +135,7 @@ a.path-step:hover span { color: var(--brand); }
   border-radius: 5px;
   background: var(--brand-light);
 }
-@media (max-width: 62rem) {
+@media (max-width: 67rem) {
   .diagnostic-path {
     grid-template-columns: 1fr;
     gap: .4rem;

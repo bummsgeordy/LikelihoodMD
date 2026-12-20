@@ -14,7 +14,7 @@ const pages = [
 
 // Generate ordinary relative links, including the active page, even without JavaScript.
 function navigation(current: typeof pages[number], root: string) {
-  const links = pages.map(page =>
+  const links = pages.filter(page => page.id !== "about").map(page =>
     `<a href="${root}${page.path}"${page === current ? ' aria-current="page"' : ""}>${page.label}</a>`
   ).join("\n");
   return `<header class="site-header" data-tool="likelihood">
@@ -22,10 +22,10 @@ function navigation(current: typeof pages[number], root: string) {
       <a class="site-home" href="${root}" aria-label="LikelihoodMD" title="Zur Startseite">
         <img src="${root}favicon.svg" alt="" width="38" height="38"><span><small>Klinisch denken</small>LikelihoodMD</span>
       </a>
-      <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
+      <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.id === "about" ? "Menü" : current.label}</button>
       <div class="site-panel" id="sitePanel">
         <div id="siteLinks">${links}</div>
-        <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Vom Symptom zur Verdachtsdiagnose">TANTE PIAV</a>
+        <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Vom Symptom zur Verdachtsdiagnose"><img src="${root}piav.svg" alt="" width="20" height="20">TANTE PIAV</a>
       </div>
       <button class="site-back" type="button" aria-label="Zurück" title="Zurück" hidden><span>Zurück</span></button>
     </nav>
@@ -89,6 +89,7 @@ export default defineConfig({
         const shell = [
           ...pages.map(page => page.path + "index.html"),
           "favicon.svg",
+          "piav.svg",
           "likelihood-header.webp",
           "manifest.webmanifest",
           "icons/icon-192.png",

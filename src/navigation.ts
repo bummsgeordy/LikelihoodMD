@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, ChevronDown, Download, ExternalLink, GitFork, MessageSquare, Printer, X, createElement, createIcons } from "lucide";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Download, ExternalLink, MessageSquare, Printer, X, createElement, createIcons } from "lucide";
 import { mountInstallHelp } from "./installHelp";
 import { registerOffline } from "./registerOffline";
 import "./navigation.css";
@@ -16,7 +16,6 @@ createIcons({
 menu.append(createElement(ChevronDown, icon));
 back.prepend(createElement(ArrowLeft, icon));
 const partner = header.querySelector<HTMLAnchorElement>(".site-partner")!;
-partner.prepend(createElement(GitFork, icon));
 partner.append(createElement(ArrowUpRight, icon));
 header.classList.add("ready");
 registerOffline(new URL("sw.js", home.href).href);
