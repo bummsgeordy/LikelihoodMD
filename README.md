@@ -10,7 +10,9 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 ## Benutzung
 
-Auf der Startseite führen vier Praxisfragen direkt zum Nomogramm: drei Labortests bei Cushing-Syndrom, Morbus Basedow und Zöliakie sowie der dritte Herzton bei Verdacht auf Herzinsuffizienz. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl. Wer zunächst mögliche Ursachen eines Symptoms sucht, findet sie im Schwesterprojekt [TANTE PIAV](https://piav.engert.me/).
+Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: [TANTE PIAV](https://piav.engert.me/) sammelt mögliche Ursachen eines Symptoms. LikelihoodMD zeigt, wie ein Befund die Wahrscheinlichkeit einer vermuteten Erkrankung verändert. Der Wechsel im Seitenkopf überträgt keine Eingaben.
+
+Die drei Balken auf der Startseite zeigen das fiktive Beispiel der freien Simulation. Vier Praxisfragen führen direkt zum Nomogramm: drei Labortests bei Cushing-Syndrom, Morbus Basedow und Zöliakie sowie der dritte Herzton bei Verdacht auf Herzinsuffizienz. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl.
 
 1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
 2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
@@ -74,6 +76,8 @@ npm run preview -- --host 127.0.0.1
 Auf iPhone/iPad einmal online in Safari vollständig laden und über **Teilen → Zum Home-Bildschirm** installieren. Der Offline-Cache enthält auch Unterseiten und Untersuchungsbefunde. Gerätespeicher kann vom Browser gelöscht werden; eigene Daten regelmäßig exportieren. Weitere Hinweise: [Lokal starten](LOKAL_STARTEN.md).
 
 ## Daten und Entwicklung
+
+Seitenkopf und Startlayout liegen in `src/diagnostic-brand.css` und `src/diagnostic-start.css`. Änderungen in beiden Repositories ([TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav/tree/main/src) und LikelihoodMD) identisch halten. Die lokalen Kopien erlauben unabhängige Builds und Offline-Nutzung ohne externe Stylesheets.
 
 Kuratierte Daten liegen in `src/data/`: Erkrankungen, Settings, Tests, Prätestannahmen, Evidenzlücken, Modifikatoren, Diagnostikketten, Guidance, Praxisfragen und Untersuchungsbefunde. `pretest-assumptions.json` ist die einzige kanonische Prätestbasis; `probability: null` bedeutet **kein belastbarer Punktwert**, nicht null Prozent.
 

@@ -30,6 +30,10 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
       await menu.click();
     }
     await expect(links).toHaveText(routes.map(([label]) => label));
+    const partner = nav.getByRole("link", { name: "TANTE PIAV" });
+    await expect(partner).toBeVisible();
+    await expect(partner).toHaveAttribute("href", "https://piav.engert.me/");
+    await expect(partner).toHaveAttribute("referrerpolicy", "no-referrer");
     expect(await links.evaluateAll(items => items.map(item => (item as HTMLAnchorElement).pathname)))
       .toEqual(routes.map(([, href]) => href));
     if (i < routes.length - 1) await links.nth(i + 1).click();
@@ -40,6 +44,15 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
   await expect(page).toHaveURL("/info/vierfeldertafel/");
   await page.goBack();
   await expect(page).toHaveURL("/rechner/");
+});
+
+test("Der Projektwechsel bleibt auch auf der Startseite ein externer Link", async ({ page }) => {
+  await page.route("https://piav.engert.me/", route => route.fulfill({ contentType: "text/html", body: "TANTE PIAV" }));
+  await page.goto("/");
+  const menu = page.locator(".site-menu");
+  if (await menu.isVisible()) await menu.click();
+  await page.locator(".site-partner").click();
+  await expect(page).toHaveURL("https://piav.engert.me/");
 });
 
 test("Startseite führt direkt zur körperlichen Untersuchung im Vortrag", async ({ page }) => {

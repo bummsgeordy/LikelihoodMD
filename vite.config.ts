@@ -17,14 +17,17 @@ function navigation(current: typeof pages[number]) {
   const links = pages.map(page =>
     `<a href="${root}${page.path}"${page === current ? ' aria-current="page"' : ""}>${page.label}</a>`
   ).join("\n");
-  return `<header class="site-header">
+  return `<header class="site-header" data-tool="likelihood">
     <nav aria-label="Hauptnavigation">
       <a class="site-home" href="${root}" aria-label="LikelihoodMD" title="Zur Startseite">
-        <img src="${root}favicon.svg" alt="" width="31" height="31"><span>LikelihoodMD</span>
+        <img src="${root}favicon.svg" alt="" width="38" height="38"><span><small>Klinisch denken</small>LikelihoodMD</span>
       </a>
-      <button class="site-menu" type="button" aria-controls="siteLinks" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
-      <div id="siteLinks">${links}</div>
-      <button class="site-back" type="button" hidden>Zurück</button>
+      <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
+      <div class="site-panel" id="sitePanel">
+        <div id="siteLinks">${links}</div>
+        <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Differenzialdiagnosen erkunden">TANTE PIAV</a>
+      </div>
+      <button class="site-back" type="button" aria-label="Zurück" title="Zurück" hidden><span>Zurück</span></button>
     </nav>
   </header>
   <script type="module" src="/src/navigation.ts"></script>`;

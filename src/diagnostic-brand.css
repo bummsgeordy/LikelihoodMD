@@ -1,0 +1,130 @@
+/* Klinisch denken | TANTE PIAV + LikelihoodMD. Keep this file local for offline use. */
+:root {
+  --diagnostic-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --diagnostic-ink: #14243c;
+  --diagnostic-text: #273e54;
+  --diagnostic-line: #d7e1ea;
+  --diagnostic-blue: #125ab5;
+  --diagnostic-teal: #087371;
+  --site-height: 68px;
+}
+
+[data-tool="likelihood"] {
+  --brand: var(--diagnostic-blue);
+  --brand-strong: #08458e;
+  --brand-light: #eaf3ff;
+  --partner: var(--diagnostic-teal);
+}
+[data-tool="piav"] {
+  --brand: var(--diagnostic-teal);
+  --brand-strong: #095b59;
+  --brand-light: #e1f5f2;
+  --partner: var(--diagnostic-blue);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  box-shadow: 0 1px 0 var(--diagnostic-line);
+  font: 600 1rem/1.35 var(--diagnostic-font);
+}
+.site-header nav,
+.site-header #siteLinks,
+.site-header :is(a, button) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+.site-header nav {
+  width: min(100% - 2.5rem, 1410px);
+  min-height: var(--site-height);
+  margin: 0 auto;
+}
+.site-header .site-panel { display: contents; }
+.site-header :is(a, button) {
+  min-height: 44px;
+  padding: .5rem .7rem;
+  border: 0;
+  border-radius: 6px;
+  color: #334860;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  white-space: nowrap;
+}
+.site-header .site-home {
+  padding: 0;
+  gap: 10px;
+  color: var(--diagnostic-ink);
+  text-align: left;
+  font-size: 1.2rem;
+  font-weight: 750;
+  line-height: 1.18;
+}
+.site-home img { display: block; width: 38px; height: 38px; }
+.site-home small {
+  display: block;
+  font-size: .79rem;
+  font-weight: 600;
+  color: #53647a;
+}
+.site-header #siteLinks { margin-inline: auto; }
+.site-header :is(a, button):hover { color: var(--brand-strong); background: var(--brand-light); }
+.site-header :is(a, button):focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+.site-header [aria-current="page"], .site-header .site-menu {
+  color: var(--brand-strong);
+  font-weight: 700;
+  background: var(--brand-light);
+  box-shadow: inset 0 -3px var(--brand);
+}
+.site-header .site-partner {
+  color: var(--partner);
+  border: 1px solid var(--diagnostic-line);
+  gap: .5rem;
+  font-size: .94rem;
+}
+.site-header .site-partner:hover { color: var(--partner); border-color: currentColor; background: #f7fafc; }
+.site-header .site-back { color: var(--brand); padding-inline: .5rem; }
+.site-header .site-menu, .site-header [hidden] { display: none; }
+@media (max-width: 70rem) {
+  :root { --site-height: 60px; }
+  .site-header nav { width: calc(100% - 1.5rem); justify-content: space-between; }
+  .site-header.ready .site-menu { display: flex; margin-left: auto; }
+  .site-header .site-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .site-header.ready .site-menu[aria-expanded="false"] + .site-panel { display: none; }
+  .site-header #siteLinks { flex-wrap: wrap; }
+  .site-header.ready .site-panel {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: .55rem;
+    background: white;
+    padding: .5rem 1rem 1rem;
+    max-height: calc(100dvh - var(--site-height));
+    box-sizing: border-box;
+    overflow: auto;
+    box-shadow: 0 8px 14px #182f4b24;
+  }
+  .site-header.ready #siteLinks { display: grid; margin: 0; gap: .2rem; }
+  .site-header #siteLinks [aria-current] { box-shadow: inset 3px 0 var(--brand); }
+  .site-header .site-partner svg:last-child { margin-left: auto; }
+}
+@media (max-width: 34rem) {
+  .site-header nav { width: calc(100% - 1rem); gap: .3rem; }
+  .site-header .site-home { font-size: 1rem; gap: 6px; }
+  .site-header .site-home small { font-size: .73rem; }
+  .site-header .site-home img { width: 32px; height: 32px; }
+  .site-header .site-menu, .site-header .site-back { font-size: .875rem; gap: .2rem; padding-inline: .38rem; }
+  .site-header .site-back { min-width: 44px; justify-content: center; }
+  .site-header .site-back span { display: none; }
+}
+@media (max-width: 24rem) {
+  .site-header .site-menu { font-size: .8125rem; }
+  .site-header:has(.site-back:not([hidden])) .site-home span { display: none; }
+}
+@media print {
+  .site-header { display: none; }
+}

@@ -5,7 +5,7 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   const home = page.getByRole("link", { name: "LikelihoodMD", exact: true });
   const calculator = page.getByRole("link", { name: "Zum Rechner" });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was sagt ein Befund wirklich aus?");
-  await expect(page.getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("href", "https://piav.engert.me/");
+  await expect(page.getByRole("main").getByRole("link", { name: /TANTE PIAV/ })).toHaveAttribute("href", "https://piav.engert.me/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await calculator.click();
@@ -38,4 +38,12 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   await expect(page.locator("#physicalBaseline")).toHaveText("30,0 %");
   await expect(page.locator("#physicalNomogramPositive")).toBeInViewport();
   await expect(page).toHaveURL(/\/rechner\/$/);
+});
+
+test("Die Vorschau verwendet die Werte der freien Simulation", async ({ page }) => {
+  await page.goto("/");
+  const preview = await page.locator("#previewBars strong").allTextContents();
+  expect(preview).toEqual(["10,0 %", "35,7 %", "2,2 %"]);
+  await page.getByRole("link", { name: "Beispiel in der Simulation öffnen" }).click();
+  for (const value of preview) await expect(page.locator("#resultLine")).toContainText(value);
 });

@@ -7,7 +7,7 @@
       name="description"
       content="Was sagt ein Befund wirklich aus? Vier Beispiele aus Labor und körperlicher Untersuchung zeigen, wie sich die Wahrscheinlichkeit einer Erkrankung verändert."
     />
-    <meta name="theme-color" content="#0a84ff" />
+    <meta name="theme-color" content="#125ab5" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="LikelihoodMD" />
@@ -20,63 +20,80 @@
   </head>
   <body>
     <!-- navigation -->
-    <main>
-      <h1>Was sagt ein Befund wirklich aus?</h1>
-      <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten wirklich weiter? Und welche kann ich ihnen ersparen?</p>
-      <p>Ich wollte mein Bauchgefühl mit Zahlen abgleichen. So entstand LikelihoodMD. Der Rechner zeigt, wie stark ein Laborwert oder ein Befund der körperlichen Untersuchung die Wahrscheinlichkeit einer Erkrankung verändert. Mir geht es um ein Gefühl für Größenordnungen, nicht um feste Regeln.</p>
-      <a class="open" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
-
-      <section aria-labelledby="examples">
-        <h2 id="examples">Vier Fragen aus der Praxis</h2>
-        <a href="./rechner/?beispiel=cushing">
-          <strong>Cushing-Syndrom</strong>
-          <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./rechner/?beispiel=herzton">
-          <strong>Herzinsuffizienz</strong>
-          <span>Bei der körperlichen Untersuchung höre ich einen dritten Herzton. Wie verändert das meinen Verdacht, wenn ich vorher von 30&nbsp;% ausgehe?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./rechner/?beispiel=basedow">
-          <strong>Morbus Basedow</strong>
-          <span>Die Schilddrüse ist überaktiv. Wie stark stützen positive TSH-Rezeptor-Antikörper den Verdacht auf Basedow?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./rechner/?beispiel=zoeliakie">
-          <strong>Zöliakie</strong>
-          <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-      </section>
-      <section aria-labelledby="explore">
-        <h2 id="explore">Zum Vertiefen und Vorführen</h2>
-        <a href="./info/vierfeldertafel/">
-          <strong>Hintergrund</strong>
-          <span>Wie hängen Testgüte, Ausgangswahrscheinlichkeit und die Aussagekraft eines Befunds zusammen?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./info/ckd-risiko/">
-          <strong>CKD-Risiko</strong>
-          <span>Ein eigener Bereich zur chronischen Nierenkrankheit: Was sagen eGFR und Albuminurie über die Prognose aus?</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./simulation/">
-          <strong>Simulation / Vortrag</strong>
-          <span>Zeige im Vortrag interaktiv, wie sich die Wahrscheinlichkeit vor und nach einem Test verändert. Ausgangswert und Teststärke sind frei wählbar.</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-        <a href="./simulation/?ansicht=untersuchung">
-          <strong>Körperliche Untersuchung</strong>
-          <span>Vergleiche in der Simulation direkt, wie aussagekräftig einzelne Untersuchungsbefunde sind, ohne zuerst ein Symptom auszuwählen.</span>
-          <i data-icon="ChevronRight"></i>
-        </a>
-      </section>
-      <aside>
-        <i data-icon="Layers"></i>
-        <p><strong>Welche Ursachen kommen infrage?</strong><br />
-          In meinem Projekt <a href="https://piav.engert.me/">TANTE PIAV <i data-icon="ExternalLink"></i></a> kannst du von einem Symptom aus mögliche Differenzialdiagnosen erkunden.</p>
-      </aside>
+    <main class="diagnostic-start" data-tool="likelihood">
+      <div class="start-lead">
+        <div class="start-wrap">
+          <div class="start-intro">
+            <div class="start-subject"><i data-icon="ChartNoAxesCombined"></i>Testgüte und Wahrscheinlichkeit</div>
+            <h1>Was sagt ein Befund wirklich aus?</h1>
+            <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten weiter? Welche kann ich ihnen ersparen?</p>
+            <p>Mit LikelihoodMD kann ich mein Bauchgefühl mit Zahlen abgleichen. Der Rechner zeigt, wie stark ein Laborwert oder ein körperlicher Befund die Wahrscheinlichkeit einer Erkrankung verändert.</p>
+            <a class="start-action" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
+          </div>
+          <div class="start-visual">
+            <figure class="test-preview">
+              <figcaption>Ein fiktiver Test, zwei mögliche Ergebnisse</figcaption>
+              <div id="previewBars"></div>
+            </figure>
+            <a class="start-preview" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="start-wrap">
+        <section class="start-section" aria-labelledby="examples">
+          <h2 id="examples">Vier Fragen aus der Praxis</h2>
+          <div class="start-lines">
+            <a href="./rechner/?beispiel=cushing">
+              <strong>Cushing-Syndrom</strong>
+              <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./rechner/?beispiel=herzton">
+              <strong>Herzinsuffizienz</strong>
+              <span>Bei der körperlichen Untersuchung höre ich einen dritten Herzton. Wie verändert das meinen Verdacht, wenn ich vorher von 30&nbsp;% ausgehe?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./rechner/?beispiel=basedow">
+              <strong>Morbus Basedow</strong>
+              <span>Die Schilddrüse ist überaktiv. Wie stark stützen positive TSH-Rezeptor-Antikörper den Verdacht auf Basedow?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./rechner/?beispiel=zoeliakie">
+              <strong>Zöliakie</strong>
+              <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+          </div>
+        </section>
+        <section class="start-section" aria-labelledby="explore">
+          <h2 id="explore">Zum Vertiefen und Vorführen</h2>
+          <div class="start-lines">
+            <a href="./info/vierfeldertafel/">
+              <strong>Hintergrund</strong>
+              <span>Wie hängen Testgüte, Ausgangswahrscheinlichkeit und die Aussagekraft eines Befunds zusammen?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./info/ckd-risiko/">
+              <strong>CKD-Risiko</strong>
+              <span>Ein eigener Bereich zur chronischen Nierenkrankheit: Was sagen eGFR und Albuminurie über die Prognose aus?</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./simulation/">
+              <strong>Simulation / Vortrag</strong>
+              <span>Zeige im Vortrag interaktiv, wie sich die Wahrscheinlichkeit vor und nach einem Test verändert. Ausgangswert und Teststärke sind frei wählbar.</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+            <a href="./simulation/?ansicht=untersuchung">
+              <strong>Körperliche Untersuchung</strong>
+              <span>Vergleiche in der Simulation direkt, wie aussagekräftig einzelne Untersuchungsbefunde sind, ohne zuerst ein Symptom auszuwählen.</span>
+              <i data-icon="ChevronRight"></i>
+            </a>
+          </div>
+        </section>
+        <p class="start-note">Welche Ursachen kommen überhaupt infrage?
+          <a href="https://piav.engert.me/" referrerpolicy="no-referrer">Differenzialdiagnosen mit TANTE PIAV erkunden <i data-icon="ArrowUpRight"></i></a>
+        </p>
+      </div>
     </main>
     <script type="module" src="/src/start.ts"></script>
   </body>

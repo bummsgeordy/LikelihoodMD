@@ -27,9 +27,9 @@
     <p id="simulationProfile"></p>
     <div class="simulation-grid">
       <aside class="sim-controls">
-        <label for="pretestNumber">Prätestwahrscheinlichkeit (%)</label><input id="pretestRange" type="range" min="0" max="100" step="any" value="10" aria-label="Prätestwahrscheinlichkeit"><input id="pretestNumber" inputmode="decimal" value="10,0">
-        <label for="lrPositiveNumber">LR+</label><input id="lrPositiveRange" type="range" min="0" max="1000" value="321" aria-label="LR positiv"><input id="lrPositiveNumber" inputmode="decimal" value="5">
-        <label for="lrNegativeNumber">LR−</label><input id="lrNegativeRange" type="range" min="0" max="1000" value="650" aria-label="LR negativ"><input id="lrNegativeNumber" inputmode="decimal" value="0,2">
+        <label for="pretestNumber">Prätestwahrscheinlichkeit (%)</label><input id="pretestRange" type="range" min="0" max="100" step="any" aria-label="Prätestwahrscheinlichkeit"><input id="pretestNumber" inputmode="decimal">
+        <label for="lrPositiveNumber">LR+</label><input id="lrPositiveRange" type="range" min="0" max="1000" aria-label="LR positiv"><input id="lrPositiveNumber" inputmode="decimal">
+        <label for="lrNegativeNumber">LR−</label><input id="lrNegativeRange" type="range" min="0" max="1000" aria-label="LR negativ"><input id="lrNegativeNumber" inputmode="decimal">
         <p id="inputError" class="warning" role="status"></p><p id="parameterMode" class="muted"></p>
       </aside>
       <section class="positive-panel"><h3>Positives Testergebnis (LR+)</h3><canvas id="nomogramPositive" role="img"></canvas></section>

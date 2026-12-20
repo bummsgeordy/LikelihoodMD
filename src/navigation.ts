@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, Printer, createElement } from "lucide";
+import { ArrowLeft, ArrowUpRight, ChevronDown, GitFork, Printer, createElement } from "lucide";
 import { registerOffline } from "./registerOffline";
 import "./navigation.css";
 
@@ -9,6 +9,9 @@ const back = header.querySelector<HTMLButtonElement>(".site-back")!;
 const icon = { width: "18", height: "18", "aria-hidden": "true" };
 menu.append(createElement(ChevronDown, icon));
 back.prepend(createElement(ArrowLeft, icon));
+const partner = header.querySelector<HTMLAnchorElement>(".site-partner")!;
+partner.prepend(createElement(GitFork, icon));
+partner.append(createElement(ArrowUpRight, icon));
 header.classList.add("ready");
 registerOffline(new URL("sw.js", home.href).href);
 
@@ -51,7 +54,7 @@ header.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     setOpen(false);
-    if (link.pathname === location.pathname.replace(/index\.html$/, "")) {
+    if (link.origin === location.origin && link.pathname === location.pathname.replace(/index\.html$/, "")) {
       event.preventDefault();
       window.scrollTo(0, 0);
       if (menu.offsetWidth) menu.focus();

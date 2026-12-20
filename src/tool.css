@@ -1,10 +1,10 @@
 :root {
   --accent: #0a84ff;
-  --accent-strong: #0057b8;
+  --accent-strong: var(--diagnostic-blue, #125ab5);
   --background: #f3f5f8;
   --surface: #fff;
   --surface-muted: #f8fafc;
-  --text: #171717;
+  --text: var(--diagnostic-ink, #14243c);
   --muted: #5f6368;
   --border: #d7dce3;
   --shadow: rgba(15, 23, 42, .08);

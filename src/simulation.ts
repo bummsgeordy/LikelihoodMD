@@ -1,4 +1,5 @@
 import "./simulation.css";
+import { simulationExample } from "./lib/simulationExample";
 import { thirdHeartSoundId } from "./app/physicalExam";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
@@ -58,6 +59,10 @@ const logSlider = (value: number, min: number, max: number) =>
   (Math.log(value / min) / Math.log(max / min)) * 1000;
 const fromSlider = (value: number, min: number, max: number) =>
   min * Math.pow(max / min, value / 1000);
+input("pretestNumber").value = numberText(simulationExample.prior * 100);
+input("lrPositiveNumber").value = numberText(simulationExample.positive);
+input("lrNegativeNumber").value = numberText(simulationExample.negative);
+
 function syncRanges() {
   const p = parseProbabilityPercent(input("pretestNumber").value);
   if (p !== null) input("pretestRange").value = String(p);

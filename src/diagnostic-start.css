@@ -1,0 +1,99 @@
+/* Shared start layout for the two independent offline apps. */
+.diagnostic-start {
+  font: 400 1rem/1.55 var(--diagnostic-font);
+  color: var(--diagnostic-text);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.diagnostic-start *, .diagnostic-start *::after { box-sizing: border-box; }
+.diagnostic-start :is(h1,h2,p,figure) { margin: 0; }
+.diagnostic-start :is(h1,h2) { line-height: 1.18; text-wrap: balance; color: var(--diagnostic-ink); }
+.diagnostic-start h1 { font-size: 2.45rem; font-weight: 750; margin: .55rem 0 1rem; }
+.diagnostic-start h2 { font-size: 1.35rem; font-weight: 700; }
+.diagnostic-start :is(a,button) {
+  color: var(--brand);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  text-underline-offset: .2em;
+}
+.diagnostic-start :is(a,button):focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.diagnostic-start a:hover, .diagnostic-start p a { text-decoration: underline; }
+.diagnostic-start svg { flex-shrink: 0; }
+.start-wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+.start-lead { border-bottom: 1px solid var(--diagnostic-line); background: #f5f8fb; }
+.start-lead .start-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: 2.5rem;
+  align-items: center;
+}
+.start-intro { font-size: 1.065rem; }
+.start-intro > p + p { margin-top: .65rem; }
+.start-subject, .diagnostic-start .start-action, .diagnostic-start .start-preview,
+.start-note a, .start-lines :is(button,a) strong { display: inline-flex; gap: .55rem; align-items: center; }
+.start-subject { font-size: .96rem; font-weight: 700; color: var(--brand); }
+.diagnostic-start .start-action {
+  margin-top: 1.2rem;
+  padding: .65rem 1.05rem;
+  min-height: 46px;
+  color: #fff;
+  background: var(--brand);
+  border-radius: 7px;
+  font-size: 1rem;
+}
+.diagnostic-start .start-action:hover { background: var(--brand-strong); text-decoration: none; }
+.diagnostic-start .start-preview {
+  justify-content: center;
+  font-size: .97rem;
+  min-height: 44px;
+}
+.diagnostic-start .start-preview:hover { text-decoration: underline; }
+.start-visual { text-align: center; min-width: 0; }
+.start-visual img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+.start-section { padding-top: 2rem; }
+.start-section h2 { margin-bottom: .85rem; }
+.start-lines { border-bottom: 1px solid var(--diagnostic-line); }
+.start-lines :is(button,a) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 15.5rem 1fr auto;
+  width: 100%;
+  gap: 1rem;
+  padding: .95rem .45rem;
+  border-top: 1px solid var(--diagnostic-line);
+  min-height: 54px;
+  line-height: 1.45;
+}
+.start-lines :is(button,a):hover { background: var(--brand-light); text-decoration: none; }
+.start-lines :is(button,a) strong { font-weight: 700; }
+.start-lines :is(button,a) span { color: var(--diagnostic-text); font-weight: 400; }
+.diagnostic-start .start-note { padding-block: 1.5rem 2rem; font-size: .96rem; }
+.start-note a { gap: .3rem; vertical-align: middle; }
+@media (max-width: 62rem) {
+  .start-lead .start-wrap { gap: 1.5rem; padding-block: 1.8rem; }
+  .diagnostic-start h1 { font-size: 2rem; }
+  .start-intro { font-size: 1rem; }
+  .start-lines :is(button,a) { grid-template-columns: 13.5rem 1fr auto; }
+}
+@media (max-width: 50rem) {
+  .start-wrap { width: min(40rem, 100% - 2rem); }
+  .start-lead .start-wrap { grid-template-columns: minmax(0,1fr); gap: 1.4rem; padding-block: 1.35rem .7rem; }
+  .start-visual { width: min(100%, 30rem); margin-inline: auto; }
+  .diagnostic-start h1 { font-size: 1.85rem; margin-block: .4rem .8rem; }
+  .diagnostic-start .start-action { margin-top: 1rem; }
+  .diagnostic-start h2 { font-size: 1.2rem; }
+  .start-section { padding-top: 1.4rem; }
+  .start-lines :is(button,a) { grid-template-columns: 1fr auto; gap: .2rem .55rem; padding: .78rem 0; }
+  .start-lines :is(button,a) span { grid-column: 1; font-size: .95rem; }
+  .start-lines :is(button,a) > svg { grid-area: 1 / 2 / 3; }
+}
+@media (max-width: 23rem) {
+  .diagnostic-start h1 { font-size: 1.55rem; }
+}
