@@ -1,0 +1,73 @@
+.install-help {
+  font: 500 .9rem/1.35 var(--diagnostic-font);
+  color: var(--diagnostic-text);
+  background: var(--brand-light);
+  text-align: center;
+}
+.install-help[hidden], .install-help [hidden] { display: none; }
+.install-help button {
+  appearance: none;
+  display: inline-flex;
+  gap: .45rem;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: .25rem .55rem;
+  background: transparent;
+  color: var(--brand-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.install-help button:hover { background: #fff; text-decoration: underline; }
+.install-help svg { flex: none; }
+.install-help .install-hide { min-width: 40px; }
+.install-help :is(button,select):focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.install-help dialog {
+  margin: auto;
+  box-sizing: border-box;
+  width: min(27rem, 100% - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--diagnostic-line);
+  border-radius: 8px;
+  text-align: left;
+  background: #fff;
+  color: var(--diagnostic-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.install-help dialog::backdrop { background: rgb(20 36 60 / 40%); }
+.install-help h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 1rem; color: var(--diagnostic-ink); }
+.install-help label { display: block; font-size: .9rem; font-weight: 650; color: inherit; }
+.install-help select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: white;
+  border: 1px solid #aebccd;
+  border-radius: 6px;
+  padding: .3rem;
+  font: inherit;
+  color: inherit;
+  margin-top: .25rem;
+}
+.install-help ol { list-style: decimal; margin: 1rem 0; padding-left: 1.4rem; }
+.install-help li { padding-left: .2rem; margin-bottom: .6rem; }
+.install-help li::marker { color: var(--brand); font-weight: 700; }
+.install-help p { font-size: .9rem; margin: 0; }
+.install-help dialog div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; margin-top: 1rem; }
+.install-help dialog button { min-height: 44px; border: 1px solid var(--diagnostic-line); }
+.install-help .install-native { background: var(--brand); color: #fff; }
+.install-help .install-native:hover { background: var(--brand-strong); }
+@media (pointer: coarse) {
+  .install-help button { min-height: 44px; }
+  .install-help .install-hide { min-width: 44px; }
+}
+@media print, (display-mode: standalone) { .install-help { display: none; } }

@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowUpRight, ChevronDown, GitFork, Printer, createElement } from "lucide";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Download, GitFork, Printer, X, createElement } from "lucide";
+import { mountInstallHelp } from "./installHelp";
 import { registerOffline } from "./registerOffline";
 import "./navigation.css";
 
@@ -14,6 +15,11 @@ partner.prepend(createElement(GitFork, icon));
 partner.append(createElement(ArrowUpRight, icon));
 header.classList.add("ready");
 registerOffline(new URL("sw.js", home.href).href);
+
+const help = document.querySelector<HTMLElement>(".install-help")!;
+help.querySelector(".install-open")!.prepend(createElement(Download, icon));
+help.querySelector(".install-hide")!.append(createElement(X, icon));
+mountInstallHelp(help);
 
 const printButton = document.querySelector<HTMLButtonElement>(".print-action");
 if (printButton) {

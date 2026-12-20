@@ -30,6 +30,10 @@ function navigation(current: typeof pages[number]) {
       <button class="site-back" type="button" aria-label="Zurück" title="Zurück" hidden><span>Zurück</span></button>
     </nav>
   </header>
+  <div class="install-help" data-tool="likelihood" hidden>
+    <button type="button" class="install-open" aria-haspopup="dialog">Als App speichern</button>
+    <button type="button" class="install-hide" aria-label="Hinweis ausblenden" title="Hinweis ausblenden"></button>
+  </div>
   <script type="module" src="/src/navigation.ts"></script>`;
 }
 
@@ -43,7 +47,17 @@ export default defineConfig({
         handler(html, context) {
           const file = relative(process.cwd(), context.filename).replaceAll("\\", "/");
           const page = pages.find(item => file === item.path + "index.html");
-          return page ? html.replace("<!-- navigation -->", navigation(page)) : html;
+          if (!page) return html;
+          const root = "../".repeat(page.path.split("/").length - 1) || "./";
+          return html.replace("<!-- navigation -->", navigation(page)).replace("</head>", `
+    <meta name="theme-color" content="#125ab5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LikelihoodMD" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="${root}manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="${root}icons/apple-touch-icon.png" />
+  </head>`);
         },
       },
     },
@@ -57,6 +71,7 @@ export default defineConfig({
         const shell = [
           ...pages.map(page => page.path + "index.html"),
           "favicon.svg",
+          "likelihood-header.webp",
           "manifest.webmanifest",
           "icons/icon-192.png",
           "icons/icon-512.png",
@@ -72,7 +87,7 @@ export default defineConfig({
           .replace("'development-v7'", JSON.stringify(revision))
           .replace(
             "const BUILD_ASSETS = [];",
-            "const BUILD_ASSETS = " + JSON.stringify(assets) + ";",
+            "const BUILD_ASSETS = " + JSON.stringify([...shell.map(file => "./" + file), ...assets]) + ";",
           );
         writeFileSync("dist/sw.js", worker);
       },

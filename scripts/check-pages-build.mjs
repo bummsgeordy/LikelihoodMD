@@ -57,9 +57,12 @@ if (!html.includes('./assets/')) {
   process.exit(1);
 }
 
-if (!html.includes('./manifest.webmanifest') || !html.includes('./icons/apple-touch-icon.png') || !html.includes('./favicon.svg')) {
-  console.error('dist/index.html enthält nicht die erwarteten PWA-/iOS-Metadaten.');
-  process.exit(1);
+for (const path of [indexPath, calculatorPath, infoPath, ckdInfoPath, simulationPath]) {
+  const page = readFileSync(path, 'utf8');
+  if (!page.includes('./manifest.webmanifest') || !page.includes('./icons/apple-touch-icon.png') || !page.includes('./favicon.svg')) {
+    console.error(path, 'enthält nicht die erwarteten PWA-/iOS-Metadaten.');
+    process.exit(1);
+  }
 }
 
 const infoHtml = readFileSync(infoPath, 'utf8');
@@ -99,8 +102,10 @@ if (!serviceWorker.includes('CACHE_VERSION') || !serviceWorker.includes('precach
   process.exit(1);
 }
 
-if (!serviceWorker.includes('./rechner/index.html') || !serviceWorker.includes('./simulation/index.html') || !serviceWorker.includes('./info/ckd-risiko/index.html') || !serviceWorker.includes('./favicon.svg')) {
-  console.error('sw.js enthält den Rechner, die Simulations-/CKD-Unterseite oder das Favicon nicht im App-Shell-Cache.');
+if (['./index.html', './rechner/index.html', './simulation/index.html', './info/ckd-risiko/index.html',
+     './info/vierfeldertafel/index.html', './favicon.svg', './likelihood-header.webp', './manifest.webmanifest']
+    .some(file => !serviceWorker.includes(file) || !existsSync(join(distPath, file)))) {
+  console.error('Im Offline-Cache fehlen Seiten oder App-Dateien.');
   process.exit(1);
 }
 

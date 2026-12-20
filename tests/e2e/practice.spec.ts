@@ -217,6 +217,7 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     ".webmanifest": "application/manifest+json",
     ".svg": "image/svg+xml",
     ".png": "image/png",
+    ".webp": "image/webp",
   };
   const server = createServer(async (request, response) => {
     try {
@@ -265,6 +266,7 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await page.goto(origin + "/info/ckd-risiko/");
     await expect(page.locator("#verifiedHazards")).toContainText("12,7");
     await page.goto(origin + "/");
+    await expect(page.locator(".comic-strip img")).toHaveJSProperty("naturalWidth", 2172);
     await page.getByRole("link", { name: /Morbus Basedow/ }).click();
     await expect(page.locator("#testSelect")).toHaveValue("trab-graves");
     await page.goto(origin + "/rechner/");

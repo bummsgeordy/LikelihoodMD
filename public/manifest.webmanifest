@@ -1,14 +1,22 @@
 {
-  "name": "Likelihood-Ratio-Rechner",
+  "name": "LikelihoodMD – Likelihood-Ratio-Rechner",
   "short_name": "LikelihoodMD",
   "description": "Deutschsprachiges Lehr- und Rechentool für Vor- und Nachtestwahrscheinlichkeiten.",
   "lang": "de",
+  "id": "./",
+  "categories": ["medical", "education"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f3f5f8",
   "theme_color": "#125ab5",
+  "shortcuts": [
+    { "name": "Rechner", "url": "./rechner/" },
+    { "name": "Simulation / Vortrag", "url": "./simulation/" },
+    { "name": "Körperliche Untersuchung", "url": "./simulation/?ansicht=untersuchung" },
+    { "name": "CKD-Risiko", "url": "./info/ckd-risiko/" }
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -20,7 +28,13 @@
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

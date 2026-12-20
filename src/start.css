@@ -9,12 +9,21 @@ body { margin: 0; }
   padding-bottom: .65rem;
   border-bottom: 1px solid var(--diagnostic-line);
 }
-#previewBars { margin-bottom: .75rem; }
+#previewBars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.comic-strip img {
+  aspect-ratio: 4.55;
+  object-fit: cover;
+  height: auto;
+}
 .preview-row {
   --bar: var(--brand);
   display: grid;
   align-items: baseline;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0,1fr) auto;
   gap: .25rem;
   margin-top: .75rem;
   line-height: 1.35;
@@ -36,6 +45,7 @@ body { margin: 0; }
 .preview-row meter::-webkit-meter-optimum-value { background: var(--bar); }
 .preview-row meter::-moz-meter-bar { background: var(--bar); }
 @media (max-width: 62rem) {
+  #previewBars { grid-template-columns: 1fr; gap: 0; }
   .preview-row { font-size: .94rem; }
   .test-preview figcaption, .preview-row strong { font-size: 1rem; }
 }

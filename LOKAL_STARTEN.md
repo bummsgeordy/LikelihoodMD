@@ -31,16 +31,13 @@ Danach im Browser öffnen:
 http://127.0.0.1:5174/
 ```
 
-## iPhone/iPad offline nutzen
+## Als App speichern
 
-Die GitHub-Pages-Version kann als PWA auf iPhone und iPad installiert werden:
+[LikelihoodMD](https://likelihood.engert.me/) online öffnen. Der kleine Hinweis **Als App speichern** erscheint nur beim ersten Aufruf pro Browserprofil. Die Geräteauswahl lässt sich korrigieren. Auch nach dem Ausblenden bleibt die Installation im Browser möglich:
 
-1. In Safari `https://bummsgeordy.github.io/LikelihoodMD/` öffnen.
-2. Warten, bis die Seite vollständig geladen ist.
-3. Teilen-Symbol antippen.
-4. **Zum Home-Bildschirm** auswählen.
-5. Die App danach über das neue Home-Screen-Symbol öffnen.
+- [iPhone und iPad in Safari](https://support.apple.com/de-de/guide/iphone/iphea86e5236/ios): Teilen → Zum Home-Bildschirm → ggf. „Als Web-App öffnen“ → Hinzufügen.
+- [Mac in Safari](https://support.apple.com/de-de/104996) ab macOS Sonoma: Ablage → Zum Dock hinzufügen.
+- [Android in Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=de): Menü → Zum Startbildschirm hinzufügen → Installieren.
+- [Chrome](https://support.google.com/chrome/answer/9658361?hl=de) oder [Edge](https://support.microsoft.com/de-de/edge/install-manage-or-uninstall-apps-in-microsoft-edge) am Computer: Installationssymbol in der Adressleiste oder Installationsoption im Browsermenü.
 
-Nach erfolgreichem vollständigem Laden sind App, Simulation und Informationsseiten ohne Internet nutzbar. Externe Quellenlinks benötigen weiterhin Internet. Für Aktualisierungen die App online erneut öffnen und neu laden. Gerätespeicher kann vom Browser gelöscht werden; eigene Ergänzungen regelmäßig als JSON exportieren.
-
-Hinweis: Eine erstmalige Installation ganz ohne Internet ist damit nicht möglich. Dafür müsste das Projekt separat als Dateienpaket oder native iOS-App verteilt werden.
+Die App über das neue Symbol einmal online vollständig laden. Zum Prüfen anschließend im Flugmodus den Rechner öffnen. Externe Quellenlinks benötigen weiterhin Internet. Bei einer Aktualisierung „Neue Version laden“ wählen oder alle Fenster der App schließen und neu öffnen. Browser können den Gerätespeicher löschen; eigene Ergänzungen regelmäßig als JSON exportieren.

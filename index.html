@@ -7,20 +7,16 @@
       name="description"
       content="Was sagt ein Befund wirklich aus? Vier Beispiele aus Labor und körperlicher Untersuchung zeigen, wie sich die Wahrscheinlichkeit einer Erkrankung verändert."
     />
-    <meta name="theme-color" content="#125ab5" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="LikelihoodMD" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="stylesheet" href="./src/start.css" />
     <title>LikelihoodMD | Was sagt ein Befund wirklich aus?</title>
   </head>
   <body>
     <!-- navigation -->
     <main class="diagnostic-start" data-tool="likelihood">
+      <div class="comic-strip">
+        <img src="./likelihood-header.webp" width="2172" height="724" alt="LikelihoodMD" fetchpriority="high" />
+      </div>
       <div class="start-lead">
         <div class="start-wrap">
           <div class="start-intro">
@@ -28,18 +24,18 @@
             <h1>Was sagt ein Befund wirklich aus?</h1>
             <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten weiter? Welche kann ich ihnen ersparen?</p>
             <p>Mit LikelihoodMD kann ich mein Bauchgefühl mit Zahlen abgleichen. Der Rechner zeigt, wie stark ein Laborwert oder ein körperlicher Befund die Wahrscheinlichkeit einer Erkrankung verändert.</p>
-            <a class="start-action" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
-          </div>
-          <div class="start-visual">
-            <figure class="test-preview">
-              <figcaption>Ein fiktiver Test, zwei mögliche Ergebnisse</figcaption>
-              <div id="previewBars"></div>
-            </figure>
-            <a class="start-preview" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
+            <div class="start-actions">
+              <a class="start-action" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
+              <a class="start-preview" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
+            </div>
           </div>
         </div>
       </div>
       <div class="start-wrap">
+        <figure class="test-preview start-section">
+          <figcaption>Ein fiktiver Test, zwei mögliche Ergebnisse</figcaption>
+          <div id="previewBars"></div>
+        </figure>
         <section class="start-section" aria-labelledby="examples">
           <h2 id="examples">Vier Fragen aus der Praxis</h2>
           <div class="start-lines">

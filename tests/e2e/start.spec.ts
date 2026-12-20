@@ -1,5 +1,46 @@
 import { expect, test } from "@playwright/test";
 
+test("Die einmalige Installationshilfe lässt sich umstellen und schließen", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.locator(".install-help");
+  await banner.locator(".install-open").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".install-native")).toBeHidden();
+  await dialog.getByLabel("Gerät und Browser").selectOption("safariIOS");
+  await expect(dialog).toContainText("Home-Bildschirm");
+  await dialog.getByLabel("Gerät und Browser").selectOption("safariMac");
+  await expect(dialog).toContainText("Zum Dock hinzufügen");
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(banner).toBeHidden();
+  await page.reload();
+  await expect(banner).toBeHidden();
+});
+
+test("Installationsdialog nur nach bewusster Auswahl, in der installierten App kein Hinweis", async ({ page }) => {
+  await page.goto("/rechner/");
+  await page.evaluate(() => {
+    const event = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
+      prompt: async () => {
+        document.body.dataset.prompted = "yes";
+        return { outcome: "accepted" };
+      },
+    });
+    window.dispatchEvent(event);
+  });
+  await page.locator(".install-open").click();
+  await expect(page.locator("body")).not.toHaveAttribute("data-prompted", "yes");
+  await page.locator(".install-native").click();
+  await expect(page.locator("body")).toHaveAttribute("data-prompted", "yes");
+  await expect(page.locator(".install-help")).toBeHidden();
+  await page.addInitScript(() => {
+    localStorage.removeItem("klinisch-denken:install-hint");
+    Object.defineProperty(navigator, "standalone", { value: true });
+  });
+  await page.goto("/simulation/");
+  await expect(page.locator(".install-help")).toBeHidden();
+});
+
 test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink behält die Auswahl", async ({ page }) => {
   await page.goto("/");
   const home = page.getByRole("link", { name: "LikelihoodMD", exact: true });

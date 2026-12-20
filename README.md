@@ -73,11 +73,11 @@ npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-Auf iPhone/iPad einmal online in Safari vollständig laden und über **Teilen → Zum Home-Bildschirm** installieren. Der Offline-Cache enthält auch Unterseiten und Untersuchungsbefunde. Gerätespeicher kann vom Browser gelöscht werden; eigene Daten regelmäßig exportieren. Weitere Hinweise: [Lokal starten](LOKAL_STARTEN.md).
+Beim ersten Besuch von [LikelihoodMD](https://likelihood.engert.me/) führt **Als App speichern** zur passenden Anleitung oder zur Installation. Die installierte App einmal online vollständig laden. Rechner, Simulation, Unterseiten und Untersuchungsbefunde sind danach offline verfügbar, externe Quellen nicht. Browser können Speicher löschen; eigene Daten regelmäßig exportieren. [Installationswege und Updates](LOKAL_STARTEN.md#als-app-speichern).
 
 ## Daten und Entwicklung
 
-Seitenkopf und Startlayout liegen in `src/diagnostic-brand.css` und `src/diagnostic-start.css`. Änderungen in beiden Repositories ([TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav/tree/main/src) und LikelihoodMD) identisch halten. Die lokalen Kopien erlauben unabhängige Builds und Offline-Nutzung ohne externe Stylesheets.
+Seitenkopf und Startlayout (`src/diagnostic-brand.css`, `src/diagnostic-start.css`) sowie Installationshilfe (`src/installGuide*`, `src/installHelp*`) in beiden Repositories ([TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav/tree/main/src) und LikelihoodMD) identisch halten. Lokale Kopien erlauben unabhängige Builds ohne externe Abhängigkeit zur Laufzeit.
 
 Kuratierte Daten liegen in `src/data/`: Erkrankungen, Settings, Tests, Prätestannahmen, Evidenzlücken, Modifikatoren, Diagnostikketten, Guidance, Praxisfragen und Untersuchungsbefunde. `pretest-assumptions.json` ist die einzige kanonische Prätestbasis; `probability: null` bedeutet **kein belastbarer Punktwert**, nicht null Prozent.
 
