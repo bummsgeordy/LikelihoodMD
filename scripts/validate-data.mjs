@@ -111,11 +111,16 @@ function validateProfile(profile, prefix) {
     const hasRatios = profile.lrPositive !== undefined && profile.lrNegative !== undefined;
     const hasAccuracy = profile.sensitivity !== null && profile.specificity !== null;
     if (!hasRatios && !hasAccuracy) errors.push(`${prefix} binär ohne LR oder Sensitivität/Spezifität`);
+    if (profile.lrDerivation === 'derived' && !hasAccuracy) errors.push(`${prefix} abgeleitete LR ohne vollständige Testgüte`);
+    if (profile.lrDerivation === 'reported' && !hasRatios) errors.push(`${prefix} berichtete LR unvollständig`);
     if (!lrDerivations.has(profile.lrDerivation)) errors.push(`${prefix}.lrDerivation fehlt`);
     if (profile.lrPositive === 1 && profile.lrNegative === 1) errors.push(`${prefix} LR 1/1 darf nicht als Platzhalter dienen`);
     if (hasAccuracy) {
       const derivedPositive = profile.specificity < 1 ? profile.sensitivity / (1 - profile.specificity) : Infinity;
       const derivedNegative = profile.specificity > 0 ? (1 - profile.sensitivity) / profile.specificity : Infinity;
+      if (profile.lrDerivation === 'derived' && hasRatios &&
+          (Math.abs(profile.lrPositive - derivedPositive) > 1e-8 ||
+           Math.abs(profile.lrNegative - derivedNegative) > 1e-8)) errors.push(`${prefix} LR widersprechen Sensitivität/Spezifität`);
       if (!Number.isFinite(derivedPositive) || !Number.isFinite(derivedNegative) || derivedPositive <= 0 || derivedNegative <= 0) {
         errors.push(`${prefix} erzeugt keine endlichen positiven LR-Werte`);
       }
@@ -135,6 +140,8 @@ function validateProfile(profile, prefix) {
     if (interval === undefined) return;
     if (!Number.isFinite(interval.low) || !Number.isFinite(interval.high) || interval.low > interval.high) {
       errors.push(`${prefix}.${field} ungültig`);
+    } else if (field.startsWith('lr') ? interval.low <= 0 : interval.low < 0 || interval.high > 1) {
+      errors.push(`${prefix}.${field} außerhalb des Wertebereichs`);
     } else if (value !== null && value !== undefined && (value < interval.low || value > interval.high)) {
       errors.push(`${prefix}.${field} enthält Punktwert nicht`);
     }

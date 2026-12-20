@@ -107,6 +107,21 @@ export function drawSingleNomogramOnCanvas(
       .sort((a, b) => a.y - b.y)
       .forEach(({ value, y }) => {
         if (y - lastY < tickFont + 10) return;
+        if (title === "LR") {
+          // Keep the entire label clear of the line, even for steep slopes.
+          const labelWidth = context.measureText(
+            String(value).replace(".", ","),
+          ).width;
+          const lineY =
+            points.lr.y -
+            ((labelWidth + 8) * (points.post.y - points.pre.y)) /
+              (layout.xPost - layout.xPre);
+          if (
+            y >= Math.min(lineY, points.lr.y) - tickFont &&
+            y <= Math.max(lineY, points.lr.y) + tickFont
+          )
+            return;
+        }
         lastY = y;
         context.strokeStyle = "#9daab7";
         context.beginPath();
@@ -130,7 +145,9 @@ export function drawSingleNomogramOnCanvas(
       });
   };
   axis(layout.xPre, "Prä", probabilityTicks, (p) => probabilityToY(p, layout));
-  axis(layout.xLr, "LR", ratioTicksForMode(mode), (r) =>
+  // Physical findings can have LR+ < 1 or LR− > 1. Scale by effect, not label.
+  const scaleMode = ratio === 1 ? mode : ratio > 1 ? "positive" : "negative";
+  axis(layout.xLr, "LR", ratioTicksForMode(scaleMode), (r) =>
     ratioToY(r, result.pretestProbability, layout),
   );
   axis(layout.xPost, "Post", probabilityTicks, (p) =>

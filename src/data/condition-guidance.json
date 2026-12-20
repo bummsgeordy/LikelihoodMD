@@ -32,11 +32,11 @@
         "note": "Zentrale Leitlinie zur Frage, wen man testen sollte und welche Initialtests geeignet sind."
       },
       {
-        "title": "Accuracy of diagnostic tests for Cushing's syndrome: a systematic review and metaanalyses",
-        "year": 2008,
-        "url": "https://academic.oup.com/jcem/article-abstract/93/5/1553/2598176?redirectedFrom=fulltext",
+        "title": "Galm et al.: Accuracy of Laboratory Tests for the Diagnosis of Cushing Syndrome",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/clinem/dgaa105",
         "kind": "Review",
-        "note": "Systematischer Review zur Testgüte von UFC, LNSC und Dexamethason-Suppressionstests; konkrete Werte bleiben cut-off- und populationsabhängig."
+        "note": "Tabelle 1 enthält die Einzeltestgüte für LNSC und DST. Keine bedingte LR nach positivem Ersttest."
       },
       {
         "title": "Endotext: Endocrine Testing Protocols, HPA Axis",
@@ -72,16 +72,9 @@
         "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK279021/?report=reader",
         "kind": "Lehrtext",
         "note": "Einordnung von MACS, 1-mg-DST und weiteren hormonellen Abklärungen beim Nebenniereninzidentalom."
-      },
-      {
-        "title": "AWMF S1: Cushing-Syndrom im Kindesalter",
-        "year": 2020,
-        "url": "https://register.awmf.org/assets/guidelines/174-010l_S1_Cushing_Syndrom_Hyperkortisolismus_2020-03.pdf",
-        "kind": "Leitlinie",
-        "note": "Pädiatrische deutsche S1-Leitlinie; nicht als Standardquelle für erwachsene ambulante Endokrinologie verwenden."
       }
     ],
-    "lastReviewed": "2026-05-19",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -232,11 +225,11 @@
         "note": "Beschreibt PPGL als endokrine Hypertonieursache, Symptomtrias, Testindikationen und Metanephrin-Diagnostik."
       },
       {
-        "title": "A comparison of biochemical tests for pheochromocytoma",
+        "title": "Sawka et al.: A systematic review of the diagnostic efficacy of fractionated plasma free metanephrines in pheochromocytoma",
         "year": 2004,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC459231/",
+        "url": "https://doi.org/10.1186/1472-6823-4-2",
         "kind": "Review",
-        "note": "Systematischer Vergleich biochemischer PPGL-Tests."
+        "note": "Ältere systematische Übersicht zu freien Plasma-Metanephrinen. Keine Prävalenzschätzung für Risikogruppen."
       }
     ],
     "lastReviewed": "2026-05-19",
@@ -247,7 +240,7 @@
   },
   {
     "conditionId": "nebenniereninsuffizienz",
-    "summary": "Erholungskontrolle bei geplanter Beendigung im Bereich physiologischer Dosen; keine Routinetestung während weiterhin notwendiger supraphysiologischer Behandlung. Verdacht auf primären Cortisolmangel, nicht als Synonym für Steroidentzug oder zentrale Insuffizienz behandeln.",
+    "summary": "Bei Verdacht auf Cortisolmangel primäre und zentrale Ursachen unterscheiden. Die Erholung nach längerfristiger Glukokortikoidtherapie ist eine eigene Fragestellung.",
     "whenToTest": [
       "Nebennierenachse nach Glukokortikoiden",
       "Primäre Nebenniereninsuffizienz vermutet"
@@ -282,6 +275,13 @@
         "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-adrenal-insufficiency",
         "kind": "Leitlinie",
         "note": "ACTH-Stimulation, morgendliches Cortisol/ACTH und Krisenkontext; keine Übertragung der Testgüte zentraler Insuffizienz."
+      },
+      {
+        "title": "Endocrine Society: Hormonal Replacement in Hypopituitarism in Adults",
+        "year": 2016,
+        "url": "https://doi.org/10.1210/jc.2016-2118",
+        "note": "Abschnitt 1.1–1.5: morgendliches Cortisol, bei unklarem Befund dynamische Abklärung. Keine feste Prätestwahrscheinlichkeit.",
+        "kind": "Leitlinie"
       }
     ],
     "lastReviewed": "2026-09-05",
@@ -336,7 +336,7 @@
   },
   {
     "conditionId": "tiefe-venenthrombose",
-    "summary": "Bei Verdacht auf tiefe Venenthrombose ist D-Dimer kein isolierter Diagnosetest. Die Leitlinien koppeln die Interpretation an die klinische Wahrscheinlichkeit, typischerweise den 2-Level-Wells-TVT-Score. Ein negatives hochsensitives D-Dimer kann bei niedriger oder geeigneter mittlerer Wahrscheinlichkeit eine TVT ausschließen; ein positives Ergebnis ist unspezifisch.",
+    "summary": "Bei niedriger klinischer Wahrscheinlichkeit kann ein negatives hochsensitives D-Dimer die Abklärung beenden. Im mittleren ASH-Modell (25 %) oder bei hoher Wahrscheinlichkeit beginnt der Pfad mit Ultraschall.",
     "whenToTest": [
       "D-Dimer nur nach klinischer Wahrscheinlichkeitsabschätzung einsetzen.",
       "Bei Wells-TVT unwahrscheinlich und negativem hochsensitivem D-Dimer kann eine TVT meist ausgeschlossen werden.",
@@ -344,7 +344,7 @@
     ],
     "recommendedTests": [
       "2-Level-Wells-TVT-Score zur Prätesteinordnung.",
-      "Hochsensitives D-Dimer bei niedriger oder mittlerer klinischer Wahrscheinlichkeit.",
+      "Hochsensitives D-Dimer bei niedriger Wahrscheinlichkeit. Bei mittlerer Wahrscheinlichkeit um 25 % primär Ultraschall. ASH sieht D-Dimer als Alternative nur am unteren Rand der mittleren Gruppe (≤15 %).",
       "Kompressionssonographie bei positiver D-Dimer-Konstellation, hoher Wahrscheinlichkeit oder fortbestehendem klinischem Verdacht."
     ],
     "pitfalls": [
@@ -373,7 +373,7 @@
         "note": "Empfiehlt 2-Level-Wells-Score, D-Dimer und Sonographie-Pfade für TVT."
       }
     ],
-    "lastReviewed": "2026-05-19",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -383,7 +383,8 @@
     "conditionId": "lungenembolie",
     "summary": "Bei Verdacht auf akute Lungenembolie beginnt die Diagnostik mit klinischer Wahrscheinlichkeit. D-Dimer ist ein Rule-out-Test bei niedriger oder mittlerer bzw. nicht-hoher Wahrscheinlichkeit. Bei hoher Wahrscheinlichkeit, instabiler Patientin oder instabilem Patienten und starker klinischer Sorge steht Bildgebung bzw. Akutpfad im Vordergrund.",
     "whenToTest": [
-      "Bei niedriger klinischer Suspicion und plausibler Alternativdiagnose kann PERC helfen, unnötige weitere Diagnostik zu vermeiden.",
+      "Ungeklärte akute Dyspnoe (Atemnot), atemabhängiger Brustschmerz oder Synkope können Anlass zur Abklärung sein. Bei Instabilität hat die Akutversorgung Vorrang.",
+      "Bei sehr geringem klinischem Verdacht und plausibler Alternativdiagnose können die PERC-Kriterien in der geeigneten Notaufnahmepopulation helfen, unnötige Diagnostik zu vermeiden.",
       "Bei niedriger/mittlerer oder nicht-hoher klinischer Wahrscheinlichkeit D-Dimer als Rule-out-Test nutzen.",
       "Bei hoher klinischer Wahrscheinlichkeit oder hämodynamischer Instabilität nicht auf D-Dimer als Ausschluss setzen; Bildgebung/Akutpfad priorisieren."
     ],
@@ -433,7 +434,7 @@
         "note": "Validierte eine wahrscheinlichkeitsadaptierte D-Dimer-Strategie mit drei YEARS-Items."
       }
     ],
-    "lastReviewed": "2026-05-19",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -455,6 +456,7 @@
     ],
     "pitfalls": [
       "Natriuretische Peptide steigen mit Alter, CKD und Vorhofflimmern auch ohne akute Dekompensation.",
+      "Bekanntes Vorhofflimmern verändert sowohl die Häufigkeit von Herzinsuffizienz als auch die Testgüte. Die LR der gesamten hausärztlichen Testgruppe sind dann nur eingeschränkt übertragbar.",
       "Adipositas kann BNP/NT-proBNP senken und dadurch falsch beruhigende Werte begünstigen.",
       "ARNI kann BNP anders beeinflussen als NT-proBNP; Verlauf und Medikamentenkontext müssen dokumentiert werden.",
       "HFpEF braucht besonders sorgfältige Einordnung, weil Dyspnoe, Ödeme, CKD, COPD, Adipositas und Vorhofflimmern überlappen."
@@ -492,6 +494,13 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
         "kind": "Review",
         "note": "Review zu klinischer Einschätzung, natriuretischen Peptiden, Ultraschall/Bildgebung und Fallstricken in der Notaufnahme."
+      },
+      {
+        "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+        "year": 2025,
+        "url": "https://doi.org/10.1371/journal.pmed.1004550",
+        "kind": "Studie",
+        "note": "Subgruppenanalyse derselben englischen Routinedaten, keine unabhängige Replikation. Bei bekanntem Vorhofflimmern 4.168/17.403 Herzinsuffizienzdiagnosen binnen sechs Monaten (23,9 %). Mögliche Untererfassung bei Werten unter 400 pg/ml."
       }
     ],
     "lastReviewed": "2026-06-01",
@@ -766,6 +775,13 @@
         "url": "https://www.degam.de/leitlinie-s3-053-058",
         "kind": "Leitlinie",
         "note": "S3-Leitlinie, 2026 veröffentlicht: indikationsgerechte Abklärung im hausärztlichen Kontext."
+      },
+      {
+        "title": "The 2023 Bethesda System for Reporting Thyroid Cytopathology",
+        "year": 2023,
+        "url": "https://doi.org/10.1089/thy.2023.0141",
+        "kind": "Review",
+        "note": "Dritte Ausgabe, sechs zytologische Kategorien. Keine einheitliche binäre Testgüte über alle Kategorien."
       }
     ],
     "reviewStatus": "needs-review",
@@ -1154,7 +1170,7 @@
         "year": 2023,
         "url": "https://leitlinien.dv-osteologie.org/",
         "kind": "Leitlinie",
-        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Gültigkeit bis 30.09.2026; vor späterer Nutzung Nachfolgefassung prüfen."
+        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Geltungsdauer verlängert bis 31.03.2027."
       }
     ],
     "lastReviewed": "2026-09-05",
@@ -1164,7 +1180,7 @@
     "sourceCheck": {
       "status": "verified",
       "checkedAt": "2026-09-05",
-      "location": "Kapitel Basisdiagnostik und Risikobeurteilung. Gültigkeit bis 30.09.2026; vor späterer Nutzung Nachfolgefassung prüfen.",
+      "location": "Kapitel Basisdiagnostik und Risikobeurteilung. Geltungsdauer verlängert bis 31.03.2027.",
       "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
     }
   },

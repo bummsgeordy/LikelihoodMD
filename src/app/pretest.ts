@@ -125,6 +125,16 @@ export function resolveAssumption(
 export function startingPretestInput(
   assumption: PretestAssumption | null,
 ): PretestInput {
+  if (
+    assumption?.probability === null &&
+    assumption.sourceCheck?.status === "verified"
+  ) {
+    return {
+      manualPretestPercent: 0,
+      pretestInputSource: "unset",
+      pretestInputVersion: 2,
+    };
+  }
   return assumption && isEligiblePretest(assumption)
     ? {
         manualPretestPercent: Number(

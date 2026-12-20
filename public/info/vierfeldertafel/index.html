@@ -327,39 +327,40 @@
             <h3>Sensitivität</h3>
             <p>Anteil der Kranken, die der Test erkennt.</p>
             <code class="formula">TP / (TP + FN)</code>
-            <p>Hohe Sensitivität hilft besonders beim Ausschluss, wenn ein sensitiver Test negativ ist.</p>
+            <p>Ein negatives Ergebnis ist besonders informativ, wenn auch die LR− klein ist.</p>
           </article>
           <article class="metric-card">
             <h3>Spezifität</h3>
             <p>Anteil der Nicht-Kranken, die korrekt negativ getestet werden.</p>
             <code class="formula">TN / (FP + TN)</code>
-            <p>Hohe Spezifität hilft besonders beim Bestätigen, wenn ein spezifischer Test positiv ist.</p>
+            <p>Wie stark ein positiver Test für die Erkrankung spricht, hängt auch von der Sensitivität ab.</p>
           </article>
           <article class="metric-card">
             <h3>PPV / positiver Vorhersagewert</h3>
-            <p>Anteil der positiven Tests, die wirklich krank sind.</p>
+            <p>Anteil der tatsächlich Erkrankten unter allen positiv Getesteten.</p>
             <code class="formula">TP / (TP + FP)</code>
             <p>Der PPV hängt stark von Prävalenz beziehungsweise Prätestwahrscheinlichkeit ab.</p>
           </article>
           <article class="metric-card">
             <h3>NPV / negativer Vorhersagewert</h3>
-            <p>Anteil der negativen Tests, die wirklich nicht krank sind.</p>
+            <p>Anteil der Personen ohne die gesuchte Erkrankung unter allen negativ Getesteten.</p>
             <code class="formula">TN / (FN + TN)</code>
             <p>Der NPV hängt ebenfalls stark von Prävalenz beziehungsweise Prätestwahrscheinlichkeit ab.</p>
           </article>
           <article class="metric-card">
             <h3>LR+</h3>
-            <p>Wie stark erhöht ein positives Testergebnis die Wahrscheinlichkeit der Erkrankung?</p>
+            <p>Wie viel wahrscheinlicher ist ein positiver Test bei Erkrankten als bei Nichterkrankten?</p>
             <code class="formula">Sensitivität / (1 − Spezifität)</code>
-            <p>Faustregel: &gt; 10 starkes Rule-in, 5-10 mäßig, 2-5 eher schwach bis mäßig, ≈ 1 kaum Nutzen.</p>
+            <p>Eine LR+ von 10 verzehnfacht die Odds. Aus 1 % vor dem Test werden rund 9,2 % danach.</p>
           </article>
           <article class="metric-card">
             <h3>LR−</h3>
-            <p>Wie stark senkt ein negatives Testergebnis die Wahrscheinlichkeit der Erkrankung?</p>
+            <p>Wie wahrscheinlich ist ein negativer Test bei Erkrankten im Verhältnis zu Nichterkrankten?</p>
             <code class="formula">(1 − Sensitivität) / Spezifität</code>
-            <p>Faustregel: &lt; 0,1 starkes Rule-out, 0,1-0,2 mäßig, &gt; 0,5 gering, ≈ 1 kaum Nutzen.</p>
+            <p>Eine LR− von 0,1 teilt die Odds durch zehn. Aus 90 % vor dem Test werden immer noch rund 47,4 % danach.</p>
           </article>
         </div>
+        <p>Odds sind das Verhältnis von Erkrankten zu Nichterkrankten. Das Zeichen + oder − bezeichnet das Testergebnis. Jede LR über 1 erhöht die Odds, unter 1 senkt sie diese. Bei LR = 1 bleiben sie gleich. <a href="https://doi.org/10.1136/bmj.329.7458.168">Deeks &amp; Altman, BMJ 2004</a></p>
       </section>
 
       <section class="info-card evidence-note">
@@ -391,8 +392,9 @@
           <li>Lokale Expertenschätzung, wenn keine besseren Daten verfügbar sind.</li>
         </ol>
         <p>
-          Die App soll diese Herkunft sichtbar machen. Niedriger verlässliche Werte sind keine festen
-          Wahrheiten, sondern transparente Arbeitsannahmen.
+          Dies ist eine Orientierung, keine starre Rangfolge. Auch bei einer lokalen Messung zählen
+          Fallzahl, Auswahl der Untersuchten und die Definition der Erkrankung. Bereits in die
+          Ausgangsschätzung eingeflossene Befunde dürfen nicht doppelt gezählt werden.
         </p>
       </section>
 

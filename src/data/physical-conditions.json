@@ -484,5 +484,11 @@
     "systemId": "vitalzeichen-akut",
     "label": "Temperaturbefunde",
     "sourceBox": "Chapter 18 Temperature"
+  },
+  {
+    "id": "ektopes-acth-syndrom",
+    "systemId": "endokrinologie-diabetologie",
+    "label": "Ektopes ACTH-Syndrom bei Cushing-Syndrom",
+    "sourceBox": "Chapter 14 Cushing syndrome"
   }
 ]

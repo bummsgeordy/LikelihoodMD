@@ -175,7 +175,7 @@
         "year": 2023,
         "url": "https://leitlinien.dv-osteologie.org/",
         "kind": "Leitlinie",
-        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Gültigkeit bis 30.09.2026; vor späterer Nutzung Nachfolgefassung prüfen."
+        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Geltungsdauer verlängert bis 31.03.2027."
       }
     ],
     "lastReviewed": "2026-09-05",
@@ -185,7 +185,7 @@
     "sourceCheck": {
       "status": "verified",
       "checkedAt": "2026-09-05",
-      "location": "Kapitel Basisdiagnostik und Risikobeurteilung. Gültigkeit bis 30.09.2026; vor späterer Nutzung Nachfolgefassung prüfen.",
+      "location": "Kapitel Basisdiagnostik und Risikobeurteilung. Geltungsdauer verlängert bis 31.03.2027.",
       "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
     }
   },
@@ -422,6 +422,59 @@
     }
   },
   {
+    "id": "central-ai",
+    "conditionId": "nebenniereninsuffizienz",
+    "label": "Zentrale Nebenniereninsuffizienz bei Hypophysenerkrankung",
+    "contexts": [
+      "suspicion"
+    ],
+    "testIds": [
+      "acth-stimulation-250",
+      "acth-stimulation-1"
+    ],
+    "indication": "Verdacht auf ACTH-Mangel bei Erkrankung von Hypophyse oder Hypothalamus. Den Verlauf nach Glukokortikoidtherapie gesondert beurteilen.",
+    "prerequisites": [
+      "Cortisol um 8–9 Uhr und ACTH gemeinsam einordnen. Bei unklarem Morgenwert eine dynamische Prüfung erwägen.",
+      "Glukokortikoidexposition, Assay und Zeitpunkt seit einem möglichen Hypophysenschaden klären."
+    ],
+    "results": {
+      "normal": "Die ACTH-Stimulation kann bei frischer zentraler Schädigung noch unauffällig sein. Bei starkem Verdacht endokrinologisch weiter abklären.",
+      "abnormal": "Eine unzureichende Cortisolantwort stützt den Verdacht. Die Lokalisation erfordert den ACTH- und Hypophysenkontext.",
+      "borderline": "Assayspezifische Grenze und Abnahmezeit prüfen.",
+      "discordant": "Bei klinischer Diskordanz Zeitpunkt und alternative dynamische Prüfung fachärztlich klären.",
+      "uninterpretable": "Steroidinterferenz oder Protokollfehler klären. Keine sichere Ausschlussaussage."
+    },
+    "urgent": "Bei Verdacht auf Nebennierenkrise darf Diagnostik notwendige Akutmaßnahmen nicht verzögern.",
+    "burden": "Der niedrig dosierte Test erfordert eine verlässliche Verdünnung. Die beiden ACTH-Tests sind keine unabhängigen Bestätigungsschritte.",
+    "reflection": "Wie lange liegt eine mögliche Schädigung der Hypophyse zurück?",
+    "sources": [
+      {
+        "title": "Endocrine Society: Hormonal Replacement in Hypopituitarism in Adults",
+        "year": 2016,
+        "url": "https://doi.org/10.1210/jc.2016-2118",
+        "note": "Abschnitt 1.1–1.5: morgendliches Cortisol, bei unklarem Befund dynamische Abklärung. Keine feste Prätestwahrscheinlichkeit.",
+        "kind": "Leitlinie"
+      },
+      {
+        "title": "ACTH Stimulation Tests for the Diagnosis of Adrenal Insufficiency: Systematic Review and Meta-Analysis",
+        "year": 2016,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26649617/",
+        "kind": "Review",
+        "note": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 250 µg: LR+ 9,1 und LR− 0,39. Gepoolte LR direkt übernommen."
+      }
+    ],
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "moderate",
+    "dataCompleteness": "partial",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abschnitt 1.1–1.5: morgendliches Cortisol, bei unklarem Befund dynamische Abklärung. Keine feste Prätestwahrscheinlichkeit.",
+      "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+    }
+  },
+  {
     "id": "macs-context",
     "conditionId": "cushing-syndrom-hyperkortisolismus",
     "label": "Nebenniereninzidentalom: MACS-Frage",
@@ -525,13 +578,17 @@
     ],
     "testIds": [
       "thyroid-ultrasound-tirads",
-      "thyroid-fna-bethesda"
+      "thyroid-fna-bethesda",
+      "thyroid-elastography-nodule",
+      "thyroid-molecular-markers-nodule",
+      "thyroid-mibi-indeterminate-nodule"
     ],
     "indication": "Sonografische Kategorie, Größe, Lymphknoten, Symptome und funktioneller Kontext bestimmen die Abklärung.",
     "prerequisites": [
       "EU-TIRADS 1: kein Knoten; EU-TIRADS 2: regelhaft keine FNA.",
       "EU-TIRADS 3/4/5: FNA üblicherweise bei >20/>15/>10 mm; besondere Warnmerkmale gesondert bewerten.",
-      "ACR und EU-TIRADS nicht vermischen. Malignitätsrisiko ist nicht ausschließlich das Risiko eines papillären Karzinoms."
+      "ACR und EU-TIRADS nicht vermischen. Malignitätsrisiko ist nicht ausschließlich das Risiko eines papillären Karzinoms.",
+      "Molekulare Tests und MIBI nicht als Erstuntersuchung einordnen. Das MIBI-Beispiel betrifft hypofunktionelle EU-TIRADS-4/5-Knoten nach unklarer Zytologie."
     ],
     "results": {
       "normal": "Benigne Konstellation: Beobachtung/Verlauf nach Indikation, keine automatische Biopsie.",
@@ -557,6 +614,13 @@
         "url": "https://www.degam.de/leitlinie-s3-053-058",
         "kind": "Leitlinie",
         "note": "S3-Leitlinie, 2026 veröffentlicht: indikationsgerechte Abklärung im hausärztlichen Kontext."
+      },
+      {
+        "title": "Diagnostic Performance of 99mTc-MIBI for Risk Stratification of Hypofunctioning Thyroid Nodules",
+        "year": 2022,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221758/",
+        "kind": "Studie",
+        "note": "Europäische Multizenterstudie, 365 Knoten: visuell beurteilte planare MIBI-Aufnahmen mit Sensitivität 96 %, Spezifität 21 %. SPECT separat ausgewertet."
       }
     ],
     "lastReviewed": "2026-09-05",

@@ -79,3 +79,65 @@ test("Startannahmen, Populationen und Quellen wechseln passend zum Szenario", as
   ).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("search, cohort, test and estimate stay in sync after reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const dropdown = page.locator("#practicePanel select").first();
+  const testSelect = page.locator("#testSelect");
+  const pretest = page.locator("#pretestNumber");
+  const setting = page.locator("#settingSelect");
+  await page.locator("#practicePanel input[type=search]").fill("Atemnot");
+  await dropdown.selectOption("condition:herzinsuffizienz");
+  await expect(testSelect).toHaveValue("ntprobnp");
+  await expect(pretest).toHaveValue("9,4");
+  await setting.selectOption("hf-refer");
+  await expect(pretest).toHaveValue("34,2");
+  await page.reload();
+  await expect(setting).toHaveValue("hf-refer");
+  await expect(pretest).toHaveValue("34,2");
+  await setting.selectOption("klinik-notaufnahme");
+  await expect(testSelect).toHaveValue("lung-ultrasound-b-lines-hf");
+  await expect(testSelect.locator('option[value="ntprobnp"]')).toHaveCount(0);
+  await expect(pretest).toHaveValue("47");
+  await dropdown.selectOption("central-ai");
+  await expect(testSelect).toHaveValue("acth-stimulation-250");
+  await expect(page.locator("#pretestEstimatePanel")).toContainText(/zentral/i);
+  await expect(page.locator("#summaryPositive")).toBeVisible();
+  await page
+    .locator("#conditionSelect")
+    .selectOption("schilddrusenknoten-malignitatsrisiko");
+  for (const id of ["thyroid-eu-tirads-1", "thyroid-eu-tirads-2"]) {
+    await setting.selectOption(id);
+    await expect(pretest).toHaveValue("");
+    await expect(pretest).toBeDisabled();
+    await expect(page.locator("#probabilitySummary")).toBeHidden();
+    await expect(testSelect.locator("option")).toHaveCount(1);
+  }
+  await setting.selectOption("thyroid-eu-tirads-4");
+  await expect(pretest).toBeEnabled();
+  await testSelect.selectOption("thyroid-mibi-indeterminate-nodule");
+  await expect(pretest).toHaveValue("18,6");
+});
+
+test("risk group limits D-dimer eligibility for DVT and PE", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const condition = page.locator("#conditionSelect");
+  const setting = page.locator("#settingSelect");
+  const tests = page.locator("#testSelect");
+  await condition.selectOption("tiefe-venenthrombose");
+  await setting.selectOption("dvt-ptp-low");
+  await tests.selectOption("d-dimer-dvt");
+  await setting.selectOption("dvt-ptp-intermediate");
+  await expect(tests).toHaveValue("compression-ultrasound-dvt");
+  await expect(tests.locator('option[value="d-dimer-dvt"]')).toHaveCount(0);
+  await condition.selectOption("lungenembolie");
+  await setting.selectOption("pe-ptp-intermediate");
+  await tests.selectOption("d-dimer-pe");
+  await setting.selectOption("pe-ptp-high");
+  await expect(tests).toHaveValue("ctpa-pe");
+  await expect(tests.locator('option[value="d-dimer-pe"]')).toHaveCount(0);
+});

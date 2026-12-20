@@ -263,6 +263,6 @@ export function formatRatio(value: number | null, digits = 2): string {
   if (value > 0 && value < 0.001)
     return value.toExponential(1).replace(".", ",");
   return value
-    .toFixed(value > 0 && value < 0.01 ? 4 : digits)
+    .toFixed(value > 0 && value < 0.1 ? Math.max(4, digits) : digits)
     .replace(".", ",");
 }

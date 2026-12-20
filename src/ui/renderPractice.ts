@@ -5,7 +5,7 @@ import type {
   FindingCategory,
   PracticeQuestion,
 } from "../types";
-import { contextLabels } from "../app/practice";
+import { contextLabels, practiceIndex, searchTerms } from "../app/practice";
 import { element as el, sourceLink, textList } from "./dom";
 
 export const findingLabels: Record<FindingCategory, string> = {
@@ -25,31 +25,65 @@ export function renderPractice(
   onQuestion: (q: PracticeQuestion) => void,
   onContext: (c: ClinicalContext) => void,
   onFinding: (f: FindingCategory) => void,
+  conditions: ReturnType<typeof practiceIndex>,
+  conditionId: string,
+  onCondition: (id: string) => void,
 ): void {
   host.replaceChildren();
   host.append(el("h2", "Klinische Frage"));
   const controls = el("div", "", "practice-controls");
-  const searchLabel = el("label", "Frage suchen");
+  const searchLabel = el("label", "Beschwerde, Erkrankung oder Test");
   const search = el("input");
   search.type = "search";
-  search.placeholder = "z. B. TSH, Prolaktin, Testosteron";
+  search.placeholder = "z. B. Dyspnoe, Cushing, TSH";
   searchLabel.append(search);
   const questionLabel = el("label", "Fragestellung");
   const select = el("select");
   questionLabel.append(select);
+  const matches = el("span", "", "muted");
+  matches.setAttribute("role", "status");
   const populate = () => {
-    select.replaceChildren(new Option("Erkrankungsbezogene Übersicht", ""));
-    for (const q of questions.filter((q) =>
-      q.label
-        .toLocaleLowerCase("de")
-        .includes(search.value.toLocaleLowerCase("de")),
-    ))
-      select.add(new Option(q.label, q.id));
-    select.value = current?.id ?? "";
+    const term = searchTerms(search.value);
+    const words = term.split(/\s+/);
+    const has = (text: string) => words.every((word) => text.includes(word));
+    const cases = el("optgroup");
+    cases.label = "Klinische Fragen";
+    for (const q of questions) {
+      if (has(searchTerms(q.label + " " + q.indication)))
+        cases.append(new Option(q.label, q.id));
+    }
+    const diseases = el("optgroup");
+    diseases.label = "Erkrankungen";
+    for (const c of conditions) {
+      if (has(c.terms))
+        diseases.append(new Option(c.label, "condition:" + c.id));
+    }
+    const count = cases.childElementCount + diseases.childElementCount;
+    select.replaceChildren();
+    if (term) {
+      const prompt = new Option(
+        count ? "Treffer auswählen" : "Keine Treffer",
+        "",
+      );
+      prompt.disabled = true;
+      select.add(prompt);
+    }
+    if (cases.childElementCount) select.append(cases);
+    if (diseases.childElementCount) select.append(diseases);
+    select.disabled = !count;
+    select.value = term ? "" : (current?.id ?? "condition:" + conditionId);
+    matches.textContent = term
+      ? count + " Treffer · keine diagnostische Rangfolge"
+      : "";
+    matches.hidden = !term;
   };
   populate();
   search.addEventListener("input", populate);
   select.addEventListener("change", () => {
+    if (select.value.startsWith("condition:")) {
+      onCondition(select.value.slice("condition:".length));
+      return;
+    }
     const q = questions.find((q) => q.id === select.value);
     if (q) onQuestion(q);
   });
@@ -64,23 +98,24 @@ export function renderPractice(
   );
   contextLabel.append(contextSelect);
   controls.append(searchLabel, questionLabel, contextLabel);
-  host.append(controls);
+  host.append(controls, matches);
   if (!current) {
-    host.append(
-      el(
-        "p",
-        guidance?.summary ??
-          "Erkrankung unten auswählen. Für diesen Anlass ist noch kein spezifischer Ablauf kuratiert.",
-        "muted",
-      ),
-    );
     if (guidance) {
       const details = el("details");
       details.append(
         el("summary", "Indikation und Voraussetzungen"),
+        el("p", guidance.summary),
         textList([...guidance.whenToTest, ...guidance.pitfalls]),
       );
       host.append(details);
+    } else {
+      host.append(
+        el(
+          "p",
+          "Für diesen Anlass ist noch kein spezifischer Ablauf hinterlegt.",
+          "muted",
+        ),
+      );
     }
     return;
   }

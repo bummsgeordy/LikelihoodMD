@@ -18,7 +18,7 @@ describe('clinical pathways',()=>{
   it('retains D-dimer stop decisions without hypothetical imaging probabilities',()=>{
     for(const id of ['pe-ddimer-to-ctpa','dvt-ddimer-to-compression-ultrasound']){
       const chain=chains.find(c=>c.id===id)!;
-      expect(chain.decisions?.some(d=>d.status==='stop'&&d.when.includes('Negatives D-Dimer'))).toBe(true);
+      expect(chain.decisions?.some(d=>d.status==='stop'&&/Negatives (hochsensitives )?D-Dimer bei .*niedriger/.test(d.when))).toBe(true);
       expect(calculateDiagnosticChain(chain,tests,profiles,.1)?.paths).toEqual([]);
     }
   });

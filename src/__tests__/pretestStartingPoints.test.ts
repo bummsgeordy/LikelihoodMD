@@ -108,6 +108,12 @@ describe("sourced starting assumptions", () => {
   });
   it("does not manufacture a point value for absent/benign EU-TIRADS categories", () => {
     for (const level of [1, 2]) {
+      const selected = resolveAssumption(
+        assumptions,
+        "schilddrusenknoten-malignitatsrisiko",
+        "thyroid-eu-tirads-" + level,
+      );
+      expect(startingPretestInput(selected).pretestInputSource).toBe("unset");
       expect(
         resolveAssumption(
           assumptions,
@@ -115,6 +121,22 @@ describe("sourced starting assumptions", () => {
           `thyroid-eu-tirads-${level}`,
         )?.probability,
       ).toBeNull();
+    }
+  });
+  it("uses the study population for a specific test rather than a different diagnostic target", () => {
+    for (const [testId, id] of [
+      ["acth-stimulation-250", "central-ai-suspicion"],
+      ["acth-stimulation-1", "central-ai-suspicion"],
+      ["saline-infusion-test", "pa-sit-referral"],
+      ["thyroid-doppler-graves", "graves-doppler-thyroiditis"],
+      ["thyroid-mibi-indeterminate-nodule", "nodule-mibi-post-cytology"],
+    ]) {
+      const test = tests.find((t) => t.id === testId)!;
+      for (const setting of settings)
+        expect(
+          resolveAssumption(assumptions, test.conditionId, setting.id, testId)
+            ?.id,
+        ).toBe(id);
     }
   });
   it("validates source, range semantics and explicit expert derivation", () => {

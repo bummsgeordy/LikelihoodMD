@@ -2,9 +2,16 @@
 
 ## Unreleased
 
+### Medizinischer Abgleich und Einstieg
+
+- 27 binäre Profile mit Fundstellen abgeglichen. Definitionen, Kollektive und Testgüten unter anderem für Cortisol, ACTH, Metanephrine, NT-proBNP, TVT/LE und KHK korrigiert. Keine automatische fachliche Freigabe.
+- Klinische Suche über Beschwerden, Erkrankungen und Tests erweitert. Vor- und Nachtestwerte erscheinen gemeinsam mit Test und Herkunft der Startannahme.
+- Auswahl und Wiederherstellung von Kontexten, Grenzwerte, Nomogramme und Bericht korrigiert. Prüfungen für Risikogruppen, fehlende Werte und Quellenbezüge ergänzt.
+- Arbeitsfassung körperlicher Befunde sprachlich bereinigt, ektopes ACTH als eigene Fragestellung abgetrennt. Kein Austausch der berichteten LR.
+
 ### Quellenbezogene Prätest-Startannahmen
 
-- 66 Annahmen für alle 24 Krankheitsbilder; passende Startwerte werden automatisch übernommen, eigene Eingaben bleiben erhalten. Studienwerte, übertragene Kohorten und ausdrücklich nicht validierte Arbeitsannahmen sind getrennt gekennzeichnet.
+- 71 Prätesteinträge für 24 Krankheitsbilder. Studienwerte, übertragene Kohorten und ausdrücklich nicht validierte Arbeitsannahmen sind getrennt gekennzeichnet.
 - Eigene Kontexte für MACS, Steroidexposition, Hypokaliämie bei Hypertonie, familiäres Zöliakierisiko, TVT/LE-Risikostufen und Osteoporose nach Geschlecht ergänzt. Fachfremde Sondersettings erscheinen nicht mehr in der Auswahl.
 - Population und Quellenlink bleiben direkt sichtbar; Kurzbericht und Evidenz-Audit enthalten Herkunft und Begründung. Quellenintervalle, Studienbandbreiten und Szenariospannen werden unterschieden.
 - Automatische Übernahme ist auf fachlich passende Testkontexte begrenzt. EU-TIRADS 1/2 bleiben ohne FNA-Rechnung; Modifikatoren werden nicht zusätzlich numerisch verrechnet.

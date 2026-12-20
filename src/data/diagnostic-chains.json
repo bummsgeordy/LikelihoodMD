@@ -117,20 +117,20 @@
     ],
     "label": "Cushing: LNSC → 1-mg-DST",
     "description": "Beispielhafte Sequenz zweier Screeningtests bei klinischem Verdacht auf Hyperkortisolismus.",
-    "rationale": "Mehrere unabhängige auffällige Tests erhöhen die Nachtestwahrscheinlichkeit stärker als ein einzelner Test.",
+    "rationale": "Bei auffälliger Erstuntersuchung kann ein anderes Testprinzip zur Klärung beitragen. Gemeinsame Störfaktoren können beide Ergebnisse beeinflussen. Die Einzel-LR werden nicht multipliziert.",
     "limitations": "Nicht als starres Leitlinienprotokoll verstehen. Schichtarbeit, Schlafrhythmus, Pseudo-Cushing-Konstellationen, Dexamethasonspiegel und Medikamente können beide Stufen beeinflussen.",
     "stages": [
       {
         "id": "cushing-lnsc-screen",
         "testId": "lnsc",
-        "evidenceProfileId": "lnsc-elecsys-2024",
+        "evidenceProfileId": "lnsc-meta-analysis",
         "label": "Screening: Late-night salivary cortisol",
         "expectedUse": "screening",
         "continueOn": [
           "positive"
         ],
         "stopAfter": {
-          "negative": "Bei niedriger klinischer Wahrscheinlichkeit endet der Standardpfad; bei fortbestehend hohem Verdacht ist eine unabhängige Wiederholungs- oder Alternativtestung nötig."
+          "negative": "Bei niedriger klinischer Wahrscheinlichkeit endet der Standardpfad; bei fortbestehend hohem Verdacht ist eine Wiederholungs- oder Alternativtestung nötig."
         }
       },
       {
@@ -150,11 +150,11 @@
         "note": "Empfiehlt initiale Testoptionen und wiederholte/alternative Testung bei passender klinischer Fragestellung."
       },
       {
-        "title": "Accuracy of diagnostic tests for Cushing's syndrome: a systematic review and metaanalyses",
-        "year": 2008,
-        "url": "https://academic.oup.com/jcem/article-abstract/93/5/1553/2598176?redirectedFrom=fulltext",
+        "title": "Galm et al.: Accuracy of Laboratory Tests for the Diagnosis of Cushing Syndrome",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/clinem/dgaa105",
         "kind": "Review",
-        "note": "Vergleicht diagnostische Genauigkeit mehrerer Cushing-Screeningtests."
+        "note": "Tabelle 1 enthält die Einzeltestgüte für LNSC und DST. Keine bedingte LR nach positivem Ersttest."
       }
     ],
     "lastReviewed": "2026-09-05",
@@ -186,7 +186,7 @@
       "klinik-notaufnahme"
     ],
     "label": "TVT: D-Dimer → Kompressionssonografie",
-    "description": "Klinisch typische TVT-Kette: niedrige/mittlere Wahrscheinlichkeit plus D-Dimer als Rule-out-Baustein, positive oder hohe Wahrscheinlichkeit danach sonografisch klären.",
+    "description": "Bei niedriger klinischer Wahrscheinlichkeit kann ein negatives hochsensitives D-Dimer die Abklärung beenden. Im mittleren ASH-Modell (25 %) oder bei hoher Wahrscheinlichkeit beginnt der Pfad mit Ultraschall.",
     "rationale": "D-Dimer verändert bei geeigneter Vortestwahrscheinlichkeit vor allem durch ein negatives Ergebnis die Wahrscheinlichkeit; die Sonografie ist der starke zweite Bestätigungs-/Ausschlussbaustein für proximale TVT.",
     "limitations": "Nicht bei hoher Wahrscheinlichkeit als D-Dimer-first-Protokoll verstehen. Distale TVT, Rezidivthrombose, positive D-Dimer/negative Sonografie und diskordante Klinik brauchen Wiederholung oder erweitertes Vorgehen.",
     "stages": [
@@ -200,7 +200,7 @@
           "positive"
         ],
         "stopAfter": {
-          "negative": "Bei geeigneter niedriger oder mittlerer klinischer Wahrscheinlichkeit beendet ein negatives hochsensitives D-Dimer den Standardpfad."
+          "negative": "Bei niedriger Wahrscheinlichkeit endet der Standardpfad. Für mittlere Gruppen nennt ASH die D-Dimer-Strategie nur bei einer Prävalenz von höchstens 15 %."
         }
       },
       {
@@ -213,6 +213,13 @@
     ],
     "sources": [
       {
+        "title": "ASH 2018 Guidelines: Diagnosis of Venous Thromboembolism",
+        "year": 2018,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
+        "kind": "Leitlinie",
+        "note": "Empfehlungen 5–7, Erstverdacht auf TVT: bei 25 % initial Ultraschall. D-Dimer-Alternative bei mittlerer Wahrscheinlichkeit nur im unteren Bereich (≤15 %)."
+      },
+      {
         "title": "NICE NG158: Venous thromboembolic diseases",
         "year": 2020,
         "url": "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations",
@@ -220,14 +227,14 @@
         "note": "Beschreibt Wells-, D-Dimer- und proximalen Ultraschallpfad bei TVT-Verdacht."
       },
       {
-        "title": "Systematic review and meta-analysis of ultrasonography for deep vein thrombosis",
-        "year": 2005,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1262723/",
+        "title": "Bhatt et al.: Diagnosis of deep vein thrombosis of the lower extremity",
+        "year": 2020,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32227213/",
         "kind": "Review",
-        "note": "Stützt die Kompressionssonografie-Testgüte für proximale TVT."
+        "note": "Metaanalyse, Ergebnisse der Einzeltests: Proximale Kompressionssonografie 90,1 % / 98,5 %."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
@@ -242,13 +249,13 @@
     },
     "decisions": [
       {
-        "when": "Negatives D-Dimer bei geeigneter niedriger / nicht hoher klinischer Wahrscheinlichkeit",
+        "when": "Negatives hochsensitives D-Dimer bei niedriger klinischer Wahrscheinlichkeit",
         "action": "Standardpfad endet; keine hypothetische Bildgebung nachrechnen. Hohe klinische Wahrscheinlichkeit gehört direkt in den Bildgebungspfad.",
         "status": "stop"
       },
       {
-        "when": "Positives D-Dimer oder von Anfang an hohe Wahrscheinlichkeit",
-        "action": "Settinggerechte Bildgebung gemäß Leitlinie. Diskordante Bildgebung wird eigenständig klinisch überprüft.",
+        "when": "Positives D-Dimer oder primär mittlere (25 %) bis hohe Wahrscheinlichkeit",
+        "action": "Sonografie. Bei mittlerer oder hoher Wahrscheinlichkeit und negativer proximaler Untersuchung ohne Alternativdiagnose serielle Sonografie einplanen.",
         "status": "continue"
       },
       {

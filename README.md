@@ -10,16 +10,18 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 ## Benutzung
 
-1. Klinische Frage oder Erkrankung und Anlass wählen.
+1. Nach Beschwerde, Erkrankung oder Test suchen, einen Treffer und den Anlass wählen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
 2. Indikation, Voraussetzungen und passende Tests prüfen.
 3. Population, Quelle und Startannahme prüfen; die Prätestwahrscheinlichkeit bei Bedarf selbst anpassen.
 4. Positive und negative Ergebnisse, Unsicherheit und mögliche nächste Klärung vergleichen.
 
-Die App zeigt beide Testergebnisse gleichzeitig. Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzahl. Unklare oder nicht verwertbare Befunde haben eigene Hinweise.
+Bei berechenbaren Tests zeigt die Übersicht beide möglichen Ergebnisse gleichzeitig. Beispiel: Beim 1-mg-Dexamethason-Hemmtest ergeben sich aus einer **angenommenen** Ausgangswahrscheinlichkeit von 5 % rund 35,6 % bei auffälligem und 0,081 % bei unauffälligem Ergebnis. Die Testgüte stammt aus [Galm et al., Tabelle 1](https://doi.org/10.1210/clinem/dgaa105), die 5 % sind keine gemessene Praxisprävalenz. Das Beispiel betrifft den Verdacht auf ein manifestes Cushing-Syndrom, nicht die Abklärung einer milden autonomen Cortisolsekretion.
+
+Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzahl. Unklare oder nicht verwertbare Befunde haben eigene Hinweise. [Erstbesuch und didaktische Vorschläge](docs/ERSTBESUCH.md).
 
 ## Ansichten
 
-- **Praxis:** zwölf strukturierte Fragestellungen mit Indikation, Voraussetzungen, Befundkonstellationen und Quellen. Neue Themen sind Schilddrüsenfunktion, Hyperprolaktinämie, männlicher Hypogonadismus, Osteoporose, Hyperandrogenismus/Zyklusstörungen und Glukose/HbA1c.
+- **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** passende Evidenzprofile, Nomogramme, Prätestherkunft und ausklappbare Interferenzhinweise. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
 - **Körperliche Untersuchung:** 732 deutschsprachig aufbereitete Befunde nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. Das Buch liefert den unverzichtbaren Untersuchungs- und Interpretationskontext. Die Arbeitsfassung ersetzt es nicht; fachlicher, sprachlicher und urheberrechtlicher Einzelreview bleiben offen.
 - **Simulation / Vortrag:** gemeinsame Rechenlogik und Katalogprofile, zwei Vergleichsszenarien, Häufigkeitsbäume, sechs schrittweise aufdeckbare Fallfragen und Druckansicht.
@@ -29,7 +31,7 @@ Die App zeigt beide Testergebnisse gleichzeitig. Kategorische Befunde und klinis
 
 ## Was die Zahlen bedeuten
 
-Für alle 24 Krankheitsbilder stehen insgesamt 66 quellenbezogene Prätestannahmen bereit. Der Rechner übernimmt die passende Startannahme; Quelle und Zielpopulation bleiben sichtbar. Spezifische Kontexte wie MACS, Steroidexposition oder TVT/LE-Risikostufen haben eigene Einträge. Fehlen Daten für eine Fachabteilung, wird eine allgemeine Referenz derselben Erkrankung mit entsprechendem Hinweis verwendet, keine vermeintlich gemessene lokale Prävalenz.
+Für 24 Krankheitsbilder sind 71 Prätesteinträge hinterlegt. 69 enthalten einen Startwert, davon sind 23 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Der Rechner berücksichtigt die Auswahl von Erkrankung, Test und Setting. Eine allgemeine Referenz derselben Erkrankung ist keine gemessene lokale Prävalenz.
 
 **Studienwerte und Arbeitsannahmen sind nicht dasselbe.** Beobachtete Häufigkeiten, übertragene Kohorten, gerundete Referenzwerte und nicht validierte Arbeitsannahmen sind getrennt gekennzeichnet. Bei einer Arbeitsannahme begründen Quellen den klinischen Kontext, nicht zwingend die gewählte Prozentzahl. Deren Auswahl ist eigens erläutert. Studienintervalle, Unterschiede zwischen Studien und hypothetische Szenariospannen bleiben unterscheidbar; eine Spanne liefert nicht automatisch einen Mittelpunkt.
 

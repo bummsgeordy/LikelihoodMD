@@ -1,13 +1,28 @@
 # Praxis- und Lehrreview
 
-Stand: 5. September 2026. Zweck: erwachsene ambulante Versorgung als Lern- und Nachschlagekontext. Quellenabgleich ist keine menschliche Freigabe. Die vollständige Inventur steht im [Evidenz-Audit](EVIDENCE_AUDIT.md).
+Stand: 20. Dezember 2026. Zweck: erwachsene ambulante Versorgung als Lern- und Nachschlagekontext. Die Inventur mit Quellen und offenen Punkten steht im [Evidenz-Audit](EVIDENCE_AUDIT.md).
+
+## Umfang und Grenzen
+
+Die Strukturprüfung umfasst sämtliche kuratierten Datensammlungen. Bei den 27 binär berechenbaren Profilen wurden die Zahlen mit Tabellen, Ergebnisteilen oder verfügbaren Abstracts abgeglichen. Der Abgleich betrifft die dokumentierte Fundstelle, nicht sämtliche Nebenaussagen. Nicht alle Volltexte und älteren Links waren zugänglich. Dies ist weder ein systematisches Review noch eine fachliche Freigabe. Keine der Zahlen ist allein durch diesen Abgleich für die eigene Praxis validiert.
+
+| Prüfpunkt | Ergebnis und Bedeutung für den Rechner |
+|---|---|
+| Cushing-Syndrom | 1-mg-DST: statt pauschal 95/80 % jetzt gepoolt 98,6 % Sensitivität und 90,6 % Spezifität. Speichel- und Urincortisol ebenfalls nach [Galm et al., Tabelle 1](https://doi.org/10.1210/clinem/dgaa105). Der Rechner leitet die LR aus den gerundeten Testgüten ab; veröffentlichte LR-Intervalle stammen aus der Metaanalyse. Die [deutsche Spezialkohorte](https://doi.org/10.1210/clinem/dgac379) ist nicht die allgemeine Praxis. |
+| ACTH und PPGL | Die LR für ACTH 250 und 1 µg betreffen Erwachsene mit Verdacht auf sekundäre Insuffizienz, nicht die Primärdiagnostik eines Morbus Addison. Die plasmafreien Metanephrine werden nach Abnahme im Liegen oder Sitzen unterschieden. [Ospina et al.](https://doi.org/10.1210/jc.2015-1700), [Därr et al.](https://pubmed.ncbi.nlm.nih.gov/28405881/). |
+| PA | Für den sitzenden intravenösen Kochsalztest die auswertbare Gesamtgruppe bei 169 pmol/l mittels LC-MS/MS verwenden, nicht nur den günstigeren Befund nach Ausschluss eines Zentrums. Unklare Referenzdiagnosen sind nicht Teil des Nenners. Nicht auf den oralen Test übertragen. [PROSALDO](https://pubmed.ncbi.nlm.nih.gov/40704404/). |
+| Herzinsuffizienz | 9,4 % in der [NT-proBNP-Gruppe der hausärztlichen Routinedaten](https://pmc.ncbi.nlm.nih.gov/articles/PMC9799346/) versus 34,2 % bei [symptomatischen Menschen ab 55 Jahren in REFER](https://doi.org/10.3399/bjgp16X688393). Zwei Kollektive, kein Intervall. Bei akuter Dyspnoe kein ambulantes NT-proBNP-Profil. |
+| TVT und LE | Im mittleren TVT-Modell mit 25 % zunächst Ultraschall; D-Dimer als Einstieg nur bei geeigneter Wahrscheinlichkeit. Bei hoher LE-Wahrscheinlichkeit kein D-Dimer-Ausschlusspfad. [ASH, Empfehlungen 1–3 und 5–7](https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/), [TVT-Metaanalyse](https://pubmed.ncbi.nlm.nih.gov/32227213/), [LE-Metaanalyse](https://pmc.ncbi.nlm.nih.gov/articles/PMC7509887/). |
+| Zöliakie | tTG-IgA und EMA nach den jeweiligen Schwellen und Altersgruppen trennen. Die gepoolten Testgüten sind nicht als unabhängige Evidenz zu verketten. [Sheppard et al., Tabelle 2](https://doi.org/10.1111/apt.16729). |
+| Schilddrüse | Die Malignitätsraten im [ACR-Entwicklungsdatensatz, Tabelle 1](https://doi.org/10.1210/jendso/bvaa031) sind keine lokalen Prävalenzen. Bei [MIBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC9221758/) ist die Einheit der vorselektierte Knoten, nicht die Person. Die [Dopplerstudie](https://pmc.ncbi.nlm.nih.gov/articles/PMC10522265/) betrifft die Abgrenzung Basedow gegenüber Thyreoiditis. |
+| Stabile KHK | Anatomische Obstruktion und funktionelle Ischämie nicht gleichsetzen. Schwelle und Referenzverfahren bei [PROMISE](https://pubmed.ncbi.nlm.nih.gov/30520944/), [COME-CCT](https://doi.org/10.1186/s13244-024-01702-y) und [Stress-MRT, Tabelle 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7391397/) getrennt ausgewiesen. |
 
 ## Korrigiert oder zurückgezogen
 
 | Bereich | Änderung und Beleg |
 |---|---|
 | Seltene Erkrankungen | Die Rechengrenze von 0,1 % entfällt. Eingabe, Darstellung und Bayes-Logik sind getrennt. Fehlende Eingaben führen zu keiner Rechnung. |
-| Prätestdaten | 66 Annahmen decken alle 24 Krankheitsbilder ab. Beobachtete Häufigkeiten, übertragene Kohorten und ausdrücklich nicht validierte Arbeitsannahmen sind getrennt. Quellen begründen bei Arbeitsannahmen den Kontext, nicht die Prozentzahl; die Zahl erhält eine eigene Projektbegründung. Keine Übernahme aus einer anderen Erkrankung. |
+| Prätestdaten | 71 Einträge für 24 Krankheitsbilder. Bei 23 Arbeitsannahmen begründen Quellen den klinischen Kontext, nicht die Prozentzahl. Zwei Kategorien ohne Punktwert. Keine Übernahme aus einer anderen Erkrankung. |
 | Calcitonin | Die untere KI-Grenze 99,7 % ist kein Sensitivitäts-Punktwert. Im Review wurden für 10 pg/ml Sensitivität 100 % (95-%-KI 99,7–100) und Spezifität 97,2 % (95,9–98,6) berichtet; unzureichende Verifikation negativer Fälle in 15/16 Studien begrenzt den Ausschluss. Keine numerische Bayes-Nutzung dieses Profils. [Cochrane 2020](https://www.cochrane.org/evidence/CD010159_calcitonin-testing-detection-medullary-thyroid-cancer-patients-thyroid-nodules). |
 | Akromegalie | Typischer Phänotyp und IGF-1 >1,3 × altersbezogener ULN sind von unklaren Konstellationen getrennt. Wiederholung und ggf. OGTT bei unklaren Befunden; kein genereller OGTT-Zwang. [Konsensus 2024](https://doi.org/10.1007/s11102-023-01360-1). |
 | Nebenniereninsuffizienz | Primärer Verdacht und Achsenerholung nach Glukokortikoiden sind eigene Abläufe. Bei Steroidreduktion kein routinemäßiger Stimulationstest; morgendliches Cortisol nur im geeigneten Kontext. [ESE/Endocrine Society 2024](https://www.endocrine.org/clinical-practice-guidelines/glucocorticoid-induced-adrenal-insufficiency). |
@@ -27,7 +42,7 @@ Diese Einträge sind klinische Abläufe, keine binären LR-Modelle:
 - Schilddrüsenfunktion: TSH-Reflexstrategie, zentrale Störung und Interferenzen. [NICE NG145](https://www.nice.org.uk/guidance/ng145/chapter/recommendations).
 - Hyperprolaktinämie: Bestätigung, Medikamente, Makroprolaktin und assaybedingte Diskordanzen. [Pituitary Society 2023](https://doi.org/10.1038/s41574-023-00886-5).
 - Männlicher Hypogonadismus: Symptome plus wiederholt niedrige morgendliche Werte; SHBG-Kontext. [Endocrine Society](https://www.endocrine.org/clinical-practice-guidelines/testosterone-therapy).
-- Osteoporose: Frakturvorgeschichte, klinisches Risiko und DXA gemeinsam. [DVO 2023](https://leitlinien.dv-osteologie.org/). Die angegebene Gültigkeit bis 30. September 2026 macht einen zeitnahen erneuten Abgleich erforderlich.
+- Osteoporose: Frakturvorgeschichte, klinisches Risiko und DXA gemeinsam. [DVO 2023](https://leitlinien.dv-osteologie.org/), laut [DVO bis 31. März 2027 verlängert](https://www.dv-osteologie.org/presse). Dann erneut prüfen.
 - Hyperandrogenismus/Zyklusstörung: Differenzialdiagnosen, rasche Virilisierung und methodengerechte Androgenbestimmung. [Internationale PCOS-Leitlinie 2023](https://www.monash.edu/medicine/mchri/pcos/guideline). Die 2026 kommunizierte PMOS-Bezeichnung ersetzt hier nicht ungeprüft die diagnostischen Kriterien.
 - Glukose/HbA1c: Bestätigung ohne eindeutige Hyperglykämie, Diskordanz und HbA1c-Störfaktoren. [ADA 2026, Kapitel 2](https://doi.org/10.2337/dc26-S002).
 
@@ -41,11 +56,11 @@ Parallelfragen erfassen Begründung, Alternativhypothesen, Unsicherheit und Test
 
 ## Offen vor klinischer Freigabe
 
-- Bestandsprofile ohne neuen individuellen Volltextabgleich sind ausdrücklich eingeschränkt/offen. Quellenlinks allein bestätigen weder Zahl noch Übertragbarkeit.
+- Für jede fachliche Freigabe Volltext, Referenzstandard, Verzerrungsrisiken und Übertragbarkeit prüfen. Insbesondere gepoolte Werte sind keine Garantie für den lokalen Assay.
 - Die 732 McGee-Befunde sind technisch geprüft, aber nicht einzeln medizinisch, sprachlich oder urheberrechtlich freigegeben. Besonders starke LR und fehlende LR− bleiben prioritäre Reviewgruppen.
 - Kein Bestandsketten-Modell besitzt hier belegte bedingte LR für eine quantitative Endrechnung. Das ist eine ausgewiesene Datenlücke, kein LR-1-Ersatz.
 - Viele lokale Setting-Prävalenzen fehlen weiterhin. Quellenbezogene Arbeitsannahmen machen den Rechner benutzbar, schließen diese Evidenzlücke aber nicht. Übertragene Referenzpopulationen und nicht validierte Projektwerte benötigen eine individuelle Prüfung. Die TVT/LE-Strata sind Leitlinien-Referenzszenarien, keine Berechnung eines persönlichen Wells-/Genf-Scores. Follow-up verwendet keine validierte Rezidivwahrscheinlichkeit.
-- Zentrale Nebenniereninsuffizienz und komplexe Hypophysenverläufe benötigen weitere spezialisierte Pfade. Nicht alle älteren Guidance-Quellen wurden in diesem Release vollständig neu abgeglichen.
+- Der zentrale ACTH-Pfad deckt nicht alle Hypophysenverläufe ab. Nicht alle älteren Guidance-Quellen wurden vollständig neu abgeglichen.
 - Die Hauptdatei bleibt groß. Berechnung, Kontextauflösung, Lehre und neue Renderer sind getrennt; die restliche Admin-Oberfläche bleibt weiterer Modularisierungsbedarf.
 - Die private Mac-App wurde nicht geändert. Vor Nutzung neuer Nullwerte/Ergebniskategorien dort muss ihre Import-/Exportkompatibilität geprüft werden.
 
@@ -55,7 +70,7 @@ Vor patientenbezogener Entscheidungsunterstützung ist der konkrete Einsatz fach
 
 ## Technische Abnahme
 
-Abnahme einschließlich Prätest-Startannahmen am 5. September 2026: 83 Unit-Tests und 65 Browserprüfungen bestanden; fünf doppelte Offline-Prüfungen bei weiteren Bildschirmgrößen bewusst ausgelassen. Neue Prüfungen kontrollieren Startannahmen für alle Erkrankungen und Standardsettings, Quellen, getrennte MACS-/Steroidkontexte, erhaltene eigene Eingaben und gezeichnete Nomogramme. Datenvalidierung, Produktions-Build unter Node 22, Pages-, Bundle- und Smoke-Prüfung bestanden. Die Abhängigkeitsprüfung meldete zu diesem Zeitpunkt keine bekannten Schwachstellen.
+Abnahme am 20. Dezember 2026: 87 Unit-Tests und 79 Browserprüfungen bestanden. Fünf Wiederholungen der Offline-Prüfung bei weiteren Bildschirmgrößen sind planmäßig ausgenommen. Geprüft wurden unter anderem Suchtreffer, Wechsel der Risikogruppe, Wiederherstellung der Population und gezeichnete Nomogramme. Datenvalidierung, Produktions-Build unter Node 22, Pages-, Bundle- und Smoke-Prüfung bestanden. Die npm-Abhängigkeitsprüfung meldete zu diesem Zeitpunkt keine bekannten Schwachstellen.
 
 Die Regressionstests decken seltene und ungültige Eingaben, klinische Anwendbarkeit, Bethesda-Kategorien, Häufigkeitsbäume, Vortragsfälle sowie Import, Konfliktbestätigung und Export ab. Der Build wird mit Node.js 22 geprüft. Browserprüfungen verwenden Chromium und WebKit bei 390, 768 und 1440 px sowie Chromium bei 1920 px; die Druckansicht wird zusätzlich kontrolliert.
 

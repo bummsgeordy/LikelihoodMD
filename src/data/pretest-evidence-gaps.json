@@ -112,8 +112,8 @@
       },
       {
         "title": "Pheochromocytomas Most Commonly Present As Adrenal Incidentalomas",
-        "year": 2019,
-        "url": "https://academic.oup.com/jcem/article/104/11/5084/5522306",
+        "year": 2024,
+        "url": "https://doi.org/10.1210/clinem/dgad401",
         "kind": "Studie",
         "note": "Unterstreicht Nebenniereninzidentalom als wichtiges Präsentations- und Risikostratum."
       },
@@ -601,7 +601,7 @@
       {
         "title": "KDIGO 2024 CKD Guideline Executive Summary",
         "year": 2024,
-        "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+        "url": "https://doi.org/10.1016/j.kint.2023.10.016",
         "kind": "Leitlinie",
         "note": "Definition, GFR-/Albuminurie-Risikostratifikation und Managementrahmen."
       },
@@ -838,7 +838,7 @@
         "year": 2023,
         "url": "https://leitlinien.dv-osteologie.org/",
         "kind": "Leitlinie",
-        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Gültigkeit bis 30.09.2026; vor späterer Nutzung Nachfolgefassung prüfen."
+        "note": "Kapitel Basisdiagnostik und Risikobeurteilung. Geltungsdauer verlängert bis 31.03.2027."
       }
     ],
     "recommendedNextStep": "Indikation, Befundmuster und Voraussetzungen prüfen. Keine Wahrscheinlichkeit aus einem erfundenen Mittelpunkt.",

@@ -22,7 +22,7 @@ const examples = [
   "d-dimer-dvt-high-sensitivity",
   "ntprobnp-400",
   "dst-1mg-statpearls",
-  "metanephrines-plasma-fractionated-conservative",
+  "metanephrines-plasma-default",
   "trab-third-generation-meta",
   "ttg-iga-adults-meta",
 ];

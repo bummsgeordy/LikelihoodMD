@@ -91,6 +91,53 @@ describe("rare probabilities and transparent teaching", () => {
   });
 });
 describe("clinical applicability", () => {
+  it("keeps all binary reference profiles traceable and matches the frequency tree to Bayes", () => {
+    for (const p of profiles.filter((p) => p.calculationMode === "binary-lr")) {
+      expect(p.sourceCheck?.status, p.id).toBe("verified");
+      expect(p.sourceCheck?.location, p.id).toBe(p.sources[0].note);
+      expect(p.reviewStatus).toBe("needs-review");
+      const scenario = learningScenario(p, 0.05)!;
+      const c = scenario.counts;
+      if (p.lrDerivation === "reported") {
+        expect(c).toBeNull();
+        continue;
+      }
+      expect(scenario.result.postPositiveProbability).toBeCloseTo(
+        c!.truePositive / (c!.truePositive + c!.falsePositive),
+        10,
+      );
+      expect(scenario.result.postNegativeProbability).toBeCloseTo(
+        c!.falseNegative / (c!.falseNegative + c!.trueNegative),
+        10,
+      );
+    }
+  });
+  it("uses the main PROSALDO cohort and the secondary-only ACTH meta-analysis", () => {
+    const saline = profiles.find(
+      (p) => p.id === "saline-infusion-lcms-prosaldo",
+    )!;
+    expect([saline.sensitivity, saline.specificity]).toEqual([0.97, 0.89]);
+    expect(saline.sources[0].url).toContain("40704404");
+    const acth = profiles.find(
+      (p) => p.id === "acth-stimulation-secondary-ai",
+    )!;
+    expect(tryResolveLikelihoodRatios(acth)).toEqual({
+      lrPositive: 9.1,
+      lrNegative: 0.39,
+    });
+  });
+  it("uses imaging first at high PTP and distinguishes intermediate DVT and PE", () => {
+    const ids = (condition: string, setting: string) =>
+      applicableTests(tests, condition, undefined, setting).map((t) => t.id);
+    expect(ids("tiefe-venenthrombose", "dvt-ptp-intermediate")).toEqual([
+      "compression-ultrasound-dvt",
+    ]);
+    expect(ids("lungenembolie", "pe-ptp-intermediate")).toContain("d-dimer-pe");
+    expect(ids("lungenembolie", "pe-ptp-high")).toEqual(["ctpa-pe"]);
+    expect(ids("tiefe-venenthrombose", "dvt-ptp-high")).toEqual([
+      "compression-ultrasound-dvt",
+    ]);
+  });
   it("does not borrow an assumption from another disease", () =>
     expect(resolveAssumption(a, "unknown", "hausarztpraxis")).toBeNull());
   it("does not promote setting matches or guessed midpoints to measured prevalence", () => {

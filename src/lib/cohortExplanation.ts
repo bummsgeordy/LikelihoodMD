@@ -22,6 +22,7 @@ export function cohortCounts(
   total = 1000,
 ): CohortCounts | null {
   if (
+    profile.calculationMode !== "binary-lr" ||
     !isProbability(pretest) ||
     !isProbability(profile.sensitivity) ||
     !isProbability(profile.specificity) ||

@@ -69,7 +69,7 @@
     "id": "anaemie-nailbed-pallor",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Nagelbett Blässe",
+    "findingLabel": "Blässe der Nagelbetten",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -135,7 +135,7 @@
     "id": "anaemie-palmar-crease-pallor",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Handlinien Blässe",
+    "findingLabel": "Blässe der Handlinien",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -201,7 +201,7 @@
     "id": "anaemie-tongue-pallor",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Zungen- Blässe",
+    "findingLabel": "Blasse Zunge",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -234,7 +234,7 @@
     "id": "anaemie-conjunctival-rim-pallor-present",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Konjunktivalrand- Blässe vorhanden",
+    "findingLabel": "Blässe am Konjunktivalrand",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -265,7 +265,7 @@
     "id": "anaemie-conjunctival-rim-pallor-borderline",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Konjunktivalrand- Blässe borderline",
+    "findingLabel": "Grenzwertige Blässe am Konjunktivalrand",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -296,7 +296,7 @@
     "id": "anaemie-conjunctival-rim-pallor-absent",
     "systemId": "vitalzeichen-akut",
     "conditionId": "anaemie",
-    "findingLabel": "Konjunktivalrand- Blässe fehlend",
+    "findingLabel": "Keine Blässe am Konjunktivalrand",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -327,7 +327,7 @@
     "id": "schwere-hypovolaemie-skin-pinch-very-slow-detecting-severe-hypovolemia",
     "systemId": "vitalzeichen-akut",
     "conditionId": "schwere-hypovolaemie",
-    "findingLabel": "Hautfaltentest “very slow,” für severe Hypovolämie",
+    "findingLabel": "Sehr langsam verstreichende Hautfalte bei schwerer Hypovolämie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -360,7 +360,7 @@
     "id": "schwere-hypovolaemie-radial-pulse-absent-detecting-severe-hypovolemia",
     "systemId": "vitalzeichen-akut",
     "conditionId": "schwere-hypovolaemie",
-    "findingLabel": "Radial Puls fehlend, für severe Hypovolämie",
+    "findingLabel": "Fehlender Radialispuls bei schwerer Hypovolämie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -393,7 +393,7 @@
     "id": "schwere-hypovolaemie-radial-pulse-decreased-detecting-severe-hypovolemia",
     "systemId": "vitalzeichen-akut",
     "conditionId": "schwere-hypovolaemie",
-    "findingLabel": "Radial Puls decreased, für severe Hypovolämie",
+    "findingLabel": "Abgeschwächter Radialispuls bei schwerer Hypovolämie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -426,7 +426,7 @@
     "id": "hypovolaemie-dry-axilla",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "Dry axilla",
+    "findingLabel": "Trockene Achselhöhle",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -459,7 +459,7 @@
     "id": "hypovolaemie-dry-mucous-membranes-of-mouth-and-nose",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "Trockene Schleimhäute of mouth and nose",
+    "findingLabel": "Trockene Mund- und Nasenschleimhaut",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -492,7 +492,7 @@
     "id": "hypovolaemie-dry-tongue",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "Dry Zungen-",
+    "findingLabel": "Trockene Zunge",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -525,7 +525,7 @@
     "id": "hypovolaemie-longitudinal-furrows-on-tongue",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "Longitudinal furrows on Zungen-",
+    "findingLabel": "Längsfurchen der Zunge",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -558,7 +558,7 @@
     "id": "hypovolaemie-95-ci-95-ci-sunken-eyes",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "(95% CI) (95% CI) eingesunkene Augen",
+    "findingLabel": "Eingesunkene Augen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -591,7 +591,7 @@
     "id": "hypovolaemie-abnormal-skin-turgor",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemie",
-    "findingLabel": "Auffällig Hautturgor",
+    "findingLabel": "Auffälliger Hautturgor",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -723,7 +723,7 @@
     "id": "cushing-syndrom-osteoporosis-detecting-cushing-syndrome",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Osteoporosis, für Cushing-Syndrom",
+    "findingLabel": "Osteoporose",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -755,8 +755,8 @@
   {
     "id": "cushing-syndrom-weight-loss-detecting-ectopic-acth-syndrome",
     "systemId": "endokrinologie-diabetologie",
-    "conditionId": "cushing-syndrom",
-    "findingLabel": "Weight loss, für ectopic ACTH syndrome",
+    "conditionId": "ektopes-acth-syndrom",
+    "findingLabel": "Gewichtsverlust",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -788,8 +788,8 @@
   {
     "id": "cushing-syndrom-symptom-duration-18-months-detecting-ectopic-acth-syndrome",
     "systemId": "endokrinologie-diabetologie",
-    "conditionId": "cushing-syndrom",
-    "findingLabel": "Symptom duration < 18 months, für ectopic ACTH syndrome",
+    "conditionId": "ektopes-acth-syndrom",
+    "findingLabel": "Symptomdauer < 18 Monate",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -821,8 +821,8 @@
   {
     "id": "cushing-syndrom-hypokalemia-detecting-ectopic-acth-syndrome",
     "systemId": "endokrinologie-diabetologie",
-    "conditionId": "cushing-syndrom",
-    "findingLabel": "Hypokalemia, für ectopic ACTH syndrome",
+    "conditionId": "ektopes-acth-syndrom",
+    "findingLabel": "Hypokaliämie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -854,8 +854,8 @@
   {
     "id": "cushing-syndrom-male-sex-detecting-ectopic-acth-syndrome",
     "systemId": "endokrinologie-diabetologie",
-    "conditionId": "cushing-syndrom",
-    "findingLabel": "Male sex, für ectopic ACTH syndrome",
+    "conditionId": "ektopes-acth-syndrom",
+    "findingLabel": "Männliches Geschlecht",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -888,7 +888,7 @@
     "id": "cushing-syndrom-hypertension",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Hypertension",
+    "findingLabel": "Arterielle Hypertonie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -921,7 +921,7 @@
     "id": "cushing-syndrom-moon-facies",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Moon facies",
+    "findingLabel": "Vollmondgesicht",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -954,7 +954,7 @@
     "id": "cushing-syndrom-dorsal-cervical-fat-pad",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Dorsal cervical fat pad",
+    "findingLabel": "Dorsozervikales Fettpolster",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -987,7 +987,7 @@
     "id": "cushing-syndrom-central-obesity",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Central obesity",
+    "findingLabel": "Stammbetonte Adipositas",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1020,7 +1020,7 @@
     "id": "cushing-syndrom-generalized-obesity",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Generalized obesity",
+    "findingLabel": "Generalisierte Adipositas",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1053,7 +1053,7 @@
     "id": "cushing-syndrom-bmi-30-kg-m-2",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "BMI > 30 kg/m 2",
+    "findingLabel": "BMI > 30 kg/m²",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1086,7 +1086,7 @@
     "id": "cushing-syndrom-skinfold-thickness-1-8-mm",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Skinfold thickness < 1.8 mm",
+    "findingLabel": "Hautfaltendicke < 1,8 mm",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1152,7 +1152,7 @@
     "id": "cushing-syndrom-hirsuitism-in-women",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Hirsuitism, in women",
+    "findingLabel": "Hirsutismus bei Frauen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1185,7 +1185,7 @@
     "id": "cushing-syndrom-ecchymoses",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Ecchymoses",
+    "findingLabel": "Ekchymosen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1218,7 +1218,7 @@
     "id": "cushing-syndrom-red-or-blue-striae",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Red or blue striae",
+    "findingLabel": "Rote oder bläuliche Striae",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1251,7 +1251,7 @@
     "id": "cushing-syndrom-acne",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Acne",
+    "findingLabel": "Akne",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1284,7 +1284,7 @@
     "id": "cushing-syndrom-proximal-muscle-weakness",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "cushing-syndrom",
-    "findingLabel": "Proximal muscle Schwäche",
+    "findingLabel": "Proximale Muskelschwäche",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1350,7 +1350,7 @@
     "id": "pulsbefunde-admission-heart-rate-100-min-predicting-hospital-mortality",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Aufnahme-Herzfrequenz < 100/min, für Prognose: hospital mortality",
+    "findingLabel": "Herzfrequenz bei Aufnahme < 100/min, Krankenhaussterblichkeit",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1383,7 +1383,7 @@
     "id": "pulsbefunde-admission-heart-rate-100-119-min-predicting-hospital-mortality",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Aufnahme-Herzfrequenz 100-119/min, für Prognose: hospital mortality",
+    "findingLabel": "Herzfrequenz bei Aufnahme 100–119/min, Krankenhaussterblichkeit",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1416,7 +1416,7 @@
     "id": "pulsbefunde-admission-heart-rate-120-min-predicting-hospital-mortality",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Aufnahme-Herzfrequenz ≥ 120/min, für Prognose: hospital mortality",
+    "findingLabel": "Herzfrequenz bei Aufnahme ≥ 120/min, Krankenhaussterblichkeit",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1449,7 +1449,7 @@
     "id": "pulsbefunde-heart-rate-50-min-predicting-mortality-if-severe-trauma",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Herzfrequenz ≤ 50/min, für Prognose: mortality if severe trauma",
+    "findingLabel": "Herzfrequenz ≤ 50/min, Sterblichkeit bei schwerem Trauma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1482,7 +1482,7 @@
     "id": "pulsbefunde-heart-rate-40-min-in-acute-illness-predicting-hospital-mortality",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Herzfrequenz ≤ 40/min in acute illness, für Prognose: hospital mortality",
+    "findingLabel": "Herzfrequenz ≤ 40/min bei akuter Erkrankung, Krankenhaussterblichkeit",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1515,7 +1515,7 @@
     "id": "pulsbefunde-cushing-response-detecting-increased-intracranial-pressure",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Cushing response, für increased intracranial pressure",
+    "findingLabel": "Cushing-Reaktion bei erhöhtem Hirndruck",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1548,7 +1548,7 @@
     "id": "pulsbefunde-pulsus-paradoxus-12-mm-hg-detecting-cardiac-tamponade",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Pulsus paradoxus > 12 mm Hg, für cardiac tamponade",
+    "findingLabel": "Pulsus paradoxus > 12 mmHg bei Herzbeuteltamponade",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1581,7 +1581,7 @@
     "id": "pulsbefunde-oximetry-paradoxus-1-2-detecting-cardiac-tamponade",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Oximetry paradoxus < 1.2, für cardiac tamponade",
+    "findingLabel": "Oximetrischer Paradoxus < 1,2 bei Herzbeuteltamponade",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1614,7 +1614,7 @@
     "id": "pulsbefunde-carotid-upstroke-delayed-detecting-severe-aortic-stenosis",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Carotid upstroke delayed, für severe Aortenstenose",
+    "findingLabel": "Verzögerter Karotispulsanstieg bei schwerer Aortenstenose",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1647,7 +1647,7 @@
     "id": "pulsbefunde-hyperkinetic-pulse-in-patients-with-mitral-stenosis-detecting-additional-valvu",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsbefunde",
-    "findingLabel": "Hyperkinetic Puls in patients with mitral stenosis, für additional valvular disease",
+    "findingLabel": "Hyperkinetischer Puls bei Mitralstenose, zusätzlicher Klappenfehler",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1680,7 +1680,7 @@
     "id": "tachykardie-heart-rate-85-min-predicting-postoperative-complications-if-lung-cancer-surger",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 85/min, für Prognose: postoperative complications if lung cancer surgery",
+    "findingLabel": "Herzfrequenz > 85/min, Komplikationen nach Lungenkrebsoperation",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1713,7 +1713,7 @@
     "id": "tachykardie-heart-rate-90-min-predicting-hospital-mortality-in-trauma-patients-with-hypote",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 90/min, für Prognose: hospital mortality in trauma patients with Hypotonie",
+    "findingLabel": "Herzfrequenz > 90/min, Krankenhaussterblichkeit bei Trauma mit Hypotonie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1746,7 +1746,7 @@
     "id": "tachykardie-heart-rate-95-min-predicting-hospital-mortality-in-patients-with-septic-shock",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 95/min, für Prognose: hospital mortality in patients with septic shock",
+    "findingLabel": "Herzfrequenz > 95/min, Krankenhaussterblichkeit bei septischem Schock",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1779,7 +1779,7 @@
     "id": "tachykardie-heart-rate-100-min-predicting-10-day-mortality-with-pulmonary-embolism",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 100/min, für Prognose: 10-day mortality with Lungenembolie",
+    "findingLabel": "Herzfrequenz > 100/min, 10-Tage-Sterblichkeit bei Lungenembolie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1812,7 +1812,7 @@
     "id": "tachykardie-heart-rate-100-min-predicting-hospital-mortality-in-patients-with-myocardial-i",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 100/min, für Prognose: hospital mortality in patients with Myokardinfarkt",
+    "findingLabel": "Herzfrequenz > 100/min, Krankenhaussterblichkeit bei Myokardinfarkt",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1845,7 +1845,7 @@
     "id": "tachykardie-heart-rate-100-min-predicting-active-ugi-hemorrhage",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 100/min, für Prognose: active UGI hemorrhage",
+    "findingLabel": "Herzfrequenz > 100/min, aktive obere gastrointestinale Blutung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1878,7 +1878,7 @@
     "id": "tachykardie-heart-rate-100-min-predicting-postoperative-complications-if-hernia-surgery",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 100/min, für Prognose: postoperative complications if hernia surgery",
+    "findingLabel": "Herzfrequenz > 100/min, Komplikationen nach Hernienoperation",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1911,7 +1911,7 @@
     "id": "tachykardie-heart-rate-100-min-predicting-complications-in-patients-with-gallstone-pancrea",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 100/min, für Prognose: complications in patients with gallstone pancreatitis",
+    "findingLabel": "Herzfrequenz > 100/min, Komplikationen bei biliärer Pankreatitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1944,7 +1944,7 @@
     "id": "tachykardie-heart-rate-110-min-predicting-hospital-mortality-in-patients-with-pontine-hemo",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 110/min, für Prognose: hospital mortality in patients with pontine hemorrhage",
+    "findingLabel": "Herzfrequenz > 110/min, Krankenhaussterblichkeit bei Ponsblutung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -1977,7 +1977,7 @@
     "id": "tachykardie-heart-rate-125-min-predicting-mortality-in-patients-with-pneumonia",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachykardie",
-    "findingLabel": "Herzfrequenz > 125/min, für Prognose: mortality in patients with Pneumonie",
+    "findingLabel": "Herzfrequenz > 125/min, Sterblichkeit bei Pneumonie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2010,7 +2010,7 @@
     "id": "pulsus-paradoxus-bei-asthma-pulsus-paradoxus-10-mm-hg-detecting-severe-asthma",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsus-paradoxus-bei-asthma",
-    "findingLabel": "Pulsus paradoxus > 10 mm Hg, für severe asthma",
+    "findingLabel": "Pulsus paradoxus > 10 mm Hg, bei schwerem Asthma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2043,7 +2043,7 @@
     "id": "pulsus-paradoxus-bei-asthma-pulsus-paradoxus-20-mm-hg-detecting-severe-asthma",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsus-paradoxus-bei-asthma",
-    "findingLabel": "Pulsus paradoxus > 20 mm Hg, für severe asthma",
+    "findingLabel": "Pulsus paradoxus > 20 mm Hg, bei schwerem Asthma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2076,7 +2076,7 @@
     "id": "pulsus-paradoxus-bei-asthma-pulsus-paradoxus-25-mm-hg-detecting-severe-asthma",
     "systemId": "vitalzeichen-akut",
     "conditionId": "pulsus-paradoxus-bei-asthma",
-    "findingLabel": "Pulsus paradoxus > 25 mm Hg, für severe asthma",
+    "findingLabel": "Pulsus paradoxus > 25 mm Hg, bei schwerem Asthma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2109,7 +2109,7 @@
     "id": "hypovolaemischer-schock-carotid-pulse-present-detecting-systolic-blood-pressure-60-mm-hg",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemischer-schock",
-    "findingLabel": "Carotid Puls vorhanden, für systolischer Blutdruck ≥ 60 mm Hg",
+    "findingLabel": "Karotispuls tastbar, systolischer Blutdruck ≥ 60 mmHg",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2142,7 +2142,7 @@
     "id": "hypovolaemischer-schock-95-ci-femoral-pulse-present-detecting-systolic-blood-pressure-60-m",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemischer-schock",
-    "findingLabel": "(95% CI) Femoral Puls vorhanden, für systolischer Blutdruck ≥ 60 mm Hg",
+    "findingLabel": "Femoralispuls tastbar, systolischer Blutdruck ≥ 60 mmHg",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2175,7 +2175,7 @@
     "id": "hypovolaemischer-schock-radial-pulse-present-detecting-systolic-blood-pressure-60-mm-hg",
     "systemId": "vitalzeichen-akut",
     "conditionId": "hypovolaemischer-schock",
-    "findingLabel": "Radial Puls vorhanden, für systolischer Blutdruck ≥ 60 mm Hg",
+    "findingLabel": "Radialispuls tastbar, systolischer Blutdruck ≥ 60 mmHg",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2208,7 +2208,7 @@
     "id": "herzrhythmusstoerung-rapid-regular-pounding-in-neck-detecting-atrioventricular-nodal-reent",
     "systemId": "herz-kreislauf",
     "conditionId": "herzrhythmusstoerung",
-    "findingLabel": "Rapid regular pounding in neck, für atrioventricular nodal reentrant tachycardia",
+    "findingLabel": "Schnelles regelmäßiges Halsklopfen bei AV-Knoten-Reentrytachykardie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2241,7 +2241,7 @@
     "id": "av-dissoziation-ventrikulaere-tachykardie-varying-arterial-pulse-detecting-av-dissociation",
     "systemId": "herz-kreislauf",
     "conditionId": "av-dissoziation-ventrikulaere-tachykardie",
-    "findingLabel": "Varying arterial Puls, für AV dissociation of ventrikuläre Tachykardie",
+    "findingLabel": "Wechselnde Pulsstärke bei AV-Dissoziation und ventrikulärer Tachykardie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2274,7 +2274,7 @@
     "id": "av-dissoziation-ventrikulaere-tachykardie-intermittent-cannon-a-waves-in-neck-veins-detect",
     "systemId": "herz-kreislauf",
     "conditionId": "av-dissoziation-ventrikulaere-tachykardie",
-    "findingLabel": "Intermittent cannon A waves in Halsvenen, für AV dissociation of ventrikuläre Tachykardie",
+    "findingLabel": "Intermittierende Kanonenschläge der Halsvenen bei AV-Dissoziation und ventrikulärer Tachykardie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2307,7 +2307,7 @@
     "id": "av-dissoziation-ventrikulaere-tachykardie-changing-intensity-s-1-detecting-av-dissociation",
     "systemId": "herz-kreislauf",
     "conditionId": "av-dissoziation-ventrikulaere-tachykardie",
-    "findingLabel": "Changing intensity S 1, für AV dissociation of ventrikuläre Tachykardie",
+    "findingLabel": "Wechselnde Lautstärke des ersten Herztons bei AV-Dissoziation und ventrikulärer Tachykardie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2340,7 +2340,7 @@
     "id": "vorhofflimmern-radial-pulse-not-regular",
     "systemId": "herz-kreislauf",
     "conditionId": "vorhofflimmern",
-    "findingLabel": "Radial Puls not regular",
+    "findingLabel": "Unregelmäßiger Radialispuls",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2373,7 +2373,7 @@
     "id": "vorhofflimmern-chaotic-pulse",
     "systemId": "herz-kreislauf",
     "conditionId": "vorhofflimmern",
-    "findingLabel": "Chaotic Puls",
+    "findingLabel": "Völlig unregelmäßiger Puls",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2406,7 +2406,7 @@
     "id": "blutdruckbefunde-systolic-blood-pressure-90-mm-hg-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Systolischer Blutdruck < 90 mm Hg, für necrotizing Infektion",
+    "findingLabel": "Systolischer Blutdruck < 90 mm Hg, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2439,7 +2439,7 @@
     "id": "blutdruckbefunde-crepitus-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Crepitus, für necrotizing Infektion",
+    "findingLabel": "Crepitus, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2472,7 +2472,7 @@
     "id": "blutdruckbefunde-tense-edema-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Tense Ödem, für necrotizing Infektion",
+    "findingLabel": "Tense Ödem, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2505,7 +2505,7 @@
     "id": "blutdruckbefunde-skin-necrosis-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Skin necrosis, für necrotizing Infektion",
+    "findingLabel": "Skin necrosis, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2538,7 +2538,7 @@
     "id": "blutdruckbefunde-hemorrhagic-bullae-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Hemorrhagic bullae, für necrotizing Infektion",
+    "findingLabel": "Hemorrhagic bullae, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2571,7 +2571,7 @@
     "id": "blutdruckbefunde-temperature-38-3-c-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Temperatur > 38.3°C, für necrotizing Infektion",
+    "findingLabel": "Temperatur > 38.3°C, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -2604,7 +2604,7 @@
     "id": "blutdruckbefunde-bullae-detecting-necrotizing-infection",
     "systemId": "vitalzeichen-akut",
     "conditionId": "blutdruckbefunde",
-    "findingLabel": "Bullae, für necrotizing Infektion",
+    "findingLabel": "Bullae, bei nekrotisierender Infektion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5137,7 +5137,7 @@
     "id": "tachypnoe-95-ci-respirations-24-min-predicting-failure-of-weaning-from-mechanical-ventilat",
     "systemId": "vitalzeichen-akut",
     "conditionId": "tachypnoe",
-    "findingLabel": "(95% CI) Atemzüge > 24/min, für Prognose: failure of weaning from mechanical ventilation",
+    "findingLabel": "Atemzüge > 24/min, für Prognose: failure of weaning from mechanical ventilation",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5434,7 +5434,7 @@
     "id": "diabetische-retinopathie-abnormal-visual-acuity-20-40-or-worse",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-retinopathie",
-    "findingLabel": "Auffällig visual acuity 20/40 or worse",
+    "findingLabel": "Visus 20/40 oder schlechter",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5467,7 +5467,7 @@
     "id": "diabetische-retinopathie-direct-ophthalmoscopy-nondilated-pupils",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-retinopathie",
-    "findingLabel": "Direct ophthalmoscopy, nondilated pupils",
+    "findingLabel": "Direkte Ophthalmoskopie ohne Pupillenerweiterung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5500,7 +5500,7 @@
     "id": "diabetische-retinopathie-direct-ophthalmoscopy-dilated-pupils-general-providers",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-retinopathie",
-    "findingLabel": "Direct ophthalmoscopy, dilated pupils, general providers",
+    "findingLabel": "Direkte Ophthalmoskopie in Mydriasis, allgemeinärztlich",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5533,7 +5533,7 @@
     "id": "diabetische-retinopathie-direct-ophthalmoscopy-dilated-pupils-specialists",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-retinopathie",
-    "findingLabel": "Direct ophthalmoscopy, dilated pupils, specialists",
+    "findingLabel": "Direkte Ophthalmoskopie in Mydriasis, fachärztlich",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5566,7 +5566,7 @@
     "id": "schilddruesenerkrankung-half-relaxation-time-380-ms-detecting-hypothyroidism",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenerkrankung",
-    "findingLabel": "Half relaxation time > 380 ms, für Hypothyreose",
+    "findingLabel": "Halbrelaxationszeit > 380 ms bei Hypothyreose",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5599,7 +5599,7 @@
     "id": "struma-no-goiter-by-palpation-or-inspection",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "struma",
-    "findingLabel": "No Struma by palpation or inspection",
+    "findingLabel": "Keine sicht- oder tastbare Struma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5630,7 +5630,7 @@
     "id": "struma-goiter-by-palpation-visible-only-after-neck-extension",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "struma",
-    "findingLabel": "Struma by palpation, visible only after neck extension",
+    "findingLabel": "Tastbare Struma, nur bei überstrecktem Hals sichtbar",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5661,7 +5661,7 @@
     "id": "struma-goiter-by-palpation-and-inspection-with-neck-in-normal-position",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "struma",
-    "findingLabel": "Struma by palpation and inspection with neck in normal position",
+    "findingLabel": "Struma bei normaler Kopfhaltung sichtbar und tastbar",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5692,7 +5692,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-goiter-cervical-adenopathy",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Struma, cervical adenopathy",
+    "findingLabel": "Struma mit zervikaler Lymphadenopathie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5725,7 +5725,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-goiter-vocal-cord-paralysis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Struma, vocal cord paralysis",
+    "findingLabel": "Struma mit Stimmbandparese",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5758,7 +5758,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-goiter-fixation-to-tissues",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Struma, fixation to tissues",
+    "findingLabel": "Struma mit Fixierung am umliegenden Gewebe",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5791,7 +5791,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-goiter-nodular-vs-diffuse",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Struma nodular (vs diffuse)",
+    "findingLabel": "Knotige im Vergleich zu diffuser Struma",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5824,7 +5824,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-goiter-pyramidal-lobe-present",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Struma, pyramidal lobe vorhanden",
+    "findingLabel": "Struma mit Lobus pyramidalis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5857,7 +5857,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-thyroid-nodule-vocal-cord-paralysis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Schilddrüse nodule, vocal cord paralysis",
+    "findingLabel": "Schilddrüsenknoten mit Stimmbandparese",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5890,7 +5890,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-thyroid-nodule-fixation-to-surrounding-tissues",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Schilddrüse nodule, fixation to surrounding tissues",
+    "findingLabel": "Schilddrüsenknoten am umliegenden Gewebe fixiert",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5923,7 +5923,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-thyroid-nodule-cervical-adenopathy",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Schilddrüse nodule, cervical adenopathy",
+    "findingLabel": "Schilddrüsenknoten mit zervikaler Lymphadenopathie",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5956,7 +5956,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-thyroid-nodule-4-cm-diameter",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Schilddrüse nodule, ≥ 4 cm diameter",
+    "findingLabel": "Knotendurchmesser ≥ 4 cm",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -5989,7 +5989,7 @@
     "id": "schilddruesenknoten-karzinomrisiko-thyroid-nodule-very-firm-nodule",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "schilddruesenknoten-karzinomrisiko",
-    "findingLabel": "Schilddrüse nodule, very firm nodule",
+    "findingLabel": "Sehr derber Schilddrüsenknoten",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6022,7 +6022,7 @@
     "id": "hypothyreose-cool-and-dry-skin",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Cool and dry skin",
+    "findingLabel": "Kühle, trockene Haut",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6055,7 +6055,7 @@
     "id": "hypothyreose-coarse-skin",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Coarse skin",
+    "findingLabel": "Raue Haut",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6088,7 +6088,7 @@
     "id": "hypothyreose-cold-palms",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Cold palms",
+    "findingLabel": "Kalte Handflächen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6121,7 +6121,7 @@
     "id": "hypothyreose-dry-palms",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Dry palms",
+    "findingLabel": "Trockene Handflächen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6154,7 +6154,7 @@
     "id": "hypothyreose-95-ci-puffiness-of-face",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "(95% CI) Puffiness of face",
+    "findingLabel": "Aufgedunsenes Gesicht",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6187,7 +6187,7 @@
     "id": "hypothyreose-puffiness-of-wrists",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Puffiness of wrists",
+    "findingLabel": "Geschwollene Handgelenke",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6220,7 +6220,7 @@
     "id": "hypothyreose-hair-loss-of-eyebrows",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Hair loss of eyebrows",
+    "findingLabel": "Ausdünnung der Augenbrauen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6253,7 +6253,7 @@
     "id": "hypothyreose-pretibial-edema",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Pretibial Ödem",
+    "findingLabel": "Prätibiales Ödem",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6286,7 +6286,7 @@
     "id": "hypothyreose-hypothyroid-speech",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "HypoSchilddrüse speech",
+    "findingLabel": "Hypothyreote Sprechweise",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6319,7 +6319,7 @@
     "id": "hypothyreose-slow-pulse-rate",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Slow Puls rate",
+    "findingLabel": "Langsamer Puls",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6352,7 +6352,7 @@
     "id": "hypothyreose-enlarged-thyroid",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Enlarged Schilddrüse",
+    "findingLabel": "Vergrößerte Schilddrüse",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6385,7 +6385,7 @@
     "id": "hypothyreose-delayed-ankle-reflex",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Delayed ankle reflex",
+    "findingLabel": "Verzögerter Achillessehnenreflex",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6418,7 +6418,7 @@
     "id": "hypothyreose-slow-movements",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hypothyreose",
-    "findingLabel": "Slow movements",
+    "findingLabel": "Verlangsamte Bewegungen",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6544,7 +6544,7 @@
     "id": "hyperthyreose-pulse-rate-90-min",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Puls rate ≥ 90/min",
+    "findingLabel": "Puls ≥ 90/min",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6577,7 +6577,7 @@
     "id": "hyperthyreose-skin-moist-and-warm",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Skin moist and warm",
+    "findingLabel": "Feuchte, warme Haut",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6610,7 +6610,7 @@
     "id": "hyperthyreose-thyroid-enlargement",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Schilddrüse enlargement",
+    "findingLabel": "Vergrößerte Schilddrüse",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6643,7 +6643,7 @@
     "id": "hyperthyreose-eyelid-retraction",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Eyelid retraction",
+    "findingLabel": "Lidretraktion",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6676,7 +6676,7 @@
     "id": "hyperthyreose-eyelid-lag",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Eyelid lag",
+    "findingLabel": "Verzögertes Nachfolgen des Oberlids",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6709,7 +6709,7 @@
     "id": "hyperthyreose-fine-finger-tremor",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Fine finger tremor",
+    "findingLabel": "Feinschlägiger Fingertremor",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6742,7 +6742,7 @@
     "id": "hyperthyreose-wayne-index-11-points",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Wayne index < 11 points",
+    "findingLabel": "Wayne-Index < 11 Punkte",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6773,7 +6773,7 @@
     "id": "hyperthyreose-wayne-index-11-19-points",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Wayne index 11-19 points",
+    "findingLabel": "Wayne-Index 11–19 Punkte",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -6804,7 +6804,7 @@
     "id": "hyperthyreose-wayne-index-20-points",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "hyperthyreose",
-    "findingLabel": "Wayne index ≥ 20 points",
+    "findingLabel": "Wayne-Index ≥ 20 Punkte",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -7066,7 +7066,7 @@
     "id": "thoraxinspektion-95-ci-scalene-sternomastoid-muscle-use-detecting-chronic-obstructive-dise",
     "systemId": "lunge-thorax",
     "conditionId": "thoraxinspektion",
-    "findingLabel": "(95% CI) Scalene/sternomastoid muscle use, für chronic obstructive disease",
+    "findingLabel": "Scalene/sternomastoid muscle use, für chronic obstructive disease",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -7487,7 +7487,7 @@
     "id": "atemgeraeusche-und-stimmfremitus-95-ci-diminished-or-absent-breath-sounds-detecting-pleura",
     "systemId": "lunge-thorax",
     "conditionId": "atemgeraeusche-und-stimmfremitus",
-    "findingLabel": "(95% CI) Diminished or fehlend Atemgeräusche, für Pleuraerguss in hospitalized patients",
+    "findingLabel": "Diminished or fehlend Atemgeräusche, für Pleuraerguss in hospitalized patients",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -9344,7 +9344,7 @@
     "id": "pneumonie-mortalitaet-95-ci-curb-65-4",
     "systemId": "lunge-thorax",
     "conditionId": "pneumonie-mortalitaet",
-    "findingLabel": "(95% CI) CURB-65 4",
+    "findingLabel": "CURB-65 4",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -10735,7 +10735,7 @@
     "id": "lungenembolie-95-ci-systolic-blood-pressure-100-mm-hg",
     "systemId": "lunge-thorax",
     "conditionId": "lungenembolie",
-    "findingLabel": "(95% CI) systolischer Blutdruck ≤ 100 mm Hg",
+    "findingLabel": "systolischer Blutdruck ≤ 100 mm Hg",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -11944,7 +11944,7 @@
     "id": "halsvenenbefunde-95-ci-elevated-venous-pressure-detecting-low-left-ventricular-ejection-fr",
     "systemId": "herz-kreislauf",
     "conditionId": "halsvenenbefunde",
-    "findingLabel": "(95% CI) Elevated venous pressure, für low left ventricular ejection fraction",
+    "findingLabel": "Elevated venous pressure, für low left ventricular ejection fraction",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -12439,7 +12439,7 @@
     "id": "abnorme-palpable-herzbewegungen-95-ci-sustained-or-double-supine-apical-impulse-detecting-",
     "systemId": "herz-kreislauf",
     "conditionId": "abnorme-palpable-herzbewegungen",
-    "findingLabel": "(95% CI) Sustained or double supine apical imPuls, für left ventricular hypertrophy",
+    "findingLabel": "Sustained or double supine apical imPuls, für left ventricular hypertrophy",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -13264,7 +13264,7 @@
     "id": "dritter-und-vierter-herzton-95-ci-s-3-detecting-myocardial-infarction-in-patients-with-acu",
     "systemId": "herz-kreislauf",
     "conditionId": "dritter-und-vierter-herzton",
-    "findingLabel": "(95% CI) S 3, für Myokardinfarkt in patients with acute chest Schmerz",
+    "findingLabel": "S 3, für Myokardinfarkt in patients with acute chest Schmerz",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -14188,7 +14188,7 @@
     "id": "differenzialdiagnose-systolischer-geraeusche-95-ci-timing-long-systolic-or-holosystolic",
     "systemId": "herz-kreislauf",
     "conditionId": "differenzialdiagnose-systolischer-geraeusche",
-    "findingLabel": "(95% CI) Timing long systolic or holosystolic",
+    "findingLabel": "Timing long systolic or holosystolic",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -14716,7 +14716,7 @@
     "id": "aortenstenose-95-ci-effort-syncope-and-aortic-murmur-detecting-severe-aortic-stenosis",
     "systemId": "herz-kreislauf",
     "conditionId": "aortenstenose",
-    "findingLabel": "(95% CI) Effort syncope and aortic Geräusch, für severe Aortenstenose",
+    "findingLabel": "Effort syncope and aortic Geräusch, für severe Aortenstenose",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -15739,7 +15739,7 @@
     "id": "aortenregurgitation-detecting-sudden-pulmonary-edema-or-shock-if-pulse-94-min-and-acute-ao",
     "systemId": "herz-kreislauf",
     "conditionId": "aortenregurgitation",
-    "findingLabel": "Für sudden pulmonary Ödem or shock if Puls ≥ 94/min and acute aortic valve endocarditis",
+    "findingLabel": "Puls ≥ 94/min, plötzliches Lungenödem oder Schock bei akuter Aortenklappenendokarditis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -15770,7 +15770,7 @@
     "id": "aortenregurgitation-detecting-sudden-pulmonary-edema-or-shock-if-diastolic-bp-54-mm-hg-and",
     "systemId": "herz-kreislauf",
     "conditionId": "aortenregurgitation",
-    "findingLabel": "Für sudden pulmonary Ödem or shock if diastolic BP ≤ 54 mm Hg and acute aortic valve endocarditis",
+    "findingLabel": "Diastolischer Blutdruck ≤ 54 mmHg, plötzliches Lungenödem oder Schock bei akuter Aortenklappenendokarditis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -15801,7 +15801,7 @@
     "id": "aortenregurgitation-95-ci-detecting-sudden-pulmonary-edema-or-shock-if-pulse-81-min-and-ac",
     "systemId": "herz-kreislauf",
     "conditionId": "aortenregurgitation",
-    "findingLabel": "(95% CI) für sudden pulmonary Ödem or shock if Puls ≤ 81/min and acute aortic valve endocarditis",
+    "findingLabel": "Puls ≤ 81/min, plötzliches Lungenödem oder Schock bei akuter Aortenklappenendokarditis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -15832,7 +15832,7 @@
     "id": "aortenregurgitation-detecting-sudden-pulmonary-edema-or-shock-if-diastolic-bp-63-mm-hg-and",
     "systemId": "herz-kreislauf",
     "conditionId": "aortenregurgitation",
-    "findingLabel": "Für sudden pulmonary Ödem or shock if diastolic BP ≥ 63 mm Hg and acute aortic valve endocarditis",
+    "findingLabel": "Diastolischer Blutdruck ≥ 63 mmHg, plötzliches Lungenödem oder Schock bei akuter Aortenklappenendokarditis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -16742,7 +16742,7 @@
     "id": "perikarderkrankung-95-ci-pericardial-rub-in-patient-with-cancer-and-pericarditis-detecting",
     "systemId": "herz-kreislauf",
     "conditionId": "perikarderkrankung",
-    "findingLabel": "(95% CI) Pericardial rub in patient with cancer and pericarditis, für idiopathic or radiation-induced pericarditis (not neoplastic)",
+    "findingLabel": "Pericardial rub in patient with cancer and pericarditis, für idiopathic or radiation-induced pericarditis (not neoplastic)",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -17732,7 +17732,7 @@
     "id": "reduzierte-ejektionsfraktion-95-ci-crackles",
     "systemId": "herz-kreislauf",
     "conditionId": "reduzierte-ejektionsfraktion",
-    "findingLabel": "(95% CI) Rasselgeräusche",
+    "findingLabel": "Rasselgeräusche",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -19094,7 +19094,7 @@
     "id": "myokardinfarkt-95-ci-arm-sign",
     "systemId": "herz-kreislauf",
     "conditionId": "myokardinfarkt",
-    "findingLabel": "(95% CI) Arm sign",
+    "findingLabel": "Arm sign",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -20239,7 +20239,7 @@
     "id": "leber-und-milzpalpation-95-ci-palpable-spleen-if-prolonged-fever-predicting-that-bone-marr",
     "systemId": "abdomen",
     "conditionId": "leber-und-milzpalpation",
-    "findingLabel": "(95% CI) palpabel spleen (if prolonged Fieber), für Prognose: that bone marrow examination will be diagnostic",
+    "findingLabel": "palpabel spleen (if prolonged Fieber), für Prognose: that bone marrow examination will be diagnostic",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22609,7 +22609,7 @@
     "id": "diabetischer-fuss-insensate-to-5-07-monofilament-predicting-amputation-during-3-to-4-year-",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Insensate to 5.07 monofilament, für Prognose: amputation during 3- to 4-year follow-up",
+    "findingLabel": "Monofilament 5,07 nicht gespürt, Amputation innerhalb von 3–4 Jahren",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22642,7 +22642,7 @@
     "id": "diabetischer-fuss-positive-ipswich-touch-test-detecting-positive-monofilament-testing",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Positiv Ipswich touch test, für positiv monofilament testing",
+    "findingLabel": "Positiver Ipswich-Touch-Test für auffälligen Monofilamenttest",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22675,7 +22675,7 @@
     "id": "diabetischer-fuss-insensate-to-the-5-07-monofilament-predicting-future-foot-ulceration",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Insensate to the 5.07 monofilament, für Prognose: future foot Ulkusation",
+    "findingLabel": "Monofilament 5,07 nicht gespürt, künftige Fußulzeration",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22708,7 +22708,7 @@
     "id": "diabetischer-fuss-ulcer-area-2-cm-2-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Ulkus area ≥ 2 cm 2, für osteomyelitis",
+    "findingLabel": "Ulkusfläche ≥ 2 cm² bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22741,7 +22741,7 @@
     "id": "diabetischer-fuss-ulcer-area-3-cm-2-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Ulkus area ≥ 3 cm 2, für osteomyelitis",
+    "findingLabel": "Ulkusfläche ≥ 3 cm² bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22774,7 +22774,7 @@
     "id": "diabetischer-fuss-ulcer-area-4-cm-2-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Ulkus area ≥ 4 cm 2, für osteomyelitis",
+    "findingLabel": "Ulkusfläche ≥ 4 cm² bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22807,7 +22807,7 @@
     "id": "diabetischer-fuss-ulcer-area-5-cm-2-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Ulkus area ≥ 5 cm 2, für osteomyelitis",
+    "findingLabel": "Ulkusfläche ≥ 5 cm² bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22840,7 +22840,7 @@
     "id": "diabetischer-fuss-probe-to-bone-positive-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Probe-to-bone positiv, für osteomyelitis",
+    "findingLabel": "Positiver Probe-to-Bone-Test bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22873,7 +22873,7 @@
     "id": "diabetischer-fuss-ulcer-depth-3-mm-or-bone-exposed-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Ulkus depth > 3 mm or bone exposed, für osteomyelitis",
+    "findingLabel": "Ulkustiefe > 3 mm oder freiliegender Knochen bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22906,7 +22906,7 @@
     "id": "diabetischer-fuss-erythema-swelling-purulence-detecting-osteomyelitis",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "Erythema, swelling, purulence, für osteomyelitis",
+    "findingLabel": "Rötung, Schwellung, Eiter bei Osteomyelitis",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22939,7 +22939,7 @@
     "id": "diabetischer-fuss-0-findings-predicting-nonhealing-wound",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "0 findings, für Prognose: nonhealing wound",
+    "findingLabel": "0 Befunde, ausbleibende Wundheilung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -22970,7 +22970,7 @@
     "id": "diabetischer-fuss-1-finding-predicting-nonhealing-wound",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "1 finding, für Prognose: nonhealing wound",
+    "findingLabel": "1 Befund, ausbleibende Wundheilung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23001,7 +23001,7 @@
     "id": "diabetischer-fuss-2-findings-predicting-nonhealing-wound",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "2 findings, für Prognose: nonhealing wound",
+    "findingLabel": "2 Befunde, ausbleibende Wundheilung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23032,7 +23032,7 @@
     "id": "diabetischer-fuss-3-findings-predicting-nonhealing-wound",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetischer-fuss",
-    "findingLabel": "3 findings, für Prognose: nonhealing wound",
+    "findingLabel": "3 Befunde, ausbleibende Wundheilung",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23585,7 +23585,7 @@
     "id": "beinvenenthrombose-95-ci-asymmetric-skin-warmth",
     "systemId": "gefaesse-thrombose",
     "conditionId": "beinvenenthrombose",
-    "findingLabel": "(95% CI) Asymmetric skin warmth",
+    "findingLabel": "Asymmetric skin warmth",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23839,7 +23839,7 @@
     "id": "diabetische-neuropathie-normal-reflexes",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-neuropathie",
-    "findingLabel": "Normal reflexes",
+    "findingLabel": "Normale Reflexe",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23872,7 +23872,7 @@
     "id": "diabetische-neuropathie-abnormal-achilles-reflex",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-neuropathie",
-    "findingLabel": "Auffällig Achilles reflex",
+    "findingLabel": "Auffälliger Achillessehnenreflex",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23905,7 +23905,7 @@
     "id": "diabetische-neuropathie-abnormal-ankle-and-quadriceps-reflex",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-neuropathie",
-    "findingLabel": "Auffällig ankle and quadriceps reflex",
+    "findingLabel": "Auffälliger Achilles- und Patellarsehnenreflex",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -23938,7 +23938,7 @@
     "id": "diabetische-neuropathie-abnormal-ankle-quadriceps-and-upper-extremity-reflexes",
     "systemId": "endokrinologie-diabetologie",
     "conditionId": "diabetische-neuropathie",
-    "findingLabel": "Auffällig ankle, quadriceps, and upper extremity reflexes",
+    "findingLabel": "Auffällige Reflexe an Achillessehne, Patellarsehne und oberen Extremitäten",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {

@@ -309,18 +309,18 @@
     "setting": "Hausarztpraxis",
     "settingId": "hausarztpraxis",
     "evidenceLevel": "direct",
-    "population": "Neu aufgetretene Dyspnoe, Müdigkeit oder Knöchelödeme ab 55 Jahren; keine bekannte Herzinsuffizienz.",
-    "probability": 0.342,
-    "rationale": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen.",
-    "limitations": "Mittleres Studienalter etwa 74 Jahre; für jüngere, asymptomatische oder bereits behandelte Personen ungeeignet. Alte Kohorte.",
-    "lastReviewed": "2026-09-05",
+    "population": "Englische Primärversorgung, NT-proBNP bei Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
+    "probability": 0.094,
+    "rationale": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
+    "limitations": "Keine akute Dyspnoe. Routinedaten können unterhalb der Überweisungsschwelle Fälle übersehen. Vorhofflimmern, Alter und Nierenfunktion beachten.",
+    "lastReviewed": "2026-12-20",
     "sources": [
       {
-        "title": "Taylor et al.: Primary care REFerral for EchocaRdiogram (REFER)",
-        "year": 2017,
-        "url": "https://doi.org/10.3399/bjgp16X688393",
+        "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
+        "year": 2023,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
         "kind": "Studie",
-        "note": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren."
+        "note": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
       }
     ],
     "kind": "curated",
@@ -331,16 +331,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.289,
-    "rangeHigh": 0.398,
-    "rangeKind": "study-interval",
     "startingPoint": {
       "basis": "reported",
-      "justification": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen."
+      "justification": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
     }
   },
   {
@@ -350,18 +347,18 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Neu aufgetretene Dyspnoe, Müdigkeit oder Knöchelödeme ab 55 Jahren; keine bekannte Herzinsuffizienz.",
-    "probability": 0.342,
-    "rationale": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen.",
-    "limitations": "Mittleres Studienalter etwa 74 Jahre; für jüngere, asymptomatische oder bereits behandelte Personen ungeeignet. Alte Kohorte.",
-    "lastReviewed": "2026-09-05",
+    "population": "Englische Primärversorgung, NT-proBNP bei Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
+    "probability": 0.094,
+    "rationale": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
+    "limitations": "Keine akute Dyspnoe. Routinedaten können unterhalb der Überweisungsschwelle Fälle übersehen. Vorhofflimmern, Alter und Nierenfunktion beachten.",
+    "lastReviewed": "2026-12-20",
     "sources": [
       {
-        "title": "Taylor et al.: Primary care REFerral for EchocaRdiogram (REFER)",
-        "year": 2017,
-        "url": "https://doi.org/10.3399/bjgp16X688393",
+        "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
+        "year": 2023,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
         "kind": "Studie",
-        "note": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren."
+        "note": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
       }
     ],
     "kind": "curated",
@@ -372,16 +369,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.289,
-    "rangeHigh": 0.398,
-    "rangeKind": "study-interval",
     "startingPoint": {
       "basis": "reported",
-      "justification": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen."
+      "justification": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
     }
   },
   {
@@ -418,7 +412,9 @@
       "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
     },
     "excludedTestIds": [
-      "morning-cortisol-recovery"
+      "morning-cortisol-recovery",
+      "acth-stimulation-250",
+      "acth-stimulation-1"
     ],
     "rangeLow": 0.02,
     "rangeHigh": 0.3,
@@ -435,38 +431,35 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Biochemisch bestätigte Hyperthyreose vor ätiologischer Abklärung; kein Bevölkerungsscreening.",
-    "probability": 0.6,
-    "rationale": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert.",
-    "limitations": "Altersstruktur, Jodversorgung und Vorbefunde verändern die Verteilung. Antikörper und Sonografie nicht doppelt zählen.",
-    "lastReviewed": "2026-09-05",
+    "population": "Neu diagnostizierte manifeste Hyperthyreose vor ätiologischer Abklärung, zwei dänische Regionen.",
+    "probability": 0.376,
+    "rationale": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+    "limitations": "Historische Jodversorgung, Alter und Autonomieanteil beeinflussen die Übertragbarkeit. Keine deutsche Praxisprävalenz. Mischformen separat erfasst.",
+    "lastReviewed": "2026-12-20",
     "sources": [
       {
-        "title": "ETA Guideline for the Management of Graves' Hyperthyroidism",
-        "year": 2018,
-        "url": "https://doi.org/10.1159/000490384",
-        "kind": "Leitlinie",
-        "note": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz."
+        "title": "Epidemiology of subtypes of hyperthyroidism in Denmark: a population-based study",
+        "year": 2011,
+        "url": "https://doi.org/10.1530/EJE-10-1155",
+        "note": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+        "kind": "Studie"
       }
     ],
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "evidenceQuality": "expert-opinion",
+    "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "expert-estimate",
+    "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.3,
-    "rangeHigh": 0.8,
-    "rangeKind": "scenario",
     "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert."
+      "basis": "reported",
+      "justification": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %."
     }
   },
   {
@@ -766,7 +759,7 @@
     "population": "Verdacht auf erstmalige Bein-TVT bei niedriger klinischer Wahrscheinlichkeit, vor D-Dimer.",
     "probability": 0.1,
     "rationale": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht.",
-    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung.",
+    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
     "sources": [
       {
         "title": "ASH 2018 guidelines: Diagnosis of venous thromboembolism",
@@ -789,9 +782,6 @@
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
-    "rangeLow": 0.01,
-    "rangeHigh": 0.1,
-    "rangeKind": "scenario",
     "startingPoint": {
       "basis": "reported",
       "justification": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht."
@@ -848,7 +838,7 @@
     "population": "Verdacht auf Lungenembolie bei niedriger klinischer Wahrscheinlichkeit, vor D-Dimer.",
     "probability": 0.05,
     "rationale": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht.",
-    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung.",
+    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
     "sources": [
       {
         "title": "ASH 2018 guidelines: Diagnosis of venous thromboembolism",
@@ -871,9 +861,6 @@
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
-    "rangeLow": 0.01,
-    "rangeHigh": 0.05,
-    "rangeKind": "scenario",
     "startingPoint": {
       "basis": "reported",
       "justification": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht."
@@ -927,38 +914,35 @@
     "setting": "Hausarztpraxis",
     "settingId": "hausarztpraxis",
     "evidenceLevel": "direct",
-    "population": "Biochemisch bestätigte Hyperthyreose vor ätiologischer Abklärung; kein Bevölkerungsscreening.",
-    "probability": 0.5,
-    "rationale": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert.",
-    "limitations": "Altersstruktur, Jodversorgung und Vorbefunde verändern die Verteilung. Antikörper und Sonografie nicht doppelt zählen.",
+    "population": "Neu diagnostizierte manifeste Hyperthyreose vor ätiologischer Abklärung, zwei dänische Regionen.",
+    "probability": 0.376,
+    "rationale": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+    "limitations": "Historische Jodversorgung, Alter und Autonomieanteil beeinflussen die Übertragbarkeit. Keine deutsche Praxisprävalenz. Mischformen separat erfasst.",
     "sources": [
       {
-        "title": "ETA Guideline for the Management of Graves' Hyperthyroidism",
-        "year": 2018,
-        "url": "https://doi.org/10.1159/000490384",
-        "kind": "Leitlinie",
-        "note": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz."
+        "title": "Epidemiology of subtypes of hyperthyroidism in Denmark: a population-based study",
+        "year": 2011,
+        "url": "https://doi.org/10.1530/EJE-10-1155",
+        "note": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+        "kind": "Studie"
       }
     ],
-    "evidenceQuality": "expert-opinion",
+    "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "expert-estimate",
+    "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.3,
-    "rangeHigh": 0.8,
-    "rangeKind": "scenario",
     "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert."
+      "basis": "reported",
+      "justification": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %."
     }
   },
   {
@@ -968,38 +952,35 @@
     "setting": "Ambulant: Endokrinologie",
     "settingId": "ambulant-endokrinologie",
     "evidenceLevel": "direct",
-    "population": "Biochemisch bestätigte Hyperthyreose vor ätiologischer Abklärung; kein Bevölkerungsscreening.",
-    "probability": 0.6,
-    "rationale": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert.",
-    "limitations": "Altersstruktur, Jodversorgung und Vorbefunde verändern die Verteilung. Antikörper und Sonografie nicht doppelt zählen.",
+    "population": "Neu diagnostizierte manifeste Hyperthyreose vor ätiologischer Abklärung, zwei dänische Regionen.",
+    "probability": 0.376,
+    "rationale": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+    "limitations": "Historische Jodversorgung, Alter und Autonomieanteil beeinflussen die Übertragbarkeit. Keine deutsche Praxisprävalenz. Mischformen separat erfasst.",
     "sources": [
       {
-        "title": "ETA Guideline for the Management of Graves' Hyperthyroidism",
-        "year": 2018,
-        "url": "https://doi.org/10.1159/000490384",
-        "kind": "Leitlinie",
-        "note": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz."
+        "title": "Epidemiology of subtypes of hyperthyroidism in Denmark: a population-based study",
+        "year": 2011,
+        "url": "https://doi.org/10.1530/EJE-10-1155",
+        "note": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+        "kind": "Studie"
       }
     ],
-    "evidenceQuality": "expert-opinion",
+    "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "expert-estimate",
+    "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Einleitung/Diagnostik: Basedow und Autonomie als wichtige Ursachen; keine feste deutsche Setting-Prävalenz.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.3,
-    "rangeHigh": 0.8,
-    "rangeKind": "scenario",
     "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "Pragmatische Arbeitsannahme für Basedow gegenüber Autonomie/Thyreoiditis; kein von der ETA gemessener Settingwert."
+      "basis": "reported",
+      "justification": "1997–2000: bei 1.682 inzidenten manifesten Hyperthyreosen betrug der Basedow-Anteil 37,6 %."
     }
   },
   {
@@ -1284,18 +1265,18 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Überwiesene Personen mit stabilen Brustbeschwerden vor Koronar-CT, vergleichbar SCOT-HEART.",
-    "probability": 0.22,
-    "rationale": "22 % obstruktive KHK in der CT-Untergruppe; Orientierung für eine Überweisungskohorte.",
-    "limitations": "Keine individuelle ESC-RF-CL-Schätzung; Alter, Geschlecht, Beschwerden und Risikofaktoren fehlen. Nicht für ACS; Stenosegrenzen beachten.",
-    "lastReviewed": "2026-09-05",
+    "population": "PROMISE: stabile Beschwerden vor nicht invasiver Abklärung, ohne bekannte KHK.",
+    "probability": 0.139,
+    "rationale": "Ergebnisse: 13,9 % mit mindestens 50 % Stenose im Koronar-CT unter 4.415 Personen.",
+    "limitations": "CCTA und invasive Angiografie sind unterschiedliche Referenzmethoden. Nicht für akuten Thoraxschmerz. Alter, Geschlecht und Risikoprofil individualisieren.",
+    "lastReviewed": "2026-12-20",
     "sources": [
       {
-        "title": "Validation of ESC pre-test probabilities in SCOT-HEART",
-        "year": 2020,
-        "url": "https://doi.org/10.1093/ehjqcco/qcaa006",
-        "kind": "Studie",
-        "note": "Ergebnisse: 22 % obstruktive KHK unter 1613 CT-untersuchten Personen; Definition ≥70 % oder Hauptstamm ≥50 %."
+        "title": "PROMISE: Pretest probability for patients with suspected obstructive coronary artery disease",
+        "year": 2019,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30520944/",
+        "note": "Ergebnisse: 13,9 % mit mindestens 50 % Stenose im Koronar-CT unter 4.415 Personen.",
+        "kind": "Studie"
       }
     ],
     "kind": "curated",
@@ -1306,13 +1287,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Ergebnisse: 22 % obstruktive KHK unter 1613 CT-untersuchten Personen; Definition ≥70 % oder Hauptstamm ≥50 %.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Ergebnisse: 13,9 % mit mindestens 50 % Stenose im Koronar-CT unter 4.415 Personen.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "22 % obstruktive KHK in der CT-Untergruppe; Orientierung für eine Überweisungskohorte."
+      "justification": "Ergebnisse: 13,9 % mit mindestens 50 % Stenose im Koronar-CT unter 4.415 Personen."
     }
   },
   {
@@ -1638,10 +1619,17 @@
     "evidenceLevel": "direct",
     "population": "ACR TI-RADS TR1: sonografisch klassifizierter Knoten vor Zytologie.",
     "probability": 0.003,
-    "rationale": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher.",
-    "limitations": "Kein papilläres-krebsspezifisches Risiko. Größe und klinische Warnzeichen bestimmen die Abklärung; TR1/2 keine routinemäßige FNA.",
-    "lastReviewed": "2026-09-05",
+    "rationale": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR1, 1/299 maligne (0,3 %). Keine modellierte Halbierung.",
+    "limitations": "Selektierte Knoten. Malignität insgesamt, nicht nur papilläres Karzinom. Größe, Warnzeichen und lokale Prävalenz berücksichtigen.",
+    "lastReviewed": "2026-12-20",
     "sources": [
+      {
+        "title": "Cawood et al.: TIRADS Management Guidelines in the Investigation of Thyroid Nodules",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/jendso/bvaa031",
+        "note": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR1, 1/299 maligne (0,3 %). Keine modellierte Halbierung.",
+        "kind": "Studie"
+      },
       {
         "title": "Middleton et al.: Multiinstitutional Analysis of Thyroid Nodule Risk Stratification Using ACR TI-RADS",
         "year": 2017,
@@ -1658,13 +1646,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Kategorienanalyse; ergänzend ACR-FAQ zur Spannweite innerhalb TR4. Biopsieselektion beachten.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR1, 1/299 maligne (0,3 %). Keine modellierte Halbierung.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher."
+      "justification": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR1, 1/299 maligne (0,3 %). Keine modellierte Halbierung."
     }
   },
   {
@@ -1676,10 +1664,17 @@
     "evidenceLevel": "direct",
     "population": "ACR TI-RADS TR2: sonografisch klassifizierter Knoten vor Zytologie.",
     "probability": 0.015,
-    "rationale": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher.",
-    "limitations": "Kein papilläres-krebsspezifisches Risiko. Größe und klinische Warnzeichen bestimmen die Abklärung; TR1/2 keine routinemäßige FNA.",
-    "lastReviewed": "2026-09-05",
+    "rationale": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR2, 8/548 maligne (1,5 %). Keine modellierte Halbierung.",
+    "limitations": "Selektierte Knoten. Malignität insgesamt, nicht nur papilläres Karzinom. Größe, Warnzeichen und lokale Prävalenz berücksichtigen.",
+    "lastReviewed": "2026-12-20",
     "sources": [
+      {
+        "title": "Cawood et al.: TIRADS Management Guidelines in the Investigation of Thyroid Nodules",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/jendso/bvaa031",
+        "note": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR2, 8/548 maligne (1,5 %). Keine modellierte Halbierung.",
+        "kind": "Studie"
+      },
       {
         "title": "Middleton et al.: Multiinstitutional Analysis of Thyroid Nodule Risk Stratification Using ACR TI-RADS",
         "year": 2017,
@@ -1696,13 +1691,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Kategorienanalyse; ergänzend ACR-FAQ zur Spannweite innerhalb TR4. Biopsieselektion beachten.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR2, 8/548 maligne (1,5 %). Keine modellierte Halbierung.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher."
+      "justification": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR2, 8/548 maligne (1,5 %). Keine modellierte Halbierung."
     }
   },
   {
@@ -1714,10 +1709,17 @@
     "evidenceLevel": "direct",
     "population": "ACR TI-RADS TR3: sonografisch klassifizierter Knoten vor Zytologie.",
     "probability": 0.048,
-    "rationale": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher.",
-    "limitations": "Kein papilläres-krebsspezifisches Risiko. Größe und klinische Warnzeichen bestimmen die Abklärung; TR1/2 keine routinemäßige FNA.",
-    "lastReviewed": "2026-09-05",
+    "rationale": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR3, 37/775 maligne (4,8 %). Keine modellierte Halbierung.",
+    "limitations": "Selektierte Knoten. Malignität insgesamt, nicht nur papilläres Karzinom. Größe, Warnzeichen und lokale Prävalenz berücksichtigen.",
+    "lastReviewed": "2026-12-20",
     "sources": [
+      {
+        "title": "Cawood et al.: TIRADS Management Guidelines in the Investigation of Thyroid Nodules",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/jendso/bvaa031",
+        "note": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR3, 37/775 maligne (4,8 %). Keine modellierte Halbierung.",
+        "kind": "Studie"
+      },
       {
         "title": "Middleton et al.: Multiinstitutional Analysis of Thyroid Nodule Risk Stratification Using ACR TI-RADS",
         "year": 2017,
@@ -1734,13 +1736,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Kategorienanalyse; ergänzend ACR-FAQ zur Spannweite innerhalb TR4. Biopsieselektion beachten.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR3, 37/775 maligne (4,8 %). Keine modellierte Halbierung.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher."
+      "justification": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR3, 37/775 maligne (4,8 %). Keine modellierte Halbierung."
     }
   },
   {
@@ -1751,11 +1753,18 @@
     "settingId": "thyroid-acr-tirads-4",
     "evidenceLevel": "direct",
     "population": "ACR TI-RADS TR4: sonografisch klassifizierter Knoten vor Zytologie.",
-    "probability": 0.09,
-    "rationale": "9 % nach ACR-FAQ; Untergruppen mit 4/5/6 Punkten unterscheiden sich.",
-    "limitations": "Kein papilläres-krebsspezifisches Risiko. Größe und klinische Warnzeichen bestimmen die Abklärung; TR1/2 keine routinemäßige FNA.",
-    "lastReviewed": "2026-09-05",
+    "probability": 0.091,
+    "rationale": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR4, 114/1.251 maligne (9,1 %). Keine modellierte Halbierung.",
+    "limitations": "Selektierte Knoten. Malignität insgesamt, nicht nur papilläres Karzinom. Größe, Warnzeichen und lokale Prävalenz berücksichtigen. Die ACR-FAQ unterscheidet innerhalb TR4 nach Punktzahl (6–13 %), kein Konfidenzintervall.",
+    "lastReviewed": "2026-12-20",
     "sources": [
+      {
+        "title": "Cawood et al.: TIRADS Management Guidelines in the Investigation of Thyroid Nodules",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/jendso/bvaa031",
+        "note": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR4, 114/1.251 maligne (9,1 %). Keine modellierte Halbierung.",
+        "kind": "Studie"
+      },
       {
         "title": "ACR TI-RADS FAQ",
         "year": 2026,
@@ -1779,16 +1788,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "FAQ-008: TR4 etwa 9 %, bei 4/5/6 Punkten 6/10/13 %. Kategorienanalyse; ergänzend ACR-FAQ zur Spannweite innerhalb TR4. Biopsieselektion beachten.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR4, 114/1.251 maligne (9,1 %). Keine modellierte Halbierung.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
-    "rangeLow": 0.06,
-    "rangeHigh": 0.13,
-    "rangeKind": "between-study",
     "startingPoint": {
       "basis": "reported",
-      "justification": "9 % nach ACR-FAQ; Untergruppen mit 4/5/6 Punkten unterscheiden sich."
+      "justification": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR4, 114/1.251 maligne (9,1 %). Keine modellierte Halbierung."
     }
   },
   {
@@ -1799,11 +1805,18 @@
     "settingId": "thyroid-acr-tirads-5",
     "evidenceLevel": "direct",
     "population": "ACR TI-RADS TR5: sonografisch klassifizierter Knoten vor Zytologie.",
-    "probability": 0.35,
-    "rationale": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher.",
-    "limitations": "Kein papilläres-krebsspezifisches Risiko. Größe und klinische Warnzeichen bestimmen die Abklärung; TR1/2 keine routinemäßige FNA.",
-    "lastReviewed": "2026-09-05",
+    "probability": 0.343,
+    "rationale": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR5, 183/534 maligne (34,3 %). Keine modellierte Halbierung.",
+    "limitations": "Selektierte Knoten. Malignität insgesamt, nicht nur papilläres Karzinom. Größe, Warnzeichen und lokale Prävalenz berücksichtigen.",
+    "lastReviewed": "2026-12-20",
     "sources": [
+      {
+        "title": "Cawood et al.: TIRADS Management Guidelines in the Investigation of Thyroid Nodules",
+        "year": 2020,
+        "url": "https://doi.org/10.1210/jendso/bvaa031",
+        "note": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR5, 183/534 maligne (34,3 %). Keine modellierte Halbierung.",
+        "kind": "Studie"
+      },
       {
         "title": "Middleton et al.: Multiinstitutional Analysis of Thyroid Nodule Risk Stratification Using ACR TI-RADS",
         "year": 2017,
@@ -1820,13 +1833,13 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Kategorienanalyse; ergänzend ACR-FAQ zur Spannweite innerhalb TR4. Biopsieselektion beachten.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR5, 183/534 maligne (34,3 %). Keine modellierte Halbierung.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "Referenzwert der ACR-Kategorienanalyse; Übertragung auf einen einzelnen Knoten bleibt unsicher."
+      "justification": "Tabelle 1, ursprünglicher Entwicklungsdatensatz: TR5, 183/534 maligne (34,3 %). Keine modellierte Halbierung."
     }
   },
   {
@@ -2367,7 +2380,7 @@
     "probability": 0.1,
     "population": "Erstmaliger TVT-Verdacht mit niedriger klinischer Wahrscheinlichkeit, nach validierter Einschätzung.",
     "rationale": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet.",
-    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung.",
+    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
     "origin": "guideline-estimate",
     "evidenceQuality": "moderate",
     "lastReviewed": "2026-09-05",
@@ -2389,9 +2402,6 @@
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
-    "rangeLow": 0.01,
-    "rangeHigh": 0.1,
-    "rangeKind": "scenario",
     "startingPoint": {
       "basis": "reported",
       "justification": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet."
@@ -2487,7 +2497,7 @@
     "probability": 0.05,
     "population": "Erstmaliger LE-Verdacht mit niedriger klinischer Wahrscheinlichkeit, nach validierter Einschätzung.",
     "rationale": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet.",
-    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung.",
+    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
     "origin": "guideline-estimate",
     "evidenceQuality": "moderate",
     "lastReviewed": "2026-09-05",
@@ -2509,9 +2519,6 @@
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
-    "rangeLow": 0.01,
-    "rangeHigh": 0.05,
-    "rangeKind": "scenario",
     "startingPoint": {
       "basis": "reported",
       "justification": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet."
@@ -2671,5 +2678,211 @@
       "basis": "reported",
       "justification": "SCOPE-Referenzprävalenz 6,6 %."
     }
+  },
+  {
+    "id": "heart-failure-refer",
+    "condition": "Herzinsuffizienz",
+    "conditionId": "herzinsuffizienz",
+    "setting": "Ab 55 Jahren: neue Dyspnoe, Müdigkeit oder Knöchelödeme",
+    "settingId": "hf-refer",
+    "evidenceLevel": "direct",
+    "population": "Neu aufgetretene Dyspnoe, Müdigkeit oder Knöchelödeme ab 55 Jahren; keine bekannte Herzinsuffizienz.",
+    "probability": 0.342,
+    "rationale": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen.",
+    "limitations": "Mittleres Studienalter etwa 74 Jahre; für jüngere, asymptomatische oder bereits behandelte Personen ungeeignet. Alte Kohorte.",
+    "lastReviewed": "2026-09-05",
+    "sources": [
+      {
+        "title": "Taylor et al.: Primary care REFerral for EchocaRdiogram (REFER)",
+        "year": 2017,
+        "url": "https://doi.org/10.3399/bjgp16X688393",
+        "kind": "Studie",
+        "note": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "moderate",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-09-05",
+      "location": "Abstract, Ergebnisse: 104/304 (34,2 %; 95%-KI 28,9–39,8 %), symptomatische Personen ab 55 Jahren.",
+      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+    },
+    "rangeLow": 0.289,
+    "rangeHigh": 0.398,
+    "rangeKind": "study-interval",
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "34,2 % aus REFER (104/304); für vergleichbar symptomatische ambulante Personen als Startwert übertragen."
+    }
+  },
+  {
+    "id": "graves-doppler-thyroiditis",
+    "condition": "Morbus Basedow",
+    "conditionId": "morbus-basedow",
+    "setting": "Nur Basedow oder destruktive Thyreoiditis",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Thyreotoxikose, eingeschränkt auf Basedow oder destruktive Thyreoiditis.",
+    "probability": 0.708,
+    "rationale": "Studienkollektiv: 46 von 65 Fällen mit Basedow (70,8 %), 19 mit Thyreoiditis.",
+    "limitations": "Selektierte kleine Studie. Nicht bei möglicher Autonomie und nicht als zusätzlicher unabhängiger Test nach TRAb.",
+    "lastReviewed": "2026-12-20",
+    "sources": [
+      {
+        "title": "Comparison between peak systolic velocity and technetium uptake in differentiating Graves disease from thyroiditis",
+        "year": 2019,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522265/",
+        "kind": "Studie",
+        "note": "Studienkollektiv: 46 von 65 Fällen mit Basedow (70,8 %), 19 mit Thyreoiditis."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "low",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Studienkollektiv: 46 von 65 Fällen mit Basedow (70,8 %), 19 mit Thyreoiditis.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
+    },
+    "startingPoint": {
+      "basis": "rounded",
+      "justification": "Studienkollektiv: 46 von 65 Fällen mit Basedow (70,8 %), 19 mit Thyreoiditis."
+    },
+    "applicableTestIds": [
+      "thyroid-doppler-graves"
+    ]
+  },
+  {
+    "id": "nodule-mibi-post-cytology",
+    "condition": "Schilddrüsenknoten / Malignitätsrisiko",
+    "conditionId": "schilddrusenknoten-malignitatsrisiko",
+    "setting": "Indeterminierte Zytologie vor MIBI",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Europäische MIBI-Kohorte, hypofunktionelle Knoten mit EU-TIRADS 4/5 nach indeterminierter Zytologie.",
+    "probability": 0.186,
+    "rationale": "Studienkollektiv: 68 maligne von 365 Knoten bei 358 Personen, gerundet 18,6 %.",
+    "limitations": "Selektierte Zentren, Nenner sind Knoten. Nicht auf alle Knoten oder papilläres Karzinom allein übertragen. Ultraschall nicht doppelt zählen.",
+    "lastReviewed": "2026-12-20",
+    "sources": [
+      {
+        "title": "Diagnostic Performance of 99mTc-MIBI for Risk Stratification of Hypofunctioning Thyroid Nodules",
+        "year": 2022,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9221758/",
+        "kind": "Studie",
+        "note": "Studienkollektiv: 68 maligne von 365 Knoten bei 358 Personen, gerundet 18,6 %."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "low",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Studienkollektiv: 68 maligne von 365 Knoten bei 358 Personen, gerundet 18,6 %.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
+    },
+    "startingPoint": {
+      "basis": "rounded",
+      "justification": "Studienkollektiv: 68 maligne von 365 Knoten bei 358 Personen, gerundet 18,6 %."
+    },
+    "applicableTestIds": [
+      "thyroid-mibi-indeterminate-nodule"
+    ]
+  },
+  {
+    "id": "pa-sit-referral",
+    "condition": "Primärer Hyperaldosteronismus",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "setting": "Überweisung zur sitzenden Kochsalzinfusion",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Vorbefundete Personen mit PA-Verdacht vor sitzendem Kochsalzinfusionstest.",
+    "probability": 0.329,
+    "rationale": "PROSALDO, eindeutige Referenzdiagnosen: 138 von 420 (32,9 %) mit PA, 282 ohne PA.",
+    "limitations": "89 unklare Referenzdiagnosen ausgeschlossen. Keine Prävalenz unter allen ARR-Positiven. Den ARR-Effekt nicht erneut anrechnen.",
+    "lastReviewed": "2026-12-20",
+    "sources": [
+      {
+        "title": "PROSALDO: The saline infusion test with mass spectrometric measurements of aldosterone to confirm primary aldosteronism",
+        "year": 2025,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40704404/",
+        "kind": "Studie",
+        "note": "PROSALDO, eindeutige Referenzdiagnosen: 138 von 420 (32,9 %) mit PA, 282 ohne PA."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "moderate",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "PROSALDO, eindeutige Referenzdiagnosen: 138 von 420 (32,9 %) mit PA, 282 ohne PA.",
+      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
+    },
+    "startingPoint": {
+      "basis": "rounded",
+      "justification": "PROSALDO, eindeutige Referenzdiagnosen: 138 von 420 (32,9 %) mit PA, 282 ohne PA."
+    },
+    "applicableTestIds": [
+      "saline-infusion-test"
+    ]
+  },
+  {
+    "id": "central-ai-suspicion",
+    "condition": "Nebenniereninsuffizienz",
+    "conditionId": "nebenniereninsuffizienz",
+    "setting": "Verdacht auf zentrale Nebenniereninsuffizienz",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Verdacht auf zentrale Nebenniereninsuffizienz bei Hypophysenerkrankung und nicht eindeutigem morgendlichem Cortisol.",
+    "probability": 0.1,
+    "rationale": "10 % als unvalidiertes Lehrszenario bei Verdacht auf zentrale Insuffizienz. Die Leitlinie begründet die Testindikation, nicht den Prozentwert.",
+    "limitations": "Vor der Berechnung an Vorgeschichte, Hypophysenbefund und Zeitpunkt anpassen. Nicht bei primärer Insuffizienz oder Steroidreduktion.",
+    "lastReviewed": "2026-12-20",
+    "sources": [
+      {
+        "title": "Endocrine Society: Hormonal Replacement in Hypopituitarism in Adults",
+        "year": 2016,
+        "url": "https://doi.org/10.1210/jc.2016-2118",
+        "note": "Abschnitt 1.1–1.5: morgendliches Cortisol, bei unklarem Befund dynamische Abklärung. Keine feste Prätestwahrscheinlichkeit.",
+        "kind": "Leitlinie"
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "expert-opinion",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "expert-estimate",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abschnitt 1.1–1.5: morgendliches Cortisol, bei unklarem Befund dynamische Abklärung. Keine feste Prätestwahrscheinlichkeit.",
+      "note": "10 % als unvalidiertes Lehrszenario bei Verdacht auf zentrale Insuffizienz. Die Leitlinie begründet die Testindikation, nicht den Prozentwert."
+    },
+    "startingPoint": {
+      "basis": "working-estimate",
+      "justification": "10 % als unvalidiertes Lehrszenario bei Verdacht auf zentrale Insuffizienz. Die Leitlinie begründet die Testindikation, nicht den Prozentwert."
+    },
+    "applicableTestIds": [
+      "acth-stimulation-250",
+      "acth-stimulation-1"
+    ]
   }
 ]

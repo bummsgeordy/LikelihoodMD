@@ -9,6 +9,7 @@ const modifiers = JSON.parse(fs.readFileSync(path.join(root, 'src/data/clinical-
 const chains = JSON.parse(fs.readFileSync(path.join(root, 'src/data/diagnostic-chains.json'), 'utf8'));
 const guidance = JSON.parse(fs.readFileSync(path.join(root, 'src/data/condition-guidance.json'), 'utf8'));
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'src/data/practice-questions.json'), 'utf8'));
+const gaps = JSON.parse(fs.readFileSync(path.join(root, 'src/data/pretest-evidence-gaps.json'), 'utf8'));
 const sourceStatus = check => ({verified:'Fundstelle abgeglichen',restricted:'Eingeschränkt / offen',withdrawn:'Numerische Nutzung zurückgezogen'})[check?.status] ?? 'Nicht einzeln geprüft';
 const profiles = tests.flatMap(test =>
   test.evidenceProfiles.map(profile => ({ test, profile }))
@@ -21,6 +22,12 @@ const modeCounts = Object.fromEntries(
   ])
 );
 const escapeCell = value => String(value ?? '–').replaceAll('|', '\\|').replaceAll('\n', ' ');
+const sources = entries => entries.map(entry => {
+  const title = escapeCell(entry.title);
+  const link = entry.url ? `[${title}](${entry.url})` : title;
+  return entry.year ? `${link} (${entry.year})` : link;
+}).join('; ') || '–';
+const conditionNames = new Map(tests.map(t => [t.conditionId, t.condition]));
 const startingBasisLabel = basis => ({reported:'Berichteter Wert',rounded:'Gerundeter Referenzwert','working-estimate':'Arbeitsannahme (nicht validiert)'})[basis] ?? 'Kein numerischer Startwert';
 const rangeKindLabel = kind => ({'study-interval':'95%-Intervall der Quelle','between-study':'Berichtete Spannweite',scenario:'Szenariospanne, kein KI'})[kind] ?? 'Spanne';
 const rows = profiles
@@ -30,17 +37,14 @@ const rows = profiles
     a.profile.label.localeCompare(b.profile.label, 'de')
   )
   .map(({ test, profile }) => {
-    const primarySource = profile.sources[0];
-    const source = primarySource
-      ? `[${escapeCell(primarySource.title)}](${primarySource.url}) (${primarySource.year})`
-      : '–';
+    const source = sources(profile.sources);
     return `| ${escapeCell(test.condition)} | ${escapeCell(test.name)} | ${escapeCell(profile.label)} | ${profile.calculationMode} | ${source} | ${sourceStatus(profile.sourceCheck)}: ${escapeCell(profile.sourceCheck?.location)} | ${profile.reviewStatus} |`;
   });
 
 const assumptionRows = assumptions
   .sort((a, b) => a.condition.localeCompare(b.condition, 'de') || a.setting.localeCompare(b.setting, 'de'))
   .map(assumption => {
-    const source = assumption.sources.map(entry => `[${escapeCell(entry.title)}](${entry.url}) (${entry.year})`).join('; ') || '–';
+    const source = sources(assumption.sources);
     const range = assumption.rangeLow != null && assumption.rangeHigh != null
       ? `${(assumption.rangeLow * 100).toLocaleString('de-DE', {maximumFractionDigits:6})}–${(assumption.rangeHigh * 100).toLocaleString('de-DE', {maximumFractionDigits:6})} % (${rangeKindLabel(assumption.rangeKind)})`
       : '–';
@@ -51,9 +55,7 @@ const assumptionRows = assumptions
 const chainRows = chains
   .sort((a, b) => a.label.localeCompare(b.label, 'de'))
   .map(chain => {
-    const source = chain.sources[0]
-      ? `[${escapeCell(chain.sources[0].title)}](${chain.sources[0].url}) (${chain.sources[0].year})`
-      : '–';
+    const source = sources(chain.sources);
     const stages = chain.stages.map(stage => escapeCell(stage.label)).join(' → ');
     return `| ${escapeCell(chain.label)} | ${stages} | ${source} | ${chain.reviewStatus} |`;
   });
@@ -64,7 +66,7 @@ const missingNegative = findings.filter(finding => finding.lrNegative.notReporte
 
 const document = `# Evidenz-Audit
 
-Stand: 2026-09-05 · Datenschema v7
+Stand: 2026-12-20 · Datenschema v7
 
 Dieser Bericht dokumentiert den maschinell prüfbaren Stand der kuratierten Daten. Ein Quellenabgleich oder eine strukturelle Prüfung setzt einen Eintrag **nicht** automatisch auf \`reviewed\`. Die fachliche Einzelprüfung durch einen benannten Reviewer bleibt erforderlich.
 
@@ -90,13 +92,16 @@ Die fachlichen Änderungen mit Primärbelegen, zurückgezogenen Aussagen und off
 - Kategorisch: ${modeCounts.categorical}
 - Nur Workflow/Kontext: ${modeCounts['workflow-only']}
 
-| Erkrankung | Test | Profil | Modus | Primärquelle | Quellenabgleich / Fundstelle | Menschlicher Review |
+Für binäre Profile betrifft der Abgleich die numerischen Angaben in der genannten Fundstelle (je nach Zugang Volltext, Tabelle oder Abstract). Die Liste enthält auch ergänzende Literatur. Eine geprüfte Zahl bestätigt weder alle Begleittexte noch die Übertragbarkeit der Population.
+
+| Erkrankung | Test | Profil | Modus | Quellen | Quellenabgleich / Fundstelle | Menschlicher Review |
 |---|---|---|---|---|---|---|
 ${rows.join('\n')}
 
 ## Prätestannahmen
 
 - Kanonische Annahmen: ${assumptions.length}
+- Davon mit Punktwert: ${assumptions.filter(a => a.probability != null).length}, darunter ${assumptions.filter(a => a.startingPoint?.basis === 'working-estimate').length} unvalidierte Arbeitsannahmen
 - Klinische Modifikatoren: ${modifiers.length}
 
 Eine Quellenprüfung bestätigt bei einer Arbeitsannahme den klinischen Kontext, **nicht** die ausgewählte Prozentzahl. Arbeitsannahmen sind nicht validiert und bleiben ebenso wie quellenbezogene Werte bis zur menschlichen Freigabe \`needs-review\`. Referenzen allgemeiner Populationen sind keine gemessenen Häufigkeiten jeder Fachabteilung. Follow-up benötigt eine eigene Verlaufsbeurteilung.
@@ -105,22 +110,38 @@ Eine Quellenprüfung bestätigt bei einer Arbeitsannahme den klinischen Kontext,
 |---|---|---|---|---|---|---|---|
 ${assumptionRows.join('\n')}
 
+## Klinische Modifikatoren
+
+| Erkrankung | Merkmal | Quantifizierung | Quellen | Menschlicher Review |
+|---|---|---|---|---|
+${modifiers.map(m => `| ${escapeCell(conditionNames.get(m.conditionId))} | ${escapeCell(m.label)} | ${escapeCell(m.quantificationStatus)} | ${sources(m.sources)} | ${m.reviewStatus} |`).join('\n')}
+
 ## Diagnostikketten und Guidance
 
 - Klinische Diagnostikketten: ${chains.length}; numerische Verkettung im Bestand: ${chains.filter(chain => chain.calculationPolicy === 'conditional-lr').length}
 - Krankheitsbezogene Guidance-Einträge: ${guidance.length}
 
-| Kette | Bedingte Stufen | Primärquelle | Status |
+| Kette | Bedingte Stufen | Quellen | Status |
 |---|---|---|---|
 ${chainRows.join('\n')}
+
+| Erkrankung | Quellen der Orientierungskarte | Menschlicher Review |
+|---|---|---|
+${guidance.map(g => `| ${escapeCell(conditionNames.get(g.conditionId))} | ${sources(g.links)} | ${g.reviewStatus} |`).join('\n')}
+
+## Grenzen der Prätestdaten
+
+| Erkrankung | Einschränkung | Berücksichtigte Quellen |
+|---|---|---|
+${gaps.map(g => `| ${escapeCell(conditionNames.get(g.conditionId))} | ${escapeCell(g.summary)} | ${sources(g.searchedSources)} |`).join('\n')}
 
 ## Praxisfragen
 
 ${questions.length} strukturierte Fragen; Quellenabgleich und menschliche Freigabe bleiben getrennt.
 
-| Frage | Fundstelle | Quellenprüfung | Menschlicher Review |
-|---|---|---|---|
-${questions.map(q => `| ${escapeCell(q.label)} | ${escapeCell(q.sourceCheck?.location)} | ${sourceStatus(q.sourceCheck)} | ${q.reviewStatus} |`).join('\n')}
+| Frage | Fundstelle | Quellen | Quellenprüfung | Menschlicher Review |
+|---|---|---|---|---|
+${questions.map(q => `| ${escapeCell(q.label)} | ${escapeCell(q.sourceCheck?.location)} | ${sources(q.sources)} | ${sourceStatus(q.sourceCheck)} | ${q.reviewStatus} |`).join('\n')}
 
 ## Körperliche Untersuchung nach McGee
 

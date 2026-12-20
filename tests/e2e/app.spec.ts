@@ -8,7 +8,9 @@ test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechs
   await expect(page.locator("#pretestNumber")).toHaveValue("5");
   await expect(page.locator("#pretestRange")).toHaveValue("5");
   await expect(page.locator("#pretestValue")).toHaveText("5,0 %");
-  await expect(page.locator("#postPositiveValue")).toHaveText("20,0 %");
+  await expect(page.locator("#postPositiveValue")).toHaveText("35,6 %");
+  await expect(page.locator("#summaryPositive")).toHaveText("35,6 %");
+  await expect(page.locator("#summaryNegative")).toHaveText("0,081 %");
   await expect(page.locator("#pretestEstimatePanel")).toContainText(
     "nicht validiert",
   );
@@ -71,12 +73,13 @@ test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechs
     "data-unset",
     "true",
   );
-  await expect(page.locator("#lrPositive")).toHaveText("4,75");
+  await expect(page.locator("#lrPositive")).toHaveText("10,49");
+  await expect(page.locator("#probabilitySummary")).toBeHidden();
   await page.reload();
   await expect(page.locator("#pretestNumber")).toHaveValue("");
   await page.locator("#useExamplePretestButton").click();
   await expect(page.locator("#nomogramPositive")).toBeVisible();
-  await expect(page.locator("#postPositiveValue")).toHaveText("20,0 %");
+  await expect(page.locator("#postPositiveValue")).toHaveText("35,6 %");
 });
 
 test("Gespeicherter leerer Altzustand erhält eine gekennzeichnete Startannahme", async ({
@@ -99,7 +102,7 @@ test("Gespeicherter leerer Altzustand erhält eine gekennzeichnete Startannahme"
   await page.goto("/");
   await expect(page.locator("#pretestNumber")).toHaveValue("5");
   await expect(page.locator("#nomogramPositive")).toBeVisible();
-  await expect(page.locator("#postPositiveValue")).toHaveText("20,0 %");
+  await expect(page.locator("#postPositiveValue")).toHaveText("35,6 %");
   await expect(page.locator("#pretestEstimatePanel")).toContainText(
     "nicht validiert",
   );

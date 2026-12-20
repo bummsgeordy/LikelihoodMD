@@ -1,6 +1,11 @@
 import "./styles.css";
 import "./practice.css";
-import { applicableQuestion, applicableTests } from "./app/practice";
+import {
+  applicableQuestion,
+  applicableTests,
+  modifierApplies,
+  practiceIndex,
+} from "./app/practice";
 import { renderPractice, renderProfileCategories } from "./ui/renderPractice";
 import { element, sourceLink } from "./ui/dom";
 import type { PracticeQuestion } from "./types";
@@ -178,26 +183,33 @@ app.innerHTML = `
       </div>
       <section class="disclaimer-box" aria-labelledby="disclaimerTitle">
         <div class="disclaimer-summary">
-          <p id="disclaimerTitle">Lehr- und Visualisierungstool für medizinische Fachpersonen. Keine automatische Diagnose- oder Therapieentscheidung. Anregungen und Korrekturen gerne an likelihood@engert.me!</p>
+          <p id="disclaimerTitle">Wie verändert ein Befund die Wahrscheinlichkeit einer Erkrankung? Lehrtool für Fachpersonal, keine Diagnose- oder Therapieentscheidung.</p>
           <button id="disclaimerToggleButton" class="secondary-button compact-button" type="button" aria-expanded="false" aria-controls="disclaimerContent">
             <span aria-hidden="true" id="disclaimerToggleIcon">+</span>
             <span id="disclaimerToggleLabel">Details anzeigen</span>
           </button>
         </div>
         <div id="disclaimerContent" class="disclaimer-content hidden">
-          <p class="lead">Deutschsprachiges Lehrtool für medizinische Fachpersonal: Es soll dabei helfen zu visualisieren, unter welchen Bedingungen, etwa bei unterschiedlichen Prätestwahrscheinlichkeiten in unterschiedlichen Settings der Patientenvorstellung, welche Faktoren und diagnostischen Tests die Wahrscheinlichkeit einer Diagnose in welchem Ausmaß beeinflussen. Datengrundlage sind, soweit möglich, Studien zu Prävalenz, beeinflussenden Faktoren sowie Sensitivität und Spezifität der entsprechenden Tests. Die Daten sind noch unvollständig und können Fehler enthalten. Mithilfe bei der Erweiterung/Korrektur ist ausdrücklich erwünscht.</p>
+          <p class="lead">Entscheidend ist die Wahrscheinlichkeit vor dem Test. Sie hängt von Beschwerden, Risikofaktoren und der untersuchten Gruppe ab. Studienwerte und unvalidierte Annahmen sind gekennzeichnet. Die fachliche Prüfung der Daten ist noch nicht abgeschlossen. Korrekturen an likelihood@engert.me.</p>
           <div class="notice" role="note">Dieses Tool ist ein Lehr- und Referenzangebot und ersetzt keine klinische Beurteilung. Insbesondere präanalytische Faktoren wie interferierende Medikamente, Begleiterkrankungen und Testbedingungen können die Aussagekraft der Tests signifikant beeinflussen.</div>
         </div>
       </section>
     </header>
 
+    <section id="probabilitySummary" class="probability-summary hidden" aria-label="Wahrscheinlichkeiten im Vergleich">
+      <a href="#nomogramTitle" id="summaryTest"></a>
+      <div><span>Vor dem Test</span><strong id="summaryPre"></strong></div>
+      <div><span>Bei positivem Test</span><strong id="summaryPositive"></strong></div>
+      <div><span>Bei negativem Test</span><strong id="summaryNegative"></strong></div>
+    </section>
     <section id="practicePanel" class="practice-panel" aria-label="Praxisorientierung"></section>
     <nav class="mode-tabs" role="tablist" aria-label="Rechner-Modus">
       <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests">Diagnostische Tests</button>
       <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
     </nav>
 
-    <section class="calculator-grid" id="calculatorGrid" role="tabpanel" aria-labelledby="diagnosticModeTab">
+    <p id="loadingStatus" class="muted" role="status">Daten werden geladen …</p>
+    <section class="calculator-grid hidden" id="calculatorGrid" role="tabpanel" aria-labelledby="diagnosticModeTab">
       <div class="calculator-column calculator-column-primary">
       <section class="card settings-card" aria-labelledby="settingsTitle">
         <h2 id="settingsTitle">Rechner</h2>
@@ -349,7 +361,7 @@ app.innerHTML = `
       <div class="calculator-column calculator-column-primary">
         <section class="card settings-card" aria-labelledby="physicalSettingsTitle">
           <h2 id="physicalSettingsTitle">Körperliche Untersuchung</h2>
-          <p class="physical-source-note">Diese Ansicht beruht auf McGee, <em>Evidence-Based Physical Diagnosis</em>, 6. Auflage. Sie fasst dort berichtete Likelihood-Ratios zu Lern- und Visualisierungszwecken knapp zusammen. Für die klinische Einordnung und die vollständigen Erläuterungen sollte das Buch selbst herangezogen werden; es ist dafür eine sehr empfehlenswerte Quelle.</p>
+          <p class="physical-source-note">Grundlage ist <a href="https://shop.elsevier.com/books/mcgees-evidence-based-physical-diagnosis/mcgee/978-0-443-25013-2">McGee’s Evidence-Based Physical Diagnosis, 6. Auflage</a>. Die Kurzangaben dienen der Lehre und sind noch nicht einzeln fachlich freigegeben. Für Definitionen, Studienpopulationen und Grenzen empfehlen wir das Original.</p>
           <div class="field">
             <label for="physicalSystemSelect">Körpersystem wählen</label>
             <select id="physicalSystemSelect"></select>
@@ -833,7 +845,9 @@ function allModifiers(): ClinicalModifier[] {
 
 function modifiersForCondition(conditionId: string): ClinicalModifier[] {
   return allModifiers().filter(
-    (modifier) => modifier.conditionId === conditionId,
+    (modifier) =>
+      modifier.conditionId === conditionId &&
+      modifierApplies(modifier.id, state.selectedTestId),
   );
 }
 
@@ -1019,6 +1033,7 @@ function resolvePretestAssumption(): PretestResolution {
 }
 
 function resetPretestForContext(): void {
+  $("pretestInputError").textContent = "";
   Object.assign(
     state,
     startingPretestInput(resolvePretestAssumption().assumption),
@@ -1564,24 +1579,28 @@ function renderPretestStatus(resolution: PretestResolution): void {
     );
   }
   controls.pretestSuggestionHint.textContent =
-    state.pretestInputSource === "unset"
-      ? "Prätest noch nicht festgelegt."
-      : state.pretestInputSource === "manual"
-        ? "Manuelle Arbeitsannahme; nicht als gemessene Prävalenz ausgewiesen."
-        : state.pretestInputSource === "illustrative"
-          ? `Lehrbeispiel: ${formatPercent(state.manualPretestPercent / 100)}. Keine Erkrankungs- oder Settingprävalenz.`
-          : state.clinicalContext === "follow-up"
-            ? "Startreferenz der genannten Population; keine individuelle Verlaufs- oder Rezidivwahrscheinlichkeit."
-            : resolution.assumption.origin === "expert-estimate"
-              ? "Unvalidierte Arbeitsannahme, keine gemessene Prävalenz."
-              : "Startwert gilt nur für die unten genannte Population.";
+    resolution.assumption.probability === null &&
+    resolution.assumption.sourceCheck?.status === "verified"
+      ? "Für diese Kategorie ist kein numerischer Startwert vorgesehen."
+      : state.pretestInputSource === "unset"
+        ? "Prätest noch nicht festgelegt."
+        : state.pretestInputSource === "manual"
+          ? "Manuelle Arbeitsannahme; nicht als gemessene Prävalenz ausgewiesen."
+          : state.pretestInputSource === "illustrative"
+            ? `Lehrbeispiel: ${formatPercent(state.manualPretestPercent / 100)}. Keine Erkrankungs- oder Settingprävalenz.`
+            : state.clinicalContext === "follow-up"
+              ? "Startreferenz der genannten Population; keine individuelle Verlaufs- oder Rezidivwahrscheinlichkeit."
+              : resolution.assumption.origin === "expert-estimate"
+                ? "Unvalidierte Arbeitsannahme, keine gemessene Prävalenz."
+                : "Startwert gilt nur für die unten genannte Population.";
   controls.pretestSuggestionHint.classList.toggle(
     "is-example",
     state.pretestInputSource === "illustrative",
   );
   $("useExamplePretestButton").classList.toggle(
     "hidden",
-    state.pretestInputSource !== "unset",
+    state.pretestInputSource !== "unset" ||
+      getSelectedProfile().calculationMode !== "binary-lr",
   );
 }
 
@@ -1719,11 +1738,10 @@ function renderPretestEstimatePanel(
   const sourceList = document.createElement("ul");
   sources.forEach((source) => {
     const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = `${source.title}${source.year ? ` (${source.year})` : ""}`;
+    const link = sourceLink(
+      `${source.title}${source.year ? ` (${source.year})` : ""}`,
+      source.url,
+    );
     item.append(link);
     if (source.note) {
       item.append(` – ${source.note}`);
@@ -1753,12 +1771,12 @@ function renderPretestEstimatePanel(
     const sourceLine = document.createElement("p");
     sourceLine.className = "muted compact-note";
     sourceLine.append("Grundlage: ");
-    const link = document.createElement("a");
-    link.href = primarySource.url;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    link.textContent = `${primarySource.title} (${primarySource.year})`;
-    sourceLine.append(link);
+    sourceLine.append(
+      sourceLink(
+        `${primarySource.title} (${primarySource.year})`,
+        primarySource.url,
+      ),
+    );
     controls.pretestEstimatePanel.append(sourceLine);
   }
   controls.pretestEstimatePanel.append(contextDetails);
@@ -2158,11 +2176,7 @@ function renderSources(
     const badge = document.createElement("span");
     badge.className = "badge";
     badge.textContent = source.kind;
-    const link = document.createElement("a");
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = `${source.title} (${source.year})`;
+    const link = sourceLink(`${source.title} (${source.year})`, source.url);
     const note = document.createElement("p");
     note.className = "muted";
     note.textContent = source.note;
@@ -2207,11 +2221,7 @@ function createAdminCard(
     sourceList.className = "admin-source-list";
     sources.forEach((source) => {
       const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = source.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = `${source.title} (${source.year})`;
+      const link = sourceLink(`${source.title} (${source.year})`, source.url);
       const note = document.createElement("span");
       note.textContent = ` - ${source.note}`;
       item.append(link, note);
@@ -2390,7 +2400,7 @@ function assumptionsForCondition(conditionId: string): PretestAssumption[] {
 }
 
 function modifierSummaryForCondition(conditionId: string): string {
-  const modifiers = modifiersForCondition(conditionId);
+  const modifiers = allModifiers().filter((m) => m.conditionId === conditionId);
   if (modifiers.length === 0) return "Keine hinterlegt";
   return modifiers
     .map(
@@ -3030,11 +3040,7 @@ function renderGuidanceLinks(
     const badge = document.createElement("span");
     badge.className = "badge";
     badge.textContent = source.kind;
-    const link = document.createElement("a");
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = `${source.title} (${source.year})`;
+    const link = sourceLink(`${source.title} (${source.year})`, source.url);
     const note = document.createElement("p");
     note.className = "muted";
     note.textContent = source.note;
@@ -3090,11 +3096,26 @@ function renderConditionGuidance(): void {
   renderGuidanceLinks(controls.conditionGuidanceContent, guidance.links);
 }
 
-function describeResult(result: CalculationResult): string {
-  const points = (delta: number) =>
-    (delta * 100).toLocaleString("de-DE", { maximumFractionDigits: 3 }) +
-    " Prozentpunkte";
-  return `Positives Ergebnis: ${points(result.postPositiveProbability - result.pretestProbability)} Veränderung. Negatives Ergebnis: ${points(result.postNegativeProbability - result.pretestProbability)} Veränderung. Verbleibende Wahrscheinlichkeit und Konsequenz müssen im klinischen Kontext beurteilt werden.`;
+function describeResult(
+  result: CalculationResult,
+  positive = "Positives Ergebnis",
+  negative = "Negatives Ergebnis",
+): string {
+  if (!Number.isFinite(result.pretestProbability))
+    return "Keine gültige Ausgangswahrscheinlichkeit.";
+  const change = (post: number) => {
+    if (!Number.isFinite(post)) return "LR nicht berichtet";
+    const delta = (post - result.pretestProbability) * 100;
+    if (Math.abs(delta) < 1e-12) return "unverändert";
+    const amount =
+      Math.abs(delta) < 0.001
+        ? "unter 0,001"
+        : Math.abs(delta).toLocaleString("de-DE", { maximumFractionDigits: 3 });
+    return (
+      (delta < 0 ? "Abnahme um " : "Zunahme um ") + amount + " Prozentpunkte"
+    );
+  };
+  return `${positive}: ${change(result.postPositiveProbability)}. ${negative}: ${change(result.postNegativeProbability)}.`;
 }
 
 function renderPosttestUncertainty(
@@ -3130,8 +3151,16 @@ function renderPosttestUncertainty(
   const postPositiveHigh = posttestProbability(pretestHigh, positiveHigh);
   const postNegativeLow = posttestProbability(pretestLow, negativeLow);
   const postNegativeHigh = posttestProbability(pretestHigh, negativeHigh);
+  const variesPretest = pretestLow !== pretestHigh;
+  const variesLR = positiveLow !== positiveHigh || negativeLow !== negativeHigh;
+  const basis =
+    variesPretest && variesLR
+      ? "Prätestbereich und LR-Intervallen (kombinierte Extremwerte, kein gemeinsames 95-%-Konfidenzintervall)"
+      : variesPretest
+        ? "dem Prätestbereich bei festen LR"
+        : "den LR-Intervallen bei festem Prätestwert";
   controls.uncertaintySummary.textContent =
-    `Szenariospanne aus Prätestbereich und verfügbaren LR-Intervallen (kombinierte Extremwerte, kein gemeinsames 95-%-Konfidenzintervall): ` +
+    `Szenariospanne aus ${basis}: ` +
     `positives Ergebnis ${formatPercent(Math.min(postPositiveLow, postPositiveHigh))}–${formatPercent(Math.max(postPositiveLow, postPositiveHigh))}; ` +
     `negatives Ergebnis ${formatPercent(Math.min(postNegativeLow, postNegativeHigh))}–${formatPercent(Math.max(postNegativeLow, postNegativeHigh))}. ` +
     `Die Grenzen sind keine individuelle Konfidenzgarantie.`;
@@ -3408,9 +3437,11 @@ function renderPhysicalMain(): void {
   )
     ? `McGee-Prätestbereich in den Studien: ${formatPhysicalPretestRange(finding)}. Dieser Bereich wird nicht automatisch übernommen.`
     : "Gültige Prätestwahrscheinlichkeit zwischen 0 und 100 % eingeben. Ohne Ausgangswahrscheinlichkeit keine Berechnung.";
-  const gain = result.postPositiveProbability - result.pretestProbability;
-  const drop = result.pretestProbability - result.postNegativeProbability;
-  physicalControls.interpretation.textContent = `Für „${finding.findingLabel}“ bei ${condition.label}: Befund vorhanden verändert die Wahrscheinlichkeit um ${finding.lrPositive.value == null ? "nicht berechenbar" : formatPercent(gain)} absolut, Befund fehlend um ${finding.lrNegative.value == null ? "nicht berechenbar" : formatPercent(drop)} absolut.`;
+  physicalControls.interpretation.textContent = describeResult(
+    result,
+    "Befund vorhanden",
+    "Befund fehlt",
+  );
   physicalControls.findingHint.textContent = `${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}.`;
   physicalControls.details.textContent = "";
   physicalControls.details.append(
@@ -3431,36 +3462,51 @@ function renderPhysicalMain(): void {
     detailRow("Status", finding.reviewStatus),
     detailRow("Grenzen", finding.limitations),
   );
-  const clearCanvas = (canvas: HTMLCanvasElement): void => {
-    canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+  const canDraw = (canvas: HTMLCanvasElement, post: number): boolean => {
+    const available = Number.isFinite(post);
+    canvas.classList.toggle("hidden", !available);
+    let message = canvas.parentElement!.querySelector("p");
+    if (!available) {
+      message ??= element("p", "", "muted");
+      message.textContent = Number.isFinite(result.pretestProbability)
+        ? "Likelihood-Ratio für diese Befundrichtung nicht berichtet."
+        : "Keine gültige Ausgangswahrscheinlichkeit.";
+      canvas.after(message);
+    } else message?.remove();
+    return available;
   };
-  if (finding.lrPositive.value != null) {
+  if (
+    canDraw(physicalControls.nomogramPositive, result.postPositiveProbability)
+  ) {
     drawSingleNomogramOnCanvas(
       physicalControls.nomogramPositive,
       result,
-      finding.lrPositive.value,
+      result.lrPositive,
       result.postPositiveProbability,
       "#167044",
       "positive",
       { direction: "none" },
     );
-  } else clearCanvas(physicalControls.nomogramPositive);
-  if (finding.lrNegative.value != null) {
+  }
+  if (
+    canDraw(physicalControls.nomogramNegative, result.postNegativeProbability)
+  ) {
     drawSingleNomogramOnCanvas(
       physicalControls.nomogramNegative,
       result,
-      finding.lrNegative.value,
+      result.lrNegative,
       result.postNegativeProbability,
       "#b45309",
       "negative",
       { direction: "none" },
     );
-  } else clearCanvas(physicalControls.nomogramNegative);
+  }
 }
 
 function renderMode(): void {
   const physicalMode = state.appMode === "physical-exam";
   $("practicePanel").classList.toggle("hidden", physicalMode);
+  if (physicalMode) $("probabilitySummary").classList.add("hidden");
   controls.calculatorGrid.classList.toggle("hidden", physicalMode);
   controls.physicalExamGrid.classList.toggle("hidden", !physicalMode);
   controls.diagnosticModeTab.classList.toggle("is-active", !physicalMode);
@@ -3483,6 +3529,18 @@ function currentPracticeQuestion(): PracticeQuestion | undefined {
   );
 }
 
+function selectCondition(id: string): void {
+  state.selectedConditionId = id;
+  state.selectedPracticeQuestionId = undefined;
+  state.clinicalContext = "suspicion";
+  ensureSettingMatchesCondition(id);
+  selectDefaultTestForCondition(id);
+  state.selectedModifierIds = [];
+  resetPretestForContext();
+  practiceRenderKey = "";
+  saveAndRender();
+}
+
 function updatePracticePanel(): void {
   const q = currentPracticeQuestion();
   const key = [
@@ -3491,6 +3549,9 @@ function updatePracticePanel(): void {
     q?.id,
     state.selectedFindingCategory,
     practiceQuestions.length,
+    state.customTests.length,
+    state.customAssumptions.length,
+    state.customModifiers.length,
   ].join("|");
   if (key === practiceRenderKey) return;
   practiceRenderKey = key;
@@ -3502,6 +3563,7 @@ function updatePracticePanel(): void {
     state.selectedFindingCategory ?? "borderline",
     conditionGuidance.find((g) => g.conditionId === state.selectedConditionId),
     (question) => {
+      practiceRenderKey = "";
       state.selectedPracticeQuestionId = question.id;
       state.selectedConditionId = question.conditionId;
       if (!question.contexts.includes(state.clinicalContext ?? "suspicion"))
@@ -3523,10 +3585,19 @@ function updatePracticePanel(): void {
       state.selectedFindingCategory = finding;
       saveAndRender();
     },
+    practiceIndex(
+      allConditions(),
+      conditionGuidance,
+      allTests(),
+      allModifiers(),
+    ),
+    state.selectedConditionId,
+    selectCondition,
   );
 }
 
 function renderMain(): void {
+  if (!curatedAssumptions.length) return;
   ensureSettingMatchesCondition(state.selectedConditionId);
   if (
     !applicableTests(
@@ -3537,6 +3608,7 @@ function renderMain(): void {
     ).some((t) => t.id === state.selectedTestId)
   ) {
     selectDefaultTestForCondition(state.selectedConditionId);
+    resetPretestForContext();
   }
   populateSelectors();
   updatePracticePanel();
@@ -3560,6 +3632,11 @@ function renderMain(): void {
     notComputableReason,
   } = currentCalculation();
   const pretestPercent = clampProbabilityPercent(pretestProbability * 100);
+  const noNumericCategory =
+    assumption.probability === null &&
+    assumption.sourceCheck?.status === "verified";
+  controls.pretestRange.disabled = noNumericCategory;
+  controls.pretestNumber.disabled = noNumericCategory;
   state.selectedEvidenceProfileId = profile.id;
   controls.pretestRange.value = Number.isFinite(pretestPercent)
     ? String(pretestPercent)
@@ -3575,7 +3652,10 @@ function renderMain(): void {
   );
   controls.pretestNumber.setAttribute(
     "aria-invalid",
-    String(state.pretestInputSource === "unset"),
+    String(
+      state.pretestInputSource === "unset" &&
+        profile.calculationMode === "binary-lr",
+    ),
   );
   if (state.pretestInputSource !== "unset")
     $("pretestInputError").textContent = "";
@@ -3588,6 +3668,22 @@ function renderMain(): void {
   controls.pretestValue.textContent = formatPercent(pretestProbability);
   setBar(controls.pretestBar, pretestProbability);
   const isComputable = result != null;
+  $("probabilitySummary").classList.toggle("hidden", !result);
+  if (result) {
+    const origin =
+      state.pretestInputSource === "assumption"
+        ? estimateOriginLabel(assumption)
+        : pretestInputLabel(state.pretestInputSource);
+    $("summaryTest").textContent =
+      test.condition + " · " + test.name + " · " + origin;
+    $("summaryPre").textContent = formatPercent(result.pretestProbability);
+    $("summaryPositive").textContent = formatPercent(
+      result.postPositiveProbability,
+    );
+    $("summaryNegative").textContent = formatPercent(
+      result.postNegativeProbability,
+    );
+  }
   controls.calculationModeBadge.textContent = isComputable
     ? state.pretestInputSource === "illustrative"
       ? "Bayes-Berechnung · Lehrbeispiel"
@@ -3656,9 +3752,14 @@ function renderMain(): void {
     controls.uncertaintySummary.textContent = "";
     clearNomogram();
   }
-  if (categoryRenderKey !== profile.id) {
+  const categoryKey = [
+    profile.id,
+    state.selectedSettingId,
+    state.selectedConditionId,
+  ].join("|");
+  if (categoryRenderKey !== categoryKey) {
     renderProfileCategories($("profileCategories"), profile);
-    categoryRenderKey = profile.id;
+    categoryRenderKey = categoryKey;
   }
   const disclosure = $("resultEvidence");
   disclosure.replaceChildren(
@@ -3803,8 +3904,10 @@ function handleNomogramSizeToggle(): void {
   controls.calculatorGrid.classList.toggle("nomogram-focus", expanded);
   controls.nomogramCard.classList.toggle("is-focused", expanded);
   window.requestAnimationFrame(() => {
-    const result = currentCalculation().result;
-    if (result) drawNomogram(result);
+    if (state.appMode === "diagnostic-tests" && curatedAssumptions.length) {
+      const result = currentCalculation().result;
+      if (result) drawNomogram(result);
+    }
   });
   if (expanded) {
     controls.nomogramCard.scrollIntoView({
@@ -4500,7 +4603,12 @@ async function copySummary(): Promise<void> {
     profile.kind === "scenario"
       ? `Szenario-Begründung: ${profile.deviationReason ?? "–"}`
       : "",
-    `Quellen: ${profile.sources.map((source) => `${source.title} (${source.year})`).join("; ")}`,
+    `Testpopulation: ${profile.population}`,
+    `Methode und Schwelle: ${profile.method}, ${profile.cutoff}`,
+    `Grenzen: ${profile.limitations}`,
+    ...profile.sources.map(
+      (s) => `Testquelle: ${s.title} (${s.year}). ${s.url} ${s.note}`,
+    ),
     `Prätest: ${formatPercent(pretestProbability)} (${pretestInputLabel(state.pretestInputSource)})`,
     `Prätest-Datenbasis: ${pretestResolution.title}; ${assumption.setting}. Unabhängig von der Recheneingabe zu prüfen.`,
     `Quellenpopulation: ${assumption.population}`,
@@ -4511,7 +4619,7 @@ async function copySummary(): Promise<void> {
     ),
     result
       ? `LR+: ${formatRatio(result.lrPositive)} | LR−: ${formatRatio(result.lrNegative)}`
-      : `Berechnungsart: ${profile.calculationMode === "categorical" ? "kategorische Risikoklassifikation" : "klinischer Workflow"}`,
+      : `Berechnungsart: ${profile.calculationMode === "categorical" ? "kategorische Risikoklassifikation" : profile.calculationMode === "binary-lr" ? "binärer Test" : "klinischer Workflow"}`,
     result
       ? `Posttest positiv: ${formatPercent(result.postPositiveProbability)}`
       : `Keine Posttestberechnung: ${notComputableReason ?? "keine binären LR-Daten"}`,
@@ -4764,17 +4872,17 @@ controls.testSelect.addEventListener("change", () => {
 });
 controls.settingSelect.addEventListener("change", () => {
   state.selectedSettingId = controls.settingSelect.value;
+  if (
+    !orderedTestsForCondition(state.selectedConditionId).some(
+      (t) => t.id === state.selectedTestId,
+    )
+  )
+    selectDefaultTestForCondition(state.selectedConditionId);
   resetPretestForContext();
   saveAndRender();
 });
 controls.conditionSelect.addEventListener("change", () => {
-  state.selectedConditionId = controls.conditionSelect.value;
-  state.selectedPracticeQuestionId = undefined;
-  ensureSettingMatchesCondition(state.selectedConditionId);
-  selectDefaultTestForCondition(state.selectedConditionId);
-  state.selectedModifierIds = [];
-  resetPretestForContext();
-  saveAndRender();
+  selectCondition(controls.conditionSelect.value);
 });
 controls.adminSettingSelect.addEventListener("change", () => {
   state.selectedSettingId = controls.adminSettingSelect.value;
@@ -5008,6 +5116,9 @@ $("clearCustomButton").addEventListener("click", () => {
   state.selectedAssumptionId = defaultState.selectedAssumptionId;
   state.selectedSettingId = defaultState.selectedSettingId;
   state.selectedConditionId = defaultState.selectedConditionId;
+  state.selectedPracticeQuestionId = undefined;
+  state.clinicalContext = "suspicion";
+  resetPretestForContext();
   setMessage(controls.actionMessage, "Eigene Daten gelöscht.");
   saveAndRender();
 });
@@ -5055,11 +5166,16 @@ window.addEventListener("resize", () => {
   });
 });
 
-if (state.appMode === "physical-exam") {
-  void Promise.all([ensurePhysicalFindings(), ensureContextData()]).then(
-    render,
-  );
-} else {
-  render();
-  void ensureContextData().then(render);
-}
+void Promise.all([
+  ensureContextData(),
+  state.appMode === "physical-exam" ? ensurePhysicalFindings() : undefined,
+])
+  .then(() => {
+    render();
+    $("loadingStatus").hidden = true;
+  })
+  .catch((error) => {
+    console.error(error);
+    $("loadingStatus").textContent =
+      "Rechner nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
+  });
