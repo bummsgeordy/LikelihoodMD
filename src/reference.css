@@ -173,6 +173,10 @@
   .reference { font-size: 10pt; }
   .reference-band { padding: 10px 0; margin-bottom: 10px; }
   .reference :is(h2,h3) { break-after: avoid; }
+  .reference-band > div:has(table), .reference .source-list li { break-inside: avoid; }
+  .reference-band > div:has(table) + aside { break-inside: avoid; }
+  .reference :is(th,td), .reference .matrix :is(th,td) { padding-block: 5px; }
+  .reference .units, .reference caption { font-size: 10pt; }
   .reference :is(table,figure,.metrics > div,.note) {
     break-inside: avoid;
     print-color-adjust: exact;
