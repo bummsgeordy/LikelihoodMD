@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Gemeinsamer Prätest, Sortierung und Sprung zum gewählten Nomogramm", async ({page}) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   const section = page.locator("#testCompare");
   const rows = section.locator(".lr-test");
   const slider = section.getByRole("slider");

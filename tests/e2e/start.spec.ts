@@ -1,0 +1,34 @@
+import { expect, test } from "@playwright/test";
+
+test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink behält die Auswahl", async ({ page }) => {
+  await page.goto("/");
+  const home = page.getByRole("link", { name: "LikelihoodMD", exact: true });
+  const calculator = page.getByRole("link", { name: "Zum Rechner" });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was sagt ein Laborwert wirklich aus?");
+  await expect(page.getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("href", "https://piav.engert.me/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await calculator.click();
+  await page.getByRole("tab", { name: "Körperliche Untersuchung" }).click();
+  await expect(page.locator("#physicalNomogramPositive")).toBeVisible();
+  await home.click();
+  for (const [label, testId, prior, chart] of [
+    ["Morbus Basedow", "trab-graves", "37,6 %", "nomogramPositive"],
+    ["Cushing-Syndrom", "dst-1mg", "5,0 %", "nomogramPositive"],
+    ["Zöliakie", "ttg-iga-celiac", "1,0 %", "nomogramNegative"],
+  ]) {
+    await page.getByRole("link", { name: new RegExp(label) }).click();
+    await expect(page.locator("#testSelect")).toHaveValue(testId);
+    await expect(page.locator("#summaryPre")).toHaveText(prior);
+    await expect(page.locator('[aria-controls="' + chart + '"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#" + chart)).toBeInViewport();
+    await expect(page).toHaveURL(/\/rechner\/$/);
+    await home.click();
+  }
+  await calculator.click();
+  await expect(page.locator("#testSelect")).toHaveValue("ttg-iga-celiac");
+  await page.locator("#pretestNumber").fill("12,5");
+  await home.click();
+  await calculator.click();
+  await expect(page.locator("#pretestNumber")).toHaveValue("12,5");
+});

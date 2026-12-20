@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 const manifest = JSON.parse(
   fs.readFileSync("dist/.vite/manifest.json", "utf8"),
 );
-for (const entry of ["index.html", "simulation/index.html"]) {
+for (const entry of ["index.html", "rechner/index.html", "simulation/index.html"]) {
   const files = new Set();
   const visit = (key) => {
     const chunk = manifest[key];

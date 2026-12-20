@@ -1,4 +1,5 @@
 import "./simulation.css";
+import { registerOffline } from "./registerOffline";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
 import {
@@ -354,10 +355,7 @@ $("resetCase").addEventListener("click", () => {
 });
 window.addEventListener("resize", schedule);
 window.addEventListener("beforeprint", render);
-if ("serviceWorker" in navigator)
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("../sw.js").catch(() => {});
-  });
+registerOffline("../sw.js");
 select("exampleSelect").value = "ntprobnp-400";
 selectExample();
 renderCase();

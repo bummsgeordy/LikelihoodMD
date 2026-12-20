@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Deutschsprachiges Lehr- und Rechentool für Vor- und Nachtestwahrscheinlichkeiten mit Likelihood-Ratios."
+      content="Was sagt ein Laborwert wirklich aus? An drei Beispielen aus der Praxis zeigt LikelihoodMD, wie Befunde die Wahrscheinlichkeit einer Erkrankung verändern."
     />
     <meta name="theme-color" content="#0a84ff" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -15,10 +15,47 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-    <title>Likelihood-Ratio-Rechner</title>
+    <link rel="stylesheet" href="./src/start.css" />
+    <title>LikelihoodMD | Was sagt ein Laborwert wirklich aus?</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <header>
+      <nav aria-label="Hauptnavigation">
+        <strong><img src="./favicon.svg" width="34" height="34" alt="" />LikelihoodMD</strong>
+        <a href="./info/vierfeldertafel/">Hintergrund</a>
+        <a href="./simulation/">Simulation</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Was sagt ein Laborwert wirklich aus?</h1>
+      <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten wirklich weiter? Und welche kann ich ihnen ersparen?</p>
+      <p>Ich wollte mein Bauchgefühl bei der Beurteilung von Laborwerten mit Zahlen abgleichen. So entstand LikelihoodMD. Hier siehst du, wie stark ein Test oder ein körperlicher Befund die Wahrscheinlichkeit einer Erkrankung verändert. Das soll ein Gefühl für Größenordnungen vermitteln und zum Nachdenken anregen, ohne feste Regeln vorzugeben.</p>
+      <a class="open" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
+
+      <section aria-labelledby="examples">
+        <h2 id="examples">Drei Fragen aus der Praxis</h2>
+        <a href="./rechner/?beispiel=cushing">
+          <strong>Cushing-Syndrom</strong>
+          <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./rechner/?beispiel=basedow">
+          <strong>Morbus Basedow</strong>
+          <span>Die Schilddrüse ist überaktiv. Wie stark stützen positive TSH-Rezeptor-Antikörper den Verdacht auf Basedow?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+        <a href="./rechner/?beispiel=zoeliakie">
+          <strong>Zöliakie</strong>
+          <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
+          <i data-icon="ChevronRight"></i>
+        </a>
+      </section>
+      <aside>
+        <i data-icon="Layers"></i>
+        <p><strong>Welche Ursachen kommen infrage?</strong><br />
+          In meinem Projekt <a href="https://piav.engert.me/">TANTE PIAV <i data-icon="ExternalLink"></i></a> kannst du von einem Symptom aus mögliche Differenzialdiagnosen erkunden.</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/start.ts"></script>
   </body>
 </html>

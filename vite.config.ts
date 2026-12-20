@@ -14,6 +14,7 @@ export default defineConfig({
           .map((name) => "./assets/" + name);
         const shell = [
           "index.html",
+          "rechner/index.html",
           "simulation/index.html",
           "info/ckd-risiko/index.html",
           "info/vierfeldertafel/index.html",
@@ -42,7 +43,7 @@ export default defineConfig({
   build: {
     manifest: true,
     rollupOptions: {
-      input: { main: "index.html", simulation: "simulation/index.html" },
+      input: { start: "index.html", main: "rechner/index.html", simulation: "simulation/index.html" },
     },
     chunkSizeWarningLimit: 600,
     sourcemap: false,

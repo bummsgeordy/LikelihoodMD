@@ -4,7 +4,7 @@ import chains from "../../src/data/diagnostic-chains.json" with { type: "json" }
 test("Fragestellung und Erkrankung wählen dieselbe Diagnostikkette vor", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   const question = page.locator("#questionSelect");
   const condition = page.locator("#conditionSelect");
   const chain = page.locator("#diagnosticChainSelect");
@@ -33,7 +33,7 @@ test("Fragestellung und Erkrankung wählen dieselbe Diagnostikkette vor", async 
 test("Ein manuelles Kettenbeispiel bleibt bis zum nächsten Erkrankungswechsel bestehen", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   const condition = page.locator("#conditionSelect");
   const chain = page.locator("#diagnosticChainSelect");
   await page.locator('[data-finder="search"]').click();
@@ -61,7 +61,7 @@ test("Ein manuelles Kettenbeispiel bleibt bis zum nächsten Erkrankungswechsel b
 test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechsel benutzbar", async ({
   page,
 }, info) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   await expect(page.locator("#testSelect")).toHaveValue("dst-1mg");
   await expect(page.locator("#pretestNumber")).toHaveValue("5");
   await expect(page.locator("#pretestRange")).toHaveValue("5");
@@ -165,7 +165,7 @@ test("Gespeicherter leerer Altzustand erhält eine gekennzeichnete Startannahme"
       }),
     );
   });
-  await page.goto("/");
+  await page.goto("/rechner/");
   await expect(page.locator("#pretestNumber")).toHaveValue("5");
   await expect(page.locator("#nomogramPositive")).toBeVisible();
   await expect(page.locator("#postPositiveValue")).toHaveText("35,6 %");
@@ -185,7 +185,7 @@ test("Rechner, Workflow-Zustand und Untersuchungsmodus funktionieren ohne Konsol
     if (message.type() === "error") consoleErrors.push(message.text());
   });
 
-  await page.goto("/");
+  await page.goto("/rechner/");
   await expect(
     page.getByRole("heading", { name: "LikelihoodMD" }),
   ).toBeVisible();
@@ -225,7 +225,7 @@ test("Rechner, Workflow-Zustand und Untersuchungsmodus funktionieren ohne Konsol
 test("Datenkatalog und statische Unterseiten sind erreichbar", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   await page.getByRole("button", { name: /Administration/ }).click();
   await page.getByRole("button", { name: "Datenkatalog" }).click();
   await expect(page.locator("#catalogTableBody tr").first()).toBeVisible();
@@ -245,7 +245,7 @@ test("Datenkatalog und statische Unterseiten sind erreichbar", async ({
 });
 
 test("Nomogramme und Rechner bleiben im Viewport", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   await page.locator("#pretestNumber").fill("0,006");
   await expect(page.locator("#pretestValue")).toContainText("0,006");
   const layout = await page.locator("#calculatorGrid").evaluate((element) => {

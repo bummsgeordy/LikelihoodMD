@@ -152,6 +152,17 @@ button:hover {
   overflow-wrap: anywhere;
 }
 
+.hero h1 a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero h1 img { height: 1em; width: 1em; }
+.hero h1 a:hover, .hero h1 a:focus-visible { color: var(--accent-strong); }
+
 .disclaimer-box {
   margin-top: 14px;
   border: 1px solid var(--border);

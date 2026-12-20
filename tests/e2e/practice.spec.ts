@@ -27,7 +27,7 @@ test("Eigene Profile importieren, Konflikte bestätigen und v7 exportieren", asy
         mimeType: "application/json",
         buffer: Buffer.from(JSON.stringify(data)),
       });
-  await page.goto("/");
+  await page.goto("/rechner/");
   await page.getByRole("button", { name: /Administration/ }).click();
   await upload(payload);
   await expect(page.locator("#actionMessage")).toContainText("zusammengeführt");
@@ -75,7 +75,7 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/rechner/");
   await page.locator('[data-finder="questions"]').click();
   await expect(page.locator("#questionSelect")).toContainText(
     "Prolaktin",
@@ -263,6 +263,9 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await page.goto(origin + "/info/ckd-risiko/");
     await expect(page.locator("#verifiedHazards")).toContainText("12,7");
     await page.goto(origin + "/");
+    await page.getByRole("link", { name: /Morbus Basedow/ }).click();
+    await expect(page.locator("#testSelect")).toHaveValue("trab-graves");
+    await page.goto(origin + "/rechner/");
     await page.getByRole("tab", { name: "Körperliche Untersuchung" }).click();
     await expect(page.locator("#physicalCount")).toHaveText("732 Befunde");
     await expect(page.locator("#physicalNomogramPositive")).toBeVisible();

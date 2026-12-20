@@ -1,6 +1,6 @@
 # LikelihoodMD
 
-[LikelihoodMD öffnen](https://likelihood.engert.me) · Deutschsprachiges Praxisnachschlage- und Lehrwerkzeug für medizinisches Fachpersonal.
+[Startseite](https://likelihood.engert.me/) · [Direkt zum Rechner](https://likelihood.engert.me/rechner/) · [Simulation und Vortrag](https://likelihood.engert.me/simulation/)
 
 ## Die Idee
 
@@ -9,6 +9,8 @@ Ein Testergebnis ist nicht einfach „positiv oder negativ“. Seine Bedeutung h
 LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein positiver Test bei einer seltenen Erkrankung kann häufig falsch positiv sein; ein negativer Test bei hoher Ausgangswahrscheinlichkeit muss nicht ausreichend beruhigen. Die anschließende Entscheidung hängt außerdem von Folgen, Belastung, Alternativen und Patientenpräferenzen ab.
 
 ## Benutzung
+
+Auf der Startseite führen drei Praxisfragen zu den Nomogrammen für Cushing-Syndrom, Morbus Basedow und Zöliakie. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl. Wer zunächst mögliche Ursachen eines Symptoms sucht, findet sie im Schwesterprojekt [TANTE PIAV](https://piav.engert.me/).
 
 1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
 2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 const distPath = join(process.cwd(), 'dist');
 const indexPath = join(distPath, 'index.html');
+const calculatorPath = join(distPath, 'rechner', 'index.html');
 const infoPath = join(distPath, 'info', 'vierfeldertafel', 'index.html');
 const ckdInfoPath = join(distPath, 'info', 'ckd-risiko', 'index.html');
 const simulationPath = join(distPath, 'simulation', 'index.html');
@@ -45,8 +46,9 @@ for (const [filePath, label] of [
 }
 
 const html = readFileSync(indexPath, 'utf8');
-if (html.includes('/src/main.ts') || html.includes('src/main.ts')) {
-  console.error('dist/index.html referenziert noch src/main.ts statt gebauter Assets.');
+const calculator = readFileSync(calculatorPath, 'utf8');
+if (html.includes('src/start.ts') || calculator.includes('src/main.ts') || !calculator.includes('../assets/')) {
+  console.error('Startseite oder Rechner verweist nicht auf relative gebaute Assets.');
   process.exit(1);
 }
 
@@ -97,8 +99,8 @@ if (!serviceWorker.includes('CACHE_VERSION') || !serviceWorker.includes('precach
   process.exit(1);
 }
 
-if (!serviceWorker.includes('./simulation/index.html') || !serviceWorker.includes('./info/ckd-risiko/index.html') || !serviceWorker.includes('./favicon.svg')) {
-  console.error('sw.js enthält die Simulations-/CKD-Unterseite oder das Favicon nicht im App-Shell-Cache.');
+if (!serviceWorker.includes('./rechner/index.html') || !serviceWorker.includes('./simulation/index.html') || !serviceWorker.includes('./info/ckd-risiko/index.html') || !serviceWorker.includes('./favicon.svg')) {
+  console.error('sw.js enthält den Rechner, die Simulations-/CKD-Unterseite oder das Favicon nicht im App-Shell-Cache.');
   process.exit(1);
 }
 

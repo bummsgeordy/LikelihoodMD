@@ -5,6 +5,8 @@ const CACHE_NAME = `${CACHE_PREFIX}${CACHE_VERSION}`;
 const APP_SHELL = [
   './',
   './index.html',
+  './rechner/',
+  './rechner/index.html',
   './info/vierfeldertafel/',
   './info/vierfeldertafel/index.html',
   './info/ckd-risiko/',
@@ -64,6 +66,10 @@ async function networkFirst(request) {
     if (exact) return exact;
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '/');
+    const calculatorPath = new URL('./rechner/', self.registration.scope).pathname;
+    if (path === calculatorPath || path === calculatorPath + 'index.html') {
+      return (await cache.match('./rechner/index.html')) || Response.error();
+    }
     if (path.endsWith('/info/vierfeldertafel/')) {
       return (await cache.match('./info/vierfeldertafel/index.html')) || Response.error();
     }

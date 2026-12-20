@@ -1,5 +1,6 @@
 import "./styles.css";
 import "./practice.css";
+import { registerOffline } from "./registerOffline";
 import {
   applicableQuestion,
   applicableTests,
@@ -153,6 +154,14 @@ async function ensurePhysicalFindings(): Promise<void> {
   physicalFindings = examModule.findings;
 }
 let state: CalculatorState = loadState();
+const examples = [
+  { slug: "cushing", conditionId: "cushing-syndrom-hyperkortisolismus", settingId: "ambulant-endokrinologie" },
+  { slug: "basedow", conditionId: "morbus-basedow", settingId: "ambulant-endokrinologie" },
+  { slug: "zoeliakie", conditionId: "zoliakie", settingId: "hausarztpraxis", negative: true },
+];
+const requestedExample = new URLSearchParams(location.search).get("beispiel");
+const example = examples.find(item => item.slug === requestedExample);
+if (example) state.appMode = "diagnostic-tests";
 let lastFocusBeforeDrawer: HTMLElement | null = null;
 let selectedCatalogRowKey = "";
 let catalogFiltersLoaded = false;
@@ -171,11 +180,11 @@ app.innerHTML = `
   <main class="app">
     <header class="hero">
       <div class="hero-top">
-        <h1>LikelihoodMD</h1>
+        <h1><a href="../" aria-label="LikelihoodMD" title="Zur Startseite"><img src="../favicon.svg" alt="" width="32" height="32">LikelihoodMD</a></h1>
         <div class="hero-actions">
-          <a class="secondary-button info-link" href="./info/vierfeldertafel/index.html">Hintergrund / Erklärung</a>
-          <a class="secondary-button info-link" href="./info/ckd-risiko/">CKD-Risiko</a>
-          <a class="secondary-button info-link" href="./simulation/">Simulation / Vortrag</a>
+          <a class="secondary-button info-link" href="../info/vierfeldertafel/index.html">Hintergrund / Erklärung</a>
+          <a class="secondary-button info-link" href="../info/ckd-risiko/">CKD-Risiko</a>
+          <a class="secondary-button info-link" href="../simulation/">Simulation / Vortrag</a>
           <button id="drawerOpenButton" class="menu-button" type="button" aria-controls="adminDrawer" aria-expanded="false">☰ Administration</button>
         </div>
       </div>
@@ -589,17 +598,7 @@ app.innerHTML = `
   </main>
 `;
 
-function registerServiceWorker(): void {
-  if (!("serviceWorker" in navigator)) return;
-
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {
-      // Offline-Funktion ist ein Komfortmerkmal; die App bleibt ohne sichtbare Meldung nutzbar.
-    });
-  });
-}
-
-registerServiceWorker();
+registerOffline("../sw.js");
 
 const $ = <T extends HTMLElement>(id: string): T => {
   const element = document.getElementById(id);
@@ -3159,7 +3158,7 @@ function syncDiagnosticChain(): void {
   state.diagnosticChainConditionId = selectedConditionId;
 }
 
-function selectCondition(id: string, question?: PracticeQuestion): void {
+function setCondition(id: string, question?: PracticeQuestion): void {
   state.selectedConditionId = id;
   state.selectedPracticeQuestionId = question?.id;
   const context = state.clinicalContext ?? "suspicion";
@@ -3172,6 +3171,10 @@ function selectCondition(id: string, question?: PracticeQuestion): void {
   state.selectedModifierIds = [];
   resetPretestForContext();
   practiceRenderKey = "";
+}
+
+function selectCondition(id: string, question?: PracticeQuestion): void {
+  setCondition(id, question);
   saveAndRender();
 }
 
@@ -4507,11 +4510,14 @@ function jumpTo(section: HTMLElement) {
   section.scrollIntoView({block:"start"});
 }
 const chartButtons = document.querySelectorAll<HTMLButtonElement>("#probabilitySummary button");
-for (const button of chartButtons) button.onclick = () => {
+function selectChart(target: string) {
   for (const other of chartButtons)
-    other.setAttribute("aria-pressed", String(other === button));
-  const target = button.getAttribute("aria-controls")!;
+    other.setAttribute("aria-pressed", String(other.getAttribute("aria-controls") === target));
   controls.nomogramCard.dataset.chart = target;
+}
+for (const button of chartButtons) button.onclick = () => {
+  const target = button.getAttribute("aria-controls")!;
+  selectChart(target);
   const result = currentCalculation().result;
   if (result) drawNomogram(result);
   if (!matchMedia("(max-width: 640px)").matches)
@@ -4836,9 +4842,23 @@ void Promise.all([
   state.appMode === "physical-exam" ? ensurePhysicalFindings() : undefined,
 ])
   .then(() => {
+    if (example) {
+      state.selectedSettingId = example.settingId;
+      state.selectedFindingCategory = undefined;
+      setCondition(example.conditionId);
+      selectChart(example.negative ? "nomogramNegative" : "nomogramPositive");
+    }
     syncDiagnosticChain();
     render();
     $("loadingStatus").hidden = true;
+    if (example) {
+      // Consume the shortcut once so a reload keeps subsequent manual changes.
+      saveState(state);
+      const url = new URL(location.href);
+      url.searchParams.delete("beispiel");
+      history.replaceState(history.state, "", url);
+      jumpTo(controls.nomogramCard);
+    }
   })
   .catch((error) => {
     console.error(error);

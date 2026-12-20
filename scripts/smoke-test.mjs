@@ -15,7 +15,7 @@ if (!fs.existsSync(manifestPath)) throw new Error('PWA-Manifest fehlt im dist-Bu
 if (!fs.existsSync(serviceWorkerPath)) throw new Error('Service Worker fehlt im dist-Build.');
 
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
-if (indexHtml.includes('/src/main.ts')) throw new Error('dist/index.html referenziert /src/main.ts.');
+if (indexHtml.includes('/src/start.ts')) throw new Error('dist/index.html referenziert /src/start.ts.');
 if (!indexHtml.includes('./assets/')) throw new Error('dist/index.html nutzt keine relativen Assets.');
 
 const server = http.createServer((request, response) => {
@@ -42,6 +42,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const { port } = server.address();
 try {
   const appResponse = await fetch(`http://127.0.0.1:${port}/`);
+  const calculatorResponse = await fetch(`http://127.0.0.1:${port}/rechner/`);
   const infoResponse = await fetch(`http://127.0.0.1:${port}/info/vierfeldertafel/`);
   const manifestResponse = await fetch(`http://127.0.0.1:${port}/manifest.webmanifest`);
   const serviceWorkerResponse = await fetch(`http://127.0.0.1:${port}/sw.js`);
@@ -53,7 +54,8 @@ try {
   const infoText = await infoResponse.text();
   const manifestText = await manifestResponse.text();
   const serviceWorkerText = await serviceWorkerResponse.text();
-  if (!appText.includes('Likelihood-Ratio-Rechner')) throw new Error('Startseite enthält keinen App-Titel.');
+  if (!appText.includes('LikelihoodMD') || !appText.includes('href="./rechner/"')) throw new Error('Startseite oder Rechnerlink fehlt.');
+  if (!calculatorResponse.ok || !(await calculatorResponse.text()).includes('Likelihood-Ratio-Rechner')) throw new Error('Rechner fehlt.');
   if (!appText.includes('manifest.webmanifest')) throw new Error('Startseite enthält keinen Manifest-Link.');
   if (!infoText.includes('Diagnostische Kennzahlen verstehen')) throw new Error('Info-Seite enthält keinen erwarteten Titel.');
   if (!manifestText.includes('"display": "standalone"')) throw new Error('Manifest enthält keinen Standalone-Modus.');

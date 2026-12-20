@@ -29,7 +29,7 @@ async function expectVisibleChart(page: Page, side: "Positive" | "Negative") {
 test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/rechner/");
   await page.locator("#physicalModeTab").click();
   const search = page.locator("#physicalSearch");
   await search.fill("SucheOhneTreffer");

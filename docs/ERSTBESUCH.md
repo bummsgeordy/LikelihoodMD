@@ -4,6 +4,8 @@
 
 ## Beobachtung und Änderung
 
+Auf der Startseite führt „Zum Rechner“ zur letzten Auswahl. Die drei Praxisbeispiele öffnen dagegen den jeweiligen Test mit passendem Setting direkt am Nomogramm. Die folgende Übersicht bezieht sich auf den Rechner.
+
 Beurteilung mit leeren Browserprofilen auf Desktop und Smartphone, ergänzt um automatisierte Tests in Chromium und WebKit. Dies ist eine Prüfung der Oberfläche, keine Befragung von Anwenderinnen und Anwendern.
 
 | Hindernis beim Einstieg | Änderung |
