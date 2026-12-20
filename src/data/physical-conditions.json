@@ -2,493 +2,493 @@
   {
     "id": "abdomenauskultation",
     "systemId": "abdomen",
-    "label": "Abdomenauskultation",
-    "sourceBox": "EBM Box 53.1 Auscultation of abdomen"
+    "label": "Auskultation des Abdomens",
+    "sourceBox": "EBM-Box 53.1"
   },
   {
     "id": "abdominalschmerz",
     "systemId": "abdomen",
-    "label": "Abdominalschmerz",
-    "sourceBox": "Chapter 52 Abdominal pain and tenderness"
+    "label": "Bauchschmerzen und abdomineller Druckschmerz",
+    "sourceBox": "Kapitel 52"
   },
   {
     "id": "appendizitis",
     "systemId": "abdomen",
     "label": "Appendizitis",
-    "sourceBox": "EBM Box 52.2 Acute abdominal pain, detecting appendicitis"
+    "sourceBox": "EBM-Box 52.2"
   },
   {
     "id": "aszites",
     "systemId": "abdomen",
     "label": "Aszites",
-    "sourceBox": "EBM Box 51.4 Ascites"
+    "sourceBox": "EBM-Box 51.4"
   },
   {
     "id": "chronischer-oberbauchschmerz",
     "systemId": "abdomen",
     "label": "Chronischer Oberbauchschmerz",
-    "sourceBox": "EBM Box 52.5 Chronic upper abdominal pain"
+    "sourceBox": "EBM-Box 52.5"
   },
   {
     "id": "darmobstruktion",
     "systemId": "abdomen",
-    "label": "Darmobstruktion",
-    "sourceBox": "EBM Box 52.4 Acute abdominal pain, detecting obstruction"
+    "label": "Darmobstruktion (Ileus)",
+    "sourceBox": "EBM-Box 52.4"
   },
   {
     "id": "gallenblase-harnblase-und-aorta",
     "systemId": "abdomen",
-    "label": "Gallenblase, Harnblase und Aorta",
-    "sourceBox": "EBM Box 51.3 Palpation of gallbladder, bladder, and aorta"
+    "label": "Palpation von Gallenblase, Harnblase und Aorta",
+    "sourceBox": "EBM-Box 51.3"
   },
   {
     "id": "leber-und-milzpalpation",
     "systemId": "abdomen",
     "label": "Leber- und Milzpalpation",
-    "sourceBox": "EBM Box 51.2 Palpation of liver and spleen"
+    "sourceBox": "EBM-Box 51.2"
   },
   {
     "id": "peritonitis",
     "systemId": "abdomen",
     "label": "Peritonitis",
-    "sourceBox": "EBM Box 52.1 Acute abdominal pain, detecting peritonitis"
+    "sourceBox": "EBM-Box 52.1"
   },
   {
     "id": "schmerz-im-rechten-oberbauch",
     "systemId": "abdomen",
-    "label": "Schmerz im rechten Oberbauch",
-    "sourceBox": "EBM Box 52.3 Right upper quadrant tenderness"
+    "label": "Druckschmerz im rechten Oberbauch",
+    "sourceBox": "EBM-Box 52.3"
   },
   {
     "id": "vergroesserte-leber-milz",
     "systemId": "abdomen",
-    "label": "Vergrößerte Leber / Milz",
-    "sourceBox": "EBM Box 51.1 Detecting enlarged liver and spleen"
+    "label": "Hepatomegalie und Splenomegalie",
+    "sourceBox": "EBM-Box 51.1"
   },
   {
     "id": "cushing-syndrom",
     "systemId": "endokrinologie-diabetologie",
     "label": "Cushing-Syndrom",
-    "sourceBox": "EBM Box 14.1 Cushing syndrome"
+    "sourceBox": "EBM-Box 14.1"
   },
   {
     "id": "diabetische-neuropathie",
     "systemId": "endokrinologie-diabetologie",
     "label": "Diabetische Neuropathie",
-    "sourceBox": "EBM Box 63.1 Diabetic neuropathy"
+    "sourceBox": "EBM-Box 63.1"
   },
   {
     "id": "diabetische-retinopathie",
     "systemId": "endokrinologie-diabetologie",
     "label": "Diabetische Retinopathie",
-    "sourceBox": "EBM Box 22.1 Diabetic retinopathy"
+    "sourceBox": "EBM-Box 22.1"
   },
   {
     "id": "diabetischer-fuss",
     "systemId": "endokrinologie-diabetologie",
     "label": "Diabetischer Fuß",
-    "sourceBox": "EBM Box 55.1 Diabetic foot"
+    "sourceBox": "EBM-Box 55.1"
   },
   {
     "id": "hyperthyreose",
     "systemId": "endokrinologie-diabetologie",
     "label": "Hyperthyreose",
-    "sourceBox": "EBM Box 25.4 Hyperthyroidism"
+    "sourceBox": "EBM-Box 25.4"
   },
   {
     "id": "hypothyreose",
     "systemId": "endokrinologie-diabetologie",
     "label": "Hypothyreose",
-    "sourceBox": "EBM Box 25.3 Hypothyroidism"
+    "sourceBox": "EBM-Box 25.3"
   },
   {
     "id": "schilddruesenerkrankung",
     "systemId": "endokrinologie-diabetologie",
     "label": "Schilddrüsenerkrankung",
-    "sourceBox": "Chapter 25 Thyroid disease"
+    "sourceBox": "Kapitel 25"
   },
   {
     "id": "schilddruesenknoten-karzinomrisiko",
     "systemId": "endokrinologie-diabetologie",
-    "label": "Schilddrüsenknoten / Karzinomrisiko",
-    "sourceBox": "EBM Box 25.2 Goiter and thyroid nodules, predicting carcinoma"
+    "label": "Malignitätsrisiko bei Struma und Schilddrüsenknoten",
+    "sourceBox": "EBM-Box 25.2"
   },
   {
     "id": "struma",
     "systemId": "endokrinologie-diabetologie",
     "label": "Struma",
-    "sourceBox": "EBM Box 25.1 Goiter"
+    "sourceBox": "EBM-Box 25.1"
   },
   {
     "id": "armvenenthrombose",
     "systemId": "gefaesse-thrombose",
-    "label": "Armvenenthrombose",
-    "sourceBox": "EBM Box 56.3 Arm DVT"
+    "label": "Tiefe Armvenenthrombose",
+    "sourceBox": "EBM-Box 56.3"
   },
   {
     "id": "beinvenenthrombose",
     "systemId": "gefaesse-thrombose",
-    "label": "Beinvenenthrombose",
-    "sourceBox": "EBM Box 56.2 Leg DVT"
+    "label": "Tiefe Beinvenenthrombose",
+    "sourceBox": "EBM-Box 56.2"
   },
   {
     "id": "periphere-arterielle-verschlusskrankheit",
     "systemId": "gefaesse-thrombose",
-    "label": "Periphere arterielle Verschlusskrankheit",
-    "sourceBox": "EBM Box 54.1 Peripheral vascular disease"
+    "label": "Periphere arterielle Verschlusskrankheit (pAVK)",
+    "sourceBox": "EBM-Box 54.1"
   },
   {
     "id": "oedem-und-tiefe-venenthrombose",
     "systemId": "gefaesse-thrombose",
     "label": "Ödem und tiefe Venenthrombose",
-    "sourceBox": "Chapter 56 Edema and deep vein thrombosis"
+    "sourceBox": "Kapitel 56"
   },
   {
     "id": "av-dissoziation-ventrikulaere-tachykardie",
     "systemId": "herz-kreislauf",
-    "label": "AV-Dissoziation / ventrikuläre Tachykardie",
-    "sourceBox": "EBM Box 16.1 AV dissociation and ventricular tachycardia"
+    "label": "AV-Dissoziation und ventrikuläre Tachykardie",
+    "sourceBox": "EBM-Box 16.1"
   },
   {
     "id": "abnorme-palpable-herzbewegungen",
     "systemId": "herz-kreislauf",
-    "label": "Abnorme palpable Herzbewegungen",
-    "sourceBox": "EBM Box 38.2 Abnormal palpable movements"
+    "label": "Auffällige präkordiale Pulsationen",
+    "sourceBox": "EBM-Box 38.2"
   },
   {
     "id": "aortendissektion",
     "systemId": "herz-kreislauf",
     "label": "Aortendissektion",
-    "sourceBox": "EBM Box 17.2 Aortic dissection"
+    "sourceBox": "EBM-Box 17.2"
   },
   {
     "id": "aortenregurgitation",
     "systemId": "herz-kreislauf",
-    "label": "Aortenregurgitation",
-    "sourceBox": "EBM Box 45.1 Aortic regurgitation"
+    "label": "Aortenklappeninsuffizienz",
+    "sourceBox": "EBM-Box 45.1"
   },
   {
     "id": "aortenstenose",
     "systemId": "herz-kreislauf",
-    "label": "Aortenstenose",
-    "sourceBox": "Chapter 44 Aortic stenosis"
+    "label": "Aortenklappenstenose",
+    "sourceBox": "Kapitel 44"
   },
   {
     "id": "aortenstenose-geraeusch",
     "systemId": "herz-kreislauf",
-    "label": "Aortenstenose-Geräusch",
-    "sourceBox": "EBM Box 44.1 Aortic stenosis murmur"
+    "label": "Auskultation bei Aortenklappenstenose",
+    "sourceBox": "EBM-Box 44.1"
   },
   {
     "id": "differenzialdiagnose-systolischer-geraeusche",
     "systemId": "herz-kreislauf",
-    "label": "Differenzialdiagnose systolischer Geräusche",
-    "sourceBox": "EBM Box 43.2 Differential diagnosis of systolic murmurs in adults"
+    "label": "Differenzialdiagnose systolischer Herzgeräusche",
+    "sourceBox": "EBM-Box 43.2"
   },
   {
     "id": "dritter-und-vierter-herzton",
     "systemId": "herz-kreislauf",
     "label": "Dritter und vierter Herzton",
-    "sourceBox": "EBM Box 41.1 Third and fourth heart sounds"
+    "sourceBox": "EBM-Box 41.1"
   },
   {
     "id": "erhoehter-linksseitiger-fuellungsdruck",
     "systemId": "herz-kreislauf",
     "label": "Erhöhter linksseitiger Füllungsdruck",
-    "sourceBox": "EBM Box 48.1 Detecting elevated left heart filling pressure"
+    "sourceBox": "EBM-Box 48.1"
   },
   {
     "id": "erster-und-zweiter-herzton",
     "systemId": "herz-kreislauf",
     "label": "Erster und zweiter Herzton",
-    "sourceBox": "EBM Box 40.1 First and second heart sounds"
+    "sourceBox": "EBM-Box 40.1"
   },
   {
     "id": "halsvenenbefunde",
     "systemId": "herz-kreislauf",
-    "label": "Halsvenenbefunde",
-    "sourceBox": "EBM Box 36.1 Inspection of neck veins"
+    "label": "Untersuchung der Halsvenen",
+    "sourceBox": "EBM-Box 36.1"
   },
   {
     "id": "herzgeraeusche-und-klappenerkrankung",
     "systemId": "herz-kreislauf",
-    "label": "Herzgeräusche und Klappenerkrankung",
-    "sourceBox": "EBM Box 43.1 Murmurs and valvular heart disease"
+    "label": "Herzgeräusche bei Klappenvitien",
+    "sourceBox": "EBM-Box 43.1"
   },
   {
     "id": "herzinsuffizienz",
     "systemId": "herz-kreislauf",
     "label": "Herzinsuffizienz",
-    "sourceBox": "Chapter 48 Congestive heart failure"
+    "sourceBox": "Kapitel 48"
   },
   {
     "id": "herzrhythmusstoerung",
     "systemId": "herz-kreislauf",
-    "label": "Herzrhythmusstörung",
-    "sourceBox": "Chapter 16 Abnormalities of pulse rhythm"
+    "label": "Herzrhythmusstörungen",
+    "sourceBox": "Kapitel 16"
   },
   {
     "id": "herzspitzenstoss",
     "systemId": "herz-kreislauf",
-    "label": "Herzspitzenstoß",
-    "sourceBox": "EBM Box 38.1 Size and position of apical impulse"
+    "label": "Lage und Ausdehnung des Herzspitzenstoßes",
+    "sourceBox": "EBM-Box 38.1"
   },
   {
     "id": "koronare-herzerkrankung",
     "systemId": "herz-kreislauf",
     "label": "Koronare Herzerkrankung",
-    "sourceBox": "EBM Box 49.1 Coronary artery disease"
+    "sourceBox": "EBM-Box 49.1"
   },
   {
     "id": "mitral-oder-trikuspidalregurgitation",
     "systemId": "herz-kreislauf",
-    "label": "Mitral- oder Trikuspidalregurgitation",
-    "sourceBox": "EBM Box 46.1 Moderate-to-severe mitral or tricuspid regurgitation"
+    "label": "Mindestens mittelgradige Mitral- oder Trikuspidalklappeninsuffizienz",
+    "sourceBox": "EBM-Box 46.1"
   },
   {
     "id": "mitralstenose",
     "systemId": "herz-kreislauf",
-    "label": "Mitralstenose",
-    "sourceBox": "EBM Box 46.2 Other findings in mitral stenosis"
+    "label": "Mitralklappenstenose",
+    "sourceBox": "EBM-Box 46.2"
   },
   {
     "id": "moderate-bis-schwere-aortenregurgitation",
     "systemId": "herz-kreislauf",
-    "label": "Moderate bis schwere Aortenregurgitation",
-    "sourceBox": "EBM Box 45.2 Moderate-to-severe aortic regurgitation"
+    "label": "Mindestens mittelgradige Aortenklappeninsuffizienz",
+    "sourceBox": "EBM-Box 45.2"
   },
   {
     "id": "myokardinfarkt",
     "systemId": "herz-kreislauf",
     "label": "Myokardinfarkt",
-    "sourceBox": "EBM Box 49.2 Myocardial infarction"
+    "sourceBox": "EBM-Box 49.2"
   },
   {
     "id": "perikarderkrankung",
     "systemId": "herz-kreislauf",
-    "label": "Perikarderkrankung",
-    "sourceBox": "Chapter 47 Disorders of the pericardium"
+    "label": "Perikarderkrankungen",
+    "sourceBox": "Kapitel 47"
   },
   {
     "id": "reduzierte-ejektionsfraktion",
     "systemId": "herz-kreislauf",
-    "label": "Reduzierte Ejektionsfraktion",
-    "sourceBox": "EBM Box 48.2 Detecting low ejection fraction"
+    "label": "Verminderte Ejektionsfraktion",
+    "sourceBox": "EBM-Box 48.2"
   },
   {
     "id": "schwere-aortenstenose",
     "systemId": "herz-kreislauf",
-    "label": "Schwere Aortenstenose",
-    "sourceBox": "EBM Box 44.2 Severe aortic stenosis"
+    "label": "Hochgradige Aortenklappenstenose",
+    "sourceBox": "EBM-Box 44.2"
   },
   {
     "id": "sonstige-herzgeraeusche",
     "systemId": "herz-kreislauf",
     "label": "Sonstige Herzgeräusche",
-    "sourceBox": "Chapter 46 Miscellaneous heart murmurs"
+    "sourceBox": "Kapitel 46"
   },
   {
     "id": "systolische-geraeusche-und-manoever",
     "systemId": "herz-kreislauf",
-    "label": "Systolische Geräusche und Manöver",
-    "sourceBox": "EBM Box 43.3 Systolic murmurs and maneuvers"
+    "label": "Systolische Herzgeräusche bei Provokationsmanövern",
+    "sourceBox": "EBM-Box 43.3"
   },
   {
     "id": "vorhofflimmern",
     "systemId": "herz-kreislauf",
     "label": "Vorhofflimmern",
-    "sourceBox": "EBM Box 16.2 Atrial fibrillation"
+    "sourceBox": "EBM-Box 16.2"
   },
   {
     "id": "atemgeraeusche-und-stimmfremitus",
     "systemId": "lunge-thorax",
-    "label": "Atemgeräusche und Stimmfremitus",
-    "sourceBox": "EBM Box 30.1 Breath sounds and vocal resonance"
+    "label": "Atemgeräusche und Stimmübertragung",
+    "sourceBox": "EBM-Box 30.1"
   },
   {
     "id": "copd",
     "systemId": "lunge-thorax",
-    "label": "COPD",
-    "sourceBox": "EBM Box 33.1 Chronic obstructive pulmonary disease"
+    "label": "Chronisch obstruktive Lungenerkrankung (COPD)",
+    "sourceBox": "EBM-Box 33.1"
   },
   {
     "id": "copd-prognose",
     "systemId": "lunge-thorax",
-    "label": "COPD-Prognose",
-    "sourceBox": "EBM Box 33.2 Prognosis of COPD"
+    "label": "Prognose bei COPD",
+    "sourceBox": "EBM-Box 33.2"
   },
   {
     "id": "giemen-reiben-und-squawks",
     "systemId": "lunge-thorax",
-    "label": "Giemen, Reiben und Squawks",
-    "sourceBox": "EBM Box 30.3 Wheezes, rubs, and squawks"
+    "label": "Giemen, Pleurareiben und inspiratorisches Quietschen",
+    "sourceBox": "EBM-Box 30.3"
   },
   {
     "id": "lungenauskultation",
     "systemId": "lunge-thorax",
     "label": "Lungenauskultation",
-    "sourceBox": "Chapter 30 Auscultation of the lungs"
+    "sourceBox": "Kapitel 30"
   },
   {
     "id": "lungenembolie",
     "systemId": "lunge-thorax",
     "label": "Lungenembolie",
-    "sourceBox": "EBM Box 34.1 Pulmonary embolism"
+    "sourceBox": "EBM-Box 34.1"
   },
   {
     "id": "pleuraerguss",
     "systemId": "lunge-thorax",
     "label": "Pleuraerguss",
-    "sourceBox": "EBM Box 35.1 Pleural effusion"
+    "sourceBox": "EBM-Box 35.1"
   },
   {
     "id": "pneumonie",
     "systemId": "lunge-thorax",
     "label": "Pneumonie",
-    "sourceBox": "EBM Box 32.1 Pneumonia"
+    "sourceBox": "EBM-Box 32.1"
   },
   {
     "id": "pneumonie-mortalitaet",
     "systemId": "lunge-thorax",
-    "label": "Pneumonie-Mortalität",
-    "sourceBox": "EBM Box 32.2 Pneumonia and mortality"
+    "label": "Sterblichkeit bei Pneumonie",
+    "sourceBox": "EBM-Box 32.2"
   },
   {
     "id": "rasselgeraeusche",
     "systemId": "lunge-thorax",
     "label": "Rasselgeräusche",
-    "sourceBox": "EBM Box 30.2 Crackles"
+    "sourceBox": "EBM-Box 30.2"
   },
   {
     "id": "thoraxinspektion",
     "systemId": "lunge-thorax",
     "label": "Thoraxinspektion",
-    "sourceBox": "EBM Box 28.2 Inspection of the chest"
+    "sourceBox": "EBM-Box 28.2"
   },
   {
     "id": "trommelschlegelfinger",
     "systemId": "lunge-thorax",
     "label": "Trommelschlegelfinger",
-    "sourceBox": "EBM Box 28.1 Clubbing"
+    "sourceBox": "EBM-Box 28.1"
   },
   {
     "id": "anaemie",
     "systemId": "vitalzeichen-akut",
     "label": "Anämie",
-    "sourceBox": "EBM Box 10.1 Anemia"
+    "sourceBox": "EBM-Box 10.1"
   },
   {
     "id": "atemfrequenz-und-atemmuster",
     "systemId": "vitalzeichen-akut",
     "label": "Atemfrequenz und Atemmuster",
-    "sourceBox": "Chapter 19 Respiratory rate and patterns"
+    "sourceBox": "Kapitel 19"
   },
   {
     "id": "bakteriaemie",
     "systemId": "vitalzeichen-akut",
     "label": "Bakteriämie",
-    "sourceBox": "EBM Box 18.3 Detection of bacteremia"
+    "sourceBox": "EBM-Box 18.3"
   },
   {
     "id": "bewusstseinsstoerung-bei-niedrigem-blutdruck",
     "systemId": "vitalzeichen-akut",
-    "label": "Bewusstseinsstörung bei niedrigem Blutdruck",
-    "sourceBox": "EBM Box 17.3 Systolic blood pressure and impaired consciousness"
+    "label": "Bewusstseinsstörung und systolischer Blutdruck",
+    "sourceBox": "EBM-Box 17.3"
   },
   {
     "id": "blutdruckbefunde",
     "systemId": "vitalzeichen-akut",
-    "label": "Blutdruckbefunde",
-    "sourceBox": "Chapter 17 Blood pressure"
+    "label": "Blutdruck und begleitende Befunde",
+    "sourceBox": "Kapitel 17"
   },
   {
     "id": "cheyne-stokes-atmung",
     "systemId": "vitalzeichen-akut",
     "label": "Cheyne-Stokes-Atmung",
-    "sourceBox": "EBM Box 19.2 Cheyne-Stokes respirations"
+    "sourceBox": "EBM-Box 19.2"
   },
   {
     "id": "extreme-temperaturbefunde",
     "systemId": "vitalzeichen-akut",
-    "label": "Extreme Temperaturbefunde",
-    "sourceBox": "EBM Box 18.4 Extremes of temperature"
+    "label": "Prognose bei Hyper- und Hypothermie",
+    "sourceBox": "EBM-Box 18.4"
   },
   {
     "id": "fiebererkennung",
     "systemId": "vitalzeichen-akut",
-    "label": "Fiebererkennung",
-    "sourceBox": "EBM Box 18.2 Detection of fever"
+    "label": "Klinische Fiebererkennung",
+    "sourceBox": "EBM-Box 18.2"
   },
   {
     "id": "hypotonie-und-prognose",
     "systemId": "vitalzeichen-akut",
     "label": "Hypotonie und Prognose",
-    "sourceBox": "EBM Box 17.1 Hypotension and prognosis"
+    "sourceBox": "EBM-Box 17.1"
   },
   {
     "id": "hypovolaemie",
     "systemId": "vitalzeichen-akut",
     "label": "Hypovolämie",
-    "sourceBox": "EBM Box 11.1 Hypovolemia"
+    "sourceBox": "EBM-Box 11.1"
   },
   {
     "id": "hypovolaemischer-schock",
     "systemId": "vitalzeichen-akut",
     "label": "Hypovolämischer Schock",
-    "sourceBox": "EBM Box 15.3 Pulses and hypovolemic shock"
+    "sourceBox": "EBM-Box 15.3"
   },
   {
     "id": "infektion",
     "systemId": "vitalzeichen-akut",
     "label": "Infektion",
-    "sourceBox": "EBM Box 18.1 Temperature, detecting infection"
+    "sourceBox": "EBM-Box 18.1"
   },
   {
     "id": "pulsbefunde",
     "systemId": "vitalzeichen-akut",
-    "label": "Pulsbefunde",
-    "sourceBox": "Chapter 15 Pulse rate and contour"
+    "label": "Pulsfrequenz und Pulsqualität",
+    "sourceBox": "Kapitel 15"
   },
   {
     "id": "pulsoxymetrie",
     "systemId": "vitalzeichen-akut",
     "label": "Pulsoxymetrie",
-    "sourceBox": "EBM Box 20.1 Pulse oximetry"
+    "sourceBox": "EBM-Box 20.1"
   },
   {
     "id": "pulsus-paradoxus-bei-asthma",
     "systemId": "vitalzeichen-akut",
     "label": "Pulsus paradoxus bei Asthma",
-    "sourceBox": "EBM Box 15.2 Pulsus paradoxus and asthma"
+    "sourceBox": "EBM-Box 15.2"
   },
   {
     "id": "schwere-hypovolaemie",
     "systemId": "vitalzeichen-akut",
     "label": "Schwere Hypovolämie",
-    "sourceBox": "Chapter 11 Hypvolemia"
+    "sourceBox": "Kapitel 11"
   },
   {
     "id": "tachykardie",
     "systemId": "vitalzeichen-akut",
     "label": "Tachykardie",
-    "sourceBox": "EBM Box 15.1 Tachycardia"
+    "sourceBox": "EBM-Box 15.1"
   },
   {
     "id": "tachypnoe",
     "systemId": "vitalzeichen-akut",
     "label": "Tachypnoe",
-    "sourceBox": "EBM Box 19.1 Tachypnea"
+    "sourceBox": "EBM-Box 19.1"
   },
   {
     "id": "temperaturbefunde",
     "systemId": "vitalzeichen-akut",
-    "label": "Temperaturbefunde",
-    "sourceBox": "Chapter 18 Temperature"
+    "label": "Körpertemperatur und Infektionszeichen",
+    "sourceBox": "Kapitel 18"
   },
   {
     "id": "ektopes-acth-syndrom",
     "systemId": "endokrinologie-diabetologie",
-    "label": "Ektopes ACTH-Syndrom bei Cushing-Syndrom",
-    "sourceBox": "Chapter 14 Cushing syndrome"
+    "label": "Ektopische ACTH-Sekretion beim Cushing-Syndrom",
+    "sourceBox": "Kapitel 14"
   }
 ]

@@ -375,8 +375,8 @@ app.innerHTML = `
           </div>
           <div class="field">
             <label for="physicalFindingSelect">Befund wählen</label>
-            <select id="physicalFindingSelect"></select>
-            <p class="muted" id="physicalFindingHint">Quelle: McGee, Evidence-Based Physical Diagnosis. Die Werte sind redaktionell kuratiert und als needs-review markiert.</p>
+            <select id="physicalFindingSelect" aria-describedby="physicalFindingHint"></select>
+            <p class="muted" id="physicalFindingHint"></p>
           </div>
           <div class="field">
             <label for="physicalPretestRange">Prätestwahrscheinlichkeit (%)</label>
@@ -387,8 +387,8 @@ app.innerHTML = `
             <p class="pretest-suggestion-hint" id="physicalPretestHint"></p>
           </div>
           <div class="metric-grid" aria-label="Likelihood-Ratios körperlicher Befunde">
-            <div class="metric"><span class="label">LR bei Befund vorhanden</span><span class="value" id="physicalLrPositive">–</span></div>
-            <div class="metric"><span class="label">LR bei Befund fehlend</span><span class="value" id="physicalLrNegative">–</span></div>
+            <div class="metric"><span class="label">LR+ bei erfülltem Kriterium</span><span class="value" id="physicalLrPositive">–</span></div>
+            <div class="metric"><span class="label">LR− bei nicht erfülltem Kriterium</span><span class="value" id="physicalLrNegative">–</span></div>
           </div>
           <p class="message hidden" id="physicalActionMessage" role="status"></p>
         </section>
@@ -401,11 +401,11 @@ app.innerHTML = `
               <div class="bar-track" aria-hidden="true"><div class="bar pretest" id="physicalPretestBar"></div></div>
             </div>
             <div>
-              <div class="bar-heading"><span>Befund vorhanden</span><span id="physicalPostPositiveValue">–</span></div>
+              <div class="bar-heading"><span>Kriterium erfüllt</span><span id="physicalPostPositiveValue">–</span></div>
               <div class="bar-track" aria-hidden="true"><div class="bar positive" id="physicalPostPositiveBar"></div></div>
             </div>
             <div>
-              <div class="bar-heading"><span>Befund fehlend</span><span id="physicalPostNegativeValue">–</span></div>
+              <div class="bar-heading"><span>Kriterium nicht erfüllt</span><span id="physicalPostNegativeValue">–</span></div>
               <div class="bar-track" aria-hidden="true"><div class="bar negative" id="physicalPostNegativeBar"></div></div>
             </div>
           </div>
@@ -419,17 +419,17 @@ app.innerHTML = `
           <h2 id="physicalNomogramTitle">Nomogramm</h2>
           <div class="nomogram-panels">
             <section class="nomogram-panel" aria-labelledby="physicalNomogramPositiveTitle">
-              <h3 id="physicalNomogramPositiveTitle">Befund vorhanden (LR+)</h3>
-              <canvas id="physicalNomogramPositive" width="720" height="405" aria-label="Fagan-Nomogramm für vorhandenen körperlichen Befund"></canvas>
+              <h3 id="physicalNomogramPositiveTitle">Kriterium erfüllt (LR+)</h3>
+              <canvas id="physicalNomogramPositive" width="720" height="405" aria-label="Fagan-Nomogramm bei erfülltem Kriterium"></canvas>
             </section>
             <section class="nomogram-panel" aria-labelledby="physicalNomogramNegativeTitle">
-              <h3 id="physicalNomogramNegativeTitle">Befund fehlend (LR−)</h3>
-              <canvas id="physicalNomogramNegative" width="720" height="405" aria-label="Fagan-Nomogramm für fehlenden körperlichen Befund"></canvas>
+              <h3 id="physicalNomogramNegativeTitle">Kriterium nicht erfüllt (LR−)</h3>
+              <canvas id="physicalNomogramNegative" width="720" height="405" aria-label="Fagan-Nomogramm bei nicht erfülltem Kriterium"></canvas>
             </section>
           </div>
           <div class="nomogram-guide">
             <h3>Körperliche Befunde interpretieren</h3>
-            <p>Die Darstellung zeigt, wie ein einzelner Untersuchungsbefund die Ausgangswahrscheinlichkeit verändert. Ein vorhandener Befund nutzt LR+, ein fehlender Befund nutzt LR−. Der in McGee angegebene Prätestbereich dient nur als Orientierung.</p>
+            <p>Entscheidend ist der genaue Wortlaut des Kriteriums. Lautet es etwa „Puls nicht tastbar“, gilt LR+ beim fehlenden Puls und LR− beim tastbaren Puls. Der Prätestbereich nach McGee dient nur zur Orientierung.</p>
           </div>
         </section>
 
@@ -502,7 +502,7 @@ app.innerHTML = `
           <div class="field"><label for="catalogSettingFilter">Setting</label><select id="catalogSettingFilter"></select></div>
           <div class="field"><label for="catalogTestFilter">Test</label><select id="catalogTestFilter"></select></div>
           <div class="field"><label for="catalogStatusFilter">Datenstatus</label><select id="catalogStatusFilter"><option value="all">Alle</option><option value="curated">Kuratierte Daten</option><option value="custom">Eigene Daten</option><option value="scenario">Szenarien</option></select></div>
-          <div class="field"><label for="catalogReviewFilter">Review</label><select id="catalogReviewFilter"><option value="all">Alle</option><option value="needs-review">Needs review</option><option value="reviewed">Reviewed</option><option value="draft">Draft</option></select></div>
+          <div class="field"><label for="catalogReviewFilter">Prüfstatus</label><select id="catalogReviewFilter"><option value="all">Alle</option><option value="needs-review">Prüfung ausstehend</option><option value="reviewed">Geprüft</option><option value="draft">Entwurf</option></select></div>
           <div class="field"><label for="catalogQualityFilter">Evidenzqualität</label><select id="catalogQualityFilter"><option value="all">Alle</option><option value="high">High</option><option value="moderate">Moderate</option><option value="low">Low</option><option value="expert-opinion">Expert opinion</option><option value="unclear">Unclear</option></select></div>
           <div class="field"><label for="catalogCompletenessFilter">Vollständigkeit</label><select id="catalogCompletenessFilter"><option value="all">Alle</option><option value="complete">Complete</option><option value="partial">Partial</option><option value="minimal">Minimal</option></select></div>
           <div class="field"><label for="catalogSortSelect">Sortierung</label><select id="catalogSortSelect"><option value="condition">Erkrankung</option><option value="setting">Setting</option><option value="test">Test</option><option value="lrPositive">LR+</option><option value="lrNegative">LR−</option><option value="reviewStatus">Reviewstatus</option></select></div>
@@ -542,7 +542,7 @@ app.innerHTML = `
         </div>
         <aside id="catalogDetailPanel" class="catalog-detail-panel" aria-live="polite"></aside>
         <div class="button-row">
-          <button id="markCatalogNeedsReviewButton" type="button">Als needs-review markieren</button>
+          <button id="markCatalogNeedsReviewButton" type="button">Zur Prüfung vormerken</button>
           <button id="markCatalogReviewedButton" class="secondary-button" type="button">Lokal als reviewed markieren</button>
         </div>
       </section>
@@ -2409,9 +2409,9 @@ function modifierSummaryForCondition(conditionId: string): string {
 }
 
 function reviewLabel(value: ReviewStatus): string {
-  if (value === "needs-review") return "needs-review";
-  if (value === "reviewed") return "reviewed";
-  return "draft";
+  if (value === "needs-review") return "Prüfung ausstehend";
+  if (value === "reviewed") return "Geprüft";
+  return "Entwurf";
 }
 
 function qualityLabel(value: EvidenceQuality): string {
@@ -2697,7 +2697,7 @@ function catalogRows(): CatalogRow[] {
     const system = physicalSystems.find(
       (candidate) => candidate.id === finding.systemId,
     );
-    const source = `${finding.source.title}; ${finding.source.sourceBox}; S. ${finding.source.sourcePage}`;
+    const source = `${finding.source.title}; ${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}`;
     const cells = [
       "Körperlicher Befund",
       condition?.label ?? finding.conditionId,
@@ -2705,7 +2705,7 @@ function catalogRows(): CatalogRow[] {
       `McGee: ${formatPhysicalPretestRange(finding)}`,
       "–",
       finding.findingLabel,
-      "McGee-Faktenzeile",
+      "Untersuchungsbefund nach McGee",
       finding.positiveCriterion,
       "–",
       "–",
@@ -2744,7 +2744,7 @@ function catalogRows(): CatalogRow[] {
         title: `Körperlicher Befund: ${finding.findingLabel}`,
         sources: source,
         population: `Prätestbereich nach McGee: ${formatPhysicalPretestRange(finding)}.`,
-        rationale: `Befund vorhanden nutzt LR+: ${formatPhysicalLr(finding.lrPositive)}. Befund fehlend nutzt LR−: ${formatPhysicalLr(finding.lrNegative)}.`,
+        rationale: `Kriterium erfüllt: LR+ ${formatPhysicalLr(finding.lrPositive)}. Kriterium nicht erfüllt: LR− ${formatPhysicalLr(finding.lrNegative)}.`,
         limitations: finding.limitations,
         reviewNote: finding.reviewNote,
       },
@@ -3428,8 +3428,8 @@ function renderPhysicalMain(): void {
     physicalControls.cohortExplanation,
     physicalProfileFromFinding(finding),
     result,
-    "vorhandenem Befund",
-    "fehlendem Befund",
+    "erfülltem Kriterium",
+    "nicht erfülltem Kriterium",
   );
   physicalControls.pretestHint.textContent = Number.isFinite(
     result.pretestProbability,
@@ -3438,10 +3438,10 @@ function renderPhysicalMain(): void {
     : "Gültige Prätestwahrscheinlichkeit zwischen 0 und 100 % eingeben. Ohne Ausgangswahrscheinlichkeit keine Berechnung.";
   physicalControls.interpretation.textContent = describeResult(
     result,
-    "Befund vorhanden",
-    "Befund fehlt",
+    "Kriterium erfüllt",
+    "Kriterium nicht erfüllt",
   );
-  physicalControls.findingHint.textContent = `${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}.`;
+  physicalControls.findingHint.textContent = `${finding.findingLabel} (${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}).`;
   physicalControls.details.textContent = "";
   physicalControls.details.append(
     detailRow(
@@ -3456,9 +3456,9 @@ function renderPhysicalMain(): void {
     detailRow("Prätestbereich", formatPhysicalPretestRange(finding)),
     detailRow(
       "Quelle",
-      `${finding.source.title}; ${finding.source.sourceBox}, Seite ${finding.source.sourcePage}`,
+      `${finding.source.title}; ${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}`,
     ),
-    detailRow("Status", finding.reviewStatus),
+    detailRow("Fachliche Prüfung", reviewLabel(finding.reviewStatus)),
     detailRow("Grenzen", finding.limitations),
   );
   const canDraw = (canvas: HTMLCanvasElement, post: number): boolean => {

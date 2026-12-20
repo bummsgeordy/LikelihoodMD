@@ -321,7 +321,7 @@ Eine Quellenprüfung bestätigt bei einer Arbeitsannahme den klinischen Kontext,
 - LR− nicht berichtet: 94
 - Öffentlicher Status: alle Einträge `needs-review`
 
-Der öffentliche Datensatz ist als deutschsprachige Arbeitsfassung aufbereitet und enthält Kriterien, LR/Konfidenzintervalle und präzise Buchreferenzen. Einzelne medizinische Begriffe sind noch nicht abschließend sprachlich vereinheitlicht. Englische Originalspalten und Arbeitsmaterial bleiben außerhalb des öffentlichen Bundles. Vor einer breiteren Wiederverwendung sind fachlicher, sprachlicher und urheberrechtlicher Review erforderlich.
+Fragestellungen, Befundkriterien und Buchverweise wurden [sprachlich vereinheitlicht](BEFUNDSPRACHE.md). Diese redaktionelle Prüfung ist keine fachliche Freigabe der LR oder ihrer Übertragbarkeit. Vor einer breiteren Wiederverwendung bleiben fachliche und urheberrechtliche Einzelprüfungen erforderlich.
 
 ## Verbleibende Grenzen
 

@@ -23,7 +23,7 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** passende Evidenzprofile, Nomogramme, Prätestherkunft und ausklappbare Interferenzhinweise. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
-- **Körperliche Untersuchung:** 732 deutschsprachig aufbereitete Befunde nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. Das Buch liefert den unverzichtbaren Untersuchungs- und Interpretationskontext. Die Arbeitsfassung ersetzt es nicht; fachlicher, sprachlicher und urheberrechtlicher Einzelreview bleiben offen.
+- **Körperliche Untersuchung:** 732 Befunde zu 82 Fragestellungen nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. LR+ bezieht sich auf das erfüllte Kriterium, auch wenn dieses etwa „Puls nicht tastbar“ lautet. Die [deutsche Arbeitsfassung](docs/BEFUNDSPRACHE.md) ersetzt weder das Buch noch die fachliche Einzelprüfung.
 - **Simulation / Vortrag:** gemeinsame Rechenlogik und Katalogprofile, zwei Vergleichsszenarien, Häufigkeitsbäume, sechs schrittweise aufdeckbare Fallfragen und Druckansicht.
 - **Hintergrund:** diagnostische Kennzahlen und Einordnung der Prätestwahrscheinlichkeit.
 - **CKD-Risiko:** qualitative KDIGO-Klassifikation und belegte, endpunktspezifische Hazard Ratios. Prognostische HR sind keine diagnostischen LR.

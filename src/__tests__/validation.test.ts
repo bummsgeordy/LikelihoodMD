@@ -42,6 +42,25 @@ describe('curated data', () => {
     expect(issues).toEqual([]);
   });
 
+  it('keeps German physical-exam labels unambiguous and references independent of English titles', () => {
+    const labels = new Set<string>();
+    for (const { conditionId, findingLabel, source } of physicalFindings) {
+      const key = conditionId + ':' + findingLabel;
+      expect(labels.has(key), key).toBe(false);
+      labels.add(key);
+      expect(source.sourceBox).toMatch(/^(?:Kapitel \d+|EBM-Box \d+\.\d+)$/);
+    }
+    const displayed = [
+      ...physicalConditions.map(({ label }) => label),
+      ...physicalFindings.map(({ findingLabel }) => findingLabel),
+    ];
+    for (const label of displayed) {
+      // Split on non-letters, not ASCII word boundaries within words like Fußpulse.
+      const words = label.toLowerCase().split(/[^\p{L}]+/u);
+      expect(words, label).not.toContainEqual(expect.stringMatching(/^(with|without|detecting|patients|findings?|absent|missing|crackles|wheezing|murmur|chapter|pressure|or|and|the)$/));
+    }
+  });
+
   it('validates McGee physical-exam data', () => {
     const issues = validatePhysicalData(
       physicalSystems as PhysicalSystem[],

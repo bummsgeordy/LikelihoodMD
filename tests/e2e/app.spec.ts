@@ -189,6 +189,13 @@ test("Rechner, Workflow-Zustand und Untersuchungsmodus funktionieren ohne Konsol
 
   await page.getByRole("tab", { name: "Körperliche Untersuchung" }).click();
   await expect(page.locator("#physicalFindingSelect")).toBeVisible();
+  await page.locator("#physicalSystemSelect").selectOption("herz-kreislauf");
+  await page.locator("#physicalConditionSelect").selectOption("herzinsuffizienz");
+  const finding = "3. Herzton · Herzinsuffizienz nach Konsensbeurteilung";
+  await page.locator("#physicalFindingSelect").selectOption({ label: finding });
+  await expect(page.locator("#physicalFindingHint")).toContainText(finding);
+  await expect(page.locator("#physicalDetails")).toContainText("Kapitel 48");
+  await expect(page.locator("#physicalDetails")).not.toContainText("needs-review");
   await expect(page.locator("#physicalLrPositive")).not.toHaveText("–");
   await page.locator("#physicalPretestNumber").fill("0,006");
   await expect(page.locator("#physicalPretestValue")).toContainText("0,006");
