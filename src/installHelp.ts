@@ -46,7 +46,7 @@ export function mountInstallHelp(root: HTMLElement) {
   close.type = "button";
   const actions = node("div");
   actions.append(native, close);
-  const note = node("p", "Öffne die App nach der Installation einmal online und lass sie vollständig laden. Externe Links benötigen weiterhin Internet.");
+  const note = node("p", "Öffne jede installierte App einmal online über ihr eigenes Symbol und lass sie vollständig laden. Teste sie danach im Flugmodus. Externe Links benötigen Internet.");
   dialog.append(title, label, select, list, note, actions);
   root.append(dialog);
   root.hidden = false;

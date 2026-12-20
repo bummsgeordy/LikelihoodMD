@@ -40,4 +40,6 @@ http://127.0.0.1:5174/
 - [Android in Chrome](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=de): Menü → Zum Startbildschirm hinzufügen → Installieren.
 - [Chrome](https://support.google.com/chrome/answer/9658361?hl=de) oder [Edge](https://support.microsoft.com/de-de/edge/install-manage-or-uninstall-apps-in-microsoft-edge) am Computer: Installationssymbol in der Adressleiste oder Installationsoption im Browsermenü.
 
-Die App über das neue Symbol einmal online vollständig laden. Zum Prüfen anschließend im Flugmodus den Rechner öffnen. Externe Quellenlinks benötigen weiterhin Internet. Bei einer Aktualisierung „Neue Version laden“ wählen oder alle Fenster der App schließen und neu öffnen. Browser können den Gerätespeicher löschen; eigene Ergänzungen regelmäßig als JSON exportieren.
+Auf dem iPhone **jede App über ihr eigenes Symbol einmal online vollständig laden**. Safari und die installierten Apps haben getrennte Speicher. Wer Querverweise auch in Safari nutzen möchte, öffnet beide Seiten dort ebenfalls einmal online. Bei einer Aktualisierung „Neue Version laden“ wählen oder alle Fenster der App schließen und neu öffnen.
+
+Zum Prüfen WLAN ausschalten, Flugmodus aktivieren und den Rechner über das Symbol neu öffnen. Auch zuvor nicht aufgerufene Befunde und die Simulation sollten laden. Externe Quellen benötigen Internet. Nur die öffentlichen App-Dateien werden pro Version zusätzlich in IndexedDB gesichert. Nach dem Löschen der Websitedaten erneut online laden; eigene Ergänzungen regelmäßig als JSON exportieren.

@@ -280,6 +280,20 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await page.getByRole("tab", { name: "Körperliche Untersuchung" }).click();
     await expect(page.locator("#physicalCount")).toHaveText("732 Befunde");
     await expect(page.locator("#physicalNomogramPositive")).toBeVisible();
+    // WebKit can retain the worker but lose its Cache Storage between tabs.
+    await page.evaluate(async () => {
+      for (const key of await caches.keys()) {
+        if (key.startsWith("likelihood-ratio-rechner-")) await caches.delete(key);
+      }
+    });
+    const tab = await context.newPage();
+    await tab.goto(origin + "/rechner/#untersuchung=hypothyreose");
+    await expect(tab.locator("#physicalTopic")).toHaveText("Hypothyreose");
+    await expect(tab.locator("#physicalNomogramPositive")).toBeVisible();
+    await tab.goto(origin + "/tests/dexamethason-hemmtest/");
+    await tab.reload();
+    await expect(tab.locator("#guideChart")).toHaveAttribute("aria-label", /35,6 %/);
+    await tab.close();
     const unavailable = await page.goto(origin + "/nicht-vorhanden/");
     expect(unavailable?.status()).toBe(503);
     await expect(page.locator("body")).toContainText("Offline-Nutzung");

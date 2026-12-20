@@ -6,6 +6,11 @@ export function registerOffline(path: string): void {
     const sw = navigator.serviceWorker;
     const registration = await sw.register(path, { updateViaCache: "none" }).catch(() => null);
     if (!registration) return;
+    const installed = matchMedia("(display-mode: standalone)").matches ||
+      (navigator as Navigator & { standalone?: boolean }).standalone;
+    if (installed && navigator.storage?.persist) {
+      void navigator.storage.persist().catch(() => { /* Best-effort storage still works. */ });
+    }
 
     const button = document.createElement("button");
     button.type = "button";
