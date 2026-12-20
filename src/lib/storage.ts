@@ -181,7 +181,6 @@ export const defaultState: CalculatorState = {
   customModifiers: [],
   drawerOpen: false,
   adminMode: "data",
-  selectedDiagnosticChainId: "cushing-lnsc-to-dst",
   selectedPhysicalSystemId: "vitalzeichen-akut",
   selectedPhysicalConditionId: "anaemie",
   selectedPhysicalFindingId: "anaemie-pallor-at-any-site",

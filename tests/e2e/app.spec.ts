@@ -1,4 +1,58 @@
 import { expect, test } from "@playwright/test";
+import chains from "../../src/data/diagnostic-chains.json" with { type: "json" };
+
+test("Fragestellung und Erkrankung wählen dieselbe Diagnostikkette vor", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const question = page.locator("#practicePanel select").first();
+  const condition = page.locator("#conditionSelect");
+  const chain = page.locator("#diagnosticChainSelect");
+  const heading = page.locator("#diagnosticChainsPanel h3");
+  await expect(chain).toHaveValue("cushing-lnsc-to-dst");
+  for (const selector of [question, condition]) {
+    for (const { conditionId, id, label } of chains) {
+      await selector.selectOption(
+        selector === question ? "condition:" + conditionId : conditionId,
+      );
+      await expect(chain).toHaveValue(id);
+      await expect(heading).toHaveText(label);
+    }
+  }
+  await question.selectOption("pa-arr");
+  await expect(chain).toHaveValue("pa-arr-to-oral-sodium-loading");
+  await question.selectOption("macs-context");
+  await expect(chain).toHaveValue("cushing-lnsc-to-dst");
+  await expect(page.locator("#diagnosticChainContext")).toContainText(
+    "nicht für die MACS-Abklärung",
+  );
+});
+
+test("Ein manuelles Kettenbeispiel bleibt bis zum nächsten Erkrankungswechsel bestehen", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const condition = page.locator("#conditionSelect");
+  const chain = page.locator("#diagnosticChainSelect");
+  await condition.selectOption("morbus-basedow");
+  await expect(chain).toHaveValue("graves-trab-to-doppler");
+  await chain.selectOption("pe-ddimer-to-ctpa");
+  await expect(page.locator("#diagnosticChainsPanel h3")).toContainText("CTPA");
+  await page.locator("#pretestRange").press("ArrowRight");
+  await expect(chain).toHaveValue("pe-ddimer-to-ctpa");
+  await page.reload();
+  await expect(condition).toHaveValue("morbus-basedow");
+  await expect(chain).toHaveValue("pe-ddimer-to-ctpa");
+  await condition.selectOption("akromegalie");
+  await expect(chain).toHaveValue("");
+  await expect(page.locator("#diagnosticChainsPanel")).toContainText(
+    "keine kuratierte Diagnostikkette",
+  );
+  await chain.selectOption("cushing-lnsc-to-dst");
+  await expect(condition).toHaveValue("akromegalie");
+  await condition.selectOption("zoliakie");
+  await expect(chain).toHaveValue("celiac-ttg-iga-to-ema-iga");
+});
 
 test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechsel benutzbar", async ({
   page,

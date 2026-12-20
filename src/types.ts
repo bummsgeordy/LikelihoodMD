@@ -264,6 +264,7 @@ export interface CalculatorState {
   catalogFullscreen?: boolean;
   catalogVisibleColumns?: string[];
   selectedDiagnosticChainId?: string;
+  diagnosticChainConditionId?: string;
   selectedPhysicalSystemId?: string;
   selectedPhysicalConditionId?: string;
   selectedPhysicalFindingId?: string;

@@ -60,7 +60,10 @@ import {
   conditionLabel,
   mergeConditions,
 } from "./app/conditions";
-import { calculateDiagnosticChain } from "./app/diagnosticChains";
+import {
+  calculateDiagnosticChain,
+  chainsForContext,
+} from "./app/diagnosticChains";
 import { DEFAULT_TEST_BY_CONDITION } from "./app/defaultTests";
 import { renderDiagnosticChains } from "./ui/renderDiagnosticChains";
 import {
@@ -338,7 +341,7 @@ app.innerHTML = `
             <select id="diagnosticChainSelect"></select>
           </label>
         </div>
-        <p class="muted">Vordefinierte Beispiele zeigen, wie eine Posttestwahrscheinlichkeit zur neuen Prätestwahrscheinlichkeit des nächsten Tests wird.</p>
+        <p id="diagnosticChainContext" class="muted hidden"></p>
         <div id="diagnosticChainsPanel"></div>
       </section>
 
@@ -1234,6 +1237,7 @@ function uniqueId(prefix: string): string {
 }
 
 function saveAndRender(): void {
+  syncDiagnosticChain();
   saveState(state);
   if (renderFrame != null) return;
   renderFrame = window.requestAnimationFrame(() => {
@@ -1362,11 +1366,6 @@ function populateSelectors(): void {
       label: condition.label,
     })),
     selectedCondition.id,
-  );
-  populateSelect(
-    controls.diagnosticChainSelect,
-    diagnosticChains.map((chain) => ({ value: chain.id, label: chain.label })),
-    state.selectedDiagnosticChainId ?? diagnosticChains[0]?.id ?? "",
   );
   controls.profileHint.textContent =
     profiles.length > 1
@@ -3529,10 +3528,35 @@ function currentPracticeQuestion(): PracticeQuestion | undefined {
   );
 }
 
-function selectCondition(id: string): void {
+function syncDiagnosticChain(): void {
+  if (!diagnosticChains.length) return;
+  const { selectedConditionId, selectedSettingId, selectedDiagnosticChainId } =
+    state;
+  // Keep a manually chosen example until the next disease or question selection.
+  if (
+    state.diagnosticChainConditionId === selectedConditionId &&
+    diagnosticChains.some((chain) => chain.id === selectedDiagnosticChainId)
+  )
+    return;
+  const preferred =
+    chainsForContext(
+      diagnosticChains,
+      selectedConditionId,
+      selectedSettingId,
+    )[0] ??
+    diagnosticChains.find((chain) => chain.conditionId === selectedConditionId);
+  state.selectedDiagnosticChainId = preferred?.id;
+  state.diagnosticChainConditionId = selectedConditionId;
+}
+
+function selectCondition(id: string, question?: PracticeQuestion): void {
   state.selectedConditionId = id;
-  state.selectedPracticeQuestionId = undefined;
-  state.clinicalContext = "suspicion";
+  state.selectedPracticeQuestionId = question?.id;
+  const context = state.clinicalContext ?? "suspicion";
+  state.clinicalContext = question?.contexts.includes(context)
+    ? context
+    : (question?.contexts[0] ?? "suspicion");
+  state.diagnosticChainConditionId = undefined;
   ensureSettingMatchesCondition(id);
   selectDefaultTestForCondition(id);
   state.selectedModifierIds = [];
@@ -3562,18 +3586,7 @@ function updatePracticePanel(): void {
     state.clinicalContext ?? "suspicion",
     state.selectedFindingCategory ?? "borderline",
     conditionGuidance.find((g) => g.conditionId === state.selectedConditionId),
-    (question) => {
-      practiceRenderKey = "";
-      state.selectedPracticeQuestionId = question.id;
-      state.selectedConditionId = question.conditionId;
-      if (!question.contexts.includes(state.clinicalContext ?? "suspicion"))
-        state.clinicalContext = question.contexts[0];
-      ensureSettingMatchesCondition(question.conditionId);
-      selectDefaultTestForCondition(question.conditionId);
-      state.selectedModifierIds = [];
-      resetPretestForContext();
-      saveAndRender();
-    },
+    (question) => selectCondition(question.conditionId, question),
     (context) => {
       state.clinicalContext = context;
       state.selectedPracticeQuestionId = undefined;
@@ -3800,11 +3813,29 @@ function renderMain(): void {
   );
   renderEvidence(profile, assumption, pretestResolution);
   renderConditionGuidance();
-  const selectedChain =
-    diagnosticChains.find(
-      (chain) => chain.id === state.selectedDiagnosticChainId,
-    ) ?? diagnosticChains[0];
-  state.selectedDiagnosticChainId = selectedChain?.id;
+  const selectedChain = diagnosticChains.find(
+    (chain) => chain.id === state.selectedDiagnosticChainId,
+  );
+  populateSelect(
+    controls.diagnosticChainSelect,
+    diagnosticChains.map((chain) => ({ value: chain.id, label: chain.label })),
+    selectedChain?.id ?? "",
+  );
+  if (!selectedChain) {
+    const placeholder = new Option("Beispiel auswählen", "", true, true);
+    placeholder.disabled = true;
+    controls.diagnosticChainSelect.prepend(placeholder);
+  }
+  const chainContext = $("diagnosticChainContext");
+  chainContext.textContent =
+    selectedChain && selectedChain.conditionId !== state.selectedConditionId
+      ? "Unabhängiges Beispiel zu einer anderen Erkrankung."
+      : test.id === "dst-macs-context"
+        ? "Beispiel für manifestes Cushing-Syndrom, nicht für die MACS-Abklärung."
+        : test.id === "lung-ultrasound-b-lines-hf"
+          ? "Beispiel für die nicht akute Abklärung, nicht für akute Dyspnoe."
+          : "";
+  chainContext.classList.toggle("hidden", !chainContext.textContent);
   const chainViewModels = selectedChain
     ? [
         calculateDiagnosticChain(
@@ -5171,6 +5202,7 @@ void Promise.all([
   state.appMode === "physical-exam" ? ensurePhysicalFindings() : undefined,
 ])
   .then(() => {
+    syncDiagnosticChain();
     render();
     $("loadingStatus").hidden = true;
   })
