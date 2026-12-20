@@ -110,11 +110,12 @@ export function groupFindings(
     if (!groups.has(target)) groups.set(target, []);
     groups.get(target)!.push(finding);
   }
+  // The foot infection link is diagnostic. Do not start with the amputation prognosis.
+  const primary = question.id === "diabetischer-fuss" ? "Osteomyelitis" : question.label;
   // Keep the main question first, then related endpoints, never rank by LR.
   return [...groups].sort(
     ([a], [b]) =>
-      Number(b.startsWith(question.label)) -
-      Number(a.startsWith(question.label)),
+      Number(b.startsWith(primary)) - Number(a.startsWith(primary)),
   );
 }
 

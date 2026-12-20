@@ -105,6 +105,27 @@ test("PIAV: Direktlinks öffnen den passenden Katalog, ohne Vorwerte zu überneh
   await expect(page.locator("#testSelect")).toHaveValue("morning-cortisol-recovery");
 });
 
+test("PIAV: Fußinfekt öffnet die diagnostische Frage, Schilddrüsenbefunde führen zur Funktionsdiagnostik", async ({ page }) => {
+  await page.goto("/rechner/#untersuchung=diabetischer-fuss");
+  await expect(page.locator("#physicalRows .exam-group").first()).toHaveText("Osteomyelitis");
+  await expect(page.locator("#physicalFindingHint")).toContainText("Osteomyelitis");
+  await expect(page.locator("#physicalRows")).toContainText("Amputation");
+  const symptoms = page.locator(".clinical-origin a");
+  await expect(symptoms).toHaveAttribute("href", "https://piav.engert.me/symptome/");
+  await expect(symptoms).toHaveAttribute("referrerpolicy", "no-referrer");
+
+  for (const [id, label] of [
+    ["hypothyreose", "Hypothyreose"],
+    ["hyperthyreose", "Hyperthyreose"],
+    ["schilddruesenerkrankung", "Schilddrüsenerkrankung"],
+  ]) {
+    await page.goto("/rechner/#untersuchung=" + id);
+    await expect(page.locator("#physicalTopic")).toHaveText(label);
+    await page.locator("#examTests").click();
+    await expect(page.locator("#testSelect")).toHaveValue("thyroid-function-reflex");
+  }
+});
+
 test("Die Vorschau verwendet die Werte der freien Simulation", async ({ page }) => {
   await page.goto("/");
   const preview = await page.locator("#previewBars strong").allTextContents();

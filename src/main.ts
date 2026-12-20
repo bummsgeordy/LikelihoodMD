@@ -198,7 +198,7 @@ app.innerHTML = `
     </header>
 
     <div class="clinical-path">
-      <span class="clinical-origin"><a href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Mögliche Ursachen in TANTE PIAV erkunden">Symptom</a> → Verdachtsdiagnose</span>
+      <span class="clinical-origin"><a href="https://piav.engert.me/symptome/" referrerpolicy="no-referrer" title="Symptome und Befunde in TANTE PIAV erkunden">Symptom</a> → Verdachtsdiagnose</span>
       <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
         <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
         <span aria-hidden="true">→</span>
@@ -3106,6 +3106,7 @@ const examToTest = new Map([
   ["schilddruesenknoten-karzinomrisiko", "schilddrusenknoten-malignitatsrisiko"],
   ["hyperthyreose", "schilddrusenfunktionsstorung"],
   ["hypothyreose", "schilddrusenfunktionsstorung"],
+  ["schilddruesenerkrankung", "schilddrusenfunktionsstorung"],
 ]);
 
 function updateExamContinuation() {
