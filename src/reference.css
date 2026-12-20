@@ -1,0 +1,183 @@
+@import "./tool.css";
+
+.reference {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  line-height: 1.5;
+}
+.reference .tool-heading h1 { hyphens: manual; }
+.reference-band {
+  padding: var(--tool-padding);
+  margin-bottom: var(--tool-gap);
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+.reference :is(.columns, .split, .metrics) {
+  display: grid;
+  gap: var(--tool-padding);
+}
+.reference :is(.columns, .metrics) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reference .split { grid-template-columns: minmax(0, 1.9fr) minmax(320px, 1fr); }
+.reference :is(.columns, .split) > :last-child {
+  border-left: 1px solid var(--border);
+  padding-left: var(--tool-padding);
+}
+.reference :is(h2,h3) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.reference h3 { font-size: 1rem; margin-bottom: 5px; }
+.reference aside h3 { margin-top: 16px; }
+.reference svg { flex: none; }
+.reference :is(h2,h3) svg { color: var(--accent-strong); margin-top: .13em; }
+.reference-band p { margin: 0 0 12px; }
+.reference-band :is(table, code) + p { margin-top: 10px; }
+.reference-band p:last-child { margin-bottom: 0; }
+.reference :is(ul,ol) { margin: 10px 0; padding-left: 1.35rem; }
+.reference li + li { margin-top: 7px; }
+.reference li::marker { color: var(--accent-strong); font-weight: 700; }
+.reference :is(a, summary) { color: var(--accent-strong); text-underline-offset: .15em; }
+.reference summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
+.reference :is(a,summary):focus-visible { outline: 3px solid #0a70d8; outline-offset: 2px; }
+.reference .jump {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  margin: 4px 4px 0 0;
+  border: 1px solid #b7d8ff;
+  border-radius: 6px;
+  background: #eef6ff;
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.reference .jump:hover { background: #e2efff; border-color: var(--accent); }
+.reference .note {
+  margin-block: 16px 8px;
+  padding: 10px 12px;
+  background: #eff6ff;
+  border-left: 4px solid #306aba;
+  color: #233e60;
+  font-size: .95rem;
+}
+.reference .units, .reference caption {
+  color: #475569;
+  text-align: left;
+  font-size: .92rem;
+}
+.reference caption { padding-bottom: 8px; }
+.reference table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .97rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.reference :is(th,td) {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+}
+.reference th { color: #334860; background: #eff3f8; }
+.reference tbody th[scope="row"] { background: var(--surface-muted); }
+.numbers :is(td, th:not(:first-child)) { text-align: right; white-space: nowrap; }
+.numbers tbody th { font-weight: 500; }
+#verifiedHazards tbody td:first-of-type, .category-table td:nth-child(2),
+#example .numbers tbody tr:nth-last-child(-n+2) td { font-weight: 650; }
+.category-table td:nth-child(2) { white-space: nowrap; }
+.reference .matrix { table-layout: fixed; }
+.matrix :is(th,td) { text-align: center; padding: 12px 6px; }
+.matrix tr > :first-child { text-align: left; padding-left: 12px; }
+.matrix strong { display: block; font-size: 1.4rem; margin-bottom: 3px; }
+.diagnostic-table :is(th,td) { padding-block: 16px; }
+.diagnostic-table tr > :first-child { width: 19%; }
+.diagnostic-table .tp { background: #e6f7ee; color: #086344; }
+.diagnostic-table .fp { background: #ffe8e8; color: #972b31; }
+.diagnostic-table .fn { background: #fff1e0; color: #914508; }
+.diagnostic-table .tn { background: #e8f2ff; color: #154e92; }
+.risk-table span { white-space: nowrap; font-weight: 500; }
+.risk-table small { display: block; margin-top: 3px; font-size: .85rem; font-weight: 450; hyphens: manual; }
+.risk-table tr > :first-child { width: 30%; }
+.reference .risk-table :is(td,th) { padding-block: 8px; }
+.risk-table td { font-weight: 700; }
+.risk-low { background: #dff6e8; color: #075d3e; }
+.risk-moderate { background: #fff3bd; color: #705109; }
+.risk-high { background: #ffdebb; color: #893b06; }
+.risk-very-high { background: #facdcd; color: #8f2427; }
+
+.metrics > div {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.metrics div p { margin-bottom: 6px; }
+.metrics code {
+  font: 600 .95rem/1.35 ui-monospace, monospace;
+  color: #355275;
+  hyphens: none;
+}
+.reference .positive { color: var(--positive); }
+.reference .negative { color: #9f470d; }
+.reference figure { margin: 18px 0; }
+.reference :is(.legend, .legend span, figcaption) {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.reference figcaption { justify-content: space-between; }
+.reference .legend { color: #475569; font-size: .94rem; }
+.reference .legend span { gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 2px; }
+.bar { margin-top: 6px; height: 18px; border-radius: 4px; overflow: hidden; }
+.bar span { display: block; height: 100%; }
+.true-positive { background: var(--positive); }
+.false-positive { background: #c45050; }
+
+@media (max-width: 960px) {
+  .reference :is(.columns, .split) { grid-template-columns: minmax(0, 1fr); }
+  .reference :is(.columns, .split) > :last-child {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: var(--tool-padding);
+  }
+}
+@media (max-width: 650px) {
+  .reference h2 { font-size: 1.1rem; }
+  .reference .metrics { grid-template-columns: minmax(0, 1fr); }
+  .reference .tool-heading { flex-wrap: nowrap; }
+  .reference .tool-heading .print-action { padding: 10px; min-width: 44px; justify-content: center; }
+  .reference .tool-heading .print-action span { display: none; }
+  .reference table { font-size: .9rem; }
+  .reference :is(td,th) { padding: 8px 6px; }
+  .reference .matrix :is(th,td) { padding: 10px 3px; text-align: center; }
+  .risk-table small { display: none; }
+  .risk-table tr > :first-child { width: 21%; }
+  .risk-table span { display: block; font-size: .8rem; }
+  .reference .diagnostic-table tr > :first-child { width: 30%; }
+  .diagnostic-table .margin-cell { display: none; }
+  .matrix strong { font-size: 1.15rem; }
+}
+@media (max-width: 360px) {
+  .reference table { font-size: .82rem; }
+  .reference .matrix .risk-very-high { padding-inline: 8px; }
+}
+@media print {
+  .reference { font-size: 10pt; }
+  .reference-band { padding: 10px 0; margin-bottom: 10px; }
+  .reference :is(h2,h3) { break-after: avoid; }
+  .reference :is(table,figure,.metrics > div,.note) {
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .reference table { font-size: 10pt; }
+  .reference .jump { display: none; }
+}

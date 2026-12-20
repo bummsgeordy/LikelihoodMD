@@ -1,37 +1,8 @@
-:root {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
-  color: #192129;
-  background: #f2f4f6;
-  font-synthesis: none;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-}
+@import "./tool.css";
+
 .learning-app {
-  max-width: 1560px;
-  margin: auto;
-  padding: 20px;
   overflow-wrap: anywhere;
   hyphens: auto;
-}
-.learning-app > header {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.sim-intro { margin: 8px 0 16px; color: #435773; }
-h1 {
-  font-size: 26px;
-  margin: 0;
 }
 h2 {
   font-size: 22px;
@@ -47,9 +18,6 @@ h4 {
 }
 p {
   margin: 10px 0;
-}
-a {
-  color: #1759a4;
 }
 button,
 .button {
@@ -91,29 +59,6 @@ select:focus-visible {
 }
 .sim-heading h2 { margin: 0; }
 #simulationProfile { color: #155799; font-weight: 600; }
-.sim-switch {
-  display: inline-flex;
-  margin-bottom: 16px;
-  border: 1px solid #d7dce3;
-  background: #e9eef5;
-  border-radius: 8px;
-  padding: 4px;
-  gap: 4px;
-}
-.sim-switch button {
-  font-size: 16px;
-  border: 0;
-  color: #435773;
-  background: transparent;
-}
-.sim-switch button[aria-pressed="true"] {
-  background: white;
-  box-shadow: 0 0 0 1px #abc8ed;
-  color: #0057b8;
-}
-.sim-switch button:hover {
-  background: #f8fbff;
-}
 #examWorkbench {
   margin-bottom: 18px;
 }
@@ -277,19 +222,6 @@ body.lecture .muted {
     line-height: 1.3;
     text-wrap: balance;
   }
-  .sim-switch {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .sim-switch button {
-    padding: 7px 4px;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    font-size: 14px;
-  }
-  .learning-app {
-    padding: 10px;
-  }
   .workbench,
   .band {
     padding: 14px;
@@ -328,9 +260,6 @@ body.lecture .muted {
     margin-left: 0;
     flex-wrap: wrap;
   }
-  h1 {
-    font-size: 23px;
-  }
   .frequency-branches {
     gap: 8px;
   }
@@ -342,7 +271,7 @@ body.lecture .muted {
   }
 }
 @media print {
-  .sim-switch, .sim-heading a, .sim-intro {
+  .sim-heading a, .tool-intro {
     display: none;
   }
   body {
@@ -355,10 +284,6 @@ body.lecture .muted {
   input,
   label {
     display: none !important;
-  }
-  .learning-app {
-    max-width: none;
-    padding: 0;
   }
   .simulation-grid {
     grid-template-columns: 1fr 1fr;

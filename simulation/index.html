@@ -3,10 +3,16 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulation und Vortrag | LikelihoodMD</title><link rel="icon" href="../favicon.svg"><link rel="manifest" href="../manifest.webmanifest"></head>
 <body>
 <!-- navigation -->
-<main class="learning-app">
-  <header><h1>Interaktive Testsimulation</h1><div class="header-tools"><button id="lectureToggle" aria-pressed="false">Vortragsmodus</button><button id="printButton">Drucken</button></div></header>
-  <p class="sim-intro">Für Vorträge und zum Ausprobieren: Wie viel ändert derselbe Befund bei niedrigem oder hohem Anfangsverdacht?</p>
-  <nav class="sim-switch" aria-label="Ansicht">
+<main class="learning-app tool-page">
+  <header class="tool-heading">
+    <h1>Interaktive Testsimulation</h1>
+    <div class="header-tools">
+      <button id="lectureToggle" aria-pressed="false">Vortragsmodus</button>
+      <button id="printButton" class="print-action" type="button" hidden>Drucken</button>
+    </div>
+  </header>
+  <p class="tool-intro">Für Vorträge und zum Ausprobieren: Wie viel ändert derselbe Befund bei niedrigem oder hohem Anfangsverdacht?</p>
+  <nav class="mode-tabs" aria-label="Ansicht">
     <button id="testMode" aria-pressed="true" aria-controls="testWorkbench">Diagnostische Tests</button>
     <button id="examMode" aria-pressed="false" aria-controls="examWorkbench">Körperliche Untersuchung</button>
   </nav>

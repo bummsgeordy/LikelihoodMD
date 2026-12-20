@@ -1,35 +1,7 @@
+@import "./tool.css";
+
 :root {
-  --accent: #0a84ff;
-  --accent-strong: #0057b8;
-  --background: #f3f5f8;
-  --surface: #ffffff;
-  --surface-muted: #f8fafc;
-  --text: #171717;
-  --muted: #5f6368;
-  --border: #d7dce3;
-  --shadow: rgba(15, 23, 42, 0.08);
-  --positive: #167044;
-  --negative: #b45309;
   --pretest: #4b5563;
-  --danger: #b91c1c;
-  --warning-bg: #fff7ed;
-  color-scheme: light;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: var(--background);
-  line-height: 1.45;
-}
-
-a {
-  color: var(--accent-strong);
 }
 
 button,
@@ -95,31 +67,9 @@ button:hover {
   color: var(--danger);
 }
 
-.app {
-  width: min(1280px, calc(100% - 32px));
-  margin: 28px auto 40px;
-}
-
 .hero {
   margin-bottom: 18px;
 }
-
-.hero-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  align-items: center;
-}
-
-.hero h1 {
-  min-width: 0;
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  line-height: 1.05;
-  letter-spacing: 0;
-  overflow-wrap: anywhere;
-}
-
 
 .disclaimer-box {
   margin-top: 14px;
@@ -156,29 +106,6 @@ button:hover {
 .disclaimer-content {
   padding: 0 12px 12px;
   border-top: 1px solid var(--border);
-}
-
-.mode-tabs {
-  display: inline-flex;
-  gap: 4px;
-  margin: 0 0 16px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #e9eef5;
-}
-
-.mode-tabs button {
-  border-color: transparent;
-  background: transparent;
-  color: #475569;
-}
-
-.mode-tabs button.is-active {
-  border-color: #b7d8ff;
-  background: #fff;
-  color: var(--accent-strong);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .lead {
@@ -1333,12 +1260,6 @@ input[type="range"] {
   display: none !important;
 }
 
-.menu-button {
-  border-color: var(--accent);
-  color: var(--accent-strong);
-  background: #f8fbff;
-}
-
 .scenario-banner,
 .scenario-note,
 .mismatch-warning {
@@ -1806,11 +1727,6 @@ canvas {
 }
 
 @media (max-width: 760px) {
-  .app {
-    width: min(100% - 20px, 720px);
-    margin-top: 18px;
-  }
-
   .calculator-grid,
   .editor-grid,
   .admin-filter-grid,

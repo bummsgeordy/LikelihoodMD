@@ -331,7 +331,6 @@ $("lectureToggle").addEventListener("click", () => {
   $("lectureToggle").setAttribute("aria-pressed", String(enabled));
   schedule();
 });
-$("printButton").addEventListener("click", () => window.print());
 for (const [i, c] of lectureCases.entries())
   select("caseSelect").add(new Option(c.title, String(i)));
 function renderCase() {

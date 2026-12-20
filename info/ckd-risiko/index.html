@@ -9,813 +9,206 @@
       content="Kompakte Erklärung der KDIGO-CGA-Klassifikation chronischer Nierenkrankheit nach Ursache, eGFR-Kategorie und Albuminurie-Kategorie."
     />
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #111827;
-        --muted: #4b5563;
-        --line: #d1d5db;
-        --soft: #f8fafc;
-        --blue: #0f4c81;
-        --green: #dcfce7;
-        --yellow: #fef9c3;
-        --orange: #fed7aa;
-        --red: #fecaca;
-        --deep-red: #fca5a5;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        font-family:
-          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-          "Segoe UI", sans-serif;
-        line-height: 1.55;
-        color: var(--ink);
-        background: #eef2f7;
-      }
-
-      a {
-        color: #0b5cad;
-        font-weight: 700;
-      }
-
-      .page {
-        width: min(1120px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 24px 0 48px;
-      }
-
-      .page { overflow-wrap: anywhere; hyphens: auto; }
-      .table-scroll { overflow-x: auto; }
-      .risk-table { min-width: 660px; }
-      #verifiedHazards table { min-width: 420px; }
-
-      .hero,
-      .card {
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-      }
-
-      .hero {
-        padding: clamp(24px, 5vw, 48px);
-      }
-
-      h1,
-      h2,
-      h3 {
-        margin: 0 0 0.65rem;
-        line-height: 1.15;
-        letter-spacing: 0;
-      }
-
-      h1 {
-        max-width: 860px;
-        font-size: 2.35rem;
-      }
-
-      h2 {
-        font-size: 1.55rem;
-      }
-
-      h3 {
-        font-size: 1.15rem;
-      }
-
-      .lead {
-        max-width: 900px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 1.08rem;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-        gap: 16px;
-        margin-top: 16px;
-      }
-
-      .card {
-        padding: clamp(18px, 3vw, 28px);
-        margin-top: 16px;
-      }
-
-      .note {
-        border-left: 5px solid #f59e0b;
-        background: #fffbeb;
-        padding: 14px 16px;
-        border-radius: 6px;
-        color: #5f3b00;
-      }
-
-      .category-table,
-      .risk-table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-      }
-
-      th,
-      td {
-        border: 1px solid var(--line);
-        padding: 0.75rem;
-        vertical-align: top;
-      }
-
-      th {
-        background: #f3f4f6;
-        text-align: left;
-      }
-
-      .risk-table th,
-      .risk-table td {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      .risk-table td,
-      .hazard-table td {
-        font-weight: 800;
-      }
-
-      .risk-table small {
-        display: block;
-        margin-top: 0.2rem;
-        font-weight: 650;
-        color: #374151;
-      }
-
-      .risk-low {
-        background: var(--green);
-      }
-
-      .risk-moderate {
-        background: var(--yellow);
-      }
-
-      .risk-high {
-        background: var(--orange);
-      }
-
-      .risk-very-high {
-        background: var(--red);
-      }
-
-      .risk-extreme {
-        background: var(--deep-red);
-      }
-
-      .legend {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-
-      .legend span {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 0.35rem 0.65rem;
-        background: #fff;
-        font-size: 0.95rem;
-        font-weight: 700;
-      }
-
-      .swatch {
-        width: 1rem;
-        height: 1rem;
-        border: 1px solid rgba(15, 23, 42, 0.18);
-        border-radius: 3px;
-      }
-
-      .source-list {
-        display: grid;
-        gap: 12px;
-        padding-left: 0;
-        list-style: none;
-      }
-
-      .source-list li {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 12px 14px;
-        background: var(--soft);
-      }
-
-      .hazard-table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-      }
-
-      .hazard-table th,
-      .hazard-table td {
-        text-align: center;
-        vertical-align: middle;
-      }
-
-      .hazard-cell {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.35rem 0.55rem;
-        min-width: 0;
-      }
-
-      .hazard-cell span {
-        display: inline-flex;
-        align-items: baseline;
-        justify-content: center;
-        gap: 0.18rem;
-        white-space: nowrap;
-        border-radius: 999px;
-        padding: 0.08rem 0.28rem;
-        transition:
-          background 0.15s ease,
-          box-shadow 0.15s ease,
-          color 0.15s ease,
-          transform 0.15s ease;
-      }
-
-      .hazard-cell b {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.15rem;
-        height: 1.15rem;
-        border-radius: 999px;
-        background: #64748b;
-        color: #fff;
-        font-size: 0.78rem;
-      }
-
-      .hazard-cell span.numeric-outcome-A b {
-        background: #2563eb;
-        color: #fff;
-      }
-
-      .hazard-cell span.numeric-outcome-B b {
-        background: #7c3aed;
-        color: #fff;
-      }
-
-      .hazard-cell span.numeric-outcome-C b {
-        background: #ea580c;
-        color: #fff;
-      }
-
-      .hazard-cell span.numeric-outcome-D b {
-        background: #dc2626;
-        color: #fff;
-      }
-
-      .hazard-cell span.is-selected {
-        background: #fff;
-        color: #0b5cad;
-        box-shadow: 0 0 0 2px #0b5cad;
-        font-size: 1.22rem;
-        transform: scale(1.04);
-      }
-
-      .hazard-cell span.is-selected b {
-        color: #fff;
-        font-size: 0.9rem;
-      }
-
-      .hazard-note-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 10px;
-        margin: 12px 0 0;
-      }
-
-      .hazard-filter-button {
-        appearance: none;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 10px 12px;
-        background: var(--soft);
-        color: var(--ink);
-        cursor: pointer;
-        font: inherit;
-        text-align: left;
-        transition:
-          background 0.15s ease,
-          border-color 0.15s ease,
-          box-shadow 0.15s ease,
-          transform 0.15s ease;
-      }
-
-      .hazard-filter-button:hover,
-      .hazard-filter-button:focus-visible {
-        border-color: #0b5cad;
-        box-shadow: 0 0 0 4px rgba(11, 92, 173, 0.12);
-        outline: none;
-        transform: translateY(-1px);
-      }
-
-      .hazard-filter-button[aria-pressed="true"] {
-        border-color: #0b5cad;
-        background: #eaf4ff;
-        box-shadow: inset 0 0 0 2px #0b5cad;
-      }
-
-      .hazard-filter-button strong {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.8rem;
-        height: 1.8rem;
-        margin-right: 0.35rem;
-        border: 1px solid #bfdbfe;
-        border-radius: 999px;
-        background: #fff;
-        color: #0b5cad;
-      }
-
-      .hazard-filter-hint {
-        margin: 0.75rem 0 0;
-        color: var(--muted);
-        font-weight: 700;
-      }
-
-      .hazard-view-switch {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 1rem 0;
-        padding: 6px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: #f3f4f6;
-      }
-
-      .view-toggle-button {
-        appearance: none;
-        border: 1px solid transparent;
-        border-radius: 8px;
-        padding: 0.6rem 0.85rem;
-        background: transparent;
-        color: #334155;
-        cursor: pointer;
-        font: inherit;
-        font-weight: 800;
-      }
-
-      .view-toggle-button:hover,
-      .view-toggle-button:focus-visible {
-        border-color: #93c5fd;
-        outline: none;
-      }
-
-      .view-toggle-button[aria-pressed="true"] {
-        border-color: #0b5cad;
-        background: #fff;
-        color: #0b5cad;
-        box-shadow: 0 1px 5px rgba(15, 23, 42, 0.08);
-      }
-
-      .hazard-view[hidden] {
-        display: none;
-      }
-
-      .bar-infographic {
-        display: grid;
-        gap: 14px;
-      }
-
-      .bar-info-header {
-        display: grid;
-        grid-template-columns: minmax(180px, 0.8fr) repeat(3, minmax(220px, 1fr));
-        gap: 10px;
-        align-items: stretch;
-      }
-
-      .axis-placeholder,
-      .albuminuria-header,
-      .egfr-band,
-      .bar-card {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-      }
-
-      .axis-placeholder,
-      .albuminuria-header,
-      .egfr-band {
-        background: #f3f4f6;
-      }
-
-      .albuminuria-header {
-        padding: 10px 12px;
-      }
-
-      .albuminuria-header strong,
-      .egfr-band strong {
-        display: block;
-        font-size: 1.05rem;
-      }
-
-      .albuminuria-header span,
-      .egfr-band span {
-        display: block;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .bar-info-row {
-        display: grid;
-        grid-template-columns: minmax(180px, 0.8fr) repeat(3, minmax(220px, 1fr));
-        gap: 10px;
-      }
-
-      .egfr-band {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 12px;
-      }
-
-      .bar-card {
-        display: grid;
-        gap: 8px;
-        min-width: 0;
-        padding: 10px;
-      }
-
-      .bar-card.has-renal-high-risk {
-        box-shadow: inset 0 0 0 2px rgba(185, 28, 28, 0.35);
-      }
-
-      .bar-line {
-        display: grid;
-        grid-template-columns: 1.4rem minmax(72px, 1fr) 3.3rem;
-        gap: 8px;
-        align-items: center;
-        border-radius: 999px;
-        padding: 0.1rem 0.15rem;
-      }
-
-      .bar-line.is-selected {
-        background: rgba(11, 92, 173, 0.09);
-      }
-
-      .bar-line.is-selected .bar-value {
-        color: #0b5cad;
-        font-size: 1.12rem;
-      }
-
-      .bar-label {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 1.35rem;
-        height: 1.35rem;
-        border-radius: 999px;
-        color: #fff;
-        font-size: 0.8rem;
-        font-weight: 900;
-      }
-
-      .bar-track {
-        height: 0.74rem;
-        overflow: hidden;
-        border-radius: 999px;
-        background: rgba(15, 23, 42, 0.08);
-      }
-
-      .bar-fill {
-        display: block;
-        width: var(--bar-width);
-        min-width: 10px;
-        height: 100%;
-        border-radius: inherit;
-        position: relative;
-      }
-
-      .bar-fill.has-break::after {
-        content: "/ /";
-        position: absolute;
-        top: 50%;
-        left: min(50%, calc(100% - 1.65rem));
-        transform: translate(-50%, -50%) scale(1.18, 1.35);
-        color: #fff;
-        font-size: 0.86rem;
-        font-weight: 950;
-        letter-spacing: 0.04rem;
-        line-height: 1;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-      }
-
-      .bar-value {
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-        font-weight: 850;
-      }
-
-      .bar-value.is-high {
-        font-size: 1.04rem;
-      }
-
-      .bar-value.is-extreme {
-        color: #991b1b;
-        font-size: 1.12rem;
-      }
-
-      .outcome-A {
-        background: #2563eb;
-      }
-
-      .outcome-B {
-        background: #7c3aed;
-      }
-
-      .outcome-C {
-        background: #ea580c;
-      }
-
-      .outcome-D {
-        background: #dc2626;
-      }
-
-      @media (max-width: 760px) {
-        .page {
-          width: min(100% - 20px, 1120px);
-        }
-
-        h1 { font-size: 1.8rem; }
-        h2 { font-size: 1.25rem; }
-        .hero, .card { padding: 14px; }
-        .category-table { font-size: .9rem; }
-
-        .hazard-table {
-          min-width: 900px;
-        }
-
-        .bar-info-header,
-        .bar-info-row {
-          grid-template-columns: 1fr;
-        }
-
-        .axis-placeholder {
-          display: none;
-        }
-
-        th,
-        td {
-          padding: 0.65rem;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="../../src/reference.css" />
   </head>
   <body>
     <!-- navigation -->
-    <main class="page">
-      <section class="hero">
+    <main class="tool-page reference">
+      <header class="tool-heading">
         <h1>CKD-Risiko nach eGFR und Albuminurie</h1>
-        <p class="lead">
-          Chronische Nierenkrankheit wird nach KDIGO nicht nur über die eGFR
-          beschrieben. Erst die Kombination aus Ursache, GFR-Kategorie und
-          Albuminurie-Kategorie macht Risiko und Verlauf sinnvoll sichtbar.
-        </p>
-      </section>
+        <button class="print-action" type="button" hidden>Drucken</button>
+      </header>
+      <p class="tool-intro">Was sagen Nierenfunktion und Albuminurie über die Prognose bei chronischer Nierenkrankheit aus?</p>
 
-      <section class="card">
-        <h2>Was zeigt die KDIGO-Matrix?</h2>
-        <p>
-          Die Matrix ordnet zwei Achsen zusammen: die geschätzte glomeruläre
-          Filtrationsrate (G1-G5) und die persistierende Albuminurie (A1-A3).
-          Je niedriger die eGFR und je höher die Albuminurie, desto höher ist
-          das Risiko für Progression, Hospitalisierung, kardiovaskuläre
-          Ereignisse und Nierenversagen.
-        </p>
-        <div class="note">
-          Wichtig: Die Matrix ist kein einzelner diagnostischer Test und keine
-          Likelihood-Ratio. Sie ist eine Prognose- und Einordnungshilfe. Eine
-          CKD-Diagnose braucht Persistenz über mindestens drei Monate oder
-          andere Zeichen einer Nierenschädigung.
-        </div>
-      </section>
-
-      <section class="grid" aria-label="KDIGO-Kategorien">
-        <article class="card">
-          <h2>GFR-Kategorien</h2>
-          <table class="category-table">
+      <section class="reference-band split" aria-labelledby="matrixTitle">
+        <div>
+          <h2 id="matrixTitle"><i data-icon="Grid2x2"></i>Risikomatrix nach KDIGO</h2>
+          <p class="units">eGFR in ml/min/1,73 m² · Albumin-Kreatinin-Quotient im Urin (UACR) in mg/g</p>
+          <table class="matrix risk-table" aria-label="KDIGO-Risikomatrix nach eGFR und Albuminurie">
             <thead>
               <tr>
-                <th>Kategorie</th>
-                <th>eGFR</th>
-                <th>Einordnung</th>
+                <th scope="col">eGFR</th>
+                <th scope="col">A1 <span>&lt;30</span><small>normal bis leicht erhöht</small></th>
+                <th scope="col">A2 <span>30–300</span><small>moderat erhöht</small></th>
+                <th scope="col">A3 <span>&gt;300</span><small>stark erhöht</small></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>G1</td>
+                <th scope="row">G1 <span>≥90</span><small>Unauffällig oder hoch</small></th>
+                <td class="risk-low">niedrig¹</td>
+                <td class="risk-moderate">moderat</td>
+                <td class="risk-high">hoch</td>
+              </tr>
+              <tr>
+                <th scope="row">G2 <span>60–89</span><small>Leicht vermindert</small></th>
+                <td class="risk-low">niedrig¹</td>
+                <td class="risk-moderate">moderat</td>
+                <td class="risk-high">hoch</td>
+              </tr>
+              <tr>
+                <th scope="row">G3a <span>45–59</span><small>Leicht bis moderat vermindert</small></th>
+                <td class="risk-moderate">moderat</td>
+                <td class="risk-high">hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+              </tr>
+              <tr>
+                <th scope="row">G3b <span>30–44</span><small>Moderat bis stark vermindert</small></th>
+                <td class="risk-high">hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+              </tr>
+              <tr>
+                <th scope="row">G4 <span>15–29</span><small>Stark vermindert</small></th>
+                <td class="risk-very-high">sehr hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+              </tr>
+              <tr>
+                <th scope="row">G5 <span>&lt;15</span><small>Nierenversagen</small></th>
+                <td class="risk-very-high">sehr hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+                <td class="risk-very-high">sehr hoch</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="units">¹ G1 oder G2 mit A1: Ohne weitere Zeichen einer Nierenschädigung liegt keine CKD vor.</p>
+        </div>
+        <aside>
+          <h2>Die Matrix lesen</h2>
+          <h3><i data-icon="MoveVertical"></i>Zeilen: Nierenfunktion</h3>
+          <p>Von G1 bis G5 sinkt die geschätzte glomeruläre Filtrationsrate (eGFR).</p>
+          <h3><i data-icon="MoveHorizontal"></i>Spalten: Albuminurie</h3>
+          <p>Von A1 bis A3 steigt die persistierende Albuminausscheidung. Bei gleicher eGFR kann eine höhere Albuminurie die Risikoeinstufung verändern.</p>
+          <p class="note"><strong>Prognose, keine Diagnose.</strong> Die Farben beschreiben Risikogruppen, keine individuellen Prozentwerte. Für eine CKD müssen relevante Veränderungen der Nierenstruktur oder -funktion mindestens drei Monate bestehen.</p>
+          <a class="jump" href="#verifiedHazards">Risiken nach Endpunkt <i data-icon="ArrowDown"></i></a>
+          <a class="jump" href="#ckdSources">Quellen <i data-icon="ArrowDown"></i></a>
+        </aside>
+      </section>
+
+      <section class="reference-band columns" aria-label="KDIGO-Kategorien">
+        <div>
+          <h2><i data-icon="ListOrdered"></i>GFR-Kategorien</h2>
+          <p class="units">Geschätzte glomeruläre Filtrationsrate in ml/min/1,73 m²</p>
+          <table class="category-table">
+            <thead>
+              <tr>
+                <th scope="col">Stufe</th>
+                <th scope="col">eGFR</th>
+                <th scope="col">Einordnung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">G1</th>
                 <td>≥ 90</td>
                 <td>normal oder hoch</td>
               </tr>
               <tr>
-                <td>G2</td>
-                <td>60-89</td>
+                <th scope="row">G2</th>
+                <td>60–89</td>
                 <td>leicht vermindert</td>
               </tr>
               <tr>
-                <td>G3a</td>
-                <td>45-59</td>
+                <th scope="row">G3a</th>
+                <td>45–59</td>
                 <td>leicht bis moderat vermindert</td>
               </tr>
               <tr>
-                <td>G3b</td>
-                <td>30-44</td>
+                <th scope="row">G3b</th>
+                <td>30–44</td>
                 <td>moderat bis stark vermindert</td>
               </tr>
               <tr>
-                <td>G4</td>
-                <td>15-29</td>
+                <th scope="row">G4</th>
+                <td>15–29</td>
                 <td>stark vermindert</td>
               </tr>
               <tr>
-                <td>G5</td>
+                <th scope="row">G5</th>
                 <td>&lt; 15</td>
                 <td>Nierenversagen</td>
               </tr>
             </tbody>
           </table>
-          <p>
-            Einheit: ml/min/1,73 m². G1/G2 allein erfüllen ohne weitere
-            Nierenschädigungsmarker keine CKD-Kriterien.
-          </p>
-        </article>
-
-        <article class="card">
-          <h2>Albuminurie-Kategorien</h2>
+        </div>
+        <div>
+          <h2><i data-icon="ListOrdered"></i>Albuminurie-Kategorien</h2>
+          <p class="units">Albumin-Kreatinin-Quotient im Urin</p>
           <table class="category-table">
             <thead>
               <tr>
-                <th>Kategorie</th>
-                <th>UACR mg/g</th>
-                <th>UACR mg/mmol</th>
+                <th scope="col">Stufe</th>
+                <th scope="col">UACR mg/g</th>
+                <th scope="col">UACR mg/mmol</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>A1</td>
+                <th scope="row">A1</th>
                 <td>&lt; 30</td>
                 <td>&lt; 3</td>
               </tr>
               <tr>
-                <td>A2</td>
-                <td>30-300</td>
-                <td>3-30</td>
+                <th scope="row">A2</th>
+                <td>30–300</td>
+                <td>3–30</td>
               </tr>
               <tr>
-                <td>A3</td>
+                <th scope="row">A3</th>
                 <td>&gt; 300</td>
                 <td>&gt; 30</td>
               </tr>
             </tbody>
           </table>
-          <p>
-            Näherungsweise gilt: UACR in mg/g × 0,113 = mg/mmol. Umgekehrt:
-            mg/g ≈ mg/mmol × 8,84.
-          </p>
-        </article>
+          <p>A1 steht für eine normale bis leicht erhöhte, A2 für eine moderat erhöhte und A3 für eine stark erhöhte Albuminurie.</p>
+          <p>Zur Umrechnung: UACR in mg/g × 0,113 ≈ UACR in mg/mmol. Umgekehrt gilt der Faktor 8,84. Die Kategoriegrenzen sind gerundet.</p>
+          <p>Die vollständige KDIGO-Klassifikation berücksichtigt neben GFR und Albuminurie auch die Ursache der Nierenerkrankung (CGA: Cause, GFR, Albuminuria).</p>
+        </div>
       </section>
 
-      <section class="card">
-        <h2>Risikomatrix für CKD-Kategorien</h2>
-        <div class="table-scroll">
-          <table class="risk-table" aria-label="KDIGO-Risikomatrix nach eGFR und Albuminurie">
-            <thead>
-              <tr>
-                <th>eGFR-Kategorie</th>
-                <th>A1<br /><small>&lt;30 mg/g<br />unauffällig oder leicht erhöht</small></th>
-                <th>A2<br /><small>30-300 mg/g<br />moderat erhöht</small></th>
-                <th>A3<br /><small>&gt;300 mg/g<br />stark erhöht</small></th>
-              </tr>
-            </thead>
+      <section class="reference-band split" id="verifiedHazards" aria-labelledby="hazardTitle">
+        <div>
+          <h2 id="hazardTitle"><i data-icon="ChartNoAxesColumn"></i>Hazard Ratios nach Endpunkt</h2>
+          <p class="units">Kreatininbasierte eGFR 45–59 gegenüber 90–104 ml/min/1,73 m² (Referenz). In beiden Gruppen: UACR &lt;10 mg/g.</p>
+          <table class="numbers" aria-labelledby="hazardTitle">
+            <caption>Adjustierte Hazard Ratios (HR) mit 95-%-Konfidenzintervall (KI)</caption>
+            <thead><tr><th scope="col">Endpunkt</th><th scope="col">HR</th><th scope="col">95-%-KI</th></tr></thead>
             <tbody>
-              <tr>
-                <th>G1 · ≥90<br /><small>Unauffällig oder hoch</small></th>
-                <td class="risk-low">niedrig<small>wenn keine weiteren Marker: keine CKD</small></td>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-              </tr>
-              <tr>
-                <th>G2 · 60-89<br /><small>Leicht vermindert</small></th>
-                <td class="risk-low">niedrig<small>wenn keine weiteren Marker: keine CKD</small></td>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-              </tr>
-              <tr>
-                <th>G3a · 45-59<br /><small>Leicht bis moderat vermindert</small></th>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-              <tr>
-                <th>G3b · 30-44<br /><small>Moderat bis stark vermindert</small></th>
-                <td class="risk-high">hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-              <tr>
-                <th>G4 · 15-29<br /><small>Stark vermindert</small></th>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-extreme">sehr hoch</td>
-              </tr>
-              <tr>
-                <th>G5 · &lt;15<br /><small>Nierenversagen</small></th>
-                <td class="risk-extreme">sehr hoch</td>
-                <td class="risk-extreme">sehr hoch</td>
-                <td class="risk-extreme">sehr hoch</td>
-              </tr>
+              <tr><th scope="row">Gesamtsterblichkeit</th><td>1,3</td><td>1,2–1,4</td></tr>
+              <tr><th scope="row">Kardiovaskuläre Sterblichkeit</th><td>1,4</td><td>1,3–1,4</td></tr>
+              <tr><th scope="row">Nierenversagen mit Nierenersatztherapie</th><td>12,7</td><td>11,1–14,6</td></tr>
+              <tr><th scope="row">Akute Nierenschädigung</th><td>3,5</td><td>3,3–3,7</td></tr>
+              <tr><th scope="row">Hospitalisierung</th><td>1,3</td><td>1,2–1,3</td></tr>
+              <tr><th scope="row">Koronare Herzkrankheit</th><td>1,4</td><td>1,3–1,5</td></tr>
+              <tr><th scope="row">Schlaganfall</th><td>1,4</td><td>1,3–1,5</td></tr>
+              <tr><th scope="row">Herzinsuffizienz</th><td>1,6</td><td>1,5–1,7</td></tr>
+              <tr><th scope="row">Vorhofflimmern</th><td>1,2</td><td>1,2–1,3</td></tr>
+              <tr><th scope="row">Periphere arterielle Verschlusskrankheit</th><td>1,5</td><td>1,3–1,6</td></tr>
             </tbody>
           </table>
+          <p><a href="https://doi.org/10.1001/jama.2023.17002">CKD Prognosis Consortium, JAMA 2023, Tabelle 2</a></p>
+          <details>
+            <summary>Warum die frühere A–D-Zahlenmatrix entfällt</summary>
+            <p>Die Zusammenfassung unterschiedlicher Endpunkte und Referenzgruppen war nicht eindeutig belegt. Diese Zahlen wurden zurückgezogen. Die qualitative KDIGO-Matrix bleibt davon getrennt.</p>
+          </details>
         </div>
-        <div class="legend" aria-label="Legende">
-          <span><i class="swatch risk-low"></i> niedrig</span>
-          <span><i class="swatch risk-moderate"></i> moderat erhöht</span>
-          <span><i class="swatch risk-high"></i> hoch</span>
-          <span><i class="swatch risk-very-high"></i> sehr hoch</span>
-        </div>
+        <aside>
+          <h2>Was bedeuten die Werte?</h2>
+          <p>Der Vergleich bezieht sich auf zwei genau definierte Gruppen. Die Werte gelten nicht pauschal für alle Menschen mit G3a und A1.</p>
+          <p>Die Studie zeigt Zusammenhänge mit dem späteren Auftreten einzelner Ereignisse. Eine Hazard Ratio ist weder eine diagnostische Likelihood Ratio noch ein absolutes Risiko.</p>
+          <h3><i data-icon="Stethoscope"></i>Praxisfallen</h3>
+          <ul>
+            <li>Eine einzelne auffällige Messung belegt noch keine chronische Erkrankung. Vorwerte und weitere Hinweise auf die Dauer berücksichtigen.</li>
+            <li>Fieber, Sport, Harnwegsinfekt, Menstruation und Hyperglykämie können die Albuminurie beeinflussen. Auffällige Befunde bestätigen.</li>
+            <li>Bei sehr geringer oder hoher Muskelmasse kann die kreatininbasierte eGFR irreführen. Bei Unsicherheit Cystatin C berücksichtigen.</li>
+            <li>Die Matrix ersetzt nicht die Ursachenklärung. Alter, Verlauf, Urinbefund und Bildgebung gehören zur Einordnung.</li>
+          </ul>
+        </aside>
       </section>
 
-      <section class="card">
-        <h2>Warum Albuminurie nicht „nur Zusatzinformation“ ist</h2>
-        <p>
-          Große Individualdaten-Metaanalysen des CKD Prognosis Consortium
-          zeigen: niedrigere eGFR und stärkere Albuminurie sind jeweils mit
-          ungünstigen Nieren- und kardiovaskulären Outcomes assoziiert. Das
-          gilt nicht nur für Nierenversagen, sondern auch für Mortalität,
-          Hospitalisierung, Herzinsuffizienz, Vorhofflimmern und
-          atherosklerotische Ereignisse.
-        </p>
-        <p>
-          Praktisch bedeutet das: Eine Person mit nur leicht verminderter eGFR,
-          aber hoher Albuminurie kann ein höheres Risiko haben als eine Person
-          mit ähnlicher eGFR und A1-Albuminurie. Umgekehrt sollte eine
-          isolierte eGFR-Abweichung immer im Kontext von Alter, Muskelmasse,
-          Dynamik, Urinbefund und Bildgebung interpretiert werden.
-        </p>
-      </section>
-
-      <section class="card" id="verifiedHazards">
-        <h2>Prognostische HR: getrennte Endpunkte</h2>
-        <p>CKD-PC, JAMA 2023, Tabelle 2: kreatininbasierte eGFR 45–59 ml/min/1,73 m² und UACR &lt;10 mg/g gegenüber eGFR 90–104 und UACR &lt;10 mg/g.</p>
-        <div class="table-scroll"><table>
-          <caption>Adjustierte Hazard Ratios, jeweils mit eigenem 95-%-Konfidenzintervall</caption>
-          <thead><tr><th scope="col">Endpunkt</th><th scope="col">HR</th><th scope="col">95-%-KI</th></tr></thead>
-          <tbody><tr><th scope="row">Gesamtsterblichkeit</th><td>1,3</td><td>1,2–1,4</td></tr>
-<tr><th scope="row">Kardiovaskuläre Sterblichkeit</th><td>1,4</td><td>1,3–1,4</td></tr>
-<tr><th scope="row">Nierenversagen mit Nierenersatztherapie</th><td>12,7</td><td>11,1–14,6</td></tr>
-<tr><th scope="row">Akute Nierenschädigung</th><td>3,5</td><td>3,3–3,7</td></tr>
-<tr><th scope="row">Hospitalisierung</th><td>1,3</td><td>1,2–1,3</td></tr>
-<tr><th scope="row">Koronare Herzkrankheit</th><td>1,4</td><td>1,3–1,5</td></tr>
-<tr><th scope="row">Schlaganfall</th><td>1,4</td><td>1,3–1,5</td></tr>
-<tr><th scope="row">Herzinsuffizienz</th><td>1,6</td><td>1,5–1,7</td></tr>
-<tr><th scope="row">Vorhofflimmern</th><td>1,2</td><td>1,2–1,3</td></tr>
-<tr><th scope="row">Periphere arterielle Verschlusskrankheit</th><td>1,5</td><td>1,3–1,6</td></tr></tbody>
-        </table></div>
-        <p>Prognostische Assoziationen, keine diagnostischen LR und keine individuellen absoluten Risiken. Die Referenz ist eine definierte Kategorie, nicht eine pauschal „gesunde Bevölkerung“.</p>
-        <details><summary>Warum die frühere A–D-Zahlenmatrix entfällt</summary><p>Die Zusammenfassung unterschiedlicher Endpunkte und Referenzgruppen war nicht eindeutig belegt. Diese Zahlen wurden zurückgezogen. Die qualitative KDIGO-Matrix bleibt davon getrennt.</p></details>
-        <p><a href="https://doi.org/10.1001/jama.2023.17002">Originalstudie, Tabelle 2</a> · <a href="#ckdSources">Belege und weiterführende Quellen</a></p>
-      </section>
-
-      <section class="card">
-        <h2>Praxisfallen</h2>
-        <ul>
-          <li>
-            CKD nicht aus einem Einzelwert ableiten: Persistenz oder
-            Chronizitätszeichen prüfen.
-          </li>
-          <li>
-            Albuminurie bestätigen, wenn plausible Störfaktoren vorliegen:
-            Fieber, Sport, Harnwegsinfekt, Menstruation, Hyperglykämie oder
-            akute Erkrankung.
-          </li>
-          <li>
-            Kreatininbasierte eGFR kann bei sehr niedriger oder hoher
-            Muskelmasse irreführen; bei Unsicherheit Cystatin C ergänzen.
-          </li>
-          <li>
-            Die Matrix ersetzt nicht die Ursachenklärung. KDIGO beschreibt CKD
-            als CGA-System: Cause, GFR, Albuminuria.
-          </li>
-        </ul>
-      </section>
-
-      <section class="card" id="ckdSources">
-        <h2>Belege und weiterführende Quellen</h2>
+      <section class="reference-band" id="ckdSources">
+        <h2><i data-icon="BookOpen"></i>Belege und weiterführende Quellen</h2>
         <ul class="source-list">
           <li>
             <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf">
@@ -845,6 +238,6 @@
         </ul>
       </section>
     </main>
-
+    <script type="module" src="../../src/reference.ts"></script>
   </body>
 </html>

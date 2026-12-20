@@ -56,3 +56,43 @@ test("Startseite führt direkt zur körperlichen Untersuchung im Vortrag", async
   await page.locator(".site-back").click();
   await expect(page).toHaveURL("/");
 });
+
+test("Infoseiten: Tabellen, Vergleich und Druckansicht bleiben lesbar", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => document.body.setAttribute("data-printed", "true");
+  });
+  for (const path of ["/info/vierfeldertafel/", "/info/ckd-risiko/"]) {
+    await page.goto(path);
+    await expect(page.locator("table.matrix")).toBeInViewport();
+    const print = page.getByRole("button", { name: "Drucken" });
+    await print.click();
+    await expect(page.locator("body")).toHaveAttribute("data-printed", "true");
+    const overflow = await page.locator("table, th, td").evaluateAll(items =>
+      items.filter(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth + 1)
+        .map(el => el.textContent?.trim().slice(0, 40)),
+    );
+    expect(overflow).toEqual([]);
+    if (path.includes("vierfeldertafel")) {
+      await page.getByRole("link", { name: "Zahlenbeispiel" }).click();
+      await expect(page.locator("#example h2").first()).toBeInViewport();
+      const ratios = await page.locator(".bar > span").evaluateAll(bars =>
+        bars.map(bar => bar.getBoundingClientRect().width / bar.parentElement!.getBoundingClientRect().width),
+      );
+      expect(ratios[0]).toBeCloseTo(9 / 108, 2);
+      expect(ratios[1]).toBeCloseTo(450 / 500, 2);
+    } else {
+      const cells = page.locator("table.matrix td");
+      await expect(cells).toHaveCount(18);
+      expect(await cells.evaluateAll(items =>
+        new Set(items.map(el => getComputedStyle(el).backgroundColor)).size,
+      )).toBe(4);
+      await page.getByRole("link", { name: "Risiken nach Endpunkt" }).click();
+      await expect(page.locator("#verifiedHazards tbody tr")).toHaveCount(10);
+      await expect(page.locator("#hazardTitle")).toBeInViewport();
+    }
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(".print-action")).toBeHidden();
+    await expect(page.locator(".matrix")).toBeVisible();
+    await page.emulateMedia({ media: "screen" });
+  }
+});

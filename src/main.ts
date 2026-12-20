@@ -178,9 +178,9 @@ const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root not found.");
 
 app.innerHTML = `
-  <main class="app">
+  <main class="app tool-page">
     <header class="hero">
-      <div class="hero-top">
+      <div class="tool-heading">
         <h1>Likelihood-Ratio-Rechner</h1>
         <div class="hero-actions">
           <button id="drawerOpenButton" class="menu-button" type="button" aria-controls="adminDrawer" aria-expanded="false">Administration</button>

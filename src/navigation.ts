@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, createElement } from "lucide";
+import { ArrowLeft, ChevronDown, Printer, createElement } from "lucide";
 import { registerOffline } from "./registerOffline";
 import "./navigation.css";
 
@@ -11,6 +11,17 @@ menu.append(createElement(ChevronDown, icon));
 back.prepend(createElement(ArrowLeft, icon));
 header.classList.add("ready");
 registerOffline(new URL("sw.js", home.href).href);
+
+const printButton = document.querySelector<HTMLButtonElement>(".print-action");
+if (printButton) {
+  const label = document.createElement("span");
+  label.textContent = printButton.textContent;
+  printButton.title = printButton.textContent;
+  printButton.setAttribute("aria-label", printButton.textContent);
+  printButton.replaceChildren(createElement(Printer, icon), label);
+  printButton.addEventListener("click", () => window.print());
+  printButton.hidden = false;
+}
 
 function setOpen(open: boolean) {
   menu.setAttribute("aria-expanded", String(open));
