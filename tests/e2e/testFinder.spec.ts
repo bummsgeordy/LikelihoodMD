@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("Gebiete, Suche und Fragen verwenden dieselbe Auswahl", async ({page}) => {
   await page.goto("/rechner/");
+  await page.locator("#diagnosticModeTab").click();
   const buttons = page.locator("[data-finder]");
   await expect(buttons).toHaveText(["A · Gebiete", "B · Suche", "C · Fragen"]);
   await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");

@@ -201,10 +201,14 @@ app.innerHTML = `
       </section>
     </header>
 
-    <nav class="mode-tabs" role="tablist" aria-label="Rechner-Modus">
-      <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests">Diagnostische Tests</button>
-      <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
-    </nav>
+    <div class="clinical-path">
+      <span class="clinical-origin"><a href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Mögliche Ursachen in TANTE PIAV erkunden">Symptom</a> → Verdachtsdiagnose</span>
+      <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
+        <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
+        <span aria-hidden="true">→</span>
+        <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests" aria-label="Diagnostische Tests" aria-describedby="ifNeeded"><span id="ifNeeded">Bei Bedarf:</span> Diagnostische Tests</button>
+      </nav>
+    </div>
 
     <p id="loadingStatus" class="muted" role="status">Daten werden geladen …</p>
     <section class="calculator-grid hidden" id="calculatorGrid" role="tabpanel" aria-labelledby="diagnosticModeTab">
@@ -3097,16 +3101,50 @@ function currentCalculation(): {
   };
 }
 
+// Match only shared clinical questions. Switching tabs alone keeps both scenarios intact.
+const examToTest = new Map([
+  ["cushing-syndrom", "cushing-syndrom-hyperkortisolismus"],
+  ["herzinsuffizienz", "herzinsuffizienz"],
+  ["lungenembolie", "lungenembolie"],
+  ["beinvenenthrombose", "tiefe-venenthrombose"],
+  ["schilddruesenknoten-karzinomrisiko", "schilddrusenknoten-malignitatsrisiko"],
+  ["hyperthyreose", "schilddrusenfunktionsstorung"],
+  ["hypothyreose", "schilddrusenfunktionsstorung"],
+]);
+
+function updateExamContinuation() {
+  const id = examToTest.get(state.selectedPhysicalConditionId ?? "");
+  const target = clinicalConditions.find(condition => condition.id === id);
+  const button = $("examTests");
+  button.hidden = !target;
+  button.textContent = target ? `Zu den Tests: ${target.label} →` : "";
+}
+
 function renderPhysicalMain(): void {
   if (!examModule) return;
-  exam ??= examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent) => {
-    state.selectedPhysicalSystemId = finding.systemId;
-    state.selectedPhysicalConditionId = finding.conditionId;
-    state.selectedPhysicalFindingId = finding.id;
-    state.physicalPretestPercent = percent;
-    saveState(state);
-  });
+  if (!exam) {
+    exam = examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent) => {
+      const changed = state.selectedPhysicalConditionId !== finding.conditionId;
+      state.selectedPhysicalSystemId = finding.systemId;
+      state.selectedPhysicalConditionId = finding.conditionId;
+      state.selectedPhysicalFindingId = finding.id;
+      state.physicalPretestPercent = percent;
+      if (changed) updateExamContinuation();
+      saveState(state);
+    });
+    const button = element("button", "", "exam-link");
+    button.id = "examTests";
+    button.type = "button";
+    button.onclick = () => {
+      const id = examToTest.get(state.selectedPhysicalConditionId ?? "");
+      if (!id || !openTopic({ kind: "erkrankung", id })) return;
+      saveAndRender();
+      requestAnimationFrame(() => jumpTo($("settingsTitle")));
+    };
+    $("physicalPretestHint").after(button);
+  }
   exam.restore(state.selectedPhysicalFindingId, state.physicalPretestPercent ?? null);
+  updateExamContinuation();
 }
 function renderMode(): void {
   const physicalMode = state.appMode === "physical-exam";
@@ -3749,6 +3787,7 @@ function saveCustomTest(): void {
     return;
   }
   state.customTests = [...state.customTests, test];
+  state.appMode = "diagnostic-tests";
   state.selectedTestId = test.id;
   setMessage(
     $("customTestMessage"),
@@ -3768,6 +3807,7 @@ function saveProfile(kind: "custom" | "scenario"): void {
     return;
   }
   state.customEvidenceProfiles = [...state.customEvidenceProfiles, profile];
+  state.appMode = "diagnostic-tests";
   state.selectedTestId = profile.testId;
   state.selectedEvidenceProfileId = profile.id;
   setMessage(
@@ -3830,6 +3870,7 @@ function saveCustomAssumption(): void {
     return;
   }
   state.customAssumptions = [...state.customAssumptions, assumption];
+  state.appMode = "diagnostic-tests";
   state.selectedAssumptionId = assumption.id;
   state.selectedConditionId =
     assumption.conditionId ?? state.selectedConditionId;
@@ -3897,6 +3938,7 @@ function saveModifier(): void {
     return;
   }
   state.customModifiers = [...state.customModifiers, modifier];
+  state.appMode = "diagnostic-tests";
   state.selectedConditionId = modifier.conditionId;
   state.selectedModifierIds = [
     ...new Set([...state.selectedModifierIds, modifier.id]),
@@ -4043,6 +4085,7 @@ function selectCatalogItem(
 ): void {
   const item = catalogItem(kind, id);
   if (!item) return;
+  state.appMode = kind === "physical-finding" ? "physical-exam" : "diagnostic-tests";
   state.selectedPracticeQuestionId = undefined;
   state.selectedModifierIds = [];
   Object.assign(state, illustrativePretestInput());
@@ -4073,7 +4116,6 @@ function selectCatalogItem(
     ];
   } else if (kind === "physical-finding") {
     const finding = item as PhysicalFinding;
-    state.appMode = "physical-exam";
     state.selectedPhysicalSystemId = finding.systemId;
     state.selectedPhysicalConditionId = finding.conditionId;
     state.selectedPhysicalFindingId = finding.id;
@@ -4408,6 +4450,7 @@ async function importUserData(file: File): Promise<boolean> {
     )
   )
     return false;
+  state.appMode = "diagnostic-tests";
   state.customTests = merged.data.customTests;
   state.customEvidenceProfiles = merged.data.customEvidenceProfiles;
   state.customAssumptions = merged.data.customAssumptions;
@@ -4490,14 +4533,11 @@ controls.physicalModeTab.addEventListener("click", async () => {
     saveAndRender();
   }
 });
-[controls.diagnosticModeTab, controls.physicalModeTab].forEach((tab) => {
+[controls.physicalModeTab, controls.diagnosticModeTab].forEach((tab, index, tabs) => {
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const target =
-      event.key === "ArrowLeft" || event.key === "Home"
-        ? controls.diagnosticModeTab
-        : controls.physicalModeTab;
+    const target = tabs[event.key === "Home" ? 0 : event.key === "End" ? 1 : 1 - index];
     target.click();
     target.focus();
   });
@@ -4734,6 +4774,7 @@ controls.nomogramSizeToggle.addEventListener(
 );
 $("resetButton").addEventListener("click", () => {
   state = resetStoredState();
+  state.appMode = "diagnostic-tests";
   finder.reset();
   practiceRenderKey = "";
   setMessage(controls.actionMessage, "Rechner zurückgesetzt.");
@@ -4792,6 +4833,7 @@ $("clearCustomButton").addEventListener("click", () => {
   saveAndRender();
 });
 $("useOverviewSelectionButton").addEventListener("click", () => {
+  state.appMode = "diagnostic-tests";
   setMessage(controls.actionMessage, "Auswahl ist im Rechner aktiv.");
   saveAndRender();
 });
@@ -4868,12 +4910,17 @@ function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
 }
 
 const topic = !example && !heartSoundExample ? topicLink() : undefined;
-void Promise.all([
-  ensureContextData(),
-  state.appMode === "physical-exam" || topic?.kind === "untersuchung" ? ensurePhysicalFindings() : undefined,
-])
-  .then(() => {
-    const destination = topic && openTopic(topic);
+async function prepareCalculator() {
+  // Direct diagnostic links do not need the physical findings catalogue.
+  const needsExam = topic ? topic.kind === "untersuchung" : state.appMode === "physical-exam";
+  await Promise.all([ensureContextData(), needsExam ? ensurePhysicalFindings() : undefined]);
+  const destination = topic && openTopic(topic);
+  if (state.appMode === "physical-exam" && !examModule) await ensurePhysicalFindings();
+  return destination;
+}
+
+void prepareCalculator()
+  .then((destination) => {
     if (example) {
       state.selectedSettingId = example.settingId;
       state.selectedFindingCategory = undefined;

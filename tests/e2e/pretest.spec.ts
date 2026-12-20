@@ -6,6 +6,7 @@ test("Startannahmen, Populationen und Quellen wechseln passend zum Szenario", as
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/rechner/");
+  await page.locator("#diagnosticModeTab").click();
   await expect(page.locator("#pretestEstimatePanel")).toContainText(
     "nicht validiert",
   );
@@ -84,6 +85,7 @@ test("search, cohort, test and estimate stay in sync after reload", async ({
   page,
 }) => {
   await page.goto("/rechner/");
+  await page.locator("#diagnosticModeTab").click();
   const dropdown = page.locator("#questionSelect");
   const testSelect = page.locator("#testSelect");
   const pretest = page.locator("#pretestNumber");
@@ -128,6 +130,7 @@ test("risk group limits D-dimer eligibility for DVT and PE", async ({
   page,
 }) => {
   await page.goto("/rechner/");
+  await page.locator("#diagnosticModeTab").click();
   const condition = page.locator("#conditionSelect");
   const setting = page.locator("#settingSelect");
   const tests = page.locator("#testSelect");

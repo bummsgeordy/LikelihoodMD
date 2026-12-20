@@ -63,6 +63,7 @@ test("Diagnoseweg unterscheidet Symptom und Verdacht, der Fußbereich führt zum
   await page.getByRole("contentinfo").getByText("Über das Projekt").click();
   await expect(page).toHaveURL("/ueber/");
   await expect(page.locator("main")).toContainText("Facharzt für Innere Medizin");
+  await expect(page.locator("main")).toContainText("Codex von OpenAI");
   await page.setViewportSize({ width: 1121, height: 800 });
   await expect(page.locator(".site-back")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

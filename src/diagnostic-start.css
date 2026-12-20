@@ -77,6 +77,7 @@
 .start-lines :is(button,a) strong { font-weight: 700; }
 .start-lines :is(button,a) span { color: var(--diagnostic-text); font-weight: 400; }
 .path-section { padding-bottom: 2rem; }
+.path-section .path-example { max-width: 90ch; margin: .5rem 0 1rem; }
 .diagnostic-path {
   display: grid;
   grid-template-columns: auto minmax(9rem, 1fr) auto minmax(9rem, 1fr) auto;

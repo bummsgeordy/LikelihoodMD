@@ -26,11 +26,39 @@ async function expectVisibleChart(page: Page, side: "Positive" | "Negative") {
     .toBe(true);
 }
 
+test("Erstbesuch: Untersuchung vor Tests, unabhängige Werte und bewusster Themenwechsel", async ({ page }) => {
+  await page.goto("/rechner/");
+  const physical = page.locator("#physicalModeTab");
+  const tests = page.locator("#diagnosticModeTab");
+  await expect(page.getByRole("tab").first()).toHaveAccessibleName("Körperliche Untersuchung");
+  await expect(physical).toHaveAttribute("aria-selected", "true");
+  await physical.press("End");
+  await expect(tests).toBeFocused();
+  await expect(page.locator("#testSelect")).toHaveValue("dst-1mg");
+  await tests.press("Home");
+  await expect(physical).toBeFocused();
+  await page.locator("#physicalSearch").fill("3. Herzton");
+  await page.locator("#physicalMatches .exam-row").filter({hasText:"Konsensbeurteilung"}).first().click();
+  await page.locator("#physicalPretestNumber").fill("13,7");
+  await page.locator("#examTests").click();
+  await expect(tests).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#conditionSelect")).toHaveValue("herzinsuffizienz");
+  await expect(page.locator("#pretestNumber")).not.toHaveValue("13,7");
+  await page.reload();
+  await expect(tests).toHaveAttribute("aria-selected", "true");
+  await tests.press("ArrowLeft");
+  await expect(page.locator("#physicalPretestNumber")).toHaveValue("13,7");
+  await physical.press("ArrowRight");
+  await expect(tests).toBeFocused();
+});
+
 test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   page,
 }) => {
   await page.goto("/rechner/");
-  await page.locator("#physicalModeTab").click();
+  await expect(page.locator("#physicalModeTab")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#physicalFindingHint")).toContainText("Striae");
+  await expectVisibleChart(page, "Positive");
   const search = page.locator("#physicalSearch");
   await search.fill("SucheOhneTreffer");
   await expect(page.locator("#physicalMatches")).toContainText("Kein Treffer");

@@ -46,7 +46,7 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   const home = page.getByRole("link", { name: "LikelihoodMD", exact: true });
   const calculator = page.getByRole("link", { name: "Zum Rechner" });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Was sagt ein Befund wirklich aus?");
-  await expect(page.getByRole("main").getByRole("link", { name: /TANTE PIAV/ })).toHaveAttribute("href", "https://piav.engert.me/");
+  await expect(page.locator(".start-intro").getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("href", "https://piav.engert.me/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await calculator.click();

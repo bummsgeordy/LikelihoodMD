@@ -76,6 +76,7 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/rechner/");
+  await page.locator("#diagnosticModeTab").click();
   await page.locator('[data-finder="questions"]').click();
   await expect(page.locator("#questionSelect")).toContainText(
     "Prolaktin",

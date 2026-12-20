@@ -163,7 +163,7 @@ function legacySelectionFromAssumptionId(
 }
 
 export const defaultState: CalculatorState = {
-  appMode: "diagnostic-tests",
+  appMode: "physical-exam",
   selectedTestId: "dst-1mg",
   selectedEvidenceProfileId: "dst-1mg-statpearls",
   selectedAssumptionId: "cushing-endocrine-direct",
@@ -181,9 +181,9 @@ export const defaultState: CalculatorState = {
   customModifiers: [],
   drawerOpen: false,
   adminMode: "data",
-  selectedPhysicalSystemId: "vitalzeichen-akut",
-  selectedPhysicalConditionId: "anaemie",
-  selectedPhysicalFindingId: "anaemie-pallor-at-any-site",
+  selectedPhysicalSystemId: "endokrinologie-diabetologie",
+  selectedPhysicalConditionId: "cushing-syndrom",
+  selectedPhysicalFindingId: "cushing-syndrom-red-or-blue-striae",
   physicalPretestPercent: 20,
 };
 
@@ -274,7 +274,7 @@ function migrateLegacyTest(test: Record<string, unknown>): {
 }
 
 function migrateLegacyState(parsed: Record<string, unknown>): CalculatorState {
-  const migrated = { ...defaultState };
+  const migrated: CalculatorState = { ...defaultState, appMode: "diagnostic-tests" };
   const customTests = Array.isArray(parsed.customTests)
     ? parsed.customTests
     : [];
@@ -354,6 +354,8 @@ export function loadState(): CalculatorState {
       return {
         ...defaultState,
         ...parsed,
+        // Sessions from before the mode switch contained only diagnostic tests.
+        appMode: parsed.appMode === "physical-exam" ? "physical-exam" : "diagnostic-tests",
         ...restorePretestInput(parsed),
         clinicalContext: [
           "screening",

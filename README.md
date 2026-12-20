@@ -12,7 +12,9 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: [TANTE PIAV](https://piav.engert.me/) führt vom Symptom zur Verdachtsdiagnose. LikelihoodMD zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
-Die drei Balken auf der Startseite zeigen das fiktive Beispiel der freien Simulation. Vier Praxisfragen führen direkt zum Nomogramm: drei Labortests bei Cushing-Syndrom, Morbus Basedow und Zöliakie sowie der dritte Herzton bei Verdacht auf Herzinsuffizienz. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl.
+Beim ersten Besuch startet der Rechner mit der **körperlichen Untersuchung**. Was klärt der Befund schon, und würde ein zusätzlicher Test das Vorgehen ändern? Die beiden Ansichten rechnen unabhängig voneinander. Bei weiteren Besuchen bleibt die letzte Auswahl erhalten. Praxisbeispiele und Direktlinks öffnen jeweils das passende Thema.
+
+### Diagnostische Tests
 
 1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
 2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
