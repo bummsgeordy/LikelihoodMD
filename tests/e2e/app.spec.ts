@@ -5,12 +5,13 @@ test("Fragestellung und Erkrankung wählen dieselbe Diagnostikkette vor", async 
   page,
 }) => {
   await page.goto("/");
-  const question = page.locator("#practicePanel select").first();
+  const question = page.locator("#questionSelect");
   const condition = page.locator("#conditionSelect");
   const chain = page.locator("#diagnosticChainSelect");
   const heading = page.locator("#diagnosticChainsPanel h3");
   await expect(chain).toHaveValue("cushing-lnsc-to-dst");
   for (const selector of [question, condition]) {
+    await page.locator(selector === question ? '[data-finder="questions"]' : '[data-finder="search"]').click();
     for (const { conditionId, id, label } of chains) {
       await selector.selectOption(
         selector === question ? "condition:" + conditionId : conditionId,
@@ -19,6 +20,7 @@ test("Fragestellung und Erkrankung wählen dieselbe Diagnostikkette vor", async 
       await expect(heading).toHaveText(label);
     }
   }
+  await page.locator('[data-finder="questions"]').click();
   await question.selectOption("pa-arr");
   await expect(chain).toHaveValue("pa-arr-to-oral-sodium-loading");
   await question.selectOption("macs-context");
@@ -34,6 +36,7 @@ test("Ein manuelles Kettenbeispiel bleibt bis zum nächsten Erkrankungswechsel b
   await page.goto("/");
   const condition = page.locator("#conditionSelect");
   const chain = page.locator("#diagnosticChainSelect");
+  await page.locator('[data-finder="search"]').click();
   await condition.selectOption("morbus-basedow");
   await expect(chain).toHaveValue("graves-trab-to-doppler");
   await chain.selectOption("pe-ddimer-to-ctpa");
@@ -43,6 +46,7 @@ test("Ein manuelles Kettenbeispiel bleibt bis zum nächsten Erkrankungswechsel b
   await page.reload();
   await expect(condition).toHaveValue("morbus-basedow");
   await expect(chain).toHaveValue("pe-ddimer-to-ctpa");
+  await page.locator('[data-finder="search"]').click();
   await condition.selectOption("akromegalie");
   await expect(chain).toHaveValue("");
   await expect(page.locator("#diagnosticChainsPanel")).toContainText(
@@ -74,7 +78,9 @@ test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechs
   await page.locator("#pretestNumber").focus();
   await page.locator("#nomogramTitle").click();
   await expect(page.locator("#nomogramExampleNote")).toBeHidden();
+  const singleChart = page.viewportSize()!.width <= 640;
   for (const id of ["nomogramPositive", "nomogramNegative"]) {
+    if (singleChart) await page.locator(`[aria-controls="${id}"]`).click();
     const canvas = page.locator("#" + id);
     await expect(canvas).toBeVisible();
     await expect
@@ -103,10 +109,14 @@ test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechs
   await page.locator("#pretestNumber").fill("12,3");
   await expect(page.locator("#pretestRange")).toHaveValue("12.3");
   await expect(page.locator("#nomogramExampleNote")).toBeHidden();
-  await page.locator("#profileSelect").selectOption("dst-1mg-statpearls");
+  await expect(page.locator("#profileSelect")).toBeHidden();
+  await page.locator('#testRows [data-test="lnsc"]').click();
+  await page.locator("#profileSelect").selectOption("lnsc-elecsys-2024");
+  await expect(page.locator("#profileField .finder-picker > span")).toContainText("Elecsys");
   await expect(page.locator("#pretestNumber")).toHaveValue("12,3");
   await page.reload();
   await expect(page.locator("#pretestNumber")).toHaveValue("12,3");
+  await page.locator('[data-finder="search"]').click();
   for (const condition of [
     "morbus-basedow",
     "herzinsuffizienz",
@@ -115,7 +125,9 @@ test("Nomogramme starten ohne Eingabe und bleiben bei Test- und Erkrankungswechs
     "cushing-syndrom-hyperkortisolismus",
   ]) {
     await page.locator("#conditionSelect").selectOption(condition);
+    if (singleChart) await page.locator('[aria-controls="nomogramPositive"]').click();
     await expect(page.locator("#nomogramPositive")).toBeVisible();
+    if (singleChart) await page.locator('[aria-controls="nomogramNegative"]').click();
     await expect(page.locator("#nomogramNegative")).toBeVisible();
     await expect(page.locator("#postPositiveValue")).not.toHaveText("–");
     await expect(page.locator("#postNegativeValue")).not.toHaveText("–");
@@ -180,6 +192,7 @@ test("Rechner, Workflow-Zustand und Untersuchungsmodus funktionieren ohne Konsol
   await page.locator("#pretestNumber").fill("12,3");
   await expect(page.locator("#postPositiveValue")).not.toHaveText("–");
 
+  await page.locator('[data-finder="search"]').click();
   await page
     .locator("#conditionSelect")
     .selectOption("chronische-nierenkrankheit");
@@ -269,7 +282,12 @@ test("Nomogramme und Rechner bleiben im Viewport", async ({ page }) => {
   expect(layout.negative?.right).toBeLessThanOrEqual(layout.viewportWidth);
   expect(layout.settings?.left).toBeGreaterThanOrEqual(0);
   expect(layout.settings?.right).toBeLessThanOrEqual(layout.viewportWidth);
-  if (layout.viewportWidth <= 980) {
+  if (layout.viewportWidth <= 640) {
+    await expect(page.locator("#nomogramNegative")).toBeHidden();
+    await page.locator('[aria-controls="nomogramNegative"]').click();
+    await expect(page.locator("#nomogramNegative")).toBeVisible();
+    await expect(page.locator("#nomogramPositive")).toBeHidden();
+  } else if (layout.viewportWidth <= 980) {
     expect(layout.negative!.top).toBeGreaterThan(layout.positive!.bottom);
   }
 });

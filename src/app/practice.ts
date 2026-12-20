@@ -109,7 +109,7 @@ export function practiceIndex(
             .map((m) => m.label),
         ].join(" "),
       );
-      return { id: c.id, label: c.label, terms };
+      return { id: c.id, label: c.label, names: [c.label, ...(c.synonyms ?? [])].join(" "), terms };
     })
     .sort((a, b) => a.label.localeCompare(b.label, "de"));
 }

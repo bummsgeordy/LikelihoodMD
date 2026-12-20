@@ -10,6 +10,8 @@ const chains = JSON.parse(fs.readFileSync(path.join(root, 'src/data/diagnostic-c
 const guidance = JSON.parse(fs.readFileSync(path.join(root, 'src/data/condition-guidance.json'), 'utf8'));
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'src/data/practice-questions.json'), 'utf8'));
 const gaps = JSON.parse(fs.readFileSync(path.join(root, 'src/data/pretest-evidence-gaps.json'), 'utf8'));
+const settings = JSON.parse(fs.readFileSync(path.join(root, 'src/data/clinical-settings.json'), 'utf8'));
+const conditions = JSON.parse(fs.readFileSync(path.join(root, 'src/data/conditions.json'), 'utf8'));
 const sourceStatus = check => ({verified:'Fundstelle abgeglichen',restricted:'Eingeschränkt / offen',withdrawn:'Numerische Nutzung zurückgezogen'})[check?.status] ?? 'Nicht einzeln geprüft';
 const profiles = tests.flatMap(test =>
   test.evidenceProfiles.map(profile => ({ test, profile }))
@@ -41,6 +43,17 @@ const rows = profiles
     return `| ${escapeCell(test.condition)} | ${escapeCell(test.name)} | ${escapeCell(profile.label)} | ${profile.calculationMode} | ${source} | ${sourceStatus(profile.sourceCheck)}: ${escapeCell(profile.sourceCheck?.location)} | ${profile.reviewStatus} |`;
   });
 
+const percent = value => (value * 100).toLocaleString('de-DE', {maximumFractionDigits:6}) + ' %';
+const settingRows = conditions.map(condition => {
+  const base = assumptions.filter(a => a.conditionId === condition.id && !a.applicableTestIds);
+  const cells = [...settings, {id: 'general'}].map(setting => {
+    const item = base.find(a => a.settingId === setting.id);
+    if (!item || item.probability == null) return '–';
+    const mark = item.startingPoint?.basis === 'working-estimate' ? ' (A)' : '';
+    return '[' + percent(item.probability) + mark + '](' + item.sources[0].url + ')';
+  });
+  return '| ' + [escapeCell(condition.label), ...cells].join(' | ') + ' |';
+});
 const assumptionRows = assumptions
   .sort((a, b) => a.condition.localeCompare(b.condition, 'de') || a.setting.localeCompare(b.setting, 'de'))
   .map(assumption => {
@@ -105,6 +118,18 @@ ${rows.join('\n')}
 - Klinische Modifikatoren: ${modifiers.length}
 
 Eine Quellenprüfung bestätigt bei einer Arbeitsannahme den klinischen Kontext, **nicht** die ausgewählte Prozentzahl. Arbeitsannahmen sind nicht validiert und bleiben ebenso wie quellenbezogene Werte bis zur menschlichen Freigabe \`needs-review\`. Referenzen allgemeiner Populationen sind keine gemessenen Häufigkeiten jeder Fachabteilung. Follow-up benötigt eine eigene Verlaufsbeurteilung.
+
+### Grundannahmen nach Setting
+
+Jede Zahl verlinkt auf die erste Quelle. **(A)** kennzeichnet eine Arbeitsannahme. **–** bedeutet: keine eigene Grundannahme in diesem Setting. Dann dient die letzte Spalte als ausdrücklich settingübergreifende Referenz. Die Werte gelten **nur für die unten beschriebene Population**, nicht für alle Praxisbesucher. Sie können sich auf verschiedene Zielgrößen oder Zeiträume beziehen und sind keine Rangliste der Fachgebiete.
+
+| Erkrankung | ${settings.map(s => escapeCell(s.label.replace('Ambulant: ', ''))).join(' | ')} | Allgemeine Referenz |
+|---|${settings.map(() => '---|').join('')}---|
+${settingRows.join('\n')}
+
+Testspezifische Populationen (z. B. Achsenerholung nach Glukokortikoiden) haben Vorrang. Zusätzlich wählbare Risikogruppen, klinische Score-Strata und die vollständige Begründung stehen in der folgenden Tabelle.
+
+### Populationen und Fundstellen
 
 | Erkrankung | Setting/Population | Startwert und Grundlage | Spanne und Bedeutung | Begründung des Startwerts | Herkunft / Quellenabgleich | Quellen | Menschlicher Review |
 |---|---|---|---|---|---|---|---|

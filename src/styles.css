@@ -254,7 +254,9 @@ button:hover {
   grid-template-areas:
     "settings"
     "nomogram"
+    "context"
     "decision"
+    "comparison"
     "chains"
     "results"
     "details";
@@ -275,6 +277,11 @@ button:hover {
   grid-area: results;
 }
 
+.calculator-grid.nomogram-focus .context-card,
+.calculator-grid:has(.nomogram-size-toggle:checked) .context-card {
+  grid-area: context;
+}
+
 .calculator-grid.nomogram-focus .side-column,
 .calculator-grid:has(.nomogram-size-toggle:checked) .side-column {
   grid-area: details;
@@ -288,6 +295,11 @@ button:hover {
 .calculator-grid.nomogram-focus .decision-card,
 .calculator-grid:has(.nomogram-size-toggle:checked) .decision-card {
   grid-area: decision;
+}
+
+.calculator-grid.nomogram-focus #testCompare,
+.calculator-grid:has(.nomogram-size-toggle:checked) #testCompare {
+  grid-area: comparison;
 }
 
 .calculator-grid.nomogram-focus .diagnostic-chain-card,
@@ -350,6 +362,13 @@ textarea {
   padding: 8px 10px;
   background: var(--surface);
   color: var(--text);
+}
+
+/* In mobilem WebKit kann der ausgewählte Text über das native Feld hinausragen. */
+select:not([multiple]) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 textarea {
@@ -773,7 +792,7 @@ input[type="range"] {
 
 .chain-title-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   justify-content: start;
   justify-items: start;
   align-items: start;
@@ -1767,7 +1786,9 @@ canvas {
     grid-template-areas:
       "settings"
       "nomogram"
+      "context"
       "decision"
+      "comparison"
       "chains"
       "results"
       "details";
@@ -1779,6 +1800,10 @@ canvas {
 
   .settings-card {
     grid-area: settings;
+  }
+
+  .context-card {
+    grid-area: context;
   }
 
   #resultsCard {
@@ -1795,6 +1820,10 @@ canvas {
 
   .decision-card {
     grid-area: decision;
+  }
+
+  #testCompare {
+    grid-area: comparison;
   }
 
   .diagnostic-chain-card {
@@ -1837,16 +1866,6 @@ canvas {
   .disclaimer-summary {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .calculator-grid {
-    grid-template-areas:
-      "settings"
-      "nomogram"
-      "decision"
-      "chains"
-      "results"
-      "details";
   }
 
   .section-heading-row {

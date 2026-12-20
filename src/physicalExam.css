@@ -142,6 +142,18 @@
 .exam summary::-webkit-details-marker {
   display: none;
 }
+.exam .lr-tools summary {
+  display: list-item;
+  list-style: disclosure-closed;
+  font-size: 13px;
+  min-height: 32px;
+}
+.exam .lr-tools details[open] summary {
+  list-style: disclosure-open;
+}
+.exam .lr-tools summary::-webkit-details-marker {
+  display: inline;
+}
 .exam summary span {
   color: var(--secondary);
   font-size: 13px;
@@ -233,6 +245,11 @@
   max-height: clamp(320px, 51vh, 590px);
   scrollbar-width: thin;
 }
+@media (min-width: 901px) {
+  .exam #physicalRows {
+    max-height: clamp(520px, 76vh, 960px);
+  }
+}
 #physicalQuestions .exam-scroll {
   max-height: 39vh;
 }
@@ -307,11 +324,11 @@
   color: #334860;
 }
 .exam :is(.exam-row, .exam-list-heading) > span:nth-child(2),
-.exam .exam-values span:first-child {
+.exam .lr-values span:first-child {
   color: var(--yes);
 }
 .exam :is(.exam-row, .exam-list-heading) > span:nth-child(3),
-.exam .exam-values span:last-child {
+.exam .lr-values span:last-child {
   color: var(--no);
 }
 .exam :is(.exam-row, .exam-list-heading) > span:not(:first-child) {
@@ -338,57 +355,6 @@
 }
 .exam .exam-row[aria-pressed="true"] {
   box-shadow: inset 4px 0 var(--blue);
-}
-.exam .exam-plot {
-  grid-column: 1 / 4;
-  position: relative;
-  height: 20px;
-  margin-inline: 5px;
-  background: linear-gradient(#dae3ec, #dae3ec) center/100% 4px no-repeat;
-}
-.exam-plot::before {
-  content: "";
-  position: absolute;
-  height: 100%;
-  left: var(--prior);
-  border-left: 2px dashed var(--secondary);
-}
-.exam-segment {
-  position: absolute;
-  height: 3px;
-  top: 7px;
-  background: currentColor;
-  color: var(--yes);
-}
-.exam-segment:last-child {
-  color: var(--no);
-  top: 10px;
-}
-.exam-segment::after {
-  content: "";
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  top: -4px;
-  right: -5.5px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px white;
-  background: currentColor;
-}
-.exam-segment.before::after {
-  left: -5.5px;
-}
-.exam-segment:last-child::after {
-  border-radius: 1px;
-}
-.exam .exam-row .exam-values {
-  grid-column: 1 / 4;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 3px 10px;
-  font-size: 13px;
-  font-weight: 550;
 }
 .exam .exam-detail {
   position: sticky;
@@ -753,7 +719,7 @@
     grid-template-columns: minmax(410px, 0.75fr) minmax(0, 1.25fr);
   }
   .lecture .exam .exam-row,
-  .lecture .exam .exam-values,
+  .lecture .exam .lr-values,
   .lecture .exam .exam-outcome,
   .lecture .exam .exam-prior {
     font-size: 18px;

@@ -1,7 +1,7 @@
 [
   {
     "id": "lnsc",
-    "name": "Late-night salivary cortisol (LNSC)",
+    "name": "Spätes Speichelcortisol (LNSC)",
     "category": "Endokrinologie",
     "condition": "Cushing-Syndrom / Hyperkortisolismus",
     "description": "Späte Speichelcortisol-Messung als Screening-Test bei Verdacht auf Hyperkortisolismus.",
@@ -106,7 +106,7 @@
         "testId": "lnsc",
         "label": "Spätes Speichelcortisol, Galm et al. 2020",
         "kind": "curated",
-        "method": "Late-night salivary cortisol, Metaanalyse verschiedener Assays",
+        "method": "Spätes Speichelcortisol, Metaanalyse verschiedener Assays",
         "cutoff": "Assay- und studienabhängig",
         "procedure": "Speichel spätabends nach Laboranweisung sammeln.",
         "sensitivity": 0.958,
@@ -5514,15 +5514,15 @@
             "note": "1.2: NT-proBNP im nicht-akuten Kontext, Echokardiographie, Störfaktoren und Überweisung."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-20",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen.",
+          "checkedAt": "2026-12-20",
+          "location": "NICE NG106, Abschnitt 1.2, insbesondere 1.2.2–1.2.6: NT-proBNP, fachärztliche Abklärung und transthorakale Echokardiographie bei Verdacht auf chronische Herzinsuffizienz.",
           "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
         }
       }
@@ -5579,15 +5579,15 @@
             "note": "Serologie, Gesamt-IgA, Glutenexposition und IV.1.2: bedingte No-biopsy-Option; keine obligate EMA-Zweitstufe."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-20",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen.",
+          "checkedAt": "2026-12-20",
+          "location": "ESsCD II.1 und IV.1.1–IV.1.2: Serologie, histologische Bestätigung und Voraussetzungen für die Diagnose ohne Biopsie.",
           "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
         }
       }

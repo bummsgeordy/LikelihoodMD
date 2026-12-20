@@ -12,30 +12,42 @@ import { lectureCases } from "./lib/learning";
 import { drawNomogramCanvases } from "./ui/renderNomogram";
 import { renderFrequencyTree } from "./ui/frequencyTree";
 import { element as el, sourceLink } from "./ui/dom";
+import { mountTestComparison } from "./ui/lrComparison";
 
 const tests = testsRaw as DiagnosticTest[];
 const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const input = (id: string) => $<HTMLInputElement>(id);
 const select = (id: string) => $<HTMLSelectElement>(id);
-const examples = [
-  "d-dimer-dvt-high-sensitivity",
-  "ntprobnp-400",
-  "dst-1mg-statpearls",
-  "metanephrines-plasma-default",
-  "trab-third-generation-meta",
-  "ttg-iga-adults-meta",
-];
 const profiles = tests.flatMap((t) => t.evidenceProfiles);
 select("exampleSelect").add(
   new Option("Freies LR-Szenario (keine klinische Testgüte)", ""),
 );
-for (const id of examples) {
-  const p = profiles.find((p) => p.id === id);
-  const t = tests.find((t) => t.id === p?.testId);
-  if (p && t)
-    select("exampleSelect").add(new Option(`${t.name} · ${p.label}`, id));
+const grouped = new Map<string, HTMLOptGroupElement>();
+for (const test of [...tests].sort((a,b) => a.condition.localeCompare(b.condition, "de"))) {
+  for (const profile of test.evidenceProfiles) {
+    if (!tryResolveLikelihoodRatios(profile)) continue;
+    let group = grouped.get(test.condition);
+    if (!group) {
+      group = el("optgroup");
+      group.label = test.condition;
+      grouped.set(test.condition, group);
+      select("exampleSelect").append(group);
+    }
+    group.append(new Option(`${test.name} · ${profile.label}`, profile.id));
+  }
 }
+const updateTestComparison = mountTestComparison($("testCompare"), profile => {
+  select("exampleSelect").value = profile.id;
+  selectExample();
+  const workbench = document.querySelector<HTMLElement>(".workbench")!;
+  workbench.focus({preventScroll: true});
+  workbench.scrollIntoView({block: "start"});
+}, percent => {
+  input("pretestRange").value = String(percent);
+  input("pretestNumber").value = numberText(percent);
+  schedule();
+});
 let active: EvidenceProfile | undefined;
 let frame: number | undefined;
 let caseStep = 0;
@@ -49,7 +61,7 @@ function syncRanges() {
   const p = parseProbabilityPercent(input("pretestNumber").value);
   if (p !== null) input("pretestRange").value = String(p);
   for (const [suffix, min, max] of [
-    ["Positive", 1, 150],
+    ["Positive", 1, 250],
     ["Negative", 0.0001, 1],
   ] as const) {
     const v = parseLR(input("lr" + suffix + "Number").value);
@@ -106,6 +118,20 @@ function render() {
     plus = parseLR(input("lrPositiveNumber").value),
     minus = parseLR(input("lrNegativeNumber").value);
   const valid = percent !== null && plus !== null && minus !== null;
+  $("simulationProfile").textContent = active
+    ? select("exampleSelect").selectedOptions[0].text
+    : "Freies LR-Szenario";
+  $("testCompare").hidden = !active;
+  if (active) {
+    const condition = tests.find(t => t.id === active?.testId)?.conditionId;
+    const matching = tests.filter(t => t.conditionId === condition);
+    updateTestComparison({
+      tests: matching,
+      profiles: matching.flatMap(t => t.evidenceProfiles),
+      selected: active.id,
+      pretest: percent == null ? NaN : percent / 100,
+    });
+  }
   $("inputError").textContent = valid
     ? ""
     : "Gültige Prätestwahrscheinlichkeit (0–100 %) und positive, endliche LR-Werte erforderlich.";
@@ -235,7 +261,7 @@ input("pretestRange").addEventListener("input", () => {
   schedule();
 });
 for (const [suffix, min, max] of [
-  ["Positive", 1, 150],
+  ["Positive", 1, 250],
   ["Negative", 0.0001, 1],
 ] as const)
   input("lr" + suffix + "Range").addEventListener("input", () => {

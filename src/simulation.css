@@ -80,6 +80,15 @@ select:focus-visible {
   display: flex;
   gap: 10px;
 }
+.sim-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sim-heading h2 { margin: 0; }
+#simulationProfile { color: #155799; font-weight: 600; }
 .sim-switch {
   display: inline-flex;
   margin-bottom: 16px;
@@ -265,9 +274,6 @@ body.lecture .muted {
     padding: 9px;
     font-size: 14px;
   }
-  .sim-switch span {
-    display: none;
-  }
   .learning-app {
     padding: 10px;
   }
@@ -322,7 +328,7 @@ body.lecture .muted {
   }
 }
 @media print {
-  .sim-switch {
+  .sim-switch, .sim-heading a {
     display: none;
   }
   body {

@@ -76,15 +76,17 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await expect(page.locator("#practicePanel select").first()).toContainText(
+  await page.locator('[data-finder="questions"]').click();
+  await expect(page.locator("#questionSelect")).toContainText(
     "Prolaktin",
   );
-  await page.locator("#practicePanel select").first().selectOption("prolactin");
+  await page.locator("#questionSelect").selectOption("prolactin");
   await expect(page.locator("#conditionSelect")).toHaveValue(
     "hyperprolaktinamie",
   );
   await expect(page.locator("#testSelect")).toHaveValue("prolactin-context");
   await expect(page.locator("#postPositiveValue")).toHaveText("–");
+  await page.locator("#practiceSteps details summary").first().click();
   await page
     .getByLabel("Befundkonstellation", { exact: true })
     .selectOption("discordant");
@@ -92,21 +94,21 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
     /Hook|Macro|Makro|Assay/,
   );
   await page
-    .locator("#practicePanel select")
-    .first()
+    .locator("#questionSelect")
     .selectOption("steroid-recovery");
   await expect(page.locator("#testSelect")).toHaveValue(
     "morning-cortisol-recovery",
   );
   await page.getByLabel("Anlass", { exact: true }).selectOption("suspicion");
   await expect(page.locator("#testSelect")).toHaveValue("primary-ai-context");
+  await page.locator('[data-finder="search"]').click();
   await page
     .locator("#conditionSelect")
     .selectOption("schilddrusenknoten-malignitatsrisiko");
   await page.locator("#settingSelect").selectOption("thyroid-eu-tirads-1");
   await expect(page.locator("#testSelect")).not.toContainText("Feinnadel");
   await page.locator("#settingSelect").selectOption("thyroid-eu-tirads-4");
-  await page.locator("#testSelect").selectOption("thyroid-fna-bethesda");
+  await page.locator('#testRows [data-test="thyroid-fna-bethesda"]').click();
   await expect(page.locator("#profileCategories select option")).toHaveCount(7);
   await page.locator("#profileCategories select").selectOption("III");
   await expect(page.locator("#profileCategories")).toContainText(

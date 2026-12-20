@@ -1,4 +1,6 @@
 import "../physicalExam.css";
+import { sortedFindings, type Order } from "../app/lrComparison";
+import { attachProbabilityPlot, sortControls } from "./lrComparison";
 import {
   Activity,
   ArrowLeft,
@@ -96,38 +98,8 @@ function findingRow(
 
 function comparisonRow(finding: PhysicalFinding, select: () => void) {
   const row = findingRow(finding, select);
-  const plot = el("span", "", "exam-plot");
-  plot.setAttribute("aria-hidden", "true");
-  const values = el("span", "", "exam-values");
-  const markers = sides.map(() => {
-    const line = el("span", "", "exam-segment");
-    const value = el("span");
-    plot.append(line);
-    values.append(value);
-    return { line, value };
-  });
-  row.append(plot, values);
-  function update(pretest: number) {
-    const result = findingResult(finding, pretest);
-    plot.hidden = !isProbability(pretest);
-    [result.postPositiveProbability, result.postNegativeProbability].forEach(
-      (post, i) => {
-        const { line, value } = markers[i];
-        line.hidden = !isProbability(post);
-        if (!line.hidden) {
-          line.style.left = Math.min(pretest, post) * 100 + "%";
-          line.style.width = Math.abs(post - pretest) * 100 + "%";
-          line.classList.toggle("before", post < pretest);
-        }
-        value.textContent = !Number.isFinite(
-          i ? result.lrNegative : result.lrPositive,
-        )
-          ? signs[i] + " nicht berichtet"
-          : signs[i] + " → " + formatPercent(post);
-      },
-    );
-  }
-  return { row, update };
+  const { lrPositive, lrNegative } = findingResult(finding, NaN);
+  return attachProbabilityPlot(row, [lrPositive, lrNegative]);
 }
 
 function listHeading(title: string) {
@@ -146,6 +118,7 @@ export function mountPhysicalExam(
   let selected = findings[0];
   let percent: number | null = null;
   let direction = 0;
+  let order: Order = "positive";
   let frame = 0;
   let comparisons: ReturnType<typeof comparisonRow>[] = [];
   let regionId = "";
@@ -225,6 +198,11 @@ export function mountPhysicalExam(
   const alert = at(".exam-alert");
   const charts = at(".exam-charts");
   const count = at("#physicalCount");
+  at("#physicalTopic").after(sortControls((next) => {
+    order = next;
+    showComparison();
+    setSelection(selected, percent);
+  }));
   count.setAttribute("role", "status");
   const clear = button("", "exam-clear", resetSearch);
   clear.title = "Suche leeren";
@@ -437,7 +415,7 @@ export function mountPhysicalExam(
     for (const [endpoint, group] of groups) {
       if (groups.length > 1 || endpoint !== topic.label)
         list.append(el("h4", endpoint, "exam-group"));
-      for (const finding of group) {
+      for (const finding of sortedFindings(group, order)) {
         const item = comparisonRow(finding, () => choose(finding, "list"));
         comparisons.push(item);
         list.append(item.row);

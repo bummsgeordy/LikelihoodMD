@@ -124,7 +124,7 @@
         "id": "cushing-lnsc-screen",
         "testId": "lnsc",
         "evidenceProfileId": "lnsc-meta-analysis",
-        "label": "Screening: Late-night salivary cortisol",
+        "label": "Screening: spätes Speichelcortisol",
         "expectedUse": "screening",
         "continueOn": [
           "positive"

@@ -27,6 +27,7 @@ test("Startannahmen, Populationen und Quellen wechseln passend zum Szenario", as
     .locator("#settingSelect")
     .selectOption("pa-hypertension-hypokalemia");
   await expect(page.locator("#pretestNumber")).toHaveValue("28,1");
+  await page.locator('[data-finder="search"]').click();
   await page.locator("#conditionSelect").selectOption("zoliakie");
   await expect(
     page.locator("#settingSelect option[value='pa-hypertension-hypokalemia']"),
@@ -41,9 +42,9 @@ test("Startannahmen, Populationen und Quellen wechseln passend zum Szenario", as
   await page.reload();
   await expect(page.locator("#pretestNumber")).toHaveValue("0,006");
   await expect(page.locator("#pretestSuggestionMarker")).toContainText("2,7");
+  await page.locator('[data-finder="questions"]').click();
   await page
-    .locator("#practicePanel select")
-    .first()
+    .locator("#questionSelect")
     .selectOption("macs-context");
   await expect(page.locator("#testSelect")).toHaveValue("dst-macs-context");
   await expect(page.locator("#pretestNumber")).toHaveValue("30");
@@ -51,18 +52,17 @@ test("Startannahmen, Populationen und Quellen wechseln passend zum Szenario", as
     "nicht manifestes Cushing",
   );
   await page
-    .locator("#practicePanel select")
-    .first()
+    .locator("#questionSelect")
     .selectOption("primary-ai");
   await expect(page.locator("#pretestNumber")).toHaveValue("10");
   await page
-    .locator("#practicePanel select")
-    .first()
+    .locator("#questionSelect")
     .selectOption("steroid-recovery");
   await expect(page.locator("#pretestNumber")).toHaveValue("48,7");
   await expect(page.locator("#pretestEstimatePanel")).toContainText(
     "biochemische",
   );
+  await page.locator('[data-finder="areas"]').click();
   await page
     .locator("#conditionSelect")
     .selectOption("cushing-syndrom-hyperkortisolismus");
@@ -84,12 +84,13 @@ test("search, cohort, test and estimate stay in sync after reload", async ({
   page,
 }) => {
   await page.goto("/");
-  const dropdown = page.locator("#practicePanel select").first();
+  const dropdown = page.locator("#questionSelect");
   const testSelect = page.locator("#testSelect");
   const pretest = page.locator("#pretestNumber");
   const setting = page.locator("#settingSelect");
-  await page.locator("#practicePanel input[type=search]").fill("Atemnot");
-  await dropdown.selectOption("condition:herzinsuffizienz");
+  await page.locator('[data-finder="search"]').click();
+  await page.locator("#testQuery").fill("Atemnot");
+  await page.locator('#testHits [data-condition="herzinsuffizienz"]').click();
   await expect(testSelect).toHaveValue("ntprobnp");
   await expect(pretest).toHaveValue("9,4");
   await setting.selectOption("hf-refer");
@@ -101,10 +102,12 @@ test("search, cohort, test and estimate stay in sync after reload", async ({
   await expect(testSelect).toHaveValue("lung-ultrasound-b-lines-hf");
   await expect(testSelect.locator('option[value="ntprobnp"]')).toHaveCount(0);
   await expect(pretest).toHaveValue("47");
+  await page.locator('[data-finder="questions"]').click();
   await dropdown.selectOption("central-ai");
   await expect(testSelect).toHaveValue("acth-stimulation-250");
   await expect(page.locator("#pretestEstimatePanel")).toContainText(/zentral/i);
   await expect(page.locator("#summaryPositive")).toBeVisible();
+  await page.locator('[data-finder="search"]').click();
   await page
     .locator("#conditionSelect")
     .selectOption("schilddrusenknoten-malignitatsrisiko");
@@ -117,7 +120,7 @@ test("search, cohort, test and estimate stay in sync after reload", async ({
   }
   await setting.selectOption("thyroid-eu-tirads-4");
   await expect(pretest).toBeEnabled();
-  await testSelect.selectOption("thyroid-mibi-indeterminate-nodule");
+  await page.locator('#testRows [data-test="thyroid-mibi-indeterminate-nodule"]').click();
   await expect(pretest).toHaveValue("18,6");
 });
 
@@ -128,8 +131,10 @@ test("risk group limits D-dimer eligibility for DVT and PE", async ({
   const condition = page.locator("#conditionSelect");
   const setting = page.locator("#settingSelect");
   const tests = page.locator("#testSelect");
+  await page.locator('[data-finder="search"]').click();
   await condition.selectOption("tiefe-venenthrombose");
   await setting.selectOption("dvt-ptp-low");
+  await page.locator("#finderDensity").click();
   await tests.selectOption("d-dimer-dvt");
   await setting.selectOption("dvt-ptp-intermediate");
   await expect(tests).toHaveValue("compression-ultrasound-dvt");

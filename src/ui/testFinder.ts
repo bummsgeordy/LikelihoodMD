@@ -1,0 +1,233 @@
+import {
+  Activity, ChevronDown, ChevronRight, HeartPulse, LayoutGrid, Microscope, ScanLine, Search,
+  Stethoscope, TestTubeDiagonal, createElement, type IconNode,
+} from "lucide";
+import { groupConditions, searchCatalogue, testContext, type Hit } from "../app/testFinder";
+import { contextLabels, type practiceIndex } from "../app/practice";
+import { tryResolveLikelihoodRatios } from "../lib/calculations";
+import type {
+  ClinicalCondition, ClinicalContext, DiagnosticTest, EvidenceProfile, PracticeQuestion,
+} from "../types";
+import { element as el } from "./dom";
+
+const symbols: Record<string, IconNode> = {
+  Nebenniere: Activity, Schilddrüse: ScanLine, "Hypophyse & Hormone": TestTubeDiagonal,
+  Stoffwechsel: Microscope, "Herz & Gefäße": HeartPulse, Niere: Stethoscope,
+};
+const icon = (node: IconNode) =>
+  createElement(node, { "aria-hidden": "true", width: "19", height: "19" });
+
+interface Selection {
+  conditions: ClinicalCondition[];
+  index: ReturnType<typeof practiceIndex>;
+  questions: PracticeQuestion[];
+  tests: DiagnosticTest[];
+  profiles: EvidenceProfile[];
+  choices: DiagnosticTest[];
+  question?: PracticeQuestion;
+  test: DiagnosticTest;
+  context: ClinicalContext;
+  setting: string;
+}
+
+function choice(label: string, secondary: string, handler: () => void) {
+  const button = el("button");
+  button.type = "button";
+  const name = el("span", label);
+  if (secondary) name.append(el("small", secondary));
+  button.append(name);
+  button.onclick = handler;
+  return button;
+}
+
+export function mountTestFinder(
+  host: HTMLElement,
+  chooseCondition: (id: string, question?: PracticeQuestion) => void,
+  chooseHit: (hit: Hit) => void,
+  chooseContext: (context: ClinicalContext) => void,
+) {
+  const at = <T extends HTMLElement = HTMLElement>(id: string) => host.querySelector<T>("#" + id)!;
+  const modes = host.querySelectorAll<HTMLButtonElement>("[data-finder]");
+  const areas = at("finderAreas");
+  const search = at<HTMLInputElement>("testQuery");
+  const hits = at("testHits");
+  const rows = at("testRows");
+  const testSelect = at<HTMLSelectElement>("testSelect");
+  const question = at<HTMLSelectElement>("questionSelect");
+  const condition = at<HTMLSelectElement>("conditionSelect");
+  const context = at<HTMLSelectElement>("contextSelect");
+  const density = at<HTMLButtonElement>("finderDensity");
+  let mode = "areas";
+  let compact = false;
+  let input: Selection;
+
+  // Keep the native picker and its keyboard support, but allow long labels to wrap.
+  const captions = Array.from(document.querySelectorAll<HTMLSelectElement>("#practicePanel select, #profileSelect"), select => {
+    const shell = el("span", "", "finder-picker");
+    const caption = el("span");
+    caption.setAttribute("aria-hidden", "true");
+    select.replaceWith(shell);
+    shell.append(select, caption, icon(ChevronDown));
+    const sync = () => {
+      caption.textContent = select.selectedOptions[0]?.textContent ?? "";
+      shell.hidden = select.hidden;
+    };
+    select.addEventListener("change", sync);
+    return sync;
+  });
+
+  function populateConditions() {
+    condition.replaceChildren();
+    for (const {label, members} of groupConditions(input.conditions)) {
+      if (mode === "areas" && !members.some(c => c.id === input.test.conditionId)) continue;
+      const group = el("optgroup");
+      group.label = label;
+      for (const c of members) group.append(new Option(c.label, c.id));
+      condition.append(group);
+    }
+    condition.value = input.test.conditionId;
+  }
+
+  function layout() {
+    for (const btn of modes)
+      btn.setAttribute("aria-pressed", String(btn.dataset.finder === mode));
+    areas.hidden = mode !== "areas";
+    at("finderSearch").hidden = mode !== "search";
+    at("questionField").hidden = mode !== "questions";
+    at("conditionField").hidden = mode === "questions";
+    const searching = mode === "search" && !!search.value.trim();
+    const list = !compact || input.choices.length === 1;
+    testSelect.hidden = list || searching;
+    rows.hidden = !list || searching;
+    density.hidden = input.choices.length < 2;
+    density.textContent = list ? "Kompakt" : "Als Liste";
+    at("testCount").parentElement!.hidden = searching;
+    for (const sync of captions) sync();
+  }
+
+  for (const btn of modes) btn.onclick = () => {
+    mode = btn.dataset.finder!;
+    populateConditions();
+    layout();
+    if (mode === "search") search.focus();
+  };
+  density.onclick = () => { compact = !compact; layout(); };
+
+  function populateHits() {
+    hits.replaceChildren();
+    const count = at("matchCount");
+    const query = search.value.trim();
+    layout();
+    if (!query) {
+      count.textContent = "";
+      return;
+    }
+    const results = searchCatalogue(query, input.index, input.questions, input.tests, input.profiles);
+    count.textContent = results.length
+      ? results.length + " Treffer · keine diagnostische Rangfolge"
+      : "Keine Treffer. Anderen Suchbegriff wählen.";
+    for (const hit of results) {
+      const { test, profile, question, conditionId } = hit;
+      const available = !test || testContext(test, input.questions, input.setting, input.question).allowed;
+      const subtitle = test
+        ? [test.condition, profile?.label, !available && "Nicht im gewählten Setting"].filter(Boolean).join(" · ")
+        : question ? "Klinische Frage" : "Erkrankung";
+      const item = choice(hit.label, subtitle, () => {
+        search.value = "";
+        search.blur();
+        populateHits();
+        chooseHit(hit);
+      });
+      if (test) item.dataset.test = test.id;
+      else if (question) item.dataset.question = question.id;
+      else item.dataset.condition = conditionId;
+      item.disabled = !available;
+      if (available) item.append(icon(ChevronRight));
+      hits.append(item);
+    }
+    hits.scrollTop = 0;
+  }
+  search.parentElement!.prepend(icon(Search));
+  search.oninput = populateHits;
+  search.onkeydown = event => {
+    if (event.isComposing) return;
+    const first = hits.querySelector<HTMLButtonElement>("button:enabled");
+    if (event.key === "Enter") first?.click();
+    if (event.key === "ArrowDown" && first) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+
+  for (const [id, label] of Object.entries(contextLabels))
+    context.add(new Option(label, id));
+  context.onchange = () => chooseContext(context.value as ClinicalContext);
+  question.onchange = () => {
+    const q = input.questions.find(q => q.id === question.value);
+    if (q) chooseCondition(q.conditionId, q);
+    else chooseCondition(question.value.slice("condition:".length));
+  };
+
+  function update(selection: Selection) {
+    input = selection;
+    populateConditions();
+    const {conditions, questions, test, choices, profiles} = input;
+    const focused = document.activeElement;
+    const focusedArea = areas.contains(focused);
+    const focusedTest = rows.contains(focused);
+    areas.replaceChildren();
+    for (const {label, members} of groupConditions(conditions)) {
+      const active = members.some(c => c.id === test.conditionId);
+      const tile = choice(label, members.length + (members.length === 1 ? " Thema" : " Themen"),
+        () => { if (!active) chooseCondition(members[0].id); });
+      tile.prepend(icon(symbols[label] ?? LayoutGrid));
+      tile.setAttribute("aria-pressed", String(active));
+      areas.append(tile);
+    }
+    if (focusedArea) areas.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true});
+
+    const cases = el("optgroup");
+    cases.label = "Klinische Fragen";
+    for (const q of questions) cases.append(new Option(q.label, q.id));
+    const diseases = el("optgroup");
+    diseases.label = "Erkrankungen";
+    for (const c of conditions) diseases.append(new Option(c.label, "condition:" + c.id));
+    question.replaceChildren(cases, diseases);
+    question.value = input.question?.id ?? "condition:" + test.conditionId;
+    at("questionIndication").textContent = input.question?.indication ?? "";
+    context.value = input.context;
+
+    rows.replaceChildren();
+    at("testCount").textContent = choices.length === 1 ? "1 Verfahren" : choices.length + " Verfahren";
+    for (const t of choices) {
+      const sources = profiles.filter(p => p.testId === t.id);
+      const numeric = sources.some(p => tryResolveLikelihoodRatios(p));
+      const info = numeric ? "LR" : sources.some(p => p.calculationMode === "categorical")
+        ? "Kategorien" : "Ablauf";
+      const item = choice(t.name, "", () => {
+        chooseHit({ test: t, label: t.name, conditionId: t.conditionId });
+      });
+      item.dataset.test = t.id;
+      item.setAttribute("aria-pressed", String(t.id === test.id));
+      item.append(el("small", info, numeric ? "has-lr" : ""), icon(ChevronRight));
+      rows.append(item);
+    }
+    const selected = rows.querySelector<HTMLButtonElement>("[aria-pressed=true]");
+    if (focusedTest) selected?.focus({preventScroll:true});
+    populateHits();
+    if (selected && !rows.hidden) {
+      const top = selected.offsetTop;
+      if (top < rows.scrollTop || top + selected.offsetHeight > rows.scrollTop + rows.clientHeight)
+        rows.scrollTop = top;
+    }
+  }
+  return {
+    update,
+    reset() {
+      mode = "areas";
+      search.value = "";
+      compact = false;
+      if (input) populateHits();
+    },
+  };
+}

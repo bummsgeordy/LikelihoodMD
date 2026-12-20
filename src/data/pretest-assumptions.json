@@ -140,17 +140,30 @@
   },
   {
     "id": "pa-nephrology-direct",
-    "condition": "Primärer Hyperaldosteronismus",
     "conditionId": "primarer-hyperaldosteronismus",
-    "setting": "Ambulant: Nephrologie / Hypertonie",
+    "condition": "Primärer Hyperaldosteronismus",
     "settingId": "ambulant-nephrologie",
+    "setting": "Ambulant: Nephrologie / Hypertonie",
     "evidenceLevel": "direct",
-    "population": "Resistente Hypertonie nach Ausschluss von Pseudoresistenz; nicht alle nephrologischen Patienten.",
+    "kind": "curated",
     "probability": 0.2,
-    "rationale": "20 % als Projekt-Arbeitsannahme innerhalb der Leitlinienspanne 11,3–29,1 %; kein gepoolter Punktwert. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung.",
+    "population": "Resistente Hypertonie nach Ausschluss von Pseudoresistenz; nicht alle nephrologischen Patienten.",
+    "rationale": "Die AHA/ACC-Leitlinie nennt rund 20 % bei resistenter Hypertonie. Die Endocrine Society berichtet 11,3–29,1 % in unterschiedlichen Studien.",
     "limitations": "Nur bei tatsächlich resistenter Hypertonie passend; Medikamenteneinflüsse getrennt prüfen.",
-    "lastReviewed": "2026-09-05",
+    "origin": "guideline-estimate",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
+      {
+        "title": "AHA/ACC: Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults",
+        "year": 2025,
+        "url": "https://doi.org/10.1016/j.jacc.2025.05.007",
+        "kind": "Leitlinie",
+        "note": "Sekundäre Hypertonie, Primary Aldosteronism: etwa 20 % bei resistenter Hypertonie."
+      },
       {
         "title": "Primary Aldosteronism: Endocrine Society Clinical Practice Guideline",
         "year": 2025,
@@ -159,25 +172,19 @@
         "note": "Tabelle 3: Prävalenzen nach Hypertonie-Subgruppe; keine universelle ARR-Testgüte."
       }
     ],
-    "kind": "curated",
-    "reviewStatus": "needs-review",
-    "evidenceQuality": "expert-opinion",
-    "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "expert-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 3: Prävalenzen nach Hypertonie-Subgruppe; keine universelle ARR-Testgüte.",
-      "note": "Die Quellenprüfung belegt die berichtete Spanne und den klinischen Kontext, nicht die gewählte Projekt-Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "Sekundäre Hypertonie, Primary Aldosteronism: etwa 20 % bei resistenter Hypertonie.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "Die AHA/ACC-Leitlinie nennt rund 20 % bei resistenter Hypertonie. Die Endocrine Society berichtet 11,3–29,1 % in unterschiedlichen Studien."
     },
     "rangeLow": 0.113,
     "rangeHigh": 0.291,
-    "rangeKind": "between-study",
-    "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "20 % als Projekt-Arbeitsannahme innerhalb der Leitlinienspanne 11,3–29,1 %; kein gepoolter Punktwert. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung."
-    }
+    "rangeKind": "between-study"
   },
   {
     "id": "pa-general-fallback",
@@ -868,44 +875,44 @@
   },
   {
     "id": "pe-ed-direct",
-    "condition": "Lungenembolie",
     "conditionId": "lungenembolie",
-    "setting": "Klinik-Notaufnahme",
+    "condition": "Lungenembolie",
     "settingId": "klinik-notaufnahme",
+    "setting": "Klinik-Notaufnahme",
     "evidenceLevel": "direct",
-    "population": "Verdacht auf Lungenembolie bei mittlerer klinischer Wahrscheinlichkeit, hämodynamisch stabil.",
-    "probability": 0.2,
-    "rationale": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht.",
-    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung.",
+    "kind": "curated",
+    "probability": 0.23,
+    "population": "Europäische Notaufnahmen: Personen mit Verdacht auf Lungenembolie und eingeleiteter Diagnostik.",
+    "rationale": "In Europa gepoolt 23 % Lungenembolien (95%-KI 21–26 %), unabhängig von der Wahl des ersten Tests.",
+    "limitations": "Kein universelles mittleres Risiko und nicht die Rate positiver CTs. Bei bekannter klinischer Wahrscheinlichkeit das entsprechende Stratum wählen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "ASH 2018 guidelines: Diagnosis of venous thromboembolism",
-        "year": 2018,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
-        "kind": "Leitlinie",
-        "note": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen."
+        "title": "Pulmonary embolism prevalence among emergency department cohorts: A systematic review and meta-analysis by country of study",
+        "year": 2021,
+        "url": "https://doi.org/10.1111/jth.15124",
+        "kind": "Review",
+        "note": "Results: 44 Studien insgesamt, europäische Subgruppe 23 %; CTPA-Trefferquote separat."
       }
     ],
-    "evidenceQuality": "moderate",
-    "dataCompleteness": "partial",
-    "kind": "curated",
-    "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "guideline-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Results: 44 Studien insgesamt, europäische Subgruppe 23 %; CTPA-Trefferquote separat.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
-    "rangeLow": 0.1,
-    "rangeHigh": 0.3,
-    "rangeKind": "scenario",
     "startingPoint": {
       "basis": "reported",
-      "justification": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht."
-    }
+      "justification": "In Europa gepoolt 23 % Lungenembolien (95%-KI 21–26 %), unabhängig von der Wahl des ersten Tests."
+    },
+    "rangeLow": 0.21,
+    "rangeHigh": 0.26,
+    "rangeKind": "study-interval"
   },
   {
     "id": "graves-primary-care-hyperthyroidism-direct",
@@ -1183,7 +1190,7 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Erwachsene vor CKD-Abklärung, ohne bereits bekannte chronische Nierenkrankheit; epidemiologische Orientierung.",
+    "population": "Erwachsene in internationalen Bevölkerungsstudien einschließlich bereits bekannter Fälle; epidemiologische Orientierung.",
     "probability": 0.134,
     "rationale": "Gepoolte Prävalenz aller CKD-Stadien aus der Metaanalyse von Hill et al.",
     "limitations": "Historische, heterogene Populationen, zum Teil ohne Wiederholungsmessung. CKD benötigt Chronizität; keine Diagnose aus Einzelwert.",
@@ -1274,7 +1281,7 @@
       {
         "title": "PROMISE: Pretest probability for patients with suspected obstructive coronary artery disease",
         "year": 2019,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/30520944/",
+        "url": "https://doi.org/10.1093/ehjci/jey182",
         "note": "Ergebnisse: 13,9 % mit mindestens 50 % Stenose im Koronar-CT unter 4.415 Personen.",
         "kind": "Studie"
       }
@@ -1979,34 +1986,34 @@
     "setting": "Schilddrüsenfunktion: epidemiologische Orientierung",
     "evidenceLevel": "fallback",
     "kind": "curated",
-    "probability": 0.06,
-    "population": "Hypo- oder Hyperthyreose einschließlich subklinischer Laborbefunde; keine bekannte behandelte Schilddrüsenerkrankung.",
-    "rationale": "Gerundet 6 % aus 4,6 % Hypo- und 1,3 % Hyperthyreose in NHANES III; historische US-Population, nicht gemessene deutsche Verdachtsprävalenz.",
-    "limitations": "Jodversorgung, Alter und Therapie verändern die Häufigkeit. Kein gemeinsamer binärer TSH-Test für alle Ursachen; klinischer Workflow.",
+    "probability": 0.0671,
+    "population": "Europäische Bevölkerungsstudien: bisher unerkannte Hypo- oder Hyperthyreose einschließlich subklinischer Befunde.",
+    "rationale": "6,71 % in sieben Studien (95%-Kredibilitätsintervall 6,49–6,93 %).",
+    "limitations": "Kein Wert für bereits behandelte Personen oder eine symptomselektierte Sprechstunde. Region, Alter und Jodversorgung beeinflussen die Übertragbarkeit.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "Hollowell et al.: Thyroid function in NHANES III",
-        "year": 2002,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/11836274/",
-        "kind": "Studie",
-        "note": "Abstract: Hypothyreose 4,6 %, Hyperthyreose 1,3 %, einschließlich subklinischer Befunde; US-Erhebung 1988–1994."
+        "title": "Garmendia Madariaga et al.: The Incidence and Prevalence of Thyroid Dysfunction in Europe",
+        "year": 2014,
+        "url": "https://doi.org/10.1210/jc.2013-2409",
+        "kind": "Review",
+        "note": "Results: Bayesianische Metaanalyse unerkannter Funktionsstörungen in sieben Studien."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract: Hypothyreose 4,6 %, Hyperthyreose 1,3 %, einschließlich subklinischer Befunde; US-Erhebung 1988–1994.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "Results: Bayesianische Metaanalyse unerkannter Funktionsstörungen in sieben Studien.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
     "startingPoint": {
-      "basis": "rounded",
-      "justification": "Gerundet 6 % aus 4,6 % Hypo- und 1,3 % Hyperthyreose in NHANES III; historische US-Population, nicht gemessene deutsche Verdachtsprävalenz."
+      "basis": "reported",
+      "justification": "6,71 % in sieben Studien (95%-Kredibilitätsintervall 6,49–6,93 %)."
     }
   },
   {
@@ -2097,37 +2104,37 @@
     "evidenceLevel": "fallback",
     "kind": "curated",
     "probability": 0.15,
-    "population": "Frauen und Männer ab 50 Jahren vor DXA, ohne bereits bekannte Osteoporose.",
-    "rationale": "15 % als grober gemischter Arbeitsanker zwischen den geschlechtsspezifischen SCOPE-Raten; keine gemessene individuelle Wahrscheinlichkeit.",
-    "limitations": "Ziel ist DXA-definierte Osteoporose, nicht Fraktur innerhalb von 3/10 Jahren. Alter, Geschlecht und Vorfrakturen individuell berücksichtigen.",
+    "population": "Frauen und Männer ab 50 Jahren ohne weitere Stratifizierung.",
+    "rationale": "15 % als unvalidierte Arbeitsannahme zwischen den deutschen SCOPE-Schätzungen. Bei bekannter Gruppe geschlechtsspezifische Referenz wählen.",
+    "limitations": "Die Spannweite vergleicht Gruppen, kein Konfidenzintervall und keine Frakturprognose.",
     "origin": "expert-estimate",
     "evidenceQuality": "expert-opinion",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "Kanis et al.: SCOPE 2021, a new scorecard for osteoporosis in Europe",
+        "title": "International Osteoporosis Foundation: SCOPE 2021, Germany",
         "year": 2021,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8172408/",
+        "url": "https://www.osteoporosis.foundation/sites/iofbonehealth/files/scope-2021/Germany%20report.pdf",
         "kind": "Review",
-        "note": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose."
+        "note": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern.",
+      "note": "Die Quelle belegt die beiden Gruppenwerte, nicht den Arbeitswert."
     },
-    "rangeLow": 0.066,
-    "rangeHigh": 0.221,
-    "rangeKind": "between-study",
     "startingPoint": {
       "basis": "working-estimate",
-      "justification": "15 % als grober gemischter Arbeitsanker zwischen den geschlechtsspezifischen SCOPE-Raten; keine gemessene individuelle Wahrscheinlichkeit."
-    }
+      "justification": "Projektannahme, nicht gemessene gemischte Prävalenz."
+    },
+    "rangeLow": 0.066,
+    "rangeHigh": 0.226,
+    "rangeKind": "scenario"
   },
   {
     "id": "pcos-general-fallback",
@@ -2137,38 +2144,38 @@
     "setting": "PCOS/PMOS: Frauen im reproduktiven Alter",
     "evidenceLevel": "fallback",
     "kind": "curated",
-    "probability": 0.11,
-    "population": "PCOS nach Rotterdam-Kriterien in der reproduktiven Lebensphase, vor vollständiger Abklärung.",
-    "rationale": "11 % als Projekt-Arbeitsannahme innerhalb der Leitlinienspanne 10–13 %. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung.",
-    "limitations": "Bei kombiniertem Hyperandrogenismus und Ovulationsstörung höhere Auswahlwahrscheinlichkeit; keine Quote für alle Ursachen einer Zyklusstörung.",
-    "origin": "expert-estimate",
-    "evidenceQuality": "expert-opinion",
-    "lastReviewed": "2026-09-05",
+    "probability": 0.117,
+    "population": "Erwachsene Frauen im reproduktiven Alter, europäische WHO-Region, Rotterdam-Kriterien.",
+    "rationale": "11,7 % für PCOS nach Rotterdam (95%-KI 5,1–20,3 %).",
+    "limitations": "Große Unterschiede zwischen Studien. Keine Quote für alle Ursachen einer Zyklusstörung oder bereits phänotypisch ausgewählte Zuweisungen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "International Evidence-based Guideline for PCOS",
-        "year": 2023,
-        "url": "https://doi.org/10.1093/humrep/dead156",
-        "kind": "Leitlinie",
-        "note": "Einleitung: 10–13 % bei Frauen im reproduktiven Alter nach Rotterdam; Symptome allein definieren kein PCOS."
+        "title": "PCOS-Prävalenz nach Diagnosekriterien und WHO-Region: systematische Übersicht und Metaanalyse",
+        "year": 2026,
+        "url": "https://doi.org/10.1093/humupd/dmaf030",
+        "kind": "Review",
+        "note": "Results: erwachsene Frauen, Rotterdam-Kriterien, europäische WHO-Region."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Einleitung: 10–13 % bei Frauen im reproduktiven Alter nach Rotterdam; Symptome allein definieren kein PCOS.",
-      "note": "Die Quellenprüfung belegt die berichtete Spanne und den klinischen Kontext, nicht die gewählte Projekt-Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "Results: erwachsene Frauen, Rotterdam-Kriterien, europäische WHO-Region.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
-    "rangeLow": 0.1,
-    "rangeHigh": 0.13,
-    "rangeKind": "between-study",
     "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "11 % als Projekt-Arbeitsannahme innerhalb der Leitlinienspanne 10–13 %. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung."
-    }
+      "basis": "reported",
+      "justification": "11,7 % für PCOS nach Rotterdam (95%-KI 5,1–20,3 %)."
+    },
+    "rangeLow": 0.051,
+    "rangeHigh": 0.203,
+    "rangeKind": "study-interval"
   },
   {
     "id": "diabetes-general-fallback",
@@ -2295,38 +2302,45 @@
     "setting": "Nebenniereninzidentalom: PPGL-Frage",
     "evidenceLevel": "direct",
     "kind": "curated",
-    "probability": 0.03,
-    "population": "Nebenniereninzidentalom vor Metanephrinbestimmung, insbesondere ohne eindeutig benigne CT-Merkmale.",
-    "rationale": "3 % als Projekt-Arbeitsannahme in der ESE-Spanne 1–5 %, kein gepoolter Punktwert. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung.",
-    "limitations": "Bildmorphologie verändert das Risiko; bei homogenem nativem CT ≤10 HU keine routinemäßige Testindikation nach ESE.",
-    "origin": "expert-estimate",
-    "evidenceQuality": "expert-opinion",
-    "lastReviewed": "2026-09-05",
+    "probability": 0.038,
+    "population": "Nebenniereninzidentalome vor weiterer Stratifizierung nach CT-Morphologie. Ziel: Phäochromozytom der Nebenniere.",
+    "rationale": "3,8 % gepoolte Prävalenz in 26 Studien mit 14.735 Personen. Die Gewichtung der Studien unterscheidet sich vom einfachen Anteil aller Fälle.",
+    "limitations": "Hohe Heterogenität. Keine Rate für extraadrenale Paragangliome oder gezielt ausgewählte CT-Läsionen. Bei eindeutig benignem Adenom keine routinemäßige Metanephrinbestimmung nach ESE.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
+      {
+        "title": "Prevalence of Functioning Adrenal Incidentalomas: A Systematic Review and Meta-analysis",
+        "year": 2023,
+        "url": "https://doi.org/10.1210/clinem/dgad044",
+        "kind": "Review",
+        "note": "Abb. 5, PHEO: 3,8 % (95%-KI 2,8–5,0 %), I² = 90,7 %."
+      },
       {
         "title": "ESE/ENSAT: Management of adrenal incidentalomas",
         "year": 2023,
         "url": "https://doi.org/10.1093/ejendo/lvad066",
         "kind": "Leitlinie",
-        "note": "Tabelle 2: MACS 20–50 %, manifestes Cushing 1–4 %, Phäochromozytom 1–5 %; Selektionsbias."
+        "note": "Empfehlung R.3.9 zur Indikation in Abhängigkeit von der Bildmorphologie."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 2: MACS 20–50 %, manifestes Cushing 1–4 %, Phäochromozytom 1–5 %; Selektionsbias.",
-      "note": "Die Quellenprüfung belegt die berichtete Spanne und den klinischen Kontext, nicht die gewählte Projekt-Arbeitsannahme."
+      "checkedAt": "2026-12-20",
+      "location": "Abb. 5, PHEO: 3,8 % (95%-KI 2,8–5,0 %), I² = 90,7 %.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
-    "rangeLow": 0.01,
-    "rangeHigh": 0.05,
-    "rangeKind": "between-study",
     "startingPoint": {
-      "basis": "working-estimate",
-      "justification": "3 % als Projekt-Arbeitsannahme in der ESE-Spanne 1–5 %, kein gepoolter Punktwert. Die Quelle berichtet die Spanne, nicht diesen Punktwert; keine lokale Validierung."
-    }
+      "basis": "reported",
+      "justification": "3,8 % gepoolte Prävalenz in 26 Studien mit 14.735 Personen. Die Gewichtung der Studien unterscheidet sich vom einfachen Anteil aller Fälle."
+    },
+    "rangeLow": 0.028,
+    "rangeHigh": 0.05,
+    "rangeKind": "study-interval"
   },
   {
     "id": "celiac-first-degree",
@@ -2611,34 +2625,34 @@
     "setting": "Frauen ab 50 Jahren: DXA-Osteoporose",
     "evidenceLevel": "direct",
     "kind": "curated",
-    "probability": 0.221,
+    "probability": 0.226,
     "population": "Frauen ab 50 Jahren, DXA-definierte Osteoporose am Schenkelhals.",
-    "rationale": "SCOPE-Referenzprävalenz 22,1 %.",
-    "limitations": "Europäische epidemiologische Modellierung; keine Frakturwahrscheinlichkeit und keine heutige deutsche Verdachtskohorte.",
+    "rationale": "Für Deutschland modellierter Anteil: 22,6 %.",
+    "limitations": "Bevölkerungsreferenz, keine Rate unter gezielt Zugewiesenen und keine Frakturwahrscheinlichkeit.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "Kanis et al.: SCOPE 2021, a new scorecard for osteoporosis in Europe",
+        "title": "International Osteoporosis Foundation: SCOPE 2021, Germany",
         "year": 2021,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8172408/",
+        "url": "https://www.osteoporosis.foundation/sites/iofbonehealth/files/scope-2021/Germany%20report.pdf",
         "kind": "Review",
-        "note": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose."
+        "note": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "SCOPE-Referenzprävalenz 22,1 %."
+      "justification": "Für Deutschland modellierter Anteil: 22,6 %."
     }
   },
   {
@@ -2651,32 +2665,32 @@
     "kind": "curated",
     "probability": 0.066,
     "population": "Männer ab 50 Jahren, DXA-definierte Osteoporose am Schenkelhals.",
-    "rationale": "SCOPE-Referenzprävalenz 6,6 %.",
-    "limitations": "Europäische epidemiologische Modellierung; keine Frakturwahrscheinlichkeit und keine heutige deutsche Verdachtskohorte.",
+    "rationale": "Für Deutschland modellierter Anteil: 6,6 %.",
+    "limitations": "Bevölkerungsreferenz, keine Rate unter gezielt Zugewiesenen und keine Frakturwahrscheinlichkeit.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-20",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
-    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
     "sources": [
       {
-        "title": "Kanis et al.: SCOPE 2021, a new scorecard for osteoporosis in Europe",
+        "title": "International Osteoporosis Foundation: SCOPE 2021, Germany",
         "year": 2021,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8172408/",
+        "url": "https://www.osteoporosis.foundation/sites/iofbonehealth/files/scope-2021/Germany%20report.pdf",
         "kind": "Review",
-        "note": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose."
+        "note": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 3: DXA-definierte Osteoporose ab 50 Jahren; etwa 22,1 % Frauen, 6,6 % Männer. Keine Frakturprognose.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-20",
+      "location": "S. 1, Deutschland: ab 50 Jahren geschätzt 22,6 % bei Frauen und 6,6 % bei Männern.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
     },
     "startingPoint": {
       "basis": "reported",
-      "justification": "SCOPE-Referenzprävalenz 6,6 %."
+      "justification": "Für Deutschland modellierter Anteil: 6,6 %."
     }
   },
   {
@@ -2884,5 +2898,840 @@
       "acth-stimulation-250",
       "acth-stimulation-1"
     ]
+  },
+  {
+    "id": "cushing-diabetes",
+    "conditionId": "cushing-syndrom-hyperkortisolismus",
+    "condition": "Cushing-Syndrom / Hyperkortisolismus",
+    "settingId": "ambulant-diabetologie",
+    "setting": "Ambulant: Diabetologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.021,
+    "population": "Untersuchte Personen mit Diabetes mellitus in Screeningstudien.",
+    "rationale": "6.638 Personen in 22 Studien: 2,1 % mit bestätigtem Cushing-Syndrom.",
+    "limitations": "Heterogene Auswahl und Bestätigungsdiagnostik. Kein allgemeiner Screeningauftrag; nicht auf MACS oder gezielten Verdacht übertragbar.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Rethinking hypercortisolism screening in obesity and diabetes",
+        "year": 2026,
+        "url": "https://doi.org/10.1016/j.metabol.2026.156675",
+        "kind": "Review",
+        "note": "Abstract, Results: bestätigtes Cushing-Syndrom nach Abklärung, nicht allein auffälliger DST."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Results: bestätigtes Cushing-Syndrom nach Abklärung, nicht allein auffälliger DST.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "6.638 Personen in 22 Studien: 2,1 % mit bestätigtem Cushing-Syndrom."
+    },
+    "rangeLow": 0.013,
+    "rangeHigh": 0.033,
+    "rangeKind": "study-interval",
+    "excludedTestIds": [
+      "dst-macs-context"
+    ]
+  },
+  {
+    "id": "cushing-obesity",
+    "conditionId": "cushing-syndrom-hyperkortisolismus",
+    "condition": "Cushing-Syndrom / Hyperkortisolismus",
+    "settingId": "cushing-obesity",
+    "setting": "Adipositas: untersuchte Studienpopulation",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.008,
+    "population": "Untersuchte Personen mit Adipositas in Screeningstudien.",
+    "rationale": "8.705 Personen in 19 Studien: 0,8 % mit bestätigtem Cushing-Syndrom.",
+    "limitations": "Heterogene Auswahl und Bestätigungsdiagnostik. Kein allgemeiner Screeningauftrag; nicht auf MACS oder gezielten Verdacht übertragbar.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Rethinking hypercortisolism screening in obesity and diabetes",
+        "year": 2026,
+        "url": "https://doi.org/10.1016/j.metabol.2026.156675",
+        "kind": "Review",
+        "note": "Abstract, Results: bestätigtes Cushing-Syndrom nach Abklärung, nicht allein auffälliger DST."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Results: bestätigtes Cushing-Syndrom nach Abklärung, nicht allein auffälliger DST.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "8.705 Personen in 19 Studien: 0,8 % mit bestätigtem Cushing-Syndrom."
+    },
+    "rangeLow": 0.004,
+    "rangeHigh": 0.015,
+    "rangeKind": "study-interval",
+    "excludedTestIds": [
+      "dst-macs-context"
+    ]
+  },
+  {
+    "id": "pa-referral-cardiology",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "condition": "Primärer Hyperaldosteronismus",
+    "settingId": "ambulant-kardiologie",
+    "setting": "Ambulant: Kardiologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.072,
+    "population": "Wegen Hypertonie an ein spezialisiertes Zentrum überwiesene Personen.",
+    "rationale": "7,2 % bei Hypertonie in Überweisungszentren, Studienwerte 0,7–21,9 %.",
+    "limitations": "Gemeinsame Referenz für Zuweisungen, keine fachspezifische Rate. Bei Hypokaliämie oder resistenter Hypertonie separates Stratum wählen.",
+    "origin": "guideline-estimate",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Endocrine Society: Primary Aldosteronism, Clinical Practice Guideline",
+        "year": 2025,
+        "url": "https://doi.org/10.1210/clinem/dgaf284",
+        "kind": "Leitlinie",
+        "note": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "7,2 % bei Hypertonie in Überweisungszentren, Studienwerte 0,7–21,9 %."
+    },
+    "rangeLow": 0.007,
+    "rangeHigh": 0.219,
+    "rangeKind": "between-study"
+  },
+  {
+    "id": "pa-referral-endocrinology",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "condition": "Primärer Hyperaldosteronismus",
+    "settingId": "ambulant-endokrinologie",
+    "setting": "Ambulant: Endokrinologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.072,
+    "population": "Wegen Hypertonie an ein spezialisiertes Zentrum überwiesene Personen.",
+    "rationale": "7,2 % bei Hypertonie in Überweisungszentren, Studienwerte 0,7–21,9 %.",
+    "limitations": "Gemeinsame Referenz für Zuweisungen, keine fachspezifische Rate. Bei Hypokaliämie oder resistenter Hypertonie separates Stratum wählen.",
+    "origin": "guideline-estimate",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Endocrine Society: Primary Aldosteronism, Clinical Practice Guideline",
+        "year": 2025,
+        "url": "https://doi.org/10.1210/clinem/dgaf284",
+        "kind": "Leitlinie",
+        "note": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "7,2 % bei Hypertonie in Überweisungszentren, Studienwerte 0,7–21,9 %."
+    },
+    "rangeLow": 0.007,
+    "rangeHigh": 0.219,
+    "rangeKind": "between-study"
+  },
+  {
+    "id": "pa-diabetes-hypertension",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "condition": "Primärer Hyperaldosteronismus",
+    "settingId": "ambulant-diabetologie",
+    "setting": "Ambulant: Diabetologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.113,
+    "population": "Typ-2-Diabetes und Hypertonie; stationäre japanische Vergleichskohorte.",
+    "rationale": "14 von 124 untersuchten Personen (11,3 %). Leitlinienübersicht: 11,3–19,1 % in unterschiedlichen Studien.",
+    "limitations": "Indirekt: kleine stationäre Stichprobe, keine deutsche ambulante Rate und nicht bei Diabetes ohne Hypertonie.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Prevalence and clinical characteristics of primary aldosteronism in Japanese patients with type 2 diabetes mellitus and hypertension",
+        "year": 2013,
+        "url": "https://doi.org/10.1507/endocrj.EJ13-0060",
+        "kind": "Studie",
+        "note": "Abstract: 14/124 Personen mit Typ-2-Diabetes und Hypertonie."
+      },
+      {
+        "title": "Endocrine Society: Primary Aldosteronism, Clinical Practice Guideline",
+        "year": 2025,
+        "url": "https://doi.org/10.1210/clinem/dgaf284",
+        "kind": "Leitlinie",
+        "note": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract: 14/124 Personen mit Typ-2-Diabetes und Hypertonie.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "14 von 124 untersuchten Personen (11,3 %). Leitlinienübersicht: 11,3–19,1 % in unterschiedlichen Studien."
+    },
+    "rangeLow": 0.113,
+    "rangeHigh": 0.191,
+    "rangeKind": "between-study"
+  },
+  {
+    "id": "pa-young",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "condition": "Primärer Hyperaldosteronismus",
+    "settingId": "pa-young",
+    "setting": "Hypertonie mit 18–40 Jahren",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.162,
+    "population": "18–40 Jahre mit Hypertonie.",
+    "rationale": "16,2 % in der Altersgruppe 18–40 Jahre mit Hypertonie.",
+    "limitations": "Nicht auf alle jungen Erwachsenen übertragen oder mit anderen Risikostrata multiplizieren.",
+    "origin": "guideline-estimate",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Endocrine Society: Primary Aldosteronism, Clinical Practice Guideline",
+        "year": 2025,
+        "url": "https://doi.org/10.1210/clinem/dgaf284",
+        "kind": "Leitlinie",
+        "note": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "16,2 % in der Altersgruppe 18–40 Jahre mit Hypertonie."
+    }
+  },
+  {
+    "id": "pa-incidentaloma",
+    "conditionId": "primarer-hyperaldosteronismus",
+    "condition": "Primärer Hyperaldosteronismus",
+    "settingId": "pa-incidentaloma",
+    "setting": "Hypertonie und Nebenniereninzidentalom",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.044,
+    "population": "Personen mit Hypertonie und Nebenniereninzidentalom.",
+    "rationale": "4,4 % in der Leitlinienübersicht, Studienwerte 0,4–24,6 %.",
+    "limitations": "Keine Rate für normotensive Zufallsbefunde. Auswahl und Diagnostik variieren zwischen Studien.",
+    "origin": "guideline-estimate",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Endocrine Society: Primary Aldosteronism, Clinical Practice Guideline",
+        "year": 2025,
+        "url": "https://doi.org/10.1210/clinem/dgaf284",
+        "kind": "Leitlinie",
+        "note": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 3: PA-Prävalenz nach Hypertoniepopulation.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "4,4 % in der Leitlinienübersicht, Studienwerte 0,4–24,6 %."
+    },
+    "rangeLow": 0.004,
+    "rangeHigh": 0.246,
+    "rangeKind": "between-study"
+  },
+  {
+    "id": "acromegaly-diabetes",
+    "conditionId": "akromegalie",
+    "condition": "Akromegalie",
+    "settingId": "ambulant-diabetologie",
+    "setting": "Ambulant: Diabetologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.00132,
+    "population": "20–70 Jahre, Diabetes oder gestörte Glukosetoleranz ohne bekannte Hypophysenerkrankung, keine Schwangerschaft.",
+    "rationale": "3 von 2.270 untersuchten Personen (0,132 %), zuvor ohne klinischen Akromegalieverdacht.",
+    "limitations": "Nur drei Fälle. Kein allgemeiner Screeningauftrag und keine Schätzung für einen typischen Phänotyp.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Rosario: Frequency of acromegaly in adults with diabetes or glucose intolerance",
+        "year": 2011,
+        "url": "https://doi.org/10.1007/s11102-010-0281-0",
+        "kind": "Studie",
+        "note": "Abstract: 3/2.270, nicht die extrapolierte Bevölkerungsprävalenz."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract: 3/2.270, nicht die extrapolierte Bevölkerungsprävalenz.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "3 von 2.270 untersuchten Personen (0,132 %), zuvor ohne klinischen Akromegalieverdacht."
+    }
+  },
+  {
+    "id": "dvt-primary-care-suspicion",
+    "conditionId": "tiefe-venenthrombose",
+    "condition": "Tiefe Venenthrombose",
+    "settingId": "hausarztpraxis",
+    "setting": "Hausarztpraxis",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.18,
+    "population": "Hausärztlicher Verdacht auf Beinvenenthrombose bei Symptomen, Niederlande.",
+    "rationale": "18 % in der externen Validierungskohorte (532 Personen).",
+    "limitations": "Vor der klinischen Risikoeinteilung. Kein individueller Score und keine D-Dimer-Indikation. Wenn bekannt, passendes Risikostratum wählen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Toll et al.: Excluding deep vein thrombosis safely in primary care",
+        "year": 2006,
+        "url": "https://cdn.mdedge.com/files/s3fs-public/Document/September-2017/5507JFP_Article5.pdf",
+        "kind": "Studie",
+        "note": "J Fam Pract, S. 614–615: Validierung 18 %, Entwicklung 22 %."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "J Fam Pract, S. 614–615: Validierung 18 %, Entwicklung 22 %.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "18 % in der externen Validierungskohorte (532 Personen)."
+    }
+  },
+  {
+    "id": "pe-primary-care-suspicion",
+    "conditionId": "lungenembolie",
+    "condition": "Lungenembolie",
+    "settingId": "hausarztpraxis",
+    "setting": "Hausarztpraxis",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.12,
+    "population": "Hausärztlicher Verdacht auf Lungenembolie, Niederlande.",
+    "rationale": "72 Lungenembolien unter 598 Verdachtsfällen in drei Monaten (12,0 %). Ein weiterer Fall betraf nur eine TVT.",
+    "limitations": "Vor der klinischen Risikoeinteilung. Kein individueller Score und keine D-Dimer-Indikation. Wenn bekannt, passendes Risikostratum wählen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Diagnostic prediction models for suspected pulmonary embolism: systematic review and independent external validation in primary care",
+        "year": 2015,
+        "url": "https://doi.org/10.1136/bmj.h4438",
+        "kind": "Studie",
+        "note": "Results, validation cohort: 72 Lungenembolien von 73 venösen Thromboembolien."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Results, validation cohort: 72 Lungenembolien von 73 venösen Thromboembolien.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "rounded",
+      "justification": "72/598, auf 12,0 % gerundet."
+    }
+  },
+  {
+    "id": "phpt-population",
+    "conditionId": "primarer-hyperparathyreoidismus",
+    "condition": "Primärer Hyperparathyreoidismus",
+    "settingId": "phpt-population",
+    "setting": "Bevölkerung ohne Vorauswahl nach Calcium",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.0084,
+    "population": "Bevölkerung in Tayside, Schottland, 2007–2018.",
+    "rationale": "0,84 % Prävalenz über den Studienzeitraum anhand verknüpfter Labor- und Registerdaten.",
+    "limitations": "Nicht zur Bewertung einer bereits wiederholt nachgewiesenen Hyperkalzämie verwenden.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Soto-Pedre et al.: Epidemiology of primary hyperparathyroidism in Tayside, Scotland",
+        "year": 2023,
+        "url": "https://doi.org/10.1210/clinem/dgad201",
+        "kind": "Studie",
+        "note": "Abstract, Results: 12-Jahres-Prävalenz, 95%-KI 0,68–1,02 %."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Results: 12-Jahres-Prävalenz, 95%-KI 0,68–1,02 %.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "0,84 % Prävalenz über den Studienzeitraum anhand verknüpfter Labor- und Registerdaten."
+    },
+    "rangeLow": 0.0068,
+    "rangeHigh": 0.0102,
+    "rangeKind": "study-interval"
+  },
+  {
+    "id": "nodule-over-1cm-primary-care",
+    "conditionId": "schilddrusenknoten-malignitatsrisiko",
+    "condition": "Schilddrüsenknoten / Malignitätsrisiko",
+    "settingId": "hausarztpraxis",
+    "setting": "Hausarztpraxis",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.011,
+    "population": "Erstabklärung eines Schilddrüsenknotens > 1 cm, deutsche ambulante Kohorte vor TI-RADS-Einteilung.",
+    "rationale": "189 von 17.592 Personen (1,1 %) mit histologisch gesicherter Malignität, ohne zufällig entdeckte papilläre Mikrokarzinome.",
+    "limitations": "Gemeinsame Vergleichskohorte, keine lokale Rate. Nicht alle histologisch untersucht. Pro Person, nicht pro Knoten. Bei bekannter Kategorie TI-RADS vorziehen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Grussendorf et al.: Malignancy rates in thyroid nodules: a long-term cohort study of 17,592 patients",
+        "year": 2022,
+        "url": "https://doi.org/10.1530/ETJ-22-0027",
+        "kind": "Studie",
+        "note": "Abstract, Methods und Results: 189/17.592 bei Knoten > 1 cm."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Methods und Results: 189/17.592 bei Knoten > 1 cm.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "189 von 17.592 Personen (1,1 %) mit histologisch gesicherter Malignität, ohne zufällig entdeckte papilläre Mikrokarzinome."
+    }
+  },
+  {
+    "id": "nodule-over-1cm-endocrinology",
+    "conditionId": "schilddrusenknoten-malignitatsrisiko",
+    "condition": "Schilddrüsenknoten / Malignitätsrisiko",
+    "settingId": "ambulant-endokrinologie",
+    "setting": "Ambulant: Endokrinologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.011,
+    "population": "Erstabklärung eines Schilddrüsenknotens > 1 cm, deutsche ambulante Kohorte vor TI-RADS-Einteilung.",
+    "rationale": "189 von 17.592 Personen (1,1 %) mit histologisch gesicherter Malignität, ohne zufällig entdeckte papilläre Mikrokarzinome.",
+    "limitations": "Gemeinsame Vergleichskohorte, keine lokale Rate. Nicht alle histologisch untersucht. Pro Person, nicht pro Knoten. Bei bekannter Kategorie TI-RADS vorziehen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Grussendorf et al.: Malignancy rates in thyroid nodules: a long-term cohort study of 17,592 patients",
+        "year": 2022,
+        "url": "https://doi.org/10.1530/ETJ-22-0027",
+        "kind": "Studie",
+        "note": "Abstract, Methods und Results: 189/17.592 bei Knoten > 1 cm."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Methods und Results: 189/17.592 bei Knoten > 1 cm.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "189 von 17.592 Personen (1,1 %) mit histologisch gesicherter Malignität, ohne zufällig entdeckte papilläre Mikrokarzinome."
+    }
+  },
+  {
+    "id": "promise-men",
+    "conditionId": "obstruktive-koronare-herzkrankheit",
+    "condition": "Obstruktive koronare Herzkrankheit",
+    "settingId": "promise-men",
+    "setting": "Stabile Beschwerden: Männer (PROMISE)",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.187,
+    "population": "Männer mit stabilen Beschwerden ohne bekannte KHK, PROMISE.",
+    "rationale": "398/2.132 mit mindestens 50 % Stenose in der Koronar-CT.",
+    "limitations": "CCTA und invasive Angiografie sind unterschiedliche Referenzmethoden. Nicht für akuten Thoraxschmerz. Alter, Geschlecht und Risikoprofil individualisieren.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "PROMISE: Pretest probability for patients with suspected obstructive coronary artery disease",
+        "year": 2019,
+        "url": "https://doi.org/10.1093/ehjci/jey182",
+        "kind": "Studie",
+        "note": "Results, observed prevalence: geschlechtsspezifische Subgruppen, keine individuelle Risikoberechnung."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Results, observed prevalence: geschlechtsspezifische Subgruppen, keine individuelle Risikoberechnung.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "398/2.132 mit mindestens 50 % Stenose in der Koronar-CT."
+    }
+  },
+  {
+    "id": "promise-women",
+    "conditionId": "obstruktive-koronare-herzkrankheit",
+    "condition": "Obstruktive koronare Herzkrankheit",
+    "settingId": "promise-women",
+    "setting": "Stabile Beschwerden: Frauen (PROMISE)",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.095,
+    "population": "Frauen mit stabilen Beschwerden ohne bekannte KHK, PROMISE.",
+    "rationale": "217/2.283 mit mindestens 50 % Stenose in der Koronar-CT.",
+    "limitations": "CCTA und invasive Angiografie sind unterschiedliche Referenzmethoden. Nicht für akuten Thoraxschmerz. Alter, Geschlecht und Risikoprofil individualisieren.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "PROMISE: Pretest probability for patients with suspected obstructive coronary artery disease",
+        "year": 2019,
+        "url": "https://doi.org/10.1093/ehjci/jey182",
+        "kind": "Studie",
+        "note": "Results, observed prevalence: geschlechtsspezifische Subgruppen, keine individuelle Risikoberechnung."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Results, observed prevalence: geschlechtsspezifische Subgruppen, keine individuelle Risikoberechnung.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "217/2.283 mit mindestens 50 % Stenose in der Koronar-CT."
+    }
+  },
+  {
+    "id": "acs-primary-care",
+    "conditionId": "akutes-koronarsyndrom-myokardschaden",
+    "condition": "Akutes Koronarsyndrom / Myokardschaden",
+    "settingId": "hausarztpraxis",
+    "setting": "Hausarztpraxis",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.078,
+    "population": "Akute nicht traumatische Brustschmerzen mit ACS-Verdacht in niederländischen Hausarztpraxen (POB-HELP).",
+    "rationale": "58 von 740 Personen (7,8 %) mit akutem Koronarsyndrom im Interventionsarm, davon 48 mit Infarkt.",
+    "limitations": "Keine Rate für isolierten Myokardschaden oder jeglichen Thoraxschmerz. Eine dringliche Abklärung darf dadurch nicht verzögert werden.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Ruling out acute coronary syndrome in primary care: a diagnostic trial (POB-HELP)",
+        "year": 2026,
+        "url": "https://bjgp.org/content/bjgp/early/2026/09/10/BJGP.2026.0167.full.pdf",
+        "kind": "Studie",
+        "note": "Tabelle 2: ACS im Interventionsarm 58/740, Kontrollarm 8/87."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Tabelle 2: ACS im Interventionsarm 58/740, Kontrollarm 8/87.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "58 von 740 Personen (7,8 %) mit akutem Koronarsyndrom im Interventionsarm, davon 48 mit Infarkt."
+    }
+  },
+  {
+    "id": "ckd-type2-diabetes",
+    "conditionId": "chronische-nierenkrankheit",
+    "condition": "Chronische Nierenkrankheit",
+    "settingId": "ambulant-diabetologie",
+    "setting": "Ambulant: Diabetologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.5,
+    "population": "Erwachsene mit Typ-2-Diabetes in DPV/DIVE, einschließlich bekannter Nierenkrankheit.",
+    "rationale": "171.930 von 343.675 Personen (rund 50 %) mit eGFR < 60 ml/min/1,73 m² oder Albuminurie ≥ 30 mg/g nach Registerdefinition.",
+    "limitations": "Keine Neuerkennungsrate. Die Registerdefinition beweist im Einzelfall keine Persistenz über mindestens drei Monate.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "moderate",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Patient and disease characteristics of type-2 diabetes patients with or without chronic kidney disease: DPV and DIVE",
+        "year": 2019,
+        "url": "https://doi.org/10.1186/s12933-019-0837-x",
+        "kind": "Studie",
+        "note": "Methods und Results, study population: 171.930/343.675."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Methods und Results, study population: 171.930/343.675.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "rounded",
+      "justification": "171.930/343.675 ≈ 50,0 % nach Registerdefinition."
+    }
+  },
+  {
+    "id": "ras-angiography",
+    "conditionId": "renale-arterienstenose",
+    "condition": "Renale Arterienstenose / renovaskuläre Hypertonie",
+    "settingId": "ras-angiography",
+    "setting": "Resistente Hypertonie vor Nierenarteriografie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.24,
+    "population": "Resistente Hypertonie mit Zuweisung zur Nierenarteriografie.",
+    "rationale": "24 % atherosklerotische renovaskuläre Erkrankung in dieser Hochrisikogruppe.",
+    "limitations": "Stark vorselektiert. Ein anatomischer Befund beweist keine kausale renovaskuläre Hypertonie.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "AHA: Revascularization for Renovascular Disease",
+        "year": 2022,
+        "url": "https://doi.org/10.1161/HYP.0000000000000217",
+        "kind": "Review",
+        "note": "Treatment-Resistant Hypertension: 24 % bei Zuweisung zur Nierenarteriografie."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Treatment-Resistant Hypertension: 24 % bei Zuweisung zur Nierenarteriografie.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "24 % atherosklerotische renovaskuläre Erkrankung in dieser Hochrisikogruppe."
+    }
+  },
+  {
+    "id": "ckd-primary-care-degs",
+    "conditionId": "chronische-nierenkrankheit",
+    "condition": "Chronische Nierenkrankheit",
+    "settingId": "hausarztpraxis",
+    "setting": "Hausarztpraxis",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.127,
+    "population": "Deutsche Bevölkerung von 18–79 Jahren, DEGS1 (2008–2011), einschließlich bekannter Fälle.",
+    "rationale": "12,7 % mit eGFR unter 60 ml/min/1,73 m² und/oder Albuminurie, nicht allein eingeschränkte Filtration.",
+    "limitations": "Indirekter Bezug für die Hausarztpraxis: Nierenschädigungszeichen, keine über mindestens drei Monate bestätigte CKD und keine Neuerkennungsrate.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Girndt et al.: Prävalenz der Niereninsuffizienz in Deutschland",
+        "year": 2016,
+        "url": "https://doi.org/10.3238/arztebl.2016.0085",
+        "kind": "Studie",
+        "note": "Diskussion und Kernaussagen: 12,7 % verminderte eGFR und/oder Albuminurie, 2,3 % verminderte eGFR."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Diskussion und Kernaussagen: 12,7 % verminderte eGFR und/oder Albuminurie, 2,3 % verminderte eGFR.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "12,7 % mit eGFR unter 60 ml/min/1,73 m² und/oder Albuminurie, nicht allein eingeschränkte Filtration."
+    }
+  },
+  {
+    "id": "hf-older-diabetes",
+    "conditionId": "herzinsuffizienz",
+    "condition": "Herzinsuffizienz",
+    "settingId": "ambulant-diabetologie",
+    "setting": "Ambulant: Diabetologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.277,
+    "population": "Typ-2-Diabetes ab 60 Jahren ohne bekannte Herzinsuffizienz, niederländische Primärversorgung (2009–2010).",
+    "rationale": "161/581 mit bislang unerkannter Herzinsuffizienz, davon 133 mit erhaltener Auswurffraktion. Klinische Beurteilung einschließlich Echo.",
+    "limitations": "Keine Häufigkeit für alle Personen mit Diabetes, akute Dyspnoe oder gezielte NT-proBNP-Anforderungen. Teilnahme 48,7 %, historische Diagnosekriterien.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "Boonman-de Winter et al.: High prevalence of previously unknown heart failure and left ventricular dysfunction in patients with type 2 diabetes",
+        "year": 2012,
+        "url": "https://doi.org/10.1007/s00125-012-2579-0",
+        "kind": "Studie",
+        "note": "Abstract, Results: 27,7 % (95%-KI 24,1–31,4 %), nicht allein linksventrikuläre Dysfunktion."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Results: 27,7 % (95%-KI 24,1–31,4 %), nicht allein linksventrikuläre Dysfunktion.",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "161/581 mit bislang unerkannter Herzinsuffizienz, davon 133 mit erhaltener Auswurffraktion. Klinische Beurteilung einschließlich Echo."
+    },
+    "rangeLow": 0.241,
+    "rangeHigh": 0.314,
+    "rangeKind": "study-interval"
+  },
+  {
+    "id": "diabetes-established-cad",
+    "conditionId": "diabetes-diagnostik",
+    "condition": "Diabetes mellitus: Glukose-/HbA1c-Diagnostik",
+    "settingId": "ambulant-kardiologie",
+    "setting": "Ambulant: Kardiologie",
+    "evidenceLevel": "direct",
+    "kind": "curated",
+    "probability": 0.29,
+    "population": "Gesicherte KHK, 18–80 Jahre, kein bekannter Diabetes. EUROASPIRE IV, 24 europäische Länder.",
+    "rationale": "Bei 1.158/4.004 erfüllte mindestens eine Messung (Nüchternglukose, 2-h-Glukose oder HbA1c) das Diabeteskriterium.",
+    "limitations": "Screeningbefund, keine bestätigte Neudiagnose. Nicht auf alle kardiologischen Patienten oder einen einzelnen Test übertragen. Bestätigungsbedarf gesondert beurteilen.",
+    "origin": "transferred-cohort",
+    "evidenceQuality": "low",
+    "lastReviewed": "2026-12-20",
+    "reviewStatus": "needs-review",
+    "dataCompleteness": "partial",
+    "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
+    "sources": [
+      {
+        "title": "EUROASPIRE IV: Screening for dysglycaemia in patients with coronary artery disease",
+        "year": 2015,
+        "url": "https://doi.org/10.1093/eurheartj/ehv008",
+        "kind": "Studie",
+        "note": "Abstract, Methods and results: alle drei Verfahren gemeinsam betrachtet, 1.158/4.004 (29 %)."
+      }
+    ],
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-20",
+      "location": "Abstract, Methods and results: alle drei Verfahren gemeinsam betrachtet, 1.158/4.004 (29 %).",
+      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "Bei 1.158/4.004 erfüllte mindestens eine Messung (Nüchternglukose, 2-h-Glukose oder HbA1c) das Diabeteskriterium."
+    }
   }
 ]

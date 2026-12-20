@@ -5,7 +5,6 @@
     "settingIds": [
       "klinik-notaufnahme",
       "ambulant-kardiologie",
-      "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
@@ -45,10 +44,7 @@
     "id": "gap-pa-non-hypertension-specific-settings",
     "conditionId": "primarer-hyperaldosteronismus",
     "settingIds": [
-      "klinik-notaufnahme",
-      "ambulant-kardiologie",
-      "ambulant-endokrinologie",
-      "ambulant-diabetologie"
+      "klinik-notaufnahme"
     ],
     "status": "score-or-risk-stratum-required",
     "summary": "Für PA ist nicht der Ort der Vorstellung entscheidend, sondern das Hypertonie-Risikostratum: unselektierte Hypertonie, schwere Hypertonie, resistente Hypertonie, Hypokaliämie oder Nebenniereninzidentalom plus Hypertonie. Für die aufgeführten Settings wurde keine robuste, vom Hypertoniespektrum unabhängige Prätestwahrscheinlichkeit gefunden.",
@@ -138,7 +134,6 @@
     "settingIds": [
       "ambulant-kardiologie",
       "ambulant-endokrinologie",
-      "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
@@ -181,11 +176,12 @@
       "hausarztpraxis",
       "klinik-notaufnahme",
       "ambulant-kardiologie",
+      "ambulant-endokrinologie",
       "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
-    "summary": "Für Nebenniereninsuffizienz wurde keine belastbare generische Prätestwahrscheinlichkeit pro Setting gefunden. Die Wahrscheinlichkeit hängt stark von Glukokortikoidexposition, Hypophysen-/Nebennierenerkrankung, Autoimmunität, Elektrolytbild und Akutsituation ab.",
+    "summary": "Für Nebenniereninsuffizienz wurde keine belastbare generische Prätestwahrscheinlichkeit pro Setting gefunden. Die Wahrscheinlichkeit hängt stark von Glukokortikoidexposition, Hypophysen-/Nebennierenerkrankung, Autoimmunität, Elektrolytbild und Akutsituation ab. Für die endokrinologische Ambulanz ist nur die biochemische Suppression nach oraler Glukokortikoidexposition separat quantifiziert.",
     "searchedQuestion": "Setting-spezifische Prävalenz oder Prätestwahrscheinlichkeit für Nebenniereninsuffizienz außerhalb klarer Steroidexposition oder endokrinologischer Abklärung.",
     "searchedSources": [
       {
@@ -329,7 +325,6 @@
       "hausarztpraxis",
       "klinik-notaufnahme",
       "ambulant-kardiologie",
-      "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
@@ -369,7 +364,6 @@
     "id": "gap-dvt-non-acute-suspicion-settings",
     "conditionId": "tiefe-venenthrombose",
     "settingIds": [
-      "hausarztpraxis",
       "ambulant-kardiologie",
       "ambulant-endokrinologie",
       "ambulant-diabetologie",
@@ -412,7 +406,6 @@
     "id": "gap-pe-non-acute-suspicion-settings",
     "conditionId": "lungenembolie",
     "settingIds": [
-      "hausarztpraxis",
       "ambulant-kardiologie",
       "ambulant-endokrinologie",
       "ambulant-diabetologie",
@@ -499,10 +492,8 @@
     "id": "gap-thyroid-nodule-non-ultrasound-specific-settings",
     "conditionId": "schilddrusenknoten-malignitatsrisiko",
     "settingIds": [
-      "hausarztpraxis",
       "klinik-notaufnahme",
       "ambulant-kardiologie",
-      "ambulant-endokrinologie",
       "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
@@ -587,11 +578,9 @@
     "id": "gap-ckd-non-riskgroup-specific-settings",
     "conditionId": "chronische-nierenkrankheit",
     "settingIds": [
-      "hausarztpraxis",
       "klinik-notaufnahme",
       "ambulant-kardiologie",
       "ambulant-endokrinologie",
-      "ambulant-diabetologie",
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
@@ -705,7 +694,6 @@
     "id": "gap-acs-setting-without-clinical-path",
     "conditionId": "akutes-koronarsyndrom-myokardschaden",
     "settingIds": [
-      "hausarztpraxis",
       "klinik-notaufnahme",
       "ambulant-kardiologie",
       "ambulant-endokrinologie",
@@ -882,7 +870,6 @@
     "settingIds": [
       "hausarztpraxis",
       "klinik-notaufnahme",
-      "ambulant-kardiologie",
       "ambulant-endokrinologie",
       "ambulant-diabetologie",
       "ambulant-nephrologie"

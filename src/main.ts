@@ -7,7 +7,10 @@ import {
   practiceIndex,
 } from "./app/practice";
 import { renderPractice, renderProfileCategories } from "./ui/renderPractice";
+import { mountTestFinder } from "./ui/testFinder";
+import { testContext, type Hit } from "./app/testFinder";
 import { element, sourceLink } from "./ui/dom";
+import { mountTestComparison } from "./ui/lrComparison";
 import type { PracticeQuestion } from "./types";
 import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
@@ -191,13 +194,6 @@ app.innerHTML = `
       </section>
     </header>
 
-    <section id="probabilitySummary" class="probability-summary hidden" aria-label="Wahrscheinlichkeiten im Vergleich">
-      <a href="#nomogramTitle" id="summaryTest"></a>
-      <div><span>Vor dem Test</span><strong id="summaryPre"></strong></div>
-      <div><span>Bei positivem Test</span><strong id="summaryPositive"></strong></div>
-      <div><span>Bei negativem Test</span><strong id="summaryNegative"></strong></div>
-    </section>
-    <section id="practicePanel" class="practice-panel" aria-label="Praxisorientierung"></section>
     <nav class="mode-tabs" role="tablist" aria-label="Rechner-Modus">
       <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests">Diagnostische Tests</button>
       <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
@@ -207,38 +203,48 @@ app.innerHTML = `
     <section class="calculator-grid hidden" id="calculatorGrid" role="tabpanel" aria-labelledby="diagnosticModeTab">
       <div class="calculator-column calculator-column-primary">
       <section class="card settings-card" aria-labelledby="settingsTitle">
-        <h2 id="settingsTitle">Rechner</h2>
-        <div class="field">
-          <label for="settingSelect">Setting wählen</label>
-          <select id="settingSelect"></select>
+        <div class="section-heading-row finder-title">
+          <h2 id="settingsTitle">Testauswahl</h2>
+          <a class="finder-jump" href="#nomogramCard" id="jumpResult">Nomogramm ↓</a>
+          <button type="button" class="secondary-button compact-button" id="toTestCompare">LR-Vergleich ↓</button>
         </div>
-        <div class="field">
-          <label for="conditionSelect">Erkrankung wählen</label>
-          <select id="conditionSelect"></select>
+        <div id="practicePanel" class="practice-panel">
+          <div class="finder-modes" role="group" aria-label="Zugang zur Testauswahl">
+            <button type="button" data-finder="areas" aria-pressed="true">A · Gebiete</button>
+            <button type="button" data-finder="search" aria-pressed="false">B · Suche</button>
+            <button type="button" data-finder="questions" aria-pressed="false">C · Fragen</button>
+          </div>
+          <div id="finderAreas" role="group" aria-label="Fachgebiete"></div>
+          <div id="finderSearch" hidden>
+            <label class="finder-query"><input type="search" id="testQuery" autocomplete="off" placeholder="z. B. Atemnot, D-Dimer, ARR" aria-label="Beschwerde, Erkrankung oder Test"></label>
+            <p class="finder-info" id="matchCount" role="status"></p>
+            <div class="finder-list" id="testHits"></div>
+          </div>
+          <div class="field" id="questionField" hidden>
+            <label for="questionSelect">Klinische Frage</label>
+            <select id="questionSelect"></select>
+            <p id="questionIndication" class="finder-info"></p>
+          </div>
+          <div class="field" id="conditionField">
+            <label for="conditionSelect">Erkrankung</label>
+            <select id="conditionSelect"></select>
+          </div>
+          <div class="finder-context">
+            <label>Setting<select id="settingSelect" aria-label="Setting"></select></label>
+            <label>Anlass<select id="contextSelect" aria-label="Anlass"></select></label>
+          </div>
+          <div class="finder-tests-heading">
+            <label for="testSelect" id="testCount">Diagnostische Tests</label>
+            <button id="finderDensity" type="button" class="compact-button"></button>
+          </div>
+          <select id="testSelect" hidden></select>
+          <div class="finder-list" id="testRows" role="group" aria-labelledby="testCount"></div>
+          <div id="practiceSteps"></div>
         </div>
-        <div class="field">
-          <label for="testSelect">Diagnostischen Test wählen</label>
-          <select id="testSelect"></select>
-        </div>
-        <div class="field">
-          <label for="profileSelect">Evidenzprofil / Quelle wählen</label>
-          <select id="profileSelect"></select>
-          <p class="muted" id="profileHint">Mehrere Quellen oder Cut-offs werden als auswählbare Evidenzprofile geführt.</p>
-        </div>
+      </section>
+      <section class="card context-card" aria-label="Prätest und Einflussfaktoren">
         <div class="scenario-banner hidden" id="scenarioBanner"></div>
         <div class="mismatch-warning hidden" id="mismatchWarning"></div>
-        <div class="field">
-          <label for="pretestRange">Prätestwahrscheinlichkeit (%)</label>
-          <div class="pretest-control">
-            <div class="range-with-marker" id="pretestRangeWrap">
-              <input id="pretestRange" type="range" min="0" max="100" step="any">
-              <button id="pretestSuggestionMarker" class="pretest-suggestion-marker" type="button" aria-label="Vorgeschlagene Prätestwahrscheinlichkeit übernehmen"></button>
-            </div>
-            <input id="pretestNumber" class="pretest-number-input" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent">
-          </div>
-          <p id="pretestInputError" class="warning" role="status"></p><p class="pretest-suggestion-hint" id="pretestSuggestionHint"></p>
-          <button id="useExamplePretestButton" class="secondary-button compact-button hidden" type="button">Lehrbeispiel mit 5 % verwenden</button>
-        </div>
         <div class="pretest-status" id="pretestStatus"></div>
         <div class="pretest-estimate-panel" id="pretestEstimatePanel"></div>
         <div class="field modifier-field">
@@ -261,6 +267,7 @@ app.innerHTML = `
         <p class="message hidden" id="actionMessage" role="status"></p>
       </section>
 
+      <section class="card" id="testCompare" tabindex="-1" aria-label="LR-Vergleich diagnostischer Tests"></section>
       <section class="card" id="resultsCard" aria-labelledby="resultsTitle">
         <div class="section-heading-row compact-heading">
           <h2 id="resultsTitle">Ergebnisse</h2>
@@ -283,7 +290,6 @@ app.innerHTML = `
         <div class="calculation-unavailable hidden" id="calculationUnavailable"></div>
         <div class="interpretation" id="interpretation">–</div>
         <div class="uncertainty-summary hidden" id="uncertaintySummary"></div>
-        <div id="profileCategories"></div>
         <div id="resultEvidence" class="result-evidence"></div>
         <div class="cohort-explanation" id="cohortExplanation"></div>
         <div class="modifier-impact hidden" id="resultModifierImpact"></div>
@@ -291,7 +297,7 @@ app.innerHTML = `
 
       </div>
       <div class="calculator-column calculator-column-secondary">
-      <section class="card nomogram-card" id="nomogramCard" aria-labelledby="nomogramTitle">
+      <section class="card nomogram-card" id="nomogramCard" aria-labelledby="nomogramTitle" tabindex="-1">
         <input id="nomogramSizeToggle" class="nomogram-size-toggle" type="checkbox">
         <div class="section-heading-row">
           <h2 id="nomogramTitle">Nomogramm</h2>
@@ -300,8 +306,35 @@ app.innerHTML = `
             <span class="toggle-large">Normal anzeigen</span>
           </label>
         </div>
+        <div class="lr-current">
+          <strong id="nomogramProfile"></strong>
+          <a class="finder-back" href="#settingsTitle">Test ändern ↑</a>
+        </div>
+        <div class="field" id="profileField">
+          <label for="profileSelect">Evidenzprofil / Quelle</label>
+          <select id="profileSelect"></select>
+        </div>
+        <div class="field chart-prior">
+          <label for="pretestRange">Prätestwahrscheinlichkeit (%)</label>
+          <div class="pretest-control">
+            <div class="range-with-marker" id="pretestRangeWrap">
+              <input id="pretestRange" type="range" min="0" max="100" step="any">
+              <button id="pretestSuggestionMarker" class="pretest-suggestion-marker" type="button" aria-label="Vorgeschlagene Prätestwahrscheinlichkeit übernehmen"></button>
+            </div>
+            <input id="pretestNumber" class="pretest-number-input" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent">
+          </div>
+          <p id="pretestInputError" class="warning" role="status"></p><p class="pretest-suggestion-hint" id="pretestSuggestionHint"></p>
+          <button id="useExamplePretestButton" class="secondary-button compact-button hidden" type="button">Lehrbeispiel mit 5 % verwenden</button>
+        </div>
+        <section id="probabilitySummary" class="probability-summary hidden" aria-label="Wahrscheinlichkeiten im Vergleich">
+          <span id="summaryTest"></span>
+          <div><span>Prätest</span><strong id="summaryPre"></strong></div>
+          <button type="button" aria-controls="nomogramPositive" aria-pressed="true"><span>Positiv</span><strong id="summaryPositive"></strong></button>
+          <button type="button" aria-controls="nomogramNegative" aria-pressed="false"><span>Negativ</span><strong id="summaryNegative"></strong></button>
+        </section>
         <p id="nomogramExampleNote" class="nomogram-example-note hidden"></p>
         <div class="calculation-unavailable hidden" id="nomogramUnavailable" role="status"></div>
+        <div id="profileCategories"></div>
         <div class="nomogram-panels">
           <section class="nomogram-panel" aria-labelledby="nomogramPositiveTitle">
             <h3 id="nomogramPositiveTitle">Positives Testergebnis (LR+)</h3>
@@ -312,6 +345,7 @@ app.innerHTML = `
             <canvas id="nomogramNegative" width="720" height="405" aria-label="Fagan-Nomogramm für negatives Testergebnis">Prätestwahrscheinlichkeit, LR− und Posttestwahrscheinlichkeit werden zusätzlich in der Ergebniskarte als Text angezeigt.</canvas>
           </section>
         </div>
+        <button type="button" class="secondary-button compact-button" id="backToTestCompare">Zum LR-Vergleich</button>
         <div class="modifier-impact hidden" id="nomogramModifierImpact"></div>
         <div class="nomogram-guide">
           <h3>Nomogramm interpretieren</h3>
@@ -585,7 +619,6 @@ const controls = {
   conditionSelect: $<HTMLSelectElement>("conditionSelect"),
   testSelect: $<HTMLSelectElement>("testSelect"),
   profileSelect: $<HTMLSelectElement>("profileSelect"),
-  profileHint: $("profileHint"),
   scenarioBanner: $("scenarioBanner"),
   mismatchWarning: $("mismatchWarning"),
   pretestStatus: $("pretestStatus"),
@@ -905,15 +938,19 @@ function resolvePretestAssumption(): PretestResolution {
   };
   state.selectedAssumptionId = assumption.id;
   const eligible = isEligiblePretest(assumption);
+  const general = assumption.settingId === "general";
+  const prefix = !general ? "" : assumption.applicableTestIds
+    ? "Testbezogene Referenz · "
+    : "Settingübergreifende Referenz · ";
   return {
     assumption,
     probability: eligible ? assumption.probability! : Number.NaN,
     status: eligible
-      ? assumption.origin === "expert-estimate"
+      ? general || assumption.origin === "expert-estimate"
         ? "fallback"
         : "direct"
       : "manual",
-    title: estimateOriginLabel(assumption),
+    title: prefix + estimateOriginLabel(assumption),
     message: eligible
       ? assumption.origin === "expert-estimate"
         ? "Unvalidierte Arbeitsannahme: Die Quelle begründet den Kontext, nicht diesen Prozentwert."
@@ -1219,12 +1256,6 @@ function populateSelectors(): void {
     })),
     getSelectedSetting().id,
   );
-  populateConditionSelect(
-    controls.conditionSelect,
-    allConditions(),
-    selectedCondition.id,
-  );
-
   populateSelect(
     controls.testSelect,
     orderedTests.map((test) => ({
@@ -1254,10 +1285,7 @@ function populateSelectors(): void {
     })),
     selectedCondition.id,
   );
-  controls.profileHint.textContent =
-    profiles.length > 1
-      ? `${profiles.length} Profile verfügbar. Passend zu Population/Cut-off wählen.`
-      : "1 Profil verfügbar.";
+  $("profileField").hidden = profiles.length < 2;
 }
 
 function populateAdminSelectors(): void {
@@ -1542,7 +1570,10 @@ function renderPretestEstimatePanel(
   const grid = document.createElement("div");
   grid.className = "estimate-meta-grid";
   const rows: Array<[string, string]> = [
-    ["Setting", assumption.setting],
+    ["Setting", getSelectedSetting().label],
+    ...(assumption.settingId === "general"
+      ? [["Referenz", assumption.setting + " (nicht settingspezifisch)"] as [string, string]]
+      : []),
     ["Basis", formatPercent(assumption.probability)],
     [
       pretestRangeLabel(assumption),
@@ -3144,49 +3175,89 @@ function selectCondition(id: string, question?: PracticeQuestion): void {
   saveAndRender();
 }
 
+function selectTest(id: string, profileId?: string): void {
+  if (!orderedTestsForCondition(state.selectedConditionId).some(t => t.id === id)) return;
+  const previousAssumption = resolvePretestAssumption().assumption.id;
+  const profiles = profilesForTest(id);
+  const preferred = profileId ?? (state.selectedTestId === id ? state.selectedEvidenceProfileId : undefined);
+  state.selectedTestId = id;
+  state.selectedEvidenceProfileId =
+    profiles.find(p => p.id === preferred)?.id ??
+    profiles.find(p => p.isDefault)?.id ?? profiles[0]?.id;
+  if (resolvePretestAssumption().assumption.id !== previousAssumption)
+    resetPretestForContext();
+  saveAndRender();
+}
+
+function selectHit(hit: Hit): void {
+  const {test, conditionId} = hit;
+  if (!test) {
+    selectCondition(conditionId, hit.question);
+    return;
+  }
+  const current = currentPracticeQuestion();
+  const {question, allowed} = testContext(test, practiceQuestions, state.selectedSettingId, current);
+  if (!allowed) return;
+  if (state.selectedConditionId !== conditionId || current?.id !== question?.id) {
+    selectCondition(conditionId, question);
+  }
+  selectTest(test.id, hit.profile?.id);
+  if (matchMedia("(max-width: 980px)").matches || controls.nomogramSizeToggle.checked)
+    requestAnimationFrame(() => jumpTo(controls.nomogramCard));
+}
+
+const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, context => {
+  state.clinicalContext = context;
+  state.selectedPracticeQuestionId = undefined;
+  selectDefaultTestForCondition(state.selectedConditionId);
+  resetPretestForContext();
+  saveAndRender();
+});
+
 function updatePracticePanel(): void {
   const q = currentPracticeQuestion();
   const key = [
     state.selectedConditionId,
+    state.selectedTestId,
+    state.selectedEvidenceProfileId,
+    state.selectedSettingId,
     state.clinicalContext,
     q?.id,
-    state.selectedFindingCategory,
     practiceQuestions.length,
     state.customTests.length,
+    state.customEvidenceProfiles.length,
     state.customAssumptions.length,
     state.customModifiers.length,
   ].join("|");
   if (key === practiceRenderKey) return;
   practiceRenderKey = key;
+  populateSelectors();
+  const conditions = allConditions();
+  const tests = allTests();
+  finder.update({
+    conditions,
+    index: practiceIndex(conditions, conditionGuidance, tests, allModifiers()),
+    questions: practiceQuestions,
+    question: q,
+    tests,
+    profiles: allProfiles(),
+    choices: orderedTestsForCondition(state.selectedConditionId),
+    test: getSelectedTest(),
+    context: state.clinicalContext ?? "suspicion",
+    setting: state.selectedSettingId,
+  });
   renderPractice(
-    $("practicePanel"),
-    practiceQuestions,
+    $("practiceSteps"),
     q,
-    state.clinicalContext ?? "suspicion",
     state.selectedFindingCategory ?? "borderline",
     conditionGuidance.find((g) => g.conditionId === state.selectedConditionId),
-    (question) => selectCondition(question.conditionId, question),
-    (context) => {
-      state.clinicalContext = context;
-      state.selectedPracticeQuestionId = undefined;
-      selectDefaultTestForCondition(state.selectedConditionId);
-      resetPretestForContext();
-      saveAndRender();
-    },
     (finding) => {
       state.selectedFindingCategory = finding;
       saveAndRender();
     },
-    practiceIndex(
-      allConditions(),
-      conditionGuidance,
-      allTests(),
-      allModifiers(),
-    ),
-    state.selectedConditionId,
-    selectCondition,
   );
 }
+
 
 function renderMain(): void {
   if (!curatedAssumptions.length) return;
@@ -3202,8 +3273,6 @@ function renderMain(): void {
     selectDefaultTestForCondition(state.selectedConditionId);
     resetPretestForContext();
   }
-  populateSelectors();
-  updatePracticePanel();
   // Apply sourced defaults only after lazy data arrive; never replace a manual/cleared input.
   if (!startupAssumptionApplied && curatedAssumptions.length > 0) {
     startupAssumptionApplied = true;
@@ -3230,6 +3299,7 @@ function renderMain(): void {
   controls.pretestRange.disabled = noNumericCategory;
   controls.pretestNumber.disabled = noNumericCategory;
   state.selectedEvidenceProfileId = profile.id;
+  updatePracticePanel();
   controls.pretestRange.value = Number.isFinite(pretestPercent)
     ? String(pretestPercent)
     : "0";
@@ -3260,14 +3330,16 @@ function renderMain(): void {
   controls.pretestValue.textContent = formatPercent(pretestProbability);
   setBar(controls.pretestBar, pretestProbability);
   const isComputable = result != null;
+  $("jumpResult").textContent = isComputable ? "Nomogramm ↓" : "Einordnung ↓";
+  $("nomogramTitle").textContent = isComputable || profile.calculationMode === "binary-lr"
+    ? "Nomogramm" : "Klinische Einordnung";
   $("probabilitySummary").classList.toggle("hidden", !result);
   if (result) {
     const origin =
       state.pretestInputSource === "assumption"
         ? estimateOriginLabel(assumption)
         : pretestInputLabel(state.pretestInputSource);
-    $("summaryTest").textContent =
-      test.condition + " · " + test.name + " · " + origin;
+    $("summaryTest").textContent = test.condition + " · " + origin;
     $("summaryPre").textContent = formatPercent(result.pretestProbability);
     $("summaryPositive").textContent = formatPercent(
       result.postPositiveProbability,
@@ -3375,6 +3447,16 @@ function renderMain(): void {
   renderMismatchWarning(test);
   renderPretestStatus(pretestResolution);
   renderPretestEstimatePanel(assumption, profile);
+  $("nomogramProfile").textContent = $("profileField").hidden
+    ? test.name + " · " + profile.label : test.name;
+  const tests = orderedTestsForCondition(state.selectedConditionId);
+  const testIds = new Set(tests.map(t => t.id));
+  updateTestComparison({
+    tests,
+    profiles: allProfiles().filter(p => testIds.has(p.testId)),
+    selected: profile.id,
+    pretest: pretestProbability,
+  });
   renderModifierSelector(pretestProbability);
   renderDecisionModifiers();
   if (result) renderModifierImpact(profile, result);
@@ -4420,17 +4502,37 @@ controls.physicalModeTab.addEventListener("click", async () => {
     target.focus();
   });
 });
-controls.testSelect.addEventListener("change", () => {
-  const previousAssumption = resolvePretestAssumption().assumption.id;
-  state.selectedTestId = controls.testSelect.value;
-  const profiles = profilesForTest(state.selectedTestId);
-  state.selectedEvidenceProfileId =
-    profiles.find((profile) => profile.isDefault)?.id ??
-    profiles[0]?.id ??
-    state.selectedEvidenceProfileId;
-  if (resolvePretestAssumption().assumption.id !== previousAssumption)
-    resetPretestForContext();
+function jumpTo(section: HTMLElement) {
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:"start"});
+}
+const chartButtons = document.querySelectorAll<HTMLButtonElement>("#probabilitySummary button");
+for (const button of chartButtons) button.onclick = () => {
+  for (const other of chartButtons)
+    other.setAttribute("aria-pressed", String(other === button));
+  const target = button.getAttribute("aria-controls")!;
+  controls.nomogramCard.dataset.chart = target;
+  const result = currentCalculation().result;
+  if (result) drawNomogram(result);
+  if (!matchMedia("(max-width: 640px)").matches)
+    $(target).scrollIntoView({block: "nearest"});
+};
+$("backToTestCompare").onclick = $("toTestCompare").onclick = () => jumpTo($("testCompare"));
+const updateTestComparison = mountTestComparison($("testCompare"), profile => {
+  const oldContext = resolvePretestAssumption().assumption.id;
+  state.selectedTestId = profile.testId;
+  state.selectedEvidenceProfileId = profile.id;
+  // Keep the shared input, not the attribution to a different study group.
+  if (state.pretestInputSource === "assumption" &&
+      oldContext !== resolvePretestAssumption().assumption.id)
+    state.pretestInputSource = "manual";
   saveAndRender();
+  requestAnimationFrame(() => jumpTo(controls.nomogramCard));
+}, setPretestFromSlider);
+controls.testSelect.addEventListener("change", () => {
+  const test = orderedTestsForCondition(state.selectedConditionId)
+    .find(t => t.id === controls.testSelect.value);
+  if (test) selectHit({test, label: test.name, conditionId: test.conditionId});
 });
 controls.settingSelect.addEventListener("change", () => {
   state.selectedSettingId = controls.settingSelect.value;
@@ -4550,13 +4652,13 @@ controls.profileSelect.addEventListener("change", () => {
   state.selectedEvidenceProfileId = controls.profileSelect.value;
   saveAndRender();
 });
-controls.pretestRange.addEventListener("input", () => {
+function setPretestFromSlider(percent: number) {
+  $("pretestInputError").textContent = "";
   state.pretestInputSource = "manual";
-  state.manualPretestPercent = snapPretestPercent(
-    Number.parseFloat(controls.pretestRange.value),
-  );
+  state.manualPretestPercent = snapPretestPercent(percent);
   saveAndRender();
-});
+}
+controls.pretestRange.addEventListener("input", () => setPretestFromSlider(controls.pretestRange.valueAsNumber));
 controls.pretestNumber.addEventListener("input", () => {
   const parsed = parsePretestPercentInput(controls.pretestNumber.value);
   controls.pretestNumber.setAttribute("aria-invalid", String(parsed == null));
@@ -4629,6 +4731,8 @@ controls.nomogramSizeToggle.addEventListener(
 );
 $("resetButton").addEventListener("click", () => {
   state = resetStoredState();
+  finder.reset();
+  practiceRenderKey = "";
   setMessage(controls.actionMessage, "Rechner zurückgesetzt.");
   render();
 });

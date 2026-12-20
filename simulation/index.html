@@ -4,14 +4,18 @@
 <body><main class="learning-app">
   <header><a class="button" href="../">← LikelihoodMD</a><h1>Interaktive Testsimulation</h1><div class="header-tools"><button id="lectureToggle" aria-pressed="false">Vortragsmodus</button><button id="printButton">Drucken</button></div></header>
   <nav class="sim-switch" aria-label="Ansicht">
-    <button id="testMode" aria-pressed="true" aria-controls="testWorkbench">Testsimulation</button>
-    <button id="examMode" aria-pressed="false" aria-controls="examWorkbench">LR-Vergleich <span>körperlicher Befunde</span></button>
+    <button id="testMode" aria-pressed="true" aria-controls="testWorkbench">Diagnostische Tests</button>
+    <button id="examMode" aria-pressed="false" aria-controls="examWorkbench">Körperliche Untersuchung</button>
   </nav>
   <p id="examStatus" role="status" hidden></p>
   <section id="examWorkbench" aria-label="LR-Vergleich körperlicher Befunde" hidden></section>
   <div id="testWorkbench">
-  <section class="workbench" aria-labelledby="simulationTitle">
-    <h2 id="simulationTitle">Ausgangswahrscheinlichkeit → Testinformation → Ergebnis</h2>
+  <section class="workbench" aria-labelledby="simulationTitle" tabindex="-1">
+    <div class="sim-heading">
+      <h2 id="simulationTitle">Ausgangswahrscheinlichkeit → Testinformation → Ergebnis</h2>
+      <a class="button" href="#testProfiles">LR-Vergleich</a>
+    </div>
+    <p id="simulationProfile"></p>
     <div class="simulation-grid">
       <aside class="sim-controls">
         <label for="pretestNumber">Prätestwahrscheinlichkeit (%)</label><input id="pretestRange" type="range" min="0" max="100" step="any" value="10" aria-label="Prätestwahrscheinlichkeit"><input id="pretestNumber" inputmode="decimal" value="10,0">
@@ -24,7 +28,13 @@
     </div>
     <p id="resultLine" class="result-line"></p><p id="resultAnnouncement" class="sr-only" aria-live="polite"></p>
   </section>
-  <section class="band" aria-labelledby="examplesTitle"><h2 id="examplesTitle">Reale Orientierungswerte</h2><label for="exampleSelect">Profil aus dem Datenkatalog</label><select id="exampleSelect"></select><div id="exampleEvidence"></div></section>
+  <section class="band" id="testProfiles" tabindex="-1" aria-labelledby="examplesTitle">
+    <h2 id="examplesTitle">Diagnostische Tests vergleichen</h2>
+    <label for="exampleSelect">Profil aus dem Datenkatalog</label>
+    <select id="exampleSelect"></select>
+    <section id="testCompare" aria-label="LR-Vergleich diagnostischer Tests" hidden></section>
+    <div id="exampleEvidence"></div>
+  </section>
   <section class="band" aria-labelledby="compareTitle"><h2 id="compareTitle">Zwei Szenarien vergleichen</h2>
     <label for="comparisonMode">Vergleich</label><select id="comparisonMode"><option value="pretest">Gleicher Test, andere Ausgangswahrscheinlichkeit</option><option value="profile">Andere Evidenzprofile desselben Tests</option></select>
     <div id="comparisonPretest"><label for="comparisonNumber">Prätest Szenario B (%)</label><input id="comparisonNumber" value="1" inputmode="decimal"></div>

@@ -10,10 +10,10 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 ## Benutzung
 
-1. Nach Beschwerde, Erkrankung oder Test suchen, einen Treffer und den Anlass wählen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
-2. Indikation, Voraussetzungen und passende Tests prüfen.
+1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
+2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
 3. Population, Quelle und Startannahme prüfen; die Prätestwahrscheinlichkeit bei Bedarf selbst anpassen.
-4. Positive und negative Ergebnisse, Unsicherheit und mögliche nächste Klärung vergleichen.
+4. Positive und negative Ergebnisse, Unsicherheit und mögliche nächste Klärung vergleichen. Auf dem Smartphone schalten die Felder „Positiv“ und „Negativ“ das Nomogramm um; beide Zahlen bleiben sichtbar.
 
 Bei berechenbaren Tests zeigt die Übersicht beide möglichen Ergebnisse gleichzeitig. Beispiel: Beim 1-mg-Dexamethason-Hemmtest ergeben sich aus einer **angenommenen** Ausgangswahrscheinlichkeit von 5 % rund 35,6 % bei auffälligem und 0,081 % bei unauffälligem Ergebnis. Die Testgüte stammt aus [Galm et al., Tabelle 1](https://doi.org/10.1210/clinem/dgaa105), die 5 % sind keine gemessene Praxisprävalenz. Das Beispiel betrifft den Verdacht auf ein manifestes Cushing-Syndrom, nicht die Abklärung einer milden autonomen Cortisolsekretion.
 
@@ -22,7 +22,7 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 ## Ansichten
 
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
-- **Rechner:** passende Evidenzprofile, Nomogramme, Prätestherkunft und ausklappbare Interferenzhinweise. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
+- **Rechner:** Der LR-Vergleich stellt die Testprofile einer Erkrankung bei gleichem Prätest gegenüber. Eine Zeile öffnet die passenden Nomogramme, ohne den gemeinsamen Ausgangswert zu wechseln. Die reguläre Testauswahl berücksichtigt dagegen den jeweiligen Quellenkontext. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
 - **Körperliche Untersuchung:** Suche nach Befund, Erkrankung oder Kürzel (z. B. „TVT“) oder über sechs Körpersysteme. Der LR-Vergleich zeigt die einzelnen Befunde einer Fragestellung bei gleicher Prätestwahrscheinlichkeit. Die Auswahl aktualisiert die Nomogramme. Auf kleinen Displays schalten die beiden Ergebnisfelder zwischen LR+ und LR− um.
 - **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Testsimulation mit Katalogprofilen, Szenarien und Häufigkeitsbäumen oder optionaler LR-Vergleich körperlicher Befunde. Beide Ansichten teilen den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
 - **Hintergrund:** diagnostische Kennzahlen und Einordnung der Prätestwahrscheinlichkeit.
@@ -31,9 +31,11 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 ## Was die Zahlen bedeuten
 
-Die körperliche Untersuchung umfasst 732 Befunde zu 82 Fragestellungen nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. LR+ bezieht sich auf das erfüllte Kriterium, auch wenn dieses „Puls nicht tastbar“ lautet. Die gestrichelte Linie im Vergleich markiert den Prätestwert. Kreis und Quadrat zeigen die Posttestwerte für das erfüllte und nicht erfüllte Kriterium. Fehlende LR bleiben offen. Die Befunde werden nicht kombiniert oder nach Güte sortiert. Die [deutsche Arbeitsfassung](docs/BEFUNDSPRACHE.md) ersetzt weder das Buch noch die fachliche Einzelprüfung.
+Die körperliche Untersuchung umfasst 732 Befunde zu 82 Fragestellungen nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. LR+ bezieht sich auf das erfüllte Kriterium, auch wenn dieses „Puls nicht tastbar“ lautet. Die [deutsche Arbeitsfassung](docs/BEFUNDSPRACHE.md) ersetzt weder das Buch noch die fachliche Einzelprüfung.
 
-Für 24 Krankheitsbilder sind 71 Prätesteinträge hinterlegt. 69 enthalten einen Startwert, davon sind 23 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Der Rechner berücksichtigt die Auswahl von Erkrankung, Test und Setting. Eine allgemeine Referenz derselben Erkrankung ist keine gemessene lokale Prävalenz.
+Im LR-Vergleich markiert die gestrichelte Linie den Prätest, der Kreis den positiven und das Quadrat den negativen Posttestwert. Sortiert wird nach hoher LR+ oder niedriger LR− innerhalb der jeweiligen Gruppe. [LR+ > 10 bzw. LR− < 0,1](https://doi.org/10.1001/jama.271.9.703) sind Faustregeln für starke Evidenz in der jeweiligen Richtung, keine Entscheidungsschwellen. Fehlende Werte bleiben offen. Die Zeilen sind Alternativen, keine Testkette oder Qualitätsrangliste.
+
+Für 24 Krankheitsbilder sind 92 Prätesteinträge hinterlegt. 90 enthalten einen Startwert, davon sind 20 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Die [Übersicht nach Setting](docs/EVIDENCE_AUDIT.md#grundannahmen-nach-setting) unterscheidet zugeordnete Populationen von allgemeinen Referenzen.
 
 **Studienwerte und Arbeitsannahmen sind nicht dasselbe.** Beobachtete Häufigkeiten, übertragene Kohorten, gerundete Referenzwerte und nicht validierte Arbeitsannahmen sind getrennt gekennzeichnet. Bei einer Arbeitsannahme begründen Quellen den klinischen Kontext, nicht zwingend die gewählte Prozentzahl. Deren Auswahl ist eigens erläutert. Studienintervalle, Unterschiede zwischen Studien und hypothetische Szenariospannen bleiben unterscheidbar; eine Spanne liefert nicht automatisch einen Mittelpunkt.
 

@@ -73,7 +73,10 @@ if (!ckdInfoHtml.includes('CKD-Risiko nach eGFR und Albuminurie') || !ckdInfoHtm
 }
 
 const simulationHtml = readFileSync(simulationPath, 'utf8');
-if (!simulationHtml.includes('Interaktive Testsimulation') || !simulationHtml.includes('Reale Orientierungswerte')) {
+if (!simulationHtml.includes('Interaktive Testsimulation') ||
+    !simulationHtml.includes('Diagnostische Tests vergleichen') ||
+    !simulationHtml.includes('id="testCompare"') ||
+    !simulationHtml.includes('id="exampleSelect"')) {
   console.error('Simulations-Unterseite enthält nicht die erwarteten Inhalte.');
   process.exit(1);
 }
