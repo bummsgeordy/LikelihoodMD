@@ -1,0 +1,63 @@
+@import "./reference.css";
+
+.guide { --tool-width: 1100px; }
+.guide .tool-intro { font-size: 1.08rem; margin-block: .8rem 1.2rem; color: var(--diagnostic-text); }
+.guide .guide-parent { display: inline-block; font-weight: 600; margin-bottom: .7rem; }
+.guide .worked {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 2rem;
+  font-variant-numeric: tabular-nums;
+}
+.worked canvas { grid-column: 2; grid-row: 1 / 3; width: 100%; height: 370px; }
+.guide-controls { align-self: end; }
+.guide-context { align-self: start; padding-top: .5rem; }
+.worked:has(canvas[hidden]) { display: block; }
+.worked h2 { margin-bottom: 1rem; }
+.guide-prior { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem; font-weight: 600; }
+.guide-prior strong { font-size: 1.2rem; color: var(--accent-strong); }
+.worked input { width: 100%; margin: 0 0 .25rem; min-height: 36px; accent-color: var(--accent-strong); }
+.guide-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.guide-outcomes button {
+  --signal: var(--positive);
+  --light: #effaf3;
+  color: var(--signal);
+  border: 1px solid var(--border);
+  background: white;
+  font: 600 .95rem/1.35 var(--diagnostic-font);
+  padding: .65rem;
+  border-radius: 6px;
+  opacity: 1;
+  text-align: left;
+}
+.guide-outcomes button + button { --signal: #9f470d; --light: #fff5ea; }
+.guide-outcomes button[aria-pressed="true"] { border-color: currentColor; box-shadow: inset 0 0 0 1px; background: var(--light); }
+.guide-outcomes button:hover { border-color: currentColor; }
+.guide-outcomes span { display: block; }
+.guide-outcomes span + span { font-size: .9rem; font-weight: 500; }
+.guide-outcomes strong { display: block; font-size: 1.45rem; line-height: 1.4; }
+.worked :is(input,button):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.worked :is(button:enabled,input) { cursor: pointer; }
+#guideReset { min-height: 40px; padding: 0; color: var(--accent-strong); font: inherit; font-size: .9rem; text-decoration: underline; background: none; border: 0; }
+.guide .guide-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.guide-notes p { max-width: 76ch; }
+.guide-notes li { overflow-wrap: anywhere; }
+.guide .guide-more { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-block: 1rem; }
+.guide .guide-more a { padding-block: .45rem; }
+@media (max-width: 850px) {
+  .guide .worked, .guide .guide-notes { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+  .worked canvas { grid-area: auto; height: 325px; }
+  .guide-context { border-top: 1px solid var(--border); }
+  .guide .tool-intro { font-size: 1rem; }
+}
+@media (max-width: 430px) {
+  .guide-outcomes button { padding: .5rem; font-size: .9rem; }
+  .guide-outcomes strong { font-size: 1.2rem; }
+  .guide-prior { font-size: .94rem; }
+}
+@media print {
+  .worked input, #guideReset, .guide .guide-parent, .guide-more a { display: none; }
+  .guide .worked { break-inside: avoid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .worked canvas { grid-column: 2; grid-row: 1 / 3; height: 300px; }
+}

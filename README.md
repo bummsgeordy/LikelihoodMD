@@ -27,11 +27,12 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 ## Ansichten
 
+- **Praxisbeispiele:** [Dexamethason-Hemmtest](https://likelihood.engert.me/tests/dexamethason-hemmtest/), [dritter Herzton](https://likelihood.engert.me/befunde/dritter-herzton/), [TRAK](https://likelihood.engert.me/tests/trak-morbus-basedow/) und [tTG-IgA](https://likelihood.engert.me/tests/zoeliakie-ttg-iga/). Die Seiten erklären das jeweilige Testprofil. Der Link zum Rechner öffnet das ursprüngliche Beispiel.
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** Der LR-Vergleich stellt die Testprofile einer Erkrankung bei gleichem Prätest gegenüber. Eine Zeile öffnet die passenden Nomogramme, ohne den gemeinsamen Ausgangswert zu wechseln. Die reguläre Testauswahl berücksichtigt dagegen den jeweiligen Quellenkontext. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
 - **Körperliche Untersuchung:** Suche nach Befund, Erkrankung oder Kürzel (z. B. „TVT“) oder über sechs Körpersysteme. Der LR-Vergleich zeigt die einzelnen Befunde einer Fragestellung bei gleicher Prätestwahrscheinlichkeit. Die Auswahl aktualisiert die Nomogramme. Auf kleinen Displays schalten die beiden Ergebnisfelder zwischen LR+ und LR− um.
 - **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Freie Testsimulation ohne vorgegebenen Test, wahlweise mit Katalogprofilen, Szenarien und Häufigkeitsbäumen. Der [LR-Vergleich körperlicher Befunde](https://likelihood.engert.me/simulation/?ansicht=untersuchung) ist direkt erreichbar und übernimmt beim Umschalten den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
-- **Hintergrund:** diagnostische Kennzahlen und Einordnung der Prätestwahrscheinlichkeit.
+- **Hintergrund:** diagnostische Kennzahlen, [Nachtestwahrscheinlichkeit berechnen](https://likelihood.engert.me/wissen/nachtestwahrscheinlichkeit/) und [Fagan-Nomogramm lesen](https://likelihood.engert.me/wissen/fagan-nomogramm/).
 - **CKD-Risiko:** qualitative KDIGO-Klassifikation und belegte, endpunktspezifische Hazard Ratios. Prognostische HR sind keine diagnostischen LR.
 - **Administration:** filterbarer Datenkatalog mit 50 Einträgen je Seite, lokale Ergänzungen und JSON-Import/-Export.
 
@@ -78,6 +79,8 @@ npm run preview -- --host 127.0.0.1
 Beim ersten Besuch von [LikelihoodMD](https://likelihood.engert.me/) führt **Als App speichern** zur passenden Anleitung oder zur Installation. Die installierte App einmal online vollständig laden. Rechner, Simulation, Unterseiten und Untersuchungsbefunde sind danach offline verfügbar, externe Quellen nicht. Browser können Speicher löschen; eigene Daten regelmäßig exportieren. [Installationswege und Updates](LOKAL_STARTEN.md#als-app-speichern).
 
 ## Daten und Entwicklung
+
+Vite erzeugt die [Sitemap](https://likelihood.engert.me/sitemap.xml), `robots.txt`, kanonische URLs und das Offline-Paket aus demselben Seitenverzeichnis. Die öffentlichen Adressen enthalten keine Fallparameter. `scripts/guides.ts` setzt Werte und Quellen der Praxisbeispiele beim Build in das HTML ein. Bei Profiländerungen auch die erklärenden Texte und die passenden Rechnerlinks prüfen.
 
 Seitenkopf und Startlayout (`src/diagnostic-brand.css`, `src/diagnostic-start.css`) sowie Installationshilfe (`src/installGuide*`, `src/installHelp*`) in beiden Repositories ([TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav/tree/main/src) und LikelihoodMD) identisch halten. Lokale Kopien erlauben unabhängige Builds ohne externe Abhängigkeit zur Laufzeit.
 

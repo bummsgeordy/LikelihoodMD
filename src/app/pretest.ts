@@ -3,7 +3,7 @@ import type {
   ClinicalModifier,
   PretestAssumption,
 } from "../types";
-import { posttestProbability } from "../lib/calculations";
+import { posttestProbability } from "../lib/calculations.ts";
 
 export const ILLUSTRATIVE_PRETEST_PERCENT = 5;
 type PretestInput = Pick<

@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Von der Verdachtsdiagnose zur Diagnose oder zum Ausschluss: LikelihoodMD zeigt, wie Laborwerte und körperliche Befunde die Wahrscheinlichkeit einer Erkrankung verändern."
+      content="Wie verändern Laborwerte und körperliche Befunde die Wahrscheinlichkeit einer Erkrankung? Vergleiche Vor- und Nachtestwahrscheinlichkeit im interaktiven Nomogramm."
     />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./src/start.css" />
-    <title>LikelihoodMD | Was sagt ein Befund wirklich aus?</title>
+    <title>LikelihoodMD | Likelihood-Ratio-Rechner für Vor- und Nachtestwahrscheinlichkeit</title>
+    <meta property="og:title" content="LikelihoodMD | Was sagt ein Befund wirklich aus?" />
+    <meta property="og:image" content="https://likelihood.engert.me/likelihood-header.webp" />
+    <meta property="og:image:alt" content="LikelihoodMD als bunter Schriftzug mit medizinischen Motiven" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://likelihood.engert.me/" />
   </head>
   <body>
     <!-- navigation -->
@@ -26,7 +31,7 @@
             <p>Du hast noch keine Verdachtsdiagnose? Mit <a href="https://piav.engert.me/" referrerpolicy="no-referrer">TANTE PIAV</a> gehst du vom Symptom aus und erkundest mögliche Ursachen.</p>
             <div class="start-subject"><i data-icon="ChartNoAxesCombined"></i>Schritt 2 · Von der Verdachtsdiagnose zur Diagnose oder zum Ausschluss</div>
             <p>Ich frage zuerst: Was kann ich schon durch die <strong>körperliche Untersuchung</strong> klären? Einen weiteren Test erwäge ich, wenn sein Ergebnis mein Vorgehen ändern könnte.</p>
-            <p>Vergleiche nun die Wahrscheinlichkeit vor und nach der Untersuchung oder dem Test. Reicht der Befund, um die Erkrankung zu bestätigen oder auszuschließen? Oder bleibt die Frage offen?</p>
+            <p>Im Likelihood-Ratio-Rechner vergleichst du die Wahrscheinlichkeit vor und nach der Untersuchung oder dem Test. Reicht der Befund, um die Erkrankung zu bestätigen oder auszuschließen? Oder bleibt die Frage offen?</p>
             <div class="start-actions">
               <a class="start-action" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
               <a class="start-preview" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
@@ -38,30 +43,46 @@
         <figure class="test-preview start-section">
           <figcaption>Ein fiktiver Test, zwei mögliche Ergebnisse</figcaption>
           <div id="previewBars"></div>
+          <div class="preview-reading">
+            <a href="./wissen/nachtestwahrscheinlichkeit/">Nachtestwahrscheinlichkeit berechnen</a>
+            <a href="./wissen/fagan-nomogramm/">Fagan-Nomogramm verstehen</a>
+          </div>
         </figure>
         <section class="start-section" aria-labelledby="examples">
           <h2 id="examples">Vier Fragen aus der Praxis</h2>
           <div class="start-lines">
-            <a href="./rechner/?beispiel=cushing">
-              <strong>Cushing-Syndrom</strong>
-              <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
-              <i data-icon="ChevronRight"></i>
-            </a>
-            <a href="./rechner/?beispiel=herzton">
-              <strong>Herzinsuffizienz</strong>
-              <span>Bei der körperlichen Untersuchung höre ich einen dritten Herzton. Wie verändert das meinen Verdacht, wenn ich vorher von 30&nbsp;% ausgehe?</span>
-              <i data-icon="ChevronRight"></i>
-            </a>
-            <a href="./rechner/?beispiel=basedow">
-              <strong>Morbus Basedow</strong>
-              <span>Die Schilddrüse ist überaktiv. Wie stark stützen positive TSH-Rezeptor-Antikörper den Verdacht auf Basedow?</span>
-              <i data-icon="ChevronRight"></i>
-            </a>
-            <a href="./rechner/?beispiel=zoeliakie">
-              <strong>Zöliakie</strong>
-              <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
-              <i data-icon="ChevronRight"></i>
-            </a>
+            <div class="practice-row">
+              <a href="./rechner/?beispiel=cushing">
+                <strong>Cushing-Syndrom</strong>
+                <span>Ich gehe von 5&nbsp;% Wahrscheinlichkeit aus. Was ändert ein auffälliger 1‑mg-Dexamethason-Hemmtest?</span>
+                <i data-icon="ChevronRight"></i>
+              </a>
+              <a class="reading" href="./tests/dexamethason-hemmtest/">Hemmtest einordnen</a>
+            </div>
+            <div class="practice-row">
+              <a href="./rechner/?beispiel=herzton">
+                <strong>Herzinsuffizienz</strong>
+                <span>Bei der körperlichen Untersuchung höre ich einen dritten Herzton. Wie verändert das meinen Verdacht, wenn ich vorher von 30&nbsp;% ausgehe?</span>
+                <i data-icon="ChevronRight"></i>
+              </a>
+              <a class="reading" href="./befunde/dritter-herzton/">Dritter Herzton: Aussagekraft</a>
+            </div>
+            <div class="practice-row">
+              <a href="./rechner/?beispiel=basedow">
+                <strong>Morbus Basedow</strong>
+                <span>Die Schilddrüse ist überaktiv. Wie stark stützen positive TSH-Rezeptor-Antikörper den Verdacht auf Basedow?</span>
+                <i data-icon="ChevronRight"></i>
+              </a>
+              <a class="reading" href="./tests/trak-morbus-basedow/">Positive TRAK einordnen</a>
+            </div>
+            <div class="practice-row">
+              <a href="./rechner/?beispiel=zoeliakie">
+                <strong>Zöliakie</strong>
+                <span>Wie gut lässt sich eine Zöliakie bei normalem Gesamt-IgA und glutenhaltiger Ernährung mit negativem tTG-IgA ausschließen?</span>
+                <i data-icon="ChevronRight"></i>
+              </a>
+              <a class="reading" href="./tests/zoeliakie-ttg-iga/">Negatives tTG-IgA einordnen</a>
+            </div>
           </div>
         </section>
         <section class="start-section" aria-labelledby="explore">

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fagan-Nomogramm online: Likelihood-Ratios verstehen | LikelihoodMD</title>
+    <meta name="description" content="Vortestwahrscheinlichkeit, Likelihood Ratio und Nachtestwahrscheinlichkeit im Fagan-Nomogramm ablesen. Ein interaktives Beispiel für Klinik und Lehre." />
+    <link rel="icon" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../../src/guide.css" />
+  </head>
+  <body>
+    <!-- navigation -->
+    <main class="tool-page reference guide">
+      <a class="guide-parent" href="../../info/vierfeldertafel/">Hintergrund</a>
+      <header class="tool-heading">
+        <h1>Wie funktioniert ein Fagan-Nomogramm?</h1>
+        <button class="print-action" type="button" hidden>Drucken</button>
+      </header>
+      <p class="tool-intro">Eine Gerade verbindet die Wahrscheinlichkeit vor dem Test mit der Likelihood Ratio des Befunds. Wo sie die rechte Achse schneidet, liest du die Wahrscheinlichkeit nach dem Test ab.</p>
+      <!-- example -->
+      <div class="reference-band guide-notes">
+        <section>
+          <h2>Drei Achsen, ein Befund</h2>
+          <ol>
+            <li><strong>Links: Prätest.</strong> Beginne mit deiner Einschätzung vor der Untersuchung. Im Beispiel sind es 10 %.</li>
+            <li><strong>Mitte: LR.</strong> Für einen positiven Test gilt hier LR+ 5, für einen negativen LR− 0,2. Das sind zwei alternative Ergebnisse, keine Testfolge.</li>
+            <li><strong>Rechts: Posttest.</strong> Die steigende Linie endet bei rund 35,7 %, die fallende bei rund 2,2 %.</li>
+          </ol>
+          <p>Zum Vergleich: Was passiert bei einem Ausgangswert von 50 %? Dieselbe positive LR führt dann zu rund 83,3 %.</p>
+        </section>
+        <section>
+          <h2>Grundlage und Quellen</h2>
+          <!-- evidence -->
+          <p>Die Darstellung folgt dem Prinzip von Fagan. LikelihoodMD verwendet eine dynamische Variante: Beide Außenachsen steigen nach oben. Die mittlere Skala passt sich dem Ausgangswert an. Im klassischen gedruckten Nomogramm verlaufen die Außenachsen gegenläufig.</p>
+          <p>Die Außenachsen zeigen Prozentwerte auf einer logarithmischen Odds-Skala. Gleich große Abstände bedeuten daher nicht gleich viele Prozentpunkte.</p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/1143310/">Fagan: Nomogram for Bayes’s theorem (1975)</a></p>
+          <p><a href="https://pubmed.ncbi.nlm.nih.gov/17306009/">Likelihood-Ratios und Vor- und Nachtestwahrscheinlichkeiten in der Praxis</a></p>
+        </section>
+      </div>
+      <nav class="guide-more" aria-label="Weiterlesen">
+        <a href="../../wissen/nachtestwahrscheinlichkeit/">Die Rechnung hinter der Grafik</a>
+        <a href="../../befunde/dritter-herzton/">Praxisbeispiel: dritter Herzton</a>
+        <a href="../../rechner/">Zum Likelihood-Ratio-Rechner</a>
+      </nav>
+      <p class="units">Lehrbeispiel für medizinisches Fachpersonal. Keine individuelle Diagnose oder Therapieempfehlung. <a href="../../ueber/">Über das Projekt</a></p>
+    </main>
+    <script type="module" src="/src/guide.ts"></script>
+  </body>
+</html>

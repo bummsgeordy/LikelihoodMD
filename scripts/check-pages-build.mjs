@@ -1,4 +1,5 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import assert from 'node:assert/strict';
 import { join } from 'node:path';
 
 const distPath = join(process.cwd(), 'dist');
@@ -110,4 +111,32 @@ if (['./index.html', './rechner/index.html', './simulation/index.html', './info/
   process.exit(1);
 }
 
-console.log('GitHub-Pages-Build geprüft: relative Assets, Info-/CKD-/Simulations-Unterseiten und PWA-Dateien sind vorhanden.');
+const site = 'https://likelihood.engert.me/';
+const paths = readdirSync(distPath, { recursive: true })
+  .map(file => file.replaceAll('\\', '/')).filter(file => file.endsWith('index.html'));
+const sitemap = readFileSync(join(distPath, 'sitemap.xml'), 'utf8');
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const routeFor = file => file.slice(0, -'index.html'.length);
+assert.deepEqual(locations.sort(), paths.map(file => site + routeFor(file)).sort(), 'Sitemap und Seiten stimmen nicht überein');
+assert(readFileSync(join(distPath, 'robots.txt'), 'utf8').includes('Sitemap: ' + site + 'sitemap.xml'));
+const titles = new Set();
+const descriptions = new Set();
+for (const file of paths) {
+  const page = readFileSync(join(distPath, file), 'utf8');
+  const route = routeFor(file);
+  assert(page.includes('<link rel="canonical" href="' + site + route + '"'), file);
+  assert.equal(page.match(/rel="canonical"/g)?.length, 1, file);
+  assert(serviceWorker.includes('./' + file), 'Nicht im Offlinepaket: ' + file);
+  const title = page.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = page.match(/name="description"\s+content="([^"]+)"/)?.[1];
+  assert(title && !titles.has(title), 'Titel fehlt oder ist doppelt: ' + file);
+  assert(description && !descriptions.has(description), 'Beschreibung fehlt oder ist doppelt: ' + file);
+  titles.add(title);
+  descriptions.add(description);
+  if (/^(tests|befunde|wissen)\//.test(route)) {
+    assert(html.includes('href="./' + route + '"'), 'Kein Startseitenlink: ' + route);
+    assert(page.includes('id="guideChart"') && page.match(/data-lr="/g)?.length === 2, file);
+    assert(!page.includes('<!-- example -->') && !page.includes('<!-- evidence -->'), file);
+  }
+}
+console.log(`GitHub-Pages-Build geprüft: ${paths.length} Seiten mit Metadaten, Sitemap und Offline-Paket.`);

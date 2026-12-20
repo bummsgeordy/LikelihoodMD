@@ -8,6 +8,7 @@ import {
 } from "./app/practice";
 import { renderPractice, renderProfileCategories } from "./ui/renderPractice";
 import { mountTestFinder } from "./ui/testFinder";
+import { diagnosticExamples, heartSoundPriorPercent } from "./app/practiceExamples";
 import { testContext, type Hit } from "./app/testFinder";
 import { element, sourceLink } from "./ui/dom";
 import { mountTestComparison } from "./ui/lrComparison";
@@ -153,13 +154,8 @@ async function ensurePhysicalFindings(): Promise<void> {
   physicalFindings = examModule.findings;
 }
 let state: CalculatorState = loadState();
-const examples = [
-  { slug: "cushing", conditionId: "cushing-syndrom-hyperkortisolismus", settingId: "ambulant-endokrinologie" },
-  { slug: "basedow", conditionId: "morbus-basedow", settingId: "ambulant-endokrinologie" },
-  { slug: "zoeliakie", conditionId: "zoliakie", settingId: "hausarztpraxis", negative: true },
-];
 const requestedExample = new URLSearchParams(location.search).get("beispiel");
-const example = examples.find(item => item.slug === requestedExample);
+const example = diagnosticExamples.find(item => item.slug === requestedExample);
 const heartSoundExample = requestedExample === "herzton";
 if (example) state.appMode = "diagnostic-tests";
 if (heartSoundExample) state.appMode = "physical-exam";
@@ -4932,7 +4928,7 @@ void prepareCalculator()
       state.selectedPhysicalSystemId = finding.systemId;
       state.selectedPhysicalConditionId = finding.conditionId;
       state.selectedPhysicalFindingId = finding.id;
-      state.physicalPretestPercent = 30;
+      state.physicalPretestPercent = heartSoundPriorPercent;
     }
     syncDiagnosticChain();
     render();

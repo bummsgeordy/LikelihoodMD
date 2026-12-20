@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nachtestwahrscheinlichkeit berechnen mit Bayes und LR | LikelihoodMD</title>
+    <meta name="description" content="Von der Vortestwahrscheinlichkeit über Odds und Likelihood Ratio zur Nachtestwahrscheinlichkeit: Formel, Rechenbeispiel und interaktiver Vergleich." />
+    <link rel="icon" href="../../favicon.svg" />
+    <link rel="stylesheet" href="../../src/guide.css" />
+  </head>
+  <body>
+    <!-- navigation -->
+    <main class="tool-page reference guide">
+      <a class="guide-parent" href="../../info/vierfeldertafel/">Hintergrund</a>
+      <header class="tool-heading">
+        <h1>Wie berechne ich die Nachtestwahrscheinlichkeit?</h1>
+        <button class="print-action" type="button" hidden>Drucken</button>
+      </header>
+      <p class="tool-intro">Die Nachtestwahrscheinlichkeit beschreibt, wie wahrscheinlich eine Erkrankung nach einem Befund ist. Nach dem Satz von Bayes multiplizierst du die Vortest-Odds mit der Likelihood Ratio (LR) für genau dieses Ergebnis. Die Prozentzahl selbst wird nicht mit der LR multipliziert.</p>
+      <!-- example -->
+      <div class="reference-band guide-notes">
+        <section>
+          <h2>In drei Schritten von 10 % auf 35,7 %</h2>
+          <ol>
+            <li><strong>Wahrscheinlichkeit in Odds umrechnen:</strong> p / (1 − p). Bei 10 % ist das 0,10 / 0,90 = 1/9. Auf eine erkrankte Person kommen neun Personen ohne Erkrankung.</li>
+            <li><strong>Den Befund einbeziehen:</strong> Bei einem positiven Test mit LR+ 5 werden die Odds zu 5/9.</li>
+            <li><strong>Wieder in Wahrscheinlichkeit umrechnen:</strong> Odds / (1 + Odds). Das ergibt 5 / (5 + 9) = 5/14, also rund 35,7 %.</li>
+          </ol>
+          <p>Bei einem negativen Ergebnis desselben Tests gilt stattdessen LR− 0,2. Die Odds werden zu 1/45. Das entspricht einer Nachtestwahrscheinlichkeit von rund 2,2 %.</p>
+        </section>
+        <section>
+          <h2>Grundlage und Quellen</h2>
+          <!-- evidence -->
+          <p><strong>Wie schätze ich die Vortestwahrscheinlichkeit?</strong> Ausgangspunkt ist die Häufigkeit in einer möglichst ähnlichen Gruppe. Beschwerden, Untersuchung und Überweisungskontext helfen beim Einordnen. Zähle Befunde, die schon in der Schätzung stecken, nicht ein zweites Mal.</p>
+          <p>Die LR beschreibt, wie viel häufiger ein bestimmtes Ergebnis bei Erkrankten als bei Nichterkrankten vorkommt. Bei einer LR von 1 bleibt die Wahrscheinlichkeit unverändert.</p>
+          <p><a href="https://doi.org/10.1136/bmj.329.7458.168">Deeks und Altman: Diagnostic tests 4: likelihood ratios (BMJ, 2004)</a></p>
+        </section>
+      </div>
+      <nav class="guide-more" aria-label="Weiterlesen">
+        <a href="../../wissen/fagan-nomogramm/">Fagan-Nomogramm lesen</a>
+        <a href="../../tests/dexamethason-hemmtest/">Praxisbeispiel: Dexamethason-Hemmtest</a>
+        <a href="../../rechner/">Zum Likelihood-Ratio-Rechner</a>
+      </nav>
+      <p class="units">Lehrbeispiel für medizinisches Fachpersonal. Keine individuelle Diagnose oder Therapieempfehlung. <a href="../../ueber/">Über das Projekt</a></p>
+    </main>
+    <script type="module" src="/src/guide.ts"></script>
+  </body>
+</html>

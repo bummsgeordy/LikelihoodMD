@@ -262,6 +262,10 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     if (info.project.name === "desktop-1440") await context.setOffline(true);
     await page.goto(origin + "/ueber/");
     await expect(page.locator("h1")).toHaveText("Über das Projekt");
+    await page.goto(origin + "/wissen/fagan-nomogramm/");
+    await expect(page.locator("#guideChart")).toHaveAttribute("aria-label", /35,7 %/);
+    await page.goto(origin + "/tests/zoeliakie-ttg-iga/");
+    await expect(page.locator("#guideChart")).toHaveAttribute("aria-label", /0,11 %/);
     await page.goto(origin + "/simulation/?ansicht=untersuchung");
     await expect(page.locator("#exampleSelect")).toContainText("NT-proBNP");
     await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");

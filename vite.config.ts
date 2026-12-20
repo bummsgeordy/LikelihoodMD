@@ -2,7 +2,9 @@ import { defineConfig } from "vite";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { relative } from "node:path";
+import { guidePages, renderGuide } from "./scripts/guides.ts";
 
+const site = "https://likelihood.engert.me/";
 const pages = [
   { id: "start", path: "", label: "Startseite" },
   { id: "main", path: "rechner/", label: "Rechner" },
@@ -11,11 +13,12 @@ const pages = [
   { id: "simulation", path: "simulation/", label: "Simulation / Vortrag" },
   { id: "about", path: "ueber/", label: "Über" },
 ];
+const routes = [...pages, ...guidePages];
 
 // Generate ordinary relative links, including the active page, even without JavaScript.
-function navigation(current: typeof pages[number], root: string) {
+function navigation(current: typeof pages[number], root: string, subpage: boolean) {
   const links = pages.filter(page => page.id !== "about").map(page =>
-    `<a href="${root}${page.path}"${page === current ? ' aria-current="page"' : ""}>${page.label}</a>`
+    `<a href="${root}${page.path}"${page === current ? ` aria-current="${subpage ? "location" : "page"}"` : ""}>${page.label}</a>`
   ).join("\n");
   return `<header class="site-header" data-tool="likelihood">
     <nav aria-label="Hauptnavigation">
@@ -62,12 +65,20 @@ export default defineConfig({
         order: "pre",
         handler(html, context) {
           const file = relative(process.cwd(), context.filename).replaceAll("\\", "/");
-          const page = pages.find(item => file === item.path + "index.html");
+          const page = routes.find(item => file === item.path + "index.html");
           if (!page) return html;
+          const section = "section" in page ? pages.find(item => item.id === page.section)! : page;
           const root = "../".repeat(page.path.split("/").length - 1) || "./";
-          return html.replace("<!-- navigation -->", navigation(page, root))
+          if ("section" in page) html = renderGuide(html, page);
+          const siteName = page.id === "start" ? `<script type="application/ld+json">${JSON.stringify({
+            "@context": "https://schema.org", "@type": "WebSite", name: "LikelihoodMD", url: site,
+            inLanguage: "de",
+          })}</script>` : "";
+          return html.replace("<!-- navigation -->", navigation(section, root, section !== page))
             .replace("</body>", footer(root) + "\n  </body>")
             .replace("</head>", `
+    <link rel="canonical" href="${site}${page.path}" />
+    ${siteName}
     <meta name="theme-color" content="#125ab5" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -78,6 +89,20 @@ export default defineConfig({
   </head>`);
         },
       },
+      generateBundle() {
+        const urls = routes.map(page => `  <url><loc>${site}${page.path}</loc></url>`);
+        this.emitFile({
+          type: "asset", fileName: "sitemap.xml",
+          source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join("\n")}
+</urlset>\n`,
+        });
+        this.emitFile({
+          type: "asset", fileName: "robots.txt",
+          source: `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`,
+        });
+      },
     },
     {
       name: "revisioned-offline-assets",
@@ -87,7 +112,7 @@ export default defineConfig({
           .sort()
           .map((name) => "./assets/" + name);
         const shell = [
-          ...pages.map(page => page.path + "index.html"),
+          ...routes.map(page => page.path + "index.html"),
           "favicon.svg",
           "piav.svg",
           "likelihood-header.webp",
@@ -115,7 +140,7 @@ export default defineConfig({
   build: {
     manifest: true,
     rollupOptions: {
-      input: Object.fromEntries(pages.map(page => [page.id, page.path + "index.html"])),
+      input: Object.fromEntries(routes.map(page => [page.id, page.path + "index.html"])),
     },
     chunkSizeWarningLimit: 600,
     sourcemap: false,

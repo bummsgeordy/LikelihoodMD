@@ -1,6 +1,23 @@
 @import "./diagnostic-start.css";
 
 body { margin: 0; }
+.preview-reading { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin-top: .6rem; }
+.practice-row { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; align-items: center; border-top: 1px solid var(--diagnostic-line); }
+.practice-row a { border-top: none; }
+.practice-row a.reading, .preview-reading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem 0;
+  font-size: .94rem;
+  text-decoration: underline;
+}
+.practice-row a.reading { padding-inline: .85rem; width: auto; margin-left: .5rem; }
+@media (max-width: 62rem) {
+  .practice-row { grid-template-columns: 1fr; }
+  .practice-row a:first-child { padding-bottom: 0; }
+  .practice-row a.reading { justify-self: start; padding-inline: 0; margin-left: 0; }
+}
 .test-preview { text-align: left; }
 .test-preview figcaption {
   font-weight: 700;

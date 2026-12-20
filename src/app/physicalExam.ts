@@ -1,4 +1,4 @@
-import { formatRatio, posttestProbability } from "../lib/calculations";
+import { formatRatio, posttestProbability } from "../lib/calculations.ts";
 import type {
   PhysicalCondition,
   PhysicalFinding,
