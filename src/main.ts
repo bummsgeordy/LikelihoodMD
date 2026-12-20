@@ -13,13 +13,14 @@ import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
 
 import curatedTestsRaw from "./data/tests.json";
-import physicalSystemsRaw from "./data/physical-systems.json";
+import { formatPhysicalLr, formatPhysicalPretestRange } from "./app/physicalExam";
 
 import {
   calculateResult,
   calculateProfileOutcome,
   clamp,
   clampProbabilityPercent,
+  describeResult,
   formatPercent,
   formatRatio,
   likelihoodRatiosFromSensitivitySpecificity,
@@ -49,10 +50,7 @@ import {
   resetStoredState,
   saveState,
 } from "./lib/storage";
-import {
-  drawNomogramCanvases,
-  drawSingleNomogramOnCanvas,
-} from "./ui/renderNomogram";
+import { drawNomogramCanvases } from "./ui/renderNomogram";
 import type { CatalogRow, CatalogRowKind, CatalogSortKey } from "./app/catalog";
 import {
   clinicalIdFromLabel,
@@ -139,24 +137,18 @@ async function ensureContextData(): Promise<void> {
   );
   await contextDataPromise;
 }
-const physicalSystems = physicalSystemsRaw as PhysicalSystem[];
+let physicalSystems: PhysicalSystem[] = [];
 let physicalConditions: PhysicalCondition[] = [];
 let physicalFindings: PhysicalFinding[] = [];
-let physicalFindingsPromise: Promise<PhysicalFinding[]> | null = null;
+let examModule: typeof import("./ui/physicalExam") | undefined;
+let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
 
-async function ensurePhysicalFindings(): Promise<PhysicalFinding[]> {
-  if (physicalFindings.length > 0) return physicalFindings;
-  physicalFindingsPromise ??= Promise.all([
-    import("./data/physical-findings.json"),
-    import("./data/physical-conditions.json"),
-  ]).then(([module, conditions]) => {
-    physicalConditions = conditions.default as PhysicalCondition[];
-    return module.default as PhysicalFinding[];
-  });
-  physicalFindings = await physicalFindingsPromise;
-  return physicalFindings;
+async function ensurePhysicalFindings(): Promise<void> {
+  examModule ??= await import("./ui/physicalExam");
+  physicalSystems = examModule.systems;
+  physicalConditions = examModule.conditions;
+  physicalFindings = examModule.findings;
 }
-
 let state: CalculatorState = loadState();
 let lastFocusBeforeDrawer: HTMLElement | null = null;
 let selectedCatalogRowKey = "";
@@ -360,88 +352,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="calculator-grid hidden" id="physicalExamGrid" role="tabpanel" aria-labelledby="physicalModeTab">
-      <div class="calculator-column calculator-column-primary">
-        <section class="card settings-card" aria-labelledby="physicalSettingsTitle">
-          <h2 id="physicalSettingsTitle">Körperliche Untersuchung</h2>
-          <p class="physical-source-note">Grundlage ist <a href="https://shop.elsevier.com/books/mcgees-evidence-based-physical-diagnosis/mcgee/978-0-443-25013-2">McGee’s Evidence-Based Physical Diagnosis, 6. Auflage</a>. Die Kurzangaben dienen der Lehre und sind noch nicht einzeln fachlich freigegeben. Für Definitionen, Studienpopulationen und Grenzen empfehlen wir das Original.</p>
-          <div class="field">
-            <label for="physicalSystemSelect">Körpersystem wählen</label>
-            <select id="physicalSystemSelect"></select>
-          </div>
-          <div class="field">
-            <label for="physicalConditionSelect">Fragestellung wählen</label>
-            <select id="physicalConditionSelect"></select>
-          </div>
-          <div class="field">
-            <label for="physicalFindingSelect">Befund wählen</label>
-            <select id="physicalFindingSelect" aria-describedby="physicalFindingHint"></select>
-            <p class="muted" id="physicalFindingHint"></p>
-          </div>
-          <div class="field">
-            <label for="physicalPretestRange">Prätestwahrscheinlichkeit (%)</label>
-            <div class="pretest-control">
-              <input id="physicalPretestRange" type="range" min="0" max="100" step="any">
-              <input id="physicalPretestNumber" class="pretest-number-input" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent">
-            </div>
-            <p class="pretest-suggestion-hint" id="physicalPretestHint"></p>
-          </div>
-          <div class="metric-grid" aria-label="Likelihood-Ratios körperlicher Befunde">
-            <div class="metric"><span class="label">LR+ bei erfülltem Kriterium</span><span class="value" id="physicalLrPositive">–</span></div>
-            <div class="metric"><span class="label">LR− bei nicht erfülltem Kriterium</span><span class="value" id="physicalLrNegative">–</span></div>
-          </div>
-          <p class="message hidden" id="physicalActionMessage" role="status"></p>
-        </section>
-
-        <section class="card" id="physicalResultsCard" aria-labelledby="physicalResultsTitle">
-          <h2 id="physicalResultsTitle">Ergebnisse</h2>
-          <div class="bars">
-            <div>
-              <div class="bar-heading"><span>Prätest</span><span id="physicalPretestValue">–</span></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar pretest" id="physicalPretestBar"></div></div>
-            </div>
-            <div>
-              <div class="bar-heading"><span>Kriterium erfüllt</span><span id="physicalPostPositiveValue">–</span></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar positive" id="physicalPostPositiveBar"></div></div>
-            </div>
-            <div>
-              <div class="bar-heading"><span>Kriterium nicht erfüllt</span><span id="physicalPostNegativeValue">–</span></div>
-              <div class="bar-track" aria-hidden="true"><div class="bar negative" id="physicalPostNegativeBar"></div></div>
-            </div>
-          </div>
-          <div class="interpretation" id="physicalInterpretation">–</div>
-          <div class="cohort-explanation" id="physicalCohortExplanation"></div>
-        </section>
-      </div>
-
-      <div class="calculator-column calculator-column-secondary">
-        <section class="card nomogram-card" aria-labelledby="physicalNomogramTitle">
-          <h2 id="physicalNomogramTitle">Nomogramm</h2>
-          <div class="nomogram-panels">
-            <section class="nomogram-panel" aria-labelledby="physicalNomogramPositiveTitle">
-              <h3 id="physicalNomogramPositiveTitle">Kriterium erfüllt (LR+)</h3>
-              <canvas id="physicalNomogramPositive" width="720" height="405" aria-label="Fagan-Nomogramm bei erfülltem Kriterium"></canvas>
-            </section>
-            <section class="nomogram-panel" aria-labelledby="physicalNomogramNegativeTitle">
-              <h3 id="physicalNomogramNegativeTitle">Kriterium nicht erfüllt (LR−)</h3>
-              <canvas id="physicalNomogramNegative" width="720" height="405" aria-label="Fagan-Nomogramm bei nicht erfülltem Kriterium"></canvas>
-            </section>
-          </div>
-          <div class="nomogram-guide">
-            <h3>Körperliche Befunde interpretieren</h3>
-            <p>Entscheidend ist der genaue Wortlaut des Kriteriums. Lautet es etwa „Puls nicht tastbar“, gilt LR+ beim fehlenden Puls und LR− beim tastbaren Puls. Der Prätestbereich nach McGee dient nur zur Orientierung.</p>
-          </div>
-        </section>
-
-        <aside class="side-column">
-          <section class="card" aria-labelledby="physicalEvidenceTitle">
-            <h2 id="physicalEvidenceTitle">Befund, Evidenz und Quelle</h2>
-            <div class="details" id="physicalDetails"></div>
-          </section>
-        </aside>
-      </div>
-    </section>
-
+    <section class="hidden" id="physicalExamGrid" role="tabpanel" aria-labelledby="physicalModeTab"></section>
     <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
     <aside id="adminDrawer" class="admin-drawer" aria-labelledby="drawerTitle" aria-hidden="true" inert>
       <div class="drawer-header">
@@ -753,30 +664,6 @@ const controls = {
   adminOverview: $("adminOverview"),
   profileTestSelect: $<HTMLSelectElement>("profileTestSelect"),
   modifierConditionSelect: $<HTMLSelectElement>("modifierConditionSelect"),
-};
-
-const physicalControls = {
-  systemSelect: $<HTMLSelectElement>("physicalSystemSelect"),
-  conditionSelect: $<HTMLSelectElement>("physicalConditionSelect"),
-  findingSelect: $<HTMLSelectElement>("physicalFindingSelect"),
-  findingHint: $("physicalFindingHint"),
-  pretestRange: $<HTMLInputElement>("physicalPretestRange"),
-  pretestNumber: $<HTMLInputElement>("physicalPretestNumber"),
-  pretestHint: $("physicalPretestHint"),
-  lrPositive: $("physicalLrPositive"),
-  lrNegative: $("physicalLrNegative"),
-  pretestValue: $("physicalPretestValue"),
-  postPositiveValue: $("physicalPostPositiveValue"),
-  postNegativeValue: $("physicalPostNegativeValue"),
-  pretestBar: $("physicalPretestBar"),
-  postPositiveBar: $("physicalPostPositiveBar"),
-  postNegativeBar: $("physicalPostNegativeBar"),
-  interpretation: $("physicalInterpretation"),
-  cohortExplanation: $("physicalCohortExplanation"),
-  nomogramPositive: $<HTMLCanvasElement>("physicalNomogramPositive"),
-  nomogramNegative: $<HTMLCanvasElement>("physicalNomogramNegative"),
-  details: $("physicalDetails"),
-  actionMessage: $("physicalActionMessage"),
 };
 
 window.addEventListener("likelihoodmd-storage-error", () => {
@@ -2038,19 +1925,6 @@ function renderDecisionModifiers(): void {
   controls.decisionModifierContent.append(grid);
 }
 
-function detailRow(label: string, value: string): HTMLElement {
-  const row = document.createElement("div");
-  row.className = "detail-row";
-  const labelElement = document.createElement("strong");
-  labelElement.className = "detail-label";
-  const valueElement = document.createElement("span");
-  valueElement.className = "detail-value";
-  labelElement.textContent = label;
-  valueElement.textContent = value;
-  row.append(labelElement, valueElement);
-  return row;
-}
-
 function renderDetails(
   test: DiagnosticTest,
   profile: EvidenceProfile,
@@ -3095,28 +2969,6 @@ function renderConditionGuidance(): void {
   renderGuidanceLinks(controls.conditionGuidanceContent, guidance.links);
 }
 
-function describeResult(
-  result: CalculationResult,
-  positive = "Positives Ergebnis",
-  negative = "Negatives Ergebnis",
-): string {
-  if (!Number.isFinite(result.pretestProbability))
-    return "Keine gültige Ausgangswahrscheinlichkeit.";
-  const change = (post: number) => {
-    if (!Number.isFinite(post)) return "LR nicht berichtet";
-    const delta = (post - result.pretestProbability) * 100;
-    if (Math.abs(delta) < 1e-12) return "unverändert";
-    const amount =
-      Math.abs(delta) < 0.001
-        ? "unter 0,001"
-        : Math.abs(delta).toLocaleString("de-DE", { maximumFractionDigits: 3 });
-    return (
-      (delta < 0 ? "Abnahme um " : "Zunahme um ") + amount + " Prozentpunkte"
-    );
-  };
-  return `${positive}: ${change(result.postPositiveProbability)}. ${negative}: ${change(result.postNegativeProbability)}.`;
-}
-
 function renderPosttestUncertainty(
   profile: EvidenceProfile,
   assumption: PretestAssumption,
@@ -3218,290 +3070,17 @@ function currentCalculation(): {
   };
 }
 
-function physicalConditionsForSystem(systemId: string): PhysicalCondition[] {
-  return physicalConditions
-    .filter((condition) => condition.systemId === systemId)
-    .sort((a, b) => a.label.localeCompare(b.label, "de"));
-}
-
-function physicalFindingsForCondition(conditionId: string): PhysicalFinding[] {
-  return physicalFindings
-    .filter((finding) => finding.conditionId === conditionId)
-    .sort((a, b) => {
-      const aScore =
-        (a.lrPositive.value ?? 1) +
-        (a.lrNegative.value ? 1 / a.lrNegative.value : 0);
-      const bScore =
-        (b.lrPositive.value ?? 1) +
-        (b.lrNegative.value ? 1 / b.lrNegative.value : 0);
-      return (
-        bScore - aScore || a.findingLabel.localeCompare(b.findingLabel, "de")
-      );
-    });
-}
-
-function ensurePhysicalSelection(): void {
-  const system =
-    physicalSystems.find(
-      (candidate) => candidate.id === state.selectedPhysicalSystemId,
-    ) ?? physicalSystems[0];
-  state.selectedPhysicalSystemId = system.id;
-  const conditions = physicalConditionsForSystem(system.id);
-  const condition =
-    conditions.find(
-      (candidate) => candidate.id === state.selectedPhysicalConditionId,
-    ) ??
-    conditions[0] ??
-    physicalConditions[0];
-  state.selectedPhysicalConditionId = condition.id;
-  const findings = physicalFindingsForCondition(condition.id);
-  const finding =
-    findings.find(
-      (candidate) => candidate.id === state.selectedPhysicalFindingId,
-    ) ??
-    findings[0] ??
-    physicalFindings[0];
-  state.selectedPhysicalFindingId = finding.id;
-  if (state.physicalPretestPercent === undefined)
-    state.physicalPretestPercent = defaultState.physicalPretestPercent;
-}
-
-function physicalProfileFromFinding(finding: PhysicalFinding): EvidenceProfile {
-  const hasBothRatios =
-    finding.lrPositive.value != null && finding.lrNegative.value != null;
-  return {
-    id: `physical-${finding.id}`,
-    testId: "physical-exam",
-    label: finding.findingLabel,
-    kind: "curated",
-    calculationMode: hasBothRatios ? "binary-lr" : "workflow-only",
-    lrDerivation: hasBothRatios ? "reported" : undefined,
-    nonComputableReason: hasBothRatios
-      ? undefined
-      : "Für mindestens eine Befundrichtung wurde keine Likelihood-Ratio berichtet.",
-    method: "Körperlicher Untersuchungsbefund",
-    cutoff: finding.positiveCriterion,
-    sensitivity: null,
-    specificity: null,
-    lrPositive: hasBothRatios ? finding.lrPositive.value! : undefined,
-    lrNegative: hasBothRatios ? finding.lrNegative.value! : undefined,
-    population: `McGee-Prätestbereich: ${formatPhysicalPretestRange(finding)}.`,
-    rationale:
-      "Likelihood-Ratio eines körperlichen Untersuchungsbefunds aus McGee.",
-    limitations: finding.limitations,
-    sources: [],
-    lastReviewed: "2026-05-19",
-    reviewStatus: "needs-review",
-    evidenceQuality: "moderate",
-    dataCompleteness: "partial",
-  };
-}
-
-function formatPhysicalLr(lr: PhysicalFinding["lrPositive"]): string {
-  if (lr.notReported || lr.value == null) return "nicht berichtet";
-  const ci =
-    lr.ciLow != null && lr.ciHigh != null
-      ? ` (${formatRatio(lr.ciLow)}-${formatRatio(lr.ciHigh)})`
-      : "";
-  return `${formatRatio(lr.value)}${ci}`;
-}
-
-function formatPhysicalPretestRange(finding: PhysicalFinding): string {
-  const low = finding.pretestRange.low.toLocaleString("de-DE", {
-    maximumFractionDigits: 1,
-  });
-  const high = finding.pretestRange.high.toLocaleString("de-DE", {
-    maximumFractionDigits: 1,
-  });
-  return low === high ? `${low} %` : `${low}-${high} %`;
-}
-
-function currentPhysicalCalculation(): {
-  finding: PhysicalFinding;
-  condition: PhysicalCondition;
-  result: CalculationResult;
-} {
-  ensurePhysicalSelection();
-  const finding =
-    physicalFindings.find(
-      (candidate) => candidate.id === state.selectedPhysicalFindingId,
-    ) ?? physicalFindings[0];
-  const condition =
-    physicalConditions.find(
-      (candidate) => candidate.id === finding.conditionId,
-    ) ?? physicalConditions[0];
-  const pretest =
-    clampProbabilityPercent(state.physicalPretestPercent ?? Number.NaN) / 100;
-  const lrPositive = finding.lrPositive.value;
-  const lrNegative = finding.lrNegative.value;
-  return {
-    finding,
-    condition,
-    result: {
-      pretestProbability: pretest,
-      lrPositive: lrPositive ?? Number.NaN,
-      lrNegative: lrNegative ?? Number.NaN,
-      postPositiveProbability:
-        lrPositive == null
-          ? Number.NaN
-          : posttestProbability(pretest, lrPositive),
-      postNegativeProbability:
-        lrNegative == null
-          ? Number.NaN
-          : posttestProbability(pretest, lrNegative),
-      ppv: null,
-      npv: null,
-    },
-  };
-}
-
-function populatePhysicalSelectors(): void {
-  ensurePhysicalSelection();
-  populateSelect(
-    physicalControls.systemSelect,
-    physicalSystems
-      .slice()
-      .sort((a, b) => a.sortOrder - b.sortOrder)
-      .map((system) => ({ value: system.id, label: system.label })),
-    state.selectedPhysicalSystemId ?? physicalSystems[0].id,
-  );
-  populateSelect(
-    physicalControls.conditionSelect,
-    physicalConditionsForSystem(
-      state.selectedPhysicalSystemId ?? physicalSystems[0].id,
-    ).map((condition) => ({
-      value: condition.id,
-      label: condition.label,
-    })),
-    state.selectedPhysicalConditionId ?? physicalConditions[0].id,
-  );
-  populateSelect(
-    physicalControls.findingSelect,
-    physicalFindingsForCondition(
-      state.selectedPhysicalConditionId ?? physicalConditions[0].id,
-    ).map((finding) => ({
-      value: finding.id,
-      label: finding.findingLabel,
-    })),
-    state.selectedPhysicalFindingId ?? physicalFindings[0].id,
-  );
-}
-
 function renderPhysicalMain(): void {
-  populatePhysicalSelectors();
-  const { finding, condition, result } = currentPhysicalCalculation();
-  const pretestPercent = clampProbabilityPercent(
-    result.pretestProbability * 100,
-  );
-  physicalControls.pretestRange.value = String(pretestPercent);
-  if (document.activeElement !== physicalControls.pretestNumber) {
-    physicalControls.pretestNumber.value =
-      formatPretestPercentInput(pretestPercent);
-  }
-  physicalControls.lrPositive.textContent = formatPhysicalLr(
-    finding.lrPositive,
-  );
-  physicalControls.lrNegative.textContent = formatPhysicalLr(
-    finding.lrNegative,
-  );
-  physicalControls.pretestValue.textContent = formatPercent(
-    result.pretestProbability,
-  );
-  physicalControls.postPositiveValue.textContent =
-    finding.lrPositive.value == null
-      ? "–"
-      : formatPercent(result.postPositiveProbability);
-  physicalControls.postNegativeValue.textContent =
-    finding.lrNegative.value == null
-      ? "–"
-      : formatPercent(result.postNegativeProbability);
-  setBar(physicalControls.pretestBar, result.pretestProbability);
-  setBar(
-    physicalControls.postPositiveBar,
-    finding.lrPositive.value == null ? 0 : result.postPositiveProbability,
-  );
-  setBar(
-    physicalControls.postNegativeBar,
-    finding.lrNegative.value == null ? 0 : result.postNegativeProbability,
-  );
-  renderCohortExplanation(
-    physicalControls.cohortExplanation,
-    physicalProfileFromFinding(finding),
-    result,
-    "erfülltem Kriterium",
-    "nicht erfülltem Kriterium",
-  );
-  physicalControls.pretestHint.textContent = Number.isFinite(
-    result.pretestProbability,
-  )
-    ? `McGee-Prätestbereich in den Studien: ${formatPhysicalPretestRange(finding)}. Dieser Bereich wird nicht automatisch übernommen.`
-    : "Gültige Prätestwahrscheinlichkeit zwischen 0 und 100 % eingeben. Ohne Ausgangswahrscheinlichkeit keine Berechnung.";
-  physicalControls.interpretation.textContent = describeResult(
-    result,
-    "Kriterium erfüllt",
-    "Kriterium nicht erfüllt",
-  );
-  physicalControls.findingHint.textContent = `${finding.findingLabel} (${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}).`;
-  physicalControls.details.textContent = "";
-  physicalControls.details.append(
-    detailRow(
-      "Körpersystem",
-      physicalSystems.find((system) => system.id === finding.systemId)?.label ??
-        finding.systemId,
-    ),
-    detailRow("Fragestellung", condition.label),
-    detailRow("Befund", finding.findingLabel),
-    detailRow("LR+", formatPhysicalLr(finding.lrPositive)),
-    detailRow("LR−", formatPhysicalLr(finding.lrNegative)),
-    detailRow("Prätestbereich", formatPhysicalPretestRange(finding)),
-    detailRow(
-      "Quelle",
-      `${finding.source.title}; ${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}`,
-    ),
-    detailRow("Fachliche Prüfung", reviewLabel(finding.reviewStatus)),
-    detailRow("Grenzen", finding.limitations),
-  );
-  const canDraw = (canvas: HTMLCanvasElement, post: number): boolean => {
-    const available = Number.isFinite(post);
-    canvas.classList.toggle("hidden", !available);
-    let message = canvas.parentElement!.querySelector("p");
-    if (!available) {
-      message ??= element("p", "", "muted");
-      message.textContent = Number.isFinite(result.pretestProbability)
-        ? "Likelihood-Ratio für diese Befundrichtung nicht berichtet."
-        : "Keine gültige Ausgangswahrscheinlichkeit.";
-      canvas.after(message);
-    } else message?.remove();
-    return available;
-  };
-  if (
-    canDraw(physicalControls.nomogramPositive, result.postPositiveProbability)
-  ) {
-    drawSingleNomogramOnCanvas(
-      physicalControls.nomogramPositive,
-      result,
-      result.lrPositive,
-      result.postPositiveProbability,
-      "#167044",
-      "positive",
-      { direction: "none" },
-    );
-  }
-  if (
-    canDraw(physicalControls.nomogramNegative, result.postNegativeProbability)
-  ) {
-    drawSingleNomogramOnCanvas(
-      physicalControls.nomogramNegative,
-      result,
-      result.lrNegative,
-      result.postNegativeProbability,
-      "#b45309",
-      "negative",
-      { direction: "none" },
-    );
-  }
+  if (!examModule) return;
+  exam ??= examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent) => {
+    state.selectedPhysicalSystemId = finding.systemId;
+    state.selectedPhysicalConditionId = finding.conditionId;
+    state.selectedPhysicalFindingId = finding.id;
+    state.physicalPretestPercent = percent;
+    saveState(state);
+  });
+  exam.restore(state.selectedPhysicalFindingId, state.physicalPretestPercent ?? null);
 }
-
 function renderMode(): void {
   const physicalMode = state.appMode === "physical-exam";
   $("practicePanel").classList.toggle("hidden", physicalMode);
@@ -4810,13 +4389,24 @@ document
 
 controls.diagnosticModeTab.addEventListener("click", () => {
   state.appMode = "diagnostic-tests";
+  $("loadingStatus").hidden = true;
   saveAndRender();
 });
-controls.physicalModeTab.addEventListener("click", () => {
-  void ensurePhysicalFindings().then(() => {
-    state.appMode = "physical-exam";
+controls.physicalModeTab.addEventListener("click", async () => {
+  state.appMode = "physical-exam";
+  const status = $("loadingStatus");
+  status.textContent = "Befunde werden geladen …";
+  status.hidden = !!examModule;
+  try {
+    await ensurePhysicalFindings();
+    if (state.appMode === "physical-exam") saveAndRender();
+    status.hidden = true;
+  } catch {
+    state.appMode = "diagnostic-tests";
+    status.textContent = "Befunde nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
+    status.hidden = false;
     saveAndRender();
-  });
+  }
 });
 [controls.diagnosticModeTab, controls.physicalModeTab].forEach((tab) => {
   tab.addEventListener("keydown", (event) => {
@@ -4830,65 +4420,6 @@ controls.physicalModeTab.addEventListener("click", () => {
     target.focus();
   });
 });
-physicalControls.systemSelect.addEventListener("change", () => {
-  state.selectedPhysicalSystemId = physicalControls.systemSelect.value;
-  state.selectedPhysicalConditionId = physicalConditionsForSystem(
-    state.selectedPhysicalSystemId,
-  )[0]?.id;
-  state.selectedPhysicalFindingId = physicalFindingsForCondition(
-    state.selectedPhysicalConditionId ?? "",
-  )[0]?.id;
-  saveAndRender();
-});
-physicalControls.conditionSelect.addEventListener("change", () => {
-  state.selectedPhysicalConditionId = physicalControls.conditionSelect.value;
-  state.selectedPhysicalFindingId = physicalFindingsForCondition(
-    state.selectedPhysicalConditionId,
-  )[0]?.id;
-  saveAndRender();
-});
-physicalControls.findingSelect.addEventListener("change", () => {
-  state.selectedPhysicalFindingId = physicalControls.findingSelect.value;
-  saveAndRender();
-});
-physicalControls.pretestRange.addEventListener("input", () => {
-  state.physicalPretestPercent = clampProbabilityPercent(
-    Number.parseFloat(physicalControls.pretestRange.value),
-  );
-  physicalControls.pretestNumber.setAttribute("aria-invalid", "false");
-  saveAndRender();
-});
-physicalControls.pretestNumber.addEventListener("input", () => {
-  const parsed = parsePretestPercentInput(physicalControls.pretestNumber.value);
-  state.physicalPretestPercent = parsed;
-  physicalControls.pretestNumber.setAttribute(
-    "aria-invalid",
-    String(parsed == null),
-  );
-  saveAndRender();
-});
-physicalControls.pretestNumber.addEventListener("change", () => {
-  const parsed = parsePretestPercentInput(physicalControls.pretestNumber.value);
-  state.physicalPretestPercent = parsed;
-  physicalControls.pretestNumber.setAttribute(
-    "aria-invalid",
-    String(parsed == null),
-  );
-  saveAndRender();
-});
-physicalControls.pretestNumber.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter") return;
-  event.preventDefault();
-  const parsed = parsePretestPercentInput(physicalControls.pretestNumber.value);
-  state.physicalPretestPercent = parsed;
-  physicalControls.pretestNumber.setAttribute(
-    "aria-invalid",
-    String(parsed == null),
-  );
-  physicalControls.pretestNumber.blur();
-  saveAndRender();
-});
-
 controls.testSelect.addEventListener("change", () => {
   const previousAssumption = resolvePretestAssumption().assumption.id;
   state.selectedTestId = controls.testSelect.value;
@@ -5190,10 +4721,9 @@ window.addEventListener("resize", () => {
   if (resizeFrame != null) return;
   resizeFrame = window.requestAnimationFrame(() => {
     resizeFrame = null;
+    if (state.appMode !== "diagnostic-tests") return;
     const result = currentCalculation().result;
     if (result) drawNomogram(result);
-    if (physicalFindings.length > 0 && state.appMode === "physical-exam")
-      renderPhysicalMain();
   });
 });
 

@@ -236,6 +236,28 @@ export function calculateProfileOutcome(
   };
 }
 
+export function describeResult(
+  result: CalculationResult,
+  positive = "Positives Ergebnis",
+  negative = "Negatives Ergebnis",
+): string {
+  if (!Number.isFinite(result.pretestProbability))
+    return "Keine gültige Ausgangswahrscheinlichkeit.";
+  const change = (post: number) => {
+    if (!Number.isFinite(post)) return "LR nicht berichtet";
+    const delta = (post - result.pretestProbability) * 100;
+    if (Math.abs(delta) < 1e-12) return "unverändert";
+    const amount =
+      Math.abs(delta) < 0.001
+        ? "unter 0,001"
+        : Math.abs(delta).toLocaleString("de-DE", { maximumFractionDigits: 3 });
+    return (
+      (delta < 0 ? "Abnahme um " : "Zunahme um ") + amount + " Prozentpunkte"
+    );
+  };
+  return `${positive}: ${change(result.postPositiveProbability)}. ${negative}: ${change(result.postNegativeProbability)}.`;
+}
+
 export function formatPercent(probability: number | null, digits = 1): string {
   if (probability == null || !Number.isFinite(probability)) return "–";
   const percent = probability * 100;

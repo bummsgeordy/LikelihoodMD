@@ -23,13 +23,15 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** passende Evidenzprofile, Nomogramme, Prätestherkunft und ausklappbare Interferenzhinweise. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
-- **Körperliche Untersuchung:** 732 Befunde zu 82 Fragestellungen nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. LR+ bezieht sich auf das erfüllte Kriterium, auch wenn dieses etwa „Puls nicht tastbar“ lautet. Die [deutsche Arbeitsfassung](docs/BEFUNDSPRACHE.md) ersetzt weder das Buch noch die fachliche Einzelprüfung.
-- **Simulation / Vortrag:** gemeinsame Rechenlogik und Katalogprofile, zwei Vergleichsszenarien, Häufigkeitsbäume, sechs schrittweise aufdeckbare Fallfragen und Druckansicht.
+- **Körperliche Untersuchung:** Suche nach Befund, Erkrankung oder Kürzel (z. B. „TVT“) oder über sechs Körpersysteme. Der LR-Vergleich zeigt die einzelnen Befunde einer Fragestellung bei gleicher Prätestwahrscheinlichkeit. Die Auswahl aktualisiert die Nomogramme. Auf kleinen Displays schalten die beiden Ergebnisfelder zwischen LR+ und LR− um.
+- **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Testsimulation mit Katalogprofilen, Szenarien und Häufigkeitsbäumen oder optionaler LR-Vergleich körperlicher Befunde. Beide Ansichten teilen den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
 - **Hintergrund:** diagnostische Kennzahlen und Einordnung der Prätestwahrscheinlichkeit.
 - **CKD-Risiko:** qualitative KDIGO-Klassifikation und belegte, endpunktspezifische Hazard Ratios. Prognostische HR sind keine diagnostischen LR.
 - **Administration:** filterbarer Datenkatalog mit 50 Einträgen je Seite, lokale Ergänzungen und JSON-Import/-Export.
 
 ## Was die Zahlen bedeuten
+
+Die körperliche Untersuchung umfasst 732 Befunde zu 82 Fragestellungen nach McGee, *Evidence-Based Physical Diagnosis*, 6. Auflage. LR+ bezieht sich auf das erfüllte Kriterium, auch wenn dieses „Puls nicht tastbar“ lautet. Die gestrichelte Linie im Vergleich markiert den Prätestwert. Kreis und Quadrat zeigen die Posttestwerte für das erfüllte und nicht erfüllte Kriterium. Fehlende LR bleiben offen. Die Befunde werden nicht kombiniert oder nach Güte sortiert. Die [deutsche Arbeitsfassung](docs/BEFUNDSPRACHE.md) ersetzt weder das Buch noch die fachliche Einzelprüfung.
 
 Für 24 Krankheitsbilder sind 71 Prätesteinträge hinterlegt. 69 enthalten einen Startwert, davon sind 23 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Der Rechner berücksichtigt die Auswahl von Erkrankung, Test und Setting. Eine allgemeine Referenz derselben Erkrankung ist keine gemessene lokale Prävalenz.
 

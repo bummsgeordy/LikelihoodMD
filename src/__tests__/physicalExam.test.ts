@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import conditions from "../data/physical-conditions.json";
+import systems from "../data/physical-systems.json";
+import data from "../data/physical-findings.json";
+import type { PhysicalFinding } from "../types";
+import {
+  createFindingSearch,
+  findingResult,
+  groupFindings,
+} from "../app/physicalExam";
+
+const findings = data as PhysicalFinding[];
+const search = createFindingSearch(findings, conditions, systems);
+
+describe("Körperliche Untersuchung", () => {
+  it("findet alle Einträge über Körpersystem und Frage genau einmal", () => {
+    const ids = systems.flatMap((system) =>
+      conditions
+        .filter((question) => question.systemId === system.id)
+        .flatMap((question) =>
+          groupFindings(findings, question).flatMap(([, group]) =>
+            group.map((f) => f.id),
+          ),
+        ),
+    );
+    expect(ids.sort()).toEqual(findings.map((f) => f.id).sort());
+    expect(search("  ")).toHaveLength(732);
+    expect(search("unbekannterbefund")).toHaveLength(0);
+  });
+
+  it("findet Umlaute, klinische Kurzformen, Synonyme und Suchbegriffe in beliebiger Reihenfolge", () => {
+    expect(search("Schilddruese")).toEqual(search("Schilddrüse"));
+    expect(search("Schilddrüse").length).toBeGreaterThan(0);
+    expect(search("S3 Herzschwaeche")[0].findingLabel).toContain("3. Herzton");
+    expect(
+      search("Atemnot").some((x) => x.findingLabel.includes("Dyspnoe")),
+    ).toBe(true);
+    expect(
+      search("TVT").some((x) => x.conditionId === "beinvenenthrombose"),
+    ).toBe(true);
+    expect(search("Striae Cushing")).toEqual(search("Cushing Striae"));
+    expect(search("Striae Cushing")).toHaveLength(1);
+  });
+
+  it("trennt Zielgrößen ohne die Befunde nach Testgüte zu sortieren", () => {
+    const groups = groupFindings(
+      findings,
+      conditions.find((c) => c.id === "herzinsuffizienz")!,
+    );
+    expect(groups[0][0]).toBe("Herzinsuffizienz nach Konsensbeurteilung");
+    expect(groups[0][1]).toHaveLength(4);
+    expect(groups.some(([name]) => name === "Frühsterblichkeit")).toBe(true);
+  });
+
+  it("verwendet beide LR unabhängig, auch bei umgekehrter Richtung und fehlenden Werten", () => {
+    const reverse = findings.find(
+      (f) => f.lrPositive.value! < 1 && f.lrNegative.value! > 1,
+    )!;
+    const result = findingResult(reverse, 0.2);
+    expect(result.postPositiveProbability).toBeLessThan(0.2);
+    expect(result.postNegativeProbability).toBeGreaterThan(0.2);
+    const single = findings.find((f) => f.lrNegative.notReported)!;
+    expect(findingResult(single, 0.2).postNegativeProbability).toBeNaN();
+    expect(findingResult(single, 0.2).postPositiveProbability).toBeGreaterThan(
+      0,
+    );
+    expect(findingResult(single, NaN).postPositiveProbability).toBeNaN();
+  });
+});

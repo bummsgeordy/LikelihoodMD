@@ -1,0 +1,620 @@
+import "../physicalExam.css";
+import {
+  Activity,
+  ArrowLeft,
+  ArrowUp,
+  BookOpen,
+  ChartNoAxesColumn,
+  ChevronDown,
+  ChevronRight,
+  CircleCheck,
+  CircleMinus,
+  Droplet,
+  HeartPulse,
+  LayoutGrid,
+  Microscope,
+  ScanLine,
+  Search,
+  Wind,
+  X,
+  createElement,
+  type IconNode,
+} from "lucide";
+import findingsData from "../data/physical-findings.json";
+import conditions from "../data/physical-conditions.json";
+import systems from "../data/physical-systems.json";
+import type { PhysicalFinding } from "../types";
+import {
+  createFindingSearch,
+  findingParts,
+  findingResult,
+  formatPhysicalPretestRange,
+  groupFindings,
+} from "../app/physicalExam";
+import {
+  describeResult,
+  formatPercent,
+  formatRatio,
+  isProbability,
+  parseProbabilityPercent,
+} from "../lib/calculations";
+import { element as el, sourceLink } from "./dom";
+import { drawSingleNomogramOnCanvas } from "./renderNomogram";
+
+export { conditions, systems };
+export const findings = findingsData as PhysicalFinding[];
+const topics = new Map(conditions.map((topic) => [topic.id, topic]));
+const regions = new Map(systems.map((system) => [system.id, system]));
+const symbols: Record<string, IconNode> = {
+  "vitalzeichen-akut": Activity,
+  "endokrinologie-diabetologie": Microscope,
+  "lunge-thorax": Wind,
+  "herz-kreislauf": HeartPulse,
+  abdomen: ScanLine,
+  "gefaesse-thrombose": Droplet,
+};
+const icon = (node: IconNode) =>
+  createElement(node, { "aria-hidden": "true", width: "18", height: "18" });
+const number = (n: number) =>
+  n.toLocaleString("de-DE", { maximumFractionDigits: 8, useGrouping: false });
+const sides = ["Positive", "Negative"] as const;
+const signs = ["LR+", "LR−"];
+const labels = ["Kriterium erfüllt", "Nicht erfüllt"];
+const colors = ["#167044", "#a4480a"];
+
+function button(name: string, style: string, click: () => void) {
+  const b = el("button", name, style);
+  b.type = "button";
+  b.addEventListener("click", click);
+  return b;
+}
+
+function findingRow(
+  finding: PhysicalFinding,
+  select: () => void,
+  context?: string,
+) {
+  const row = button("", "exam-row", select);
+  row.dataset.finding = finding.id;
+  const text = el("span", "", "exam-row-text");
+  text.append(el("strong", findingParts(finding).name));
+  if (context) text.append(el("small", context));
+  row.append(text);
+  [finding.lrPositive, finding.lrNegative].forEach((lr, i) => {
+    const value = lr.value == null || lr.notReported ? null : number(lr.value);
+    const cell = el("span", value ?? "–", "exam-lr");
+    cell.setAttribute(
+      "aria-label",
+      signs[i] + " " + (value ?? "nicht berichtet"),
+    );
+    if (!value) cell.title = "Nicht berichtet";
+    row.append(cell);
+  });
+  row.append(icon(ChevronRight));
+  return row;
+}
+
+function comparisonRow(finding: PhysicalFinding, select: () => void) {
+  const row = findingRow(finding, select);
+  const plot = el("span", "", "exam-plot");
+  plot.setAttribute("aria-hidden", "true");
+  const values = el("span", "", "exam-values");
+  const markers = sides.map(() => {
+    const line = el("span", "", "exam-segment");
+    const value = el("span");
+    plot.append(line);
+    values.append(value);
+    return { line, value };
+  });
+  row.append(plot, values);
+  function update(pretest: number) {
+    const result = findingResult(finding, pretest);
+    plot.hidden = !isProbability(pretest);
+    [result.postPositiveProbability, result.postNegativeProbability].forEach(
+      (post, i) => {
+        const { line, value } = markers[i];
+        line.hidden = !isProbability(post);
+        if (!line.hidden) {
+          line.style.left = Math.min(pretest, post) * 100 + "%";
+          line.style.width = Math.abs(post - pretest) * 100 + "%";
+          line.classList.toggle("before", post < pretest);
+        }
+        value.textContent = !Number.isFinite(
+          i ? result.lrNegative : result.lrPositive,
+        )
+          ? signs[i] + " nicht berichtet"
+          : signs[i] + " → " + formatPercent(post);
+      },
+    );
+  }
+  return { row, update };
+}
+
+function listHeading(title: string) {
+  const h = el("div", "", "exam-list-heading");
+  h.append(el("span", title), el("span", "LR+"), el("span", "LR−"));
+  return h;
+}
+
+export function mountPhysicalExam(
+  root: HTMLElement,
+  onChange: (finding: PhysicalFinding, percent: number | null) => void,
+  startWithComparison = false,
+) {
+  const search = createFindingSearch(findings, conditions, systems);
+  const compact = matchMedia("(max-width: 900px)");
+  let selected = findings[0];
+  let percent: number | null = null;
+  let direction = 0;
+  let frame = 0;
+  let comparisons: ReturnType<typeof comparisonRow>[] = [];
+  let regionId = "";
+  let previousQuery = "";
+
+  root.classList.add("exam");
+  // Only the static scaffold uses HTML; all clinical content is inserted as text.
+  root.innerHTML = `
+    <div class="exam-side">
+      <section class="exam-pick" aria-label="Befundauswahl">
+        <div class="exam-between">
+          <h2><label for="physicalSearch">Befund suchen</label></h2>
+          <span id="physicalCount"></span>
+        </div>
+        <div class="exam-search">
+          <input type="search" id="physicalSearch" placeholder="Befund, Erkrankung oder Kürzel" autocomplete="off" spellcheck="false" aria-controls="physicalMatches">
+        </div>
+        <div id="physicalMatches" hidden></div>
+        <details id="physicalRegions">
+          <summary>Körpersysteme</summary>
+          <div class="exam-systems"></div>
+          <div id="physicalQuestions" hidden></div>
+        </details>
+      </section>
+      <section class="exam-compare" id="physicalCompare" tabindex="-1" aria-labelledby="physicalCompareTitle">
+        <div class="exam-between">
+          <h2 id="physicalCompareTitle">LR-Vergleich</h2>
+          <button type="button" class="exam-link exam-up">Nomogramm</button>
+        </div>
+        <h3 id="physicalTopic"></h3>
+        <div class="exam-key">
+          <span>Prätest <b id="physicalBaseline"></b></span><span>Erfüllt</span><span>Nicht erfüllt</span>
+        </div>
+        <div id="physicalListHead"></div>
+        <div class="exam-scroll" id="physicalRows"></div>
+        <p>Jeder Befund wird einzeln betrachtet. Unterschiedliche Zielgrößen und Studiengruppen sind nicht direkt vergleichbar.</p>
+      </section>
+    </div>
+    <section class="exam-detail" id="physicalDetail" aria-labelledby="physicalFindingHint" tabindex="-1">
+      <div class="exam-between">
+        <div class="exam-path" id="physicalPath"></div>
+        <button type="button" class="exam-link exam-down">LR-Vergleich</button>
+      </div>
+      <h2 id="physicalFindingHint"></h2>
+      <div class="exam-prior">
+        <label for="physicalPretestNumber">Prätestwahrscheinlichkeit</label>
+        <input id="physicalPretestRange" type="range" min="0" max="100" step="any" aria-label="Prätestwahrscheinlichkeit in Prozent">
+        <div><input id="physicalPretestNumber" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent"> %</div>
+      </div>
+      <p class="exam-alert" role="status" hidden>Bitte eine Prätestwahrscheinlichkeit von 0 bis 100 % eingeben.</p>
+      <div class="exam-between">
+        <h3 id="physicalNomogramTitle">Nomogramm</h3>
+        <span id="physicalPretestValue"></span>
+      </div>
+      <div class="exam-charts"></div>
+      <p class="exam-note" id="physicalPretestHint"></p>
+      <details class="exam-source">
+        <summary>Befund, Evidenz und Quelle</summary>
+        <p id="physicalInterpretation"></p>
+        <div id="physicalDetails"></div>
+        <p>LR+ gilt, wenn das Kriterium erfüllt ist. Bei „Puls nicht tastbar“ gilt daher LR+ beim fehlenden und LR− beim tastbaren Puls.</p>
+        <p>Für natürliche Häufigkeiten pro 1.000 Personen fehlen hier direkte Angaben zu Sensitivität und Spezifität.</p>
+      </details>
+      <p class="exam-credit"></p>
+    </section>`;
+  const at = <T extends HTMLElement = HTMLElement>(selector: string) =>
+    root.querySelector<T>(selector)!;
+  const query = at<HTMLInputElement>("#physicalSearch");
+  const matches = at("#physicalMatches");
+  const regionPicker = at<HTMLDetailsElement>("#physicalRegions");
+  const questions = at("#physicalQuestions");
+  const comparison = at("#physicalCompare");
+  const list = at("#physicalRows");
+  const detail = at("#physicalDetail");
+  const range = at<HTMLInputElement>("#physicalPretestRange");
+  const input = at<HTMLInputElement>("#physicalPretestNumber");
+  const alert = at(".exam-alert");
+  const charts = at(".exam-charts");
+  const count = at("#physicalCount");
+  count.setAttribute("role", "status");
+  const clear = button("", "exam-clear", resetSearch);
+  clear.title = "Suche leeren";
+  clear.setAttribute("aria-label", clear.title);
+  clear.append(icon(X));
+  clear.hidden = true;
+  at(".exam-search").prepend(icon(Search));
+  at(".exam-search").append(clear);
+  regionPicker.open = !compact.matches && !startWithComparison;
+  const summary = at("#physicalRegions summary");
+  summary.prepend(icon(LayoutGrid));
+  summary.append(el("span", conditions.length + " Fragen"), icon(ChevronDown));
+  at(".exam-source summary").prepend(icon(BookOpen));
+  at(".exam-source summary").append(icon(ChevronDown));
+  at(".exam-credit").append(
+    sourceLink(
+      "McGee’s Evidence-Based Physical Diagnosis, 6. Auflage",
+      "https://shop.elsevier.com/books/mcgees-evidence-based-physical-diagnosis/mcgee/978-0-443-25013-2",
+    ),
+    ". Lehrmaterial, fachliche Einzelprüfung ausstehend. Für die Untersuchungstechnik empfehlen wir das Original.",
+  );
+
+  function moveTo(target: HTMLElement) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start" });
+  }
+  const up = at("button.exam-up");
+  const down = at("button.exam-down");
+  up.append(icon(ArrowUp));
+  down.prepend(icon(ChartNoAxesColumn));
+  up.onclick = () => moveTo(detail);
+  down.onclick = () => moveTo(comparison);
+
+  function choose(
+    finding: PhysicalFinding,
+    origin: "search" | "question" | "list",
+  ) {
+    const queryText = query.value.trim();
+    if (queryText) previousQuery = queryText;
+    if (document.activeElement === query) query.blur();
+    query.value = "";
+    regionId = "";
+    questions.hidden = true;
+    regionPicker.open = false;
+    showResults();
+    setSelection(finding, percent);
+    onChange(selected, percent);
+    if (compact.matches) moveTo(origin === "question" ? comparison : detail);
+    else if (origin !== "list") {
+      const active = list.querySelector<HTMLButtonElement>(
+        '[aria-pressed="true"]',
+      );
+      if (active) {
+        const offset =
+          active.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        if (offset < 36 || offset + active.offsetHeight > list.clientHeight)
+          list.scrollTop += offset - 36;
+        active.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function showResults() {
+    const text = query.value.trim();
+    matches.hidden = !text;
+    clear.hidden = !query.value;
+    regionPicker.hidden = !!text;
+    comparison.hidden = !!text || (!questions.hidden && regionPicker.open);
+    down.hidden = comparison.hidden;
+    const hits = text ? search(text) : findings;
+    count.textContent = hits.length + (text ? " Treffer" : " Befunde");
+    matches.replaceChildren();
+    if (!text) return;
+    if (!hits.length) {
+      matches.append(
+        el("p", "Kein Treffer. Anderen Begriff oder ein Kürzel versuchen."),
+      );
+      return;
+    }
+    const results = el("div", "", "exam-scroll");
+    matches.append(listHeading("Befund und Fragestellung"), results);
+    // Keep broad queries usable without constructing hundreds of rows on each keystroke.
+    let shown = 0;
+    function more() {
+      const start = shown;
+      shown = Math.min(shown + 40, hits.length);
+      const slice = hits.slice(start, shown);
+      for (const finding of slice) {
+        const { endpoint } = findingParts(finding);
+        const topic = topics.get(finding.conditionId)!.label;
+        const context =
+          endpoint && !endpoint.startsWith(topic)
+            ? topic + " · " + endpoint
+            : (endpoint ?? topic);
+        results.append(
+          findingRow(finding, () => choose(finding, "search"), context),
+        );
+      }
+      if (shown < hits.length) {
+        const next = button("Weitere Treffer", "exam-more", () => {
+          next.remove();
+          more();
+          results
+            .querySelectorAll<HTMLButtonElement>(".exam-row")
+            [start + slice.length]?.focus();
+        });
+        results.append(next);
+      }
+    }
+    more();
+  }
+  function resetSearch() {
+    query.value = "";
+    previousQuery = "";
+    showResults();
+    query.focus();
+  }
+  query.onfocus = () => {
+    if (!query.value && previousQuery) {
+      query.value = previousQuery;
+      query.select();
+      showResults();
+    }
+  };
+  query.oninput = showResults;
+  query.onkeydown = (event) => {
+    if (event.key === "Escape") resetSearch();
+    if (event.key === "ArrowDown" || event.key === "Enter") {
+      event.preventDefault();
+      const first = matches.querySelector("button");
+      if (event.key === "ArrowDown") first?.focus();
+      else first?.click();
+    }
+  };
+  matches.onkeydown = (event) => {
+    if (event.key === "Escape") resetSearch();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const current = document.activeElement;
+      const sibling =
+        event.key === "ArrowDown"
+          ? current?.nextElementSibling
+          : current?.previousElementSibling;
+      if (sibling instanceof HTMLElement) sibling.focus();
+      else if (event.key === "ArrowUp") query.focus();
+    }
+  };
+  function updateRegions() {
+    for (const tile of root.querySelectorAll<HTMLButtonElement>(".exam-system"))
+      tile.setAttribute(
+        "aria-pressed",
+        String(tile.dataset.system === (regionId || selected.systemId)),
+      );
+  }
+  function showRegion(id: string) {
+    previousQuery = "";
+    regionId = id === regionId ? "" : id;
+    questions.hidden = !regionId;
+    questions.replaceChildren();
+    updateRegions();
+    showResults();
+    if (!regionId) return;
+    const back = button("Zum LR-Vergleich", "exam-link", () => {
+      showRegion(id);
+      moveTo(comparison);
+    });
+    back.prepend(icon(ArrowLeft));
+    const links = el("div", "", "exam-scroll");
+    const entries = conditions
+      .filter((c) => c.systemId === id)
+      .sort((a, b) => a.label.localeCompare(b.label, "de"));
+    for (const topic of entries) {
+      const groups = groupFindings(findings, topic);
+      const n = groups.reduce((sum, [, group]) => sum + group.length, 0);
+      if (!n) continue;
+      const link = button(topic.label, "exam-question", () => {
+        choose(
+          topic.id === selected.conditionId ? selected : groups[0][1][0],
+          "question",
+        );
+      });
+      link.append(
+        el("small", n + (n === 1 ? " Befund" : " Befunde")),
+        icon(ChevronRight),
+      );
+      links.append(link);
+    }
+    questions.append(back, links);
+  }
+  for (const system of systems) {
+    const tile = button("", "exam-system", () => showRegion(system.id));
+    tile.dataset.system = system.id;
+    const text = el("span", system.label);
+    const n = conditions.filter((c) => c.systemId === system.id).length;
+    const size = findings.filter((f) => f.systemId === system.id).length;
+    text.append(el("small", `${n} Fragen · ${size} Befunde`));
+    tile.append(icon(symbols[system.id] ?? Activity), text);
+    at(".exam-systems").append(tile);
+  }
+  regionPicker.ontoggle = () => {
+    if (!regionPicker.open && regionId) showRegion(regionId);
+  };
+
+  function showComparison() {
+    const topic = topics.get(selected.conditionId)!;
+    at("#physicalTopic").textContent = topic.label;
+    comparisons = [];
+    list.replaceChildren();
+    const groups = groupFindings(findings, topic);
+    for (const [endpoint, group] of groups) {
+      if (groups.length > 1 || endpoint !== topic.label)
+        list.append(el("h4", endpoint, "exam-group"));
+      for (const finding of group) {
+        const item = comparisonRow(finding, () => choose(finding, "list"));
+        comparisons.push(item);
+        list.append(item.row);
+      }
+    }
+    at("#physicalListHead").replaceChildren(
+      listHeading(
+        `${comparisons.length} ${comparisons.length === 1 ? "Befund" : "Befunde"} · Posttest 0–100 %`,
+      ),
+    );
+    list.scrollTop = 0;
+  }
+
+  const panels = sides.map((suffix, index) => {
+    const tab = button("", "exam-outcome", () => {
+      direction = index;
+      draw();
+    });
+    const label = el("span", labels[index]);
+    label.prepend(icon(index ? CircleMinus : CircleCheck));
+    const output = el("b");
+    output.id = "physicalPost" + suffix + "Value";
+    const lr = el("strong");
+    lr.id = "physicalLr" + suffix;
+    const caption = el("small");
+    tab.append(label, output, lr, caption);
+    const canvas = el("canvas");
+    canvas.id = "physicalNomogram" + suffix;
+    canvas.setAttribute("role", "img");
+    tab.setAttribute("aria-controls", canvas.id);
+    const message = el("p", "", "exam-unavailable");
+    charts.append(tab, canvas, message);
+    return { tab, lr, output, caption, canvas, message };
+  });
+
+  function describe() {
+    const topic = topics.get(selected.conditionId)!;
+    const system = regions.get(selected.systemId)!;
+    at("#physicalPath").replaceChildren(
+      icon(symbols[system.id] ?? Activity),
+      el("span", system.label),
+      icon(ChevronRight),
+      el("strong", topic.label),
+    );
+    at("#physicalFindingHint").textContent = selected.findingLabel;
+    at("#physicalPretestHint").textContent =
+      "Prätest in den Studien: " +
+      formatPhysicalPretestRange(selected) +
+      ". Nur zur Orientierung.";
+    const source = selected.source;
+    at("#physicalDetails").replaceChildren(
+      el(
+        "p",
+        `${source.title}; ${source.sourceBox}, Referenzseite ${source.sourcePage}.`,
+      ),
+      el("p", selected.limitations),
+    );
+    [selected.lrPositive, selected.lrNegative].forEach((ratio, i) => {
+      const panel = panels[i];
+      panel.lr.textContent =
+        signs[i] +
+        " " +
+        (ratio.notReported || ratio.value == null
+          ? "nicht berichtet"
+          : formatRatio(ratio.value));
+      panel.caption.textContent =
+        ratio.ciLow != null && ratio.ciHigh != null
+          ? `95 %-KI: ${number(ratio.ciLow)}–${number(ratio.ciHigh)}`
+          : "";
+    });
+    if (selected.lrNegative.notReported) direction = 0;
+    if (selected.lrPositive.notReported) direction = 1;
+  }
+
+  function draw() {
+    if (!root.getClientRects().length) return;
+    const p = percent == null ? NaN : percent / 100;
+    const result = findingResult(selected, p);
+    at("#physicalInterpretation").textContent = describeResult(
+      result,
+      ...labels,
+    );
+    const valid = isProbability(p);
+    alert.hidden = valid;
+    input.setAttribute("aria-invalid", String(!valid));
+    if (valid && Number(range.value) !== percent) range.value = String(percent);
+    at("#physicalPretestValue").textContent = "Prätest " + formatPercent(p);
+    at("#physicalBaseline").textContent = formatPercent(p);
+    comparison.style.setProperty("--prior", (valid ? p * 100 : 0) + "%");
+    for (const item of comparisons) item.update(p);
+    panels.forEach(({ tab, output, canvas, message }, i) => {
+      const lr = i ? result.lrNegative : result.lrPositive;
+      const post = i
+        ? result.postNegativeProbability
+        : result.postPositiveProbability;
+      const show = !compact.matches || direction === i;
+      const available = Number.isFinite(post);
+      output.textContent = formatPercent(post);
+      tab.setAttribute("aria-pressed", String(show));
+      tab.disabled = !compact.matches || !Number.isFinite(lr);
+      canvas.hidden = !show || !available;
+      message.hidden = available || !show || !valid;
+      message.textContent = available
+        ? ""
+        : "Für diese Befundrichtung wurde keine LR berichtet.";
+      if (show && available) {
+        drawSingleNomogramOnCanvas(
+          canvas,
+          result,
+          lr,
+          post,
+          colors[i],
+          i ? "negative" : "positive",
+          { direction: "none" },
+        );
+      }
+    });
+  }
+
+  function setSelection(finding: PhysicalFinding, value: number | null) {
+    const changed = !comparisons.length || finding.id !== selected.id;
+    const newQuestion =
+      !comparisons.length || selected.conditionId !== finding.conditionId;
+    selected = finding;
+    percent = value;
+    if (document.activeElement !== input)
+      input.value = value == null ? "" : number(value);
+    if (newQuestion) showComparison();
+    if (changed) describe();
+    updateRegions();
+    for (const { row } of comparisons) {
+      const active = row.dataset.finding === finding.id;
+      row.setAttribute("aria-pressed", String(active));
+      if (active && newQuestion && !compact.matches) {
+        const offset =
+          row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+        if (offset + row.offsetHeight > list.clientHeight)
+          list.scrollTop = offset - 38;
+      }
+    }
+    draw();
+  }
+
+  function scheduleDraw() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      draw();
+    });
+  }
+  function changePercent(value: number | null) {
+    percent = value;
+    onChange(selected, percent);
+    scheduleDraw();
+  }
+  range.oninput = () => {
+    const value = Number(range.value);
+    input.value = number(value);
+    changePercent(value);
+  };
+  input.oninput = () => changePercent(parseProbabilityPercent(input.value));
+  input.onkeydown = (event) => {
+    if (event.key === "Enter") input.blur();
+  };
+  new ResizeObserver(scheduleDraw).observe(charts);
+  compact.addEventListener("change", scheduleDraw);
+  window.addEventListener("beforeprint", draw);
+  showResults();
+  return {
+    restore(id: string | undefined, percent: number | null) {
+      const finding = findings.find((f) => f.id === id) ?? findings[0];
+      if (selected.id !== finding.id) {
+        query.value = previousQuery = "";
+        if (regionId) showRegion(regionId);
+        showResults();
+      }
+      setSelection(finding, percent);
+    },
+  };
+}

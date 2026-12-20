@@ -101,6 +101,7 @@ function schedule() {
   });
 }
 function render() {
+  if ($("testWorkbench").hidden) return;
   const percent = parseProbabilityPercent(input("pretestNumber").value),
     plus = parseLR(input("lrPositiveNumber").value),
     minus = parseLR(input("lrNegativeNumber").value);
@@ -253,6 +254,44 @@ document.querySelectorAll("input").forEach((i) =>
   }),
 );
 select("exampleSelect").addEventListener("change", selectExample);
+let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
+let findingId = "herzinsuffizienz-s-3-detecting-consensus-diagnosis-of-heart-failure";
+
+async function switchWorkbench(compare: boolean) {
+  const status = $("examStatus");
+  $("testMode").setAttribute("aria-pressed", String(!compare));
+  $("examMode").setAttribute("aria-pressed", String(compare));
+  $("testWorkbench").hidden = compare;
+  $("examWorkbench").hidden = !compare;
+  status.hidden = true;
+  if (!compare) {
+    syncRanges();
+    schedule();
+    return;
+  }
+  if (!exam) {
+    status.textContent = "Befunde werden geladen …";
+    status.hidden = false;
+    try {
+      const { mountPhysicalExam } = await import("./ui/physicalExam");
+      if ($("examWorkbench").hidden) return;
+      exam ??= mountPhysicalExam($("examWorkbench"), (finding, percent) => {
+        findingId = finding.id;
+        input("pretestNumber").value = percent === null ? "" : numberText(percent);
+      }, true);
+      status.hidden = true;
+    } catch {
+      if ($("examWorkbench").hidden) return;
+      void switchWorkbench(false);
+      status.textContent = "Befunde nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
+      status.hidden = false;
+      return;
+    }
+  }
+  exam.restore(findingId, parseProbabilityPercent(input("pretestNumber").value));
+}
+$("testMode").addEventListener("click", () => void switchWorkbench(false));
+$("examMode").addEventListener("click", () => void switchWorkbench(true));
 for (const id of ["comparisonMode", "comparisonProfile"])
   select(id).addEventListener("change", schedule);
 $("lectureToggle").addEventListener("click", () => {

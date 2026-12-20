@@ -256,13 +256,14 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     if (info.project.name === "desktop-1440") await context.setOffline(true);
     await page.goto(origin + "/simulation/");
     await expect(page.locator("#exampleSelect")).toContainText("NT-proBNP");
+    await page.locator("#examMode").click();
+    await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");
     await page.goto(origin + "/info/ckd-risiko/");
     await expect(page.locator("#verifiedHazards")).toContainText("12,7");
     await page.goto(origin + "/");
     await page.getByRole("tab", { name: "Körperliche Untersuchung" }).click();
-    await expect(page.locator("#physicalFindingSelect option")).not.toHaveCount(
-      0,
-    );
+    await expect(page.locator("#physicalCount")).toHaveText("732 Befunde");
+    await expect(page.locator("#physicalNomogramPositive")).toBeVisible();
     const unavailable = await page.goto(origin + "/nicht-vorhanden/");
     expect(unavailable?.status()).toBe(503);
     await expect(page.locator("body")).toContainText("Offline-Nutzung");

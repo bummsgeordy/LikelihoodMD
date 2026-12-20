@@ -1,0 +1,165 @@
+import { formatRatio, posttestProbability } from "../lib/calculations";
+import type {
+  PhysicalCondition,
+  PhysicalFinding,
+  PhysicalLikelihoodRatio,
+  PhysicalSystem,
+} from "../types";
+
+export function formatPhysicalLr(lr: PhysicalLikelihoodRatio): string {
+  if (lr.notReported || lr.value == null) return "nicht berichtet";
+  const ci =
+    lr.ciLow != null && lr.ciHigh != null
+      ? ` (${formatRatio(lr.ciLow)}–${formatRatio(lr.ciHigh)})`
+      : "";
+  return formatRatio(lr.value) + ci;
+}
+
+export function formatPhysicalPretestRange({
+  pretestRange,
+}: PhysicalFinding): string {
+  const format = (n: number) =>
+    n.toLocaleString("de-DE", { maximumFractionDigits: 8 });
+  const { low, high } = pretestRange;
+  return low === high ? `${format(low)} %` : `${format(low)}–${format(high)} %`;
+}
+
+export function findingResult(
+  finding: PhysicalFinding,
+  pretestProbability: number,
+) {
+  const ratio = (lr: PhysicalLikelihoodRatio) =>
+    lr.notReported ? NaN : (lr.value ?? NaN);
+  const lrPositive = ratio(finding.lrPositive);
+  const lrNegative = ratio(finding.lrNegative);
+  return {
+    pretestProbability,
+    lrPositive,
+    lrNegative,
+    postPositiveProbability: posttestProbability(
+      pretestProbability,
+      lrPositive,
+    ),
+    postNegativeProbability: posttestProbability(
+      pretestProbability,
+      lrNegative,
+    ),
+    ppv: null,
+    npv: null,
+  };
+}
+
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replaceAll("ß", "ss")
+    .replace(/([aou])e/g, "$1")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\d]+/gu, " ")
+    .trim();
+}
+
+// Search terms improve discovery, not grouping or clinical interpretation.
+const aliases = [
+  ["herzinsuffizienz", "herzschwäche", "herzdekompensation"],
+  ["atemnot", "dyspnoe", "luftnot", "kurzatmigkeit"],
+  ["pneumonie", "lungenentzündung"],
+  ["herzinfarkt", "myokardinfarkt"],
+  ["thoraxschmerz", "brustschmerz"],
+  ["ödem", "wassereinlagerung"],
+  ["diabetisch", "diabetes", "zuckerkrankheit"],
+  ["hyperthyreose", "schilddrüsenüberfunktion"],
+  ["hypothyreose", "schilddrüsenunterfunktion"],
+  ["tvt", "dvt", "tiefe beinvenenthrombose"],
+  ["tvt", "dvt", "tiefe armvenenthrombose"],
+  ["le", "lae", "lungenembolie"],
+  ["rasselgeräusch", "rg"],
+  ["3 herzton", "dritter herzton", "s3"],
+  ["4 herzton", "vierter herzton", "s4"],
+  ["halsvenenstauung", "jugularvenendruck", "halsvenen"],
+  ["vorhofflimmern", "vhf"],
+  ["pavk", "schaufensterkrankheit"],
+  ["hypotonie", "niedriger blutdruck"],
+  ["tachykardie", "herzrasen"],
+  ["bauchschmerz", "abdominalschmerz"],
+  ["giemen", "wheezing"],
+  ["anämie", "blutarmut"],
+  ["ikterus", "gelbsucht"],
+  ["cushing", "hyperkortisolismus"],
+  ["koronare herzerkrankung", "khk"],
+  ["aortenstenose", "aortenklappenstenose"],
+  ["aorteninsuffizienz", "aortenklappeninsuffizienz"],
+].map((group) => group.map(normalize));
+
+export function findingParts(finding: PhysicalFinding) {
+  const [name, endpoint] = finding.findingLabel.split(" · ");
+  return { name, endpoint };
+}
+
+export function groupFindings(
+  findings: PhysicalFinding[],
+  question: PhysicalCondition,
+) {
+  const groups = new Map<string, PhysicalFinding[]>();
+  for (const finding of findings) {
+    if (finding.conditionId !== question.id) continue;
+    const target = findingParts(finding).endpoint ?? question.label;
+    if (!groups.has(target)) groups.set(target, []);
+    groups.get(target)!.push(finding);
+  }
+  // Keep the main question first, then related endpoints, never rank by LR.
+  return [...groups].sort(
+    ([a], [b]) =>
+      Number(b.startsWith(question.label)) -
+      Number(a.startsWith(question.label)),
+  );
+}
+
+export function createFindingSearch(
+  findings: PhysicalFinding[],
+  questions: PhysicalCondition[],
+  systems: PhysicalSystem[],
+) {
+  const entries = findings.map((finding) => {
+    const question = questions.find((q) => q.id === finding.conditionId)!;
+    const system = systems.find((s) => s.id === finding.systemId)!;
+    const topic = normalize(question.label);
+    const name = normalize(findingParts(finding).name);
+    const text = normalize(finding.findingLabel + " " + question.label);
+    const related = aliases.filter((group) =>
+      group.some((word) =>
+        word.length <= 3
+          ? (" " + text + " ").includes(" " + word + " ")
+          : text.includes(word),
+      ),
+    );
+    const index = [text, normalize(system.label), ...related.flat()].join(" ");
+    return { finding, name, topic, text, index };
+  });
+  return (input: string) => {
+    const query = normalize(input);
+    if (!query) return findings;
+    const words = query.split(" ");
+    const rank = (entry: (typeof entries)[number]) =>
+      entry.name === query
+        ? 0
+        : entry.name.startsWith(query)
+          ? 1
+          : entry.topic === query
+            ? 2
+            : entry.text.includes(query)
+              ? 3
+              : 4;
+    return entries
+      .filter(({ index }) =>
+        words.every((word) =>
+          word.length <= 2
+            ? (" " + index + " ").includes(" " + word + " ")
+            : index.includes(word),
+        ),
+      )
+      .sort((a, b) => rank(a) - rank(b))
+      .map(({ finding }) => finding);
+  };
+}

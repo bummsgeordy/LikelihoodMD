@@ -3,6 +3,13 @@
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulation und Vortrag | LikelihoodMD</title><link rel="icon" href="../favicon.svg"><link rel="manifest" href="../manifest.webmanifest"></head>
 <body><main class="learning-app">
   <header><a class="button" href="../">← LikelihoodMD</a><h1>Interaktive Testsimulation</h1><div class="header-tools"><button id="lectureToggle" aria-pressed="false">Vortragsmodus</button><button id="printButton">Drucken</button></div></header>
+  <nav class="sim-switch" aria-label="Ansicht">
+    <button id="testMode" aria-pressed="true" aria-controls="testWorkbench">Testsimulation</button>
+    <button id="examMode" aria-pressed="false" aria-controls="examWorkbench">LR-Vergleich <span>körperlicher Befunde</span></button>
+  </nav>
+  <p id="examStatus" role="status" hidden></p>
+  <section id="examWorkbench" aria-label="LR-Vergleich körperlicher Befunde" hidden></section>
+  <div id="testWorkbench">
   <section class="workbench" aria-labelledby="simulationTitle">
     <h2 id="simulationTitle">Ausgangswahrscheinlichkeit → Testinformation → Ergebnis</h2>
     <div class="simulation-grid">
@@ -25,6 +32,7 @@
     <p id="comparisonCaution" class="warning"></p>
     <div class="scenario-grid"><section><h3>Szenario A</h3><p id="scenarioAResult"></p><div id="treeA"></div></section><section><h3>Szenario B</h3><p id="scenarioBResult"></p><div id="treeB"></div></section></div>
   </section>
+  </div>
   <section class="band" aria-labelledby="decisionTitle"><h2 id="decisionTitle">Was würde sich am Vorgehen ändern?</h2>
     <div class="decision-grid"><section><h3>Positiv</h3><p>Wie plausibel ist die Diagnose? Welche Bestätigung ist nötig? Welche Folgeuntersuchungen und Belastungen entstehen?</p></section><section><h3>Negativ</h3><p>Reicht die verbleibende Wahrscheinlichkeit? Welche Alternativhypothese erklärt den Befund? Welche Verlaufskontrolle ist angemessen?</p></section><section><h3>Unklar</h3><p>Ist der Test verwertbar? Hilft Wiederholung unter besseren Bedingungen mehr als ein zusätzlicher Test?</p></section></div>
     <p>Testschwellen hängen von Folgen, Belastung und Patientenpräferenzen ab. Befund, Diagnose, Prognose und Handlungsentscheidung sind nicht dasselbe. Weniger Tests sind nicht automatisch besser.</p>
