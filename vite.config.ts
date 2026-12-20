@@ -9,11 +9,11 @@ const pages = [
   { id: "background", path: "info/vierfeldertafel/", label: "Hintergrund" },
   { id: "ckd", path: "info/ckd-risiko/", label: "CKD-Risiko" },
   { id: "simulation", path: "simulation/", label: "Simulation / Vortrag" },
+  { id: "about", path: "ueber/", label: "Über" },
 ];
 
 // Generate ordinary relative links, including the active page, even without JavaScript.
-function navigation(current: typeof pages[number]) {
-  const root = "../".repeat(current.path.split("/").length - 1) || "./";
+function navigation(current: typeof pages[number], root: string) {
   const links = pages.map(page =>
     `<a href="${root}${page.path}"${page === current ? ' aria-current="page"' : ""}>${page.label}</a>`
   ).join("\n");
@@ -25,7 +25,7 @@ function navigation(current: typeof pages[number]) {
       <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
       <div class="site-panel" id="sitePanel">
         <div id="siteLinks">${links}</div>
-        <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Differenzialdiagnosen erkunden">TANTE PIAV</a>
+        <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Vom Symptom zur Verdachtsdiagnose">TANTE PIAV</a>
       </div>
       <button class="site-back" type="button" aria-label="Zurück" title="Zurück" hidden><span>Zurück</span></button>
     </nav>
@@ -35,6 +35,22 @@ function navigation(current: typeof pages[number]) {
     <button type="button" class="install-hide" aria-label="Hinweis ausblenden" title="Hinweis ausblenden"></button>
   </div>
   <script type="module" src="/src/navigation.ts"></script>`;
+}
+
+function footer(root: string) {
+  return `<footer class="project-footer" data-tool="likelihood">
+      <div class="project-feedback">
+        <p>Fehler entdeckt oder eine Idee zur Verbesserung?</p>
+        <a href="https://github.com/bummsgeordy/LikelihoodMD/issues/new" target="_blank" rel="noopener noreferrer"><i data-footer-icon="MessageSquare"></i>Schreib mir auf GitHub</a>
+        <small>Bitte keine Patientendaten veröffentlichen.</small>
+      </div>
+      <div class="project-links">
+        <strong>LikelihoodMD</strong>
+        <a href="${root}ueber/">Über das Projekt</a>
+        <a href="https://github.com/bummsgeordy/LikelihoodMD" target="_blank" rel="noopener noreferrer">Open Source auf GitHub <i data-footer-icon="ExternalLink"></i></a>
+        <a href="https://github.com/bummsgeordy/LikelihoodMD/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>
+      </div>
+    </footer>`;
 }
 
 export default defineConfig({
@@ -49,7 +65,9 @@ export default defineConfig({
           const page = pages.find(item => file === item.path + "index.html");
           if (!page) return html;
           const root = "../".repeat(page.path.split("/").length - 1) || "./";
-          return html.replace("<!-- navigation -->", navigation(page)).replace("</head>", `
+          return html.replace("<!-- navigation -->", navigation(page, root))
+            .replace("</body>", footer(root) + "\n  </body>")
+            .replace("</head>", `
     <meta name="theme-color" content="#125ab5" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

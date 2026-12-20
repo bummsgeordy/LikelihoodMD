@@ -1,6 +1,6 @@
 # LikelihoodMD
 
-[Startseite](https://likelihood.engert.me/) · [Rechner](https://likelihood.engert.me/rechner/) · [Hintergrund](https://likelihood.engert.me/info/vierfeldertafel/) · [CKD-Risiko](https://likelihood.engert.me/info/ckd-risiko/) · [Simulation / Vortrag](https://likelihood.engert.me/simulation/)
+[Startseite](https://likelihood.engert.me/) · [Rechner](https://likelihood.engert.me/rechner/) · [Hintergrund](https://likelihood.engert.me/info/vierfeldertafel/) · [CKD-Risiko](https://likelihood.engert.me/info/ckd-risiko/) · [Simulation / Vortrag](https://likelihood.engert.me/simulation/) · [Über](https://likelihood.engert.me/ueber/)
 
 ## Die Idee
 
@@ -10,7 +10,7 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 ## Benutzung
 
-Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: [TANTE PIAV](https://piav.engert.me/) sammelt mögliche Ursachen eines Symptoms. LikelihoodMD zeigt, wie ein Befund die Wahrscheinlichkeit einer vermuteten Erkrankung verändert. Der Wechsel im Seitenkopf überträgt keine Eingaben.
+Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: [TANTE PIAV](https://piav.engert.me/) führt vom Symptom zur Verdachtsdiagnose. LikelihoodMD zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
 Die drei Balken auf der Startseite zeigen das fiktive Beispiel der freien Simulation. Vier Praxisfragen führen direkt zum Nomogramm: drei Labortests bei Cushing-Syndrom, Morbus Basedow und Zöliakie sowie der dritte Herzton bei Verdacht auf Herzinsuffizienz. „Zum Rechner“ öffnet die zuletzt gespeicherte Auswahl.
 

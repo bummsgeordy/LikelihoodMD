@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, ChevronDown, Download, GitFork, Printer, X, createElement } from "lucide";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Download, ExternalLink, GitFork, MessageSquare, Printer, X, createElement, createIcons } from "lucide";
 import { mountInstallHelp } from "./installHelp";
 import { registerOffline } from "./registerOffline";
 import "./navigation.css";
@@ -8,6 +8,11 @@ const home = header.querySelector<HTMLAnchorElement>(".site-home")!;
 const menu = header.querySelector<HTMLButtonElement>(".site-menu")!;
 const back = header.querySelector<HTMLButtonElement>(".site-back")!;
 const icon = { width: "18", height: "18", "aria-hidden": "true" };
+createIcons({
+  icons: { MessageSquare, ExternalLink },
+  nameAttr: "data-footer-icon",
+  attrs: { "aria-hidden": "true", width: "16", height: "16" },
+});
 menu.append(createElement(ChevronDown, icon));
 back.prepend(createElement(ArrowLeft, icon));
 const partner = header.querySelector<HTMLAnchorElement>(".site-partner")!;

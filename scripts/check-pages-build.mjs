@@ -7,6 +7,7 @@ const calculatorPath = join(distPath, 'rechner', 'index.html');
 const infoPath = join(distPath, 'info', 'vierfeldertafel', 'index.html');
 const ckdInfoPath = join(distPath, 'info', 'ckd-risiko', 'index.html');
 const simulationPath = join(distPath, 'simulation', 'index.html');
+const aboutPath = join(distPath, 'ueber', 'index.html');
 const manifestPath = join(distPath, 'manifest.webmanifest');
 const serviceWorkerPath = join(distPath, 'sw.js');
 const faviconPath = join(distPath, 'favicon.svg');
@@ -57,7 +58,7 @@ if (!html.includes('./assets/')) {
   process.exit(1);
 }
 
-for (const path of [indexPath, calculatorPath, infoPath, ckdInfoPath, simulationPath]) {
+for (const path of [indexPath, calculatorPath, infoPath, ckdInfoPath, simulationPath, aboutPath]) {
   const page = readFileSync(path, 'utf8');
   if (!page.includes('./manifest.webmanifest') || !page.includes('./icons/apple-touch-icon.png') || !page.includes('./favicon.svg')) {
     console.error(path, 'enthält nicht die erwarteten PWA-/iOS-Metadaten.');
@@ -103,7 +104,7 @@ if (!serviceWorker.includes('CACHE_VERSION') || !serviceWorker.includes('precach
 }
 
 if (['./index.html', './rechner/index.html', './simulation/index.html', './info/ckd-risiko/index.html',
-     './info/vierfeldertafel/index.html', './favicon.svg', './likelihood-header.webp', './manifest.webmanifest']
+     './info/vierfeldertafel/index.html', './ueber/index.html', './favicon.svg', './likelihood-header.webp', './manifest.webmanifest']
     .some(file => !serviceWorker.includes(file) || !existsSync(join(distPath, file)))) {
   console.error('Im Offline-Cache fehlen Seiten oder App-Dateien.');
   process.exit(1);

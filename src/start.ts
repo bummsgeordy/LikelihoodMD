@@ -1,9 +1,9 @@
-import { ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronRight, createIcons } from "lucide";
+import { Activity, ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronRight, ClipboardCheck, HeartPulse, createIcons } from "lucide";
 import { formatPercent, posttestProbability } from "./lib/calculations";
 import { simulationExample } from "./lib/simulationExample";
 
 createIcons({
-  icons: { ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronRight },
+  icons: { Activity, ArrowRight, ArrowUpRight, ChartNoAxesCombined, ChevronRight, ClipboardCheck, HeartPulse },
   nameAttr: "data-icon",
   attrs: { "aria-hidden": "true", width: "19", height: "19" },
 });

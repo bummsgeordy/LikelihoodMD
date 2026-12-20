@@ -166,7 +166,7 @@ canvas {
 #caseContent a {
   font-size: 15px;
 }
-footer {
+.learning-app > footer {
   font-size: 14px;
   padding: 10px 22px;
 }

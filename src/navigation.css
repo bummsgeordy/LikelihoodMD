@@ -1,9 +1,16 @@
 @import "./diagnostic-brand.css";
 
 :root { scroll-padding-top: calc(var(--site-height) + 8px); }
+body:has(.project-about) { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.project-about { flex: 1; }
 .site-header { z-index: 10; }
 .site-header:not(.ready) nav { flex-wrap: wrap; }
 .site-header:not(.ready) #siteLinks { flex-wrap: wrap; }
+@media (min-width: 70.001rem) and (max-width: 78rem) {
+  .site-header #siteLinks a { padding-inline: .4rem; }
+  .site-header .site-back span { display: none; }
+  .site-header .site-back { min-width: 44px; justify-content: center; }
+}
 .offline-update {
   display: block;
   margin: .4rem auto;

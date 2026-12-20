@@ -6,6 +6,7 @@ const routes = [
   ["Hintergrund", "/info/vierfeldertafel/"],
   ["CKD-Risiko", "/info/ckd-risiko/"],
   ["Simulation / Vortrag", "/simulation/"],
+  ["Über", "/ueber/"],
 ];
 
 test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echten Rückweg", async ({ page }) => {
@@ -19,6 +20,11 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
     await expect(page).toHaveURL(path);
     await expect(nav).toBeInViewport();
     await expect(nav.locator('[aria-current="page"]')).toHaveText(name);
+    const footer = page.getByRole("contentinfo");
+    const about = footer.getByRole("link", { name: "Über das Projekt" });
+    expect(await about.evaluate(el => (el as HTMLAnchorElement).pathname)).toEqual("/ueber/");
+    await expect(footer.getByText("Schreib mir auf GitHub")).toHaveAttribute("href", "https://github.com/bummsgeordy/LikelihoodMD/issues/new");
+    await expect(footer.getByText("Open Source auf GitHub")).toHaveAttribute("href", "https://github.com/bummsgeordy/LikelihoodMD");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (await menu.isVisible()) {
       await expect(menu).toHaveText(name);
@@ -39,11 +45,27 @@ test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echt
     if (i < routes.length - 1) await links.nth(i + 1).click();
   }
   await back.click();
+  await expect(page).toHaveURL("/simulation/");
+  await back.click();
   await expect(page).toHaveURL("/info/ckd-risiko/");
   await back.click();
   await expect(page).toHaveURL("/info/vierfeldertafel/");
   await page.goBack();
   await expect(page).toHaveURL("/rechner/");
+});
+
+test("Diagnoseweg unterscheidet Symptom und Verdacht, der Fußbereich führt zum Projekt", async ({ page }) => {
+  await page.goto("/");
+  const path = page.getByRole("region", { name: "Zwei Werkzeuge, ein Diagnoseweg" });
+  await expect(path.locator(".path-stop strong")).toHaveText(["Symptom", "Verdachtsdiagnose", "Diagnose oder Ausschluss"]);
+  await expect(path.locator('[aria-current="step"]')).toContainText("LikelihoodMD");
+  await expect(path.getByRole("link", { name: "TANTE PIAV" })).toHaveAttribute("referrerpolicy", "no-referrer");
+  await page.getByRole("contentinfo").getByText("Über das Projekt").click();
+  await expect(page).toHaveURL("/ueber/");
+  await expect(page.locator("main")).toContainText("Facharzt für Innere Medizin");
+  await page.setViewportSize({ width: 1121, height: 800 });
+  await expect(page.locator(".site-back")).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test("Der Projektwechsel bleibt auch auf der Startseite ein externer Link", async ({ page }) => {
