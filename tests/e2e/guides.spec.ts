@@ -9,6 +9,35 @@ const guides = [
   ["wissen/fagan-nomogramm", "10,0 %", "35,7 %", "simulation"],
 ];
 
+test("Öffentliche Seiten und interne Links stimmen ohne JavaScript mit der Sitemap überein", async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== "desktop-1440", "Statische HTML-Seiten");
+  const site = "https://likelihood.engert.me/";
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, serviceWorkers: "block" });
+  try {
+    const sitemap = await page.request.get("/sitemap.xml");
+    const urls = await page.evaluate(xml => {
+      const doc = new DOMParser().parseFromString(xml, "application/xml");
+      return [...doc.querySelectorAll("url > loc")].map(loc => loc.textContent!.trim());
+    }, await sitemap.text());
+    expect(urls).toContain(site);
+    for (const url of urls) {
+      const response = await page.goto(new URL(url).pathname);
+      expect(response?.status(), url).toBe(200);
+      await expect(page.locator("head link[rel~=canonical]")).toHaveAttribute("href", url);
+      const rules = await page.locator('meta[name="robots" i], meta[name="googlebot" i]')
+        .evaluateAll(items => items.map(el => el.getAttribute("content")).join(" "));
+      expect(rules, url).not.toMatch(/\b(noindex|none)\b/i);
+      const links = await page.evaluate(() => [...document.links].map(link => link.getAttribute("href")!));
+      for (const href of links) {
+        const target = new URL(href, url);
+        if (target.origin !== new URL(site).origin) continue;
+        target.hash = "";
+        expect(urls, url + " → " + href).toContain(target.href);
+      }
+    }
+  } finally { await page.close(); }
+});
+
 test("Einordnung und Ausgangswerte sind auch ohne JavaScript lesbar", async ({ browser, baseURL }, info) => {
   test.skip(info.project.name !== "desktop-1440", "Statische HTML-Seiten");
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });

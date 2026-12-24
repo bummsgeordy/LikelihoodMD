@@ -288,12 +288,12 @@ document.querySelectorAll("input").forEach((i) =>
 select("exampleSelect").addEventListener("change", selectExample);
 let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
 let findingId = thirdHeartSoundId;
+const examView = "#ansicht=untersuchung";
 
 async function switchWorkbench(compare: boolean) {
   const url = new URL(location.href);
-  if (compare) url.searchParams.set("ansicht", "untersuchung");
-  else url.searchParams.delete("ansicht");
-  url.hash = "";
+  url.searchParams.delete("ansicht");
+  url.hash = compare ? examView : "";
   history.replaceState(history.state, "", url);
   const status = $("examStatus");
   $("testMode").setAttribute("aria-pressed", String(!compare));
@@ -366,6 +366,10 @@ window.addEventListener("resize", schedule);
 window.addEventListener("beforeprint", render);
 select("exampleSelect").value = "";
 selectExample();
-if (new URLSearchParams(location.search).get("ansicht") === "untersuchung")
+if (location.hash === examView || new URLSearchParams(location.search).get("ansicht") === "untersuchung")
   void switchWorkbench(true);
+window.addEventListener("hashchange", () => {
+  if (location.hash === examView) void switchWorkbench(true);
+  else if (!$("examWorkbench").hidden && !location.hash) void switchWorkbench(false);
+});
 renderCase();

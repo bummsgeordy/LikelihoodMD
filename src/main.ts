@@ -154,7 +154,13 @@ async function ensurePhysicalFindings(): Promise<void> {
   physicalFindings = examModule.findings;
 }
 let state: CalculatorState = loadState();
-const requestedExample = new URLSearchParams(location.search).get("beispiel");
+// Examples select a view of /rechner/, not a separate document. Keep old shared URLs working.
+function exampleFragment() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  return params.size === 1 ? params.get("beispiel") : null;
+}
+const topic = topicLink();
+const requestedExample = topic ? null : exampleFragment() ?? new URLSearchParams(location.search).get("beispiel");
 const example = diagnosticExamples.find(item => item.slug === requestedExample);
 const heartSoundExample = requestedExample === "herzton";
 if (example) state.appMode = "diagnostic-tests";
@@ -4906,7 +4912,6 @@ function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
   return "settingsTitle";
 }
 
-const topic = !example && !heartSoundExample ? topicLink() : undefined;
 async function prepareCalculator() {
   // Direct diagnostic links do not need the physical findings catalogue.
   const needsExam = topic ? topic.kind === "untersuchung" : state.appMode === "physical-exam";
@@ -4942,13 +4947,15 @@ void prepareCalculator()
       // Consume the shortcut once so a reload keeps subsequent manual changes.
       saveState(state);
       const url = new URL(location.href);
-      if (destination) url.hash = "";
-      else url.searchParams.delete("beispiel");
+      if (destination || exampleFragment() !== null) url.hash = "";
+      url.searchParams.delete("beispiel");
       history.replaceState(history.state, "", url);
       jumpTo(destination ? $(destination) : heartSoundExample ? $("physicalDetail") : controls.nomogramCard);
     }
     // Pasting a different topic into an already open calculator only changes the fragment.
-    window.addEventListener("hashchange", () => { if (topicLink()) location.reload(); });
+    window.addEventListener("hashchange", () => {
+      if (topicLink() || exampleFragment()) location.reload();
+    });
   })
   .catch((error) => {
     console.error(error);

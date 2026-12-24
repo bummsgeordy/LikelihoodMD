@@ -74,7 +74,7 @@ export function renderGuide(html: string, page: Guide) {
     throw new Error("Keine berechenbaren Beispielwerte für " + page.id);
   }
   const learning = page.section === "background";
-  const target = learning ? "simulation/" : "rechner/?beispiel=" + page.id;
+  const target = learning ? "simulation/" : "rechner/#beispiel=" + page.id;
   const labels = page.id === "herzton" ? ["S3 hörbar", "S3 nicht hörbar"] : ["Test positiv", "Test negativ"];
   const results = [positive, negative].map((lr, i) => {
     const post = posttestProbability(prior, lr);

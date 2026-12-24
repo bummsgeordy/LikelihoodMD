@@ -81,6 +81,23 @@ test("Startseite: Praxisfragen öffnen die passenden Nomogramme, der Direktlink 
   await expect(page).toHaveURL(/\/rechner\/$/);
 });
 
+test("Alte Beispiel-URLs und neue Sprungziele öffnen weiter das passende Nomogramm", async ({ page }) => {
+  for (const [url, testId, prior, chart] of [
+    ["/rechner/?beispiel=cushing", "dst-1mg", "5,0 %", "nomogramPositive"],
+    ["/rechner/?beispiel=zoeliakie", "ttg-iga-celiac", "1,0 %", "nomogramNegative"],
+    ["/rechner/#beispiel=basedow", "trab-graves", "37,6 %", "nomogramPositive"],
+  ]) {
+    await page.goto(url);
+    await expect(page).toHaveURL("/rechner/");
+    await expect(page.locator("#testSelect")).toHaveValue(testId);
+    await expect(page.locator("#summaryPre")).toHaveText(prior);
+    await expect(page.locator("#" + chart)).toBeInViewport();
+  }
+  await page.goto("/rechner/?beispiel=herzton");
+  await expect(page).toHaveURL("/rechner/");
+  await expect(page.locator("#physicalFindingHint")).toContainText("3. Herzton");
+});
+
 test("PIAV: Direktlinks öffnen den passenden Katalog, ohne Vorwerte zu übernehmen", async ({ page }) => {
   await page.goto("/rechner/#untersuchung=appendizitis");
   await expect(page.locator("#physicalTopic")).toHaveText("Appendizitis");

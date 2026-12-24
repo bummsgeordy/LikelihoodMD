@@ -88,7 +88,7 @@ test("Startseite führt direkt zur körperlichen Untersuchung im Vortrag", async
   await expect(page).toHaveURL("/simulation/");
   await expect(page.locator("#nomogramPositive")).toBeVisible();
   await page.locator("#examMode").click();
-  await expect(page).toHaveURL("/simulation/?ansicht=untersuchung");
+  await expect(page).toHaveURL("/simulation/#ansicht=untersuchung");
   await page.locator(".site-back").click();
   await expect(page).toHaveURL("/");
 });

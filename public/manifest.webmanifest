@@ -14,7 +14,7 @@
   "shortcuts": [
     { "name": "Rechner", "url": "./rechner/" },
     { "name": "Simulation / Vortrag", "url": "./simulation/" },
-    { "name": "Körperliche Untersuchung", "url": "./simulation/?ansicht=untersuchung" },
+    { "name": "Körperliche Untersuchung", "url": "./simulation/#ansicht=untersuchung" },
     { "name": "CKD-Risiko", "url": "./info/ckd-risiko/" }
   ],
   "icons": [

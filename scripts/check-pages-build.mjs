@@ -118,7 +118,15 @@ const sitemap = readFileSync(join(distPath, 'sitemap.xml'), 'utf8');
 const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const routeFor = file => file.slice(0, -'index.html'.length);
 assert.deepEqual(locations.sort(), paths.map(file => site + routeFor(file)).sort(), 'Sitemap und Seiten stimmen nicht überein');
-assert(readFileSync(join(distPath, 'robots.txt'), 'utf8').includes('Sitemap: ' + site + 'sitemap.xml'));
+const robots = readFileSync(join(distPath, 'robots.txt'), 'utf8');
+assert(robots.includes('Sitemap: ' + site + 'sitemap.xml'));
+assert.doesNotMatch(robots, /^\s*Disallow:\s*\//im, 'Öffentliche Seiten nicht für Crawler sperren');
+const { start_url, shortcuts } = JSON.parse(manifest);
+for (const path of [start_url, ...shortcuts.map(shortcut => shortcut.url)]) {
+  const target = new URL(path, site + 'manifest.webmanifest');
+  target.hash = '';
+  assert(locations.includes(target.href), 'Nicht kanonisches PWA-Ziel: ' + path);
+}
 const titles = new Set();
 const descriptions = new Set();
 for (const file of paths) {

@@ -267,6 +267,7 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await page.goto(origin + "/tests/zoeliakie-ttg-iga/");
     await expect(page.locator("#guideChart")).toHaveAttribute("aria-label", /0,11 %/);
     await page.goto(origin + "/simulation/?ansicht=untersuchung");
+    await expect(page).toHaveURL(origin + "/simulation/#ansicht=untersuchung");
     await expect(page.locator("#exampleSelect")).toContainText("NT-proBNP");
     await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");
     await expect(page.locator("#siteLinks [aria-current]")).toHaveText("Simulation / Vortrag");
