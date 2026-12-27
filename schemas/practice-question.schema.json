@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://likelihoodmd.local/schemas/practice-question.schema.json",
+  "$id": "https://example.org/schemas/practice-question.schema.json",
   "title": "PracticeQuestion",
   "type": "object",
   "additionalProperties": false,

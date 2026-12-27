@@ -24,6 +24,24 @@ export interface NomogramCanvases {
   negative: HTMLCanvasElement;
 }
 
+// beforeprint can precede application of print styles. Draw both A4 columns
+// at the same size, including a chart hidden on the phone screen.
+let printing = false;
+export function prepareNomogramPrint(redraw: () => void) {
+  const media = window.matchMedia("print");
+  const refresh = (active: boolean) => {
+    printing = active;
+    redraw();
+  };
+  window.addEventListener("beforeprint", () => refresh(true));
+  window.addEventListener("afterprint", () => refresh(false));
+  media.addEventListener("change", () => refresh(media.matches));
+}
+
+export function printingNomograms() {
+  return printing || window.matchMedia("print").matches;
+}
+
 export function drawSingleNomogramOnCanvas(
   canvas: HTMLCanvasElement,
   result: CalculationResult,
@@ -36,9 +54,10 @@ export function drawSingleNomogramOnCanvas(
   const context = canvas.getContext("2d");
   if (!context) return;
   const rect = canvas.getBoundingClientRect();
-  const width = Math.max(240, rect.width || 720);
-  const height = Math.max(300, rect.height || 420);
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const print = printingNomograms();
+  const width = print ? 320 : Math.max(240, rect.width || 720);
+  const height = print ? 330 : Math.max(300, rect.height || 420);
+  const dpr = print ? 3 : Math.min(window.devicePixelRatio || 1, 3);
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
   context.setTransform(dpr, 0, 0, dpr, 0, 0);

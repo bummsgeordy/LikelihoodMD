@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Deutschsprachiges Lehr- und Rechentool für Vor- und Nachtestwahrscheinlichkeiten.",
   "engines": {
-    "node": "22.x"
+    "node": "22.x || 24.x || 26.x"
   },
   "scripts": {
     "dev": "vite",
@@ -21,13 +21,16 @@
     "validate:data": "node scripts/validate-data.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "@types/node": "^22.20.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "axe-core": "^4.14.1",
     "typescript": "^5.8.3",
-    "vite": "^8.1.4",
+    "vite": "^8.4.6",
     "vitest": "^4.1.10"
   },
   "dependencies": {
-    "lucide": "1.94.0"
+    "lucide": "1.96.0"
   }
 }

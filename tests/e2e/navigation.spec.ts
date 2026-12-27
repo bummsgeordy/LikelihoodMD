@@ -8,6 +8,25 @@ const routes = [
   ["Simulation / Vortrag", "/simulation/"],
 ];
 
+test("Bei doppelter Grundschrift bleiben Navigation und Inhalte in der verfügbaren Breite", async ({ page }, info) => {
+  test.skip(!["mobile-390", "webkit-390", "desktop-1440", "webkit-1440"].includes(info.project.name), "Schmale und breite Ansicht je Engine");
+  if (page.viewportSize()!.width === 390) await page.setViewportSize({ width: 320, height: 844 });
+  for (const route of ["/", "/rechner/#beispiel=cushing", "/simulation/"]) {
+    await page.goto(route);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const menu = page.locator(".site-menu");
+    await expect(menu).toBeVisible();
+    await menu.press("Enter");
+    await expect(page.locator("#siteLinks a")).toHaveCount(5);
+    expect(await page.evaluate(() => {
+      const panel = document.querySelector("#sitePanel")!;
+      return Math.max(document.documentElement.scrollWidth - innerWidth, panel.scrollWidth - panel.clientWidth);
+    }), route).toBeLessThanOrEqual(1);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+  }
+});
+
 test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echten Rückweg", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Hauptnavigation" });

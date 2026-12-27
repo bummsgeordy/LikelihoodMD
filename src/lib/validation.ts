@@ -73,7 +73,7 @@ function sourceIssues(
       field: `${prefix}.title`,
       message: "Quelle benötigt einen Titel.",
     });
-  if (!Number.isInteger(source.year) || source.year < 1900) {
+  if (!Number.isInteger(source.year) || source.year < 1900 || source.year > new Date().getFullYear() + 1) {
     issues.push({
       field: `${prefix}.year`,
       message: "Quelle benötigt ein plausibles Jahr.",
@@ -220,6 +220,19 @@ export function validateEvidenceProfile(
       message: "Evidenzprofil benötigt einen gültigen Typ.",
     });
   }
+  if (profile.isDefault != null && typeof profile.isDefault !== "boolean")
+    issues.push({ field: "isDefault", message: "Profilstandard muss true oder false sein." });
+  for (const field of ["preanalytics", "medicationInterferences", "falsePositiveReasons",
+    "falseNegativeReasons", "interpretationCautions"] as const) {
+    const values = profile[field];
+    if (values != null && (!Array.isArray(values) || !values.every(hasText)))
+      issues.push({ field, message: "Eine Liste nicht leerer Texte ist erforderlich." });
+  }
+  for (const field of ["procedure", "specimen", "purpose", "intendedUse", "applicabilityWarning",
+    "implementationNotes", "deviationFromProfileId", "deviationReason", "nonComputableReason"] as const) {
+    if (profile[field] != null && typeof profile[field] !== "string")
+      issues.push({ field, message: "Bitte als Text angeben." });
+  }
   if (!calculationModes.has(profile.calculationMode)) {
     issues.push({
       field: "calculationMode",
@@ -266,6 +279,12 @@ export function validateEvidenceProfile(
     const hasRatios = profile.lrPositive != null && profile.lrNegative != null;
     const hasAccuracy =
       profile.sensitivity != null && profile.specificity != null;
+    if (profile.lrDerivation === "derived" && !hasAccuracy)
+      issues.push({ field: "sensitivity", message: "Abgeleitete LR brauchen Sensitivität und Spezifität." });
+    if (profile.lrDerivation === "reported" && !hasRatios)
+      issues.push({ field: "lrPositive", message: "Berichtete LR brauchen sowohl LR+ als auch LR−." });
+    if ((profile.lrPositive != null) !== (profile.lrNegative != null))
+      issues.push({ field: "lrNegative", message: "LR-Werte nur als vollständiges Paar angeben." });
     if (!hasRatios && !hasAccuracy) {
       issues.push({
         field: "calculationMode",
@@ -294,6 +313,10 @@ export function validateEvidenceProfile(
         profile.specificity! > 0
           ? (1 - profile.sensitivity!) / profile.specificity!
           : Infinity;
+      if (profile.lrDerivation === "derived" && hasRatios &&
+          (Math.abs(profile.lrPositive! - lrPositive) > 1e-8 ||
+           Math.abs(profile.lrNegative! - lrNegative) > 1e-8))
+        issues.push({ field: "lrDerivation", message: "Die gespeicherten LR stimmen nicht mit der Testgüte überein." });
       if (
         !Number.isFinite(lrPositive) ||
         !Number.isFinite(lrNegative) ||
@@ -435,6 +458,11 @@ export function validateDiagnosticTest(
       });
     }
     test.evidenceProfiles.forEach((profile, index) => {
+      if (profile.testId !== test.id)
+        issues.push({
+          field: `evidenceProfiles.${index}.testId`,
+          message: "Eingebettetes Profil verweist auf einen anderen Test.",
+        });
       issues.push(
         ...validateEvidenceProfile(profile).map((issue) => ({
           ...issue,
@@ -504,6 +532,7 @@ export function validatePretestAssumption(
     ![
       "observed",
       "transferred-cohort",
+      "modelled",
       "guideline-estimate",
       "expert-estimate",
       "unknown",
@@ -634,6 +663,21 @@ export function validateClinicalModifier(
     issues.push({
       field: "quantificationStatus",
       message: "Modifikator benötigt einen gültigen Quantifizierungsstatus.",
+    });
+  }
+  if (modifier.likelihoodRatio != null && modifier.probabilityFactor != null) {
+    issues.push({
+      field: "quantificationStatus",
+      message: "Entweder eine LR oder einen Wahrscheinlichkeitsfaktor angeben, nicht beides.",
+    });
+  }
+  const effect = modifier.likelihoodRatio ?? modifier.probabilityFactor;
+  if (effect != null && effect > 0 &&
+      ((modifier.direction === "increases" && effect <= 1) ||
+       (modifier.direction === "decreases" && effect >= 1))) {
+    issues.push({
+      field: "direction",
+      message: "Richtung und Zahlenwert widersprechen sich. Ein Wert über 1 erhöht, einer unter 1 senkt die Wahrscheinlichkeit.",
     });
   }
   if (
@@ -769,6 +813,16 @@ export function validateDiagnosticChain(
       message: "Diagnostikkette verweist auf unbekannte Erkrankung.",
     });
   }
+  if (chain.calculationPolicy === "conditional-lr") {
+    if (chain.sourceCheck?.status !== "verified" || !hasText(chain.conditionalEvidence) || chain.stages?.length !== 2)
+      issues.push({ field: "conditionalEvidence", message: "Bedingte Testgüte für genau zwei Stufen belegen." });
+  } else if (chain.calculationPolicy !== "workflow-only") {
+    issues.push({ field: "calculationPolicy", message: "Art der Diagnostikkette fehlt oder ist ungültig." });
+  }
+  if (!Array.isArray(chain.decisions) || !chain.decisions.length || chain.decisions.some(d =>
+    !["continue", "stop", "clarify", "urgent"].includes(d?.status) || !hasText(d.when) || !hasText(d.action))) {
+    issues.push({ field: "decisions", message: "Klinische Pfade brauchen Anlass, Handlung und gültigen Status." });
+  }
   if (!Array.isArray(chain.stages) || chain.stages.length < 2) {
     issues.push({
       field: "stages",
@@ -870,7 +924,8 @@ function lrIssues(
   if (
     lr.ciLow != null &&
     lr.ciHigh != null &&
-    (lr.ciLow < 0 || lr.ciHigh < lr.ciLow)
+    (!Number.isFinite(lr.ciLow) || !Number.isFinite(lr.ciHigh) ||
+      lr.ciLow < 0 || lr.value == null || lr.ciLow > lr.value || lr.ciHigh < lr.value)
   ) {
     issues.push({
       field: prefix,
@@ -942,7 +997,7 @@ export function validatePhysicalData(
         field: `${prefix}.conditionId`,
         message: "Unbekanntes Krankheitsbild.",
       });
-    const duplicateKey = `${finding.conditionId}:${finding.id}:${finding.source?.sourceBox ?? ""}`;
+    const duplicateKey = finding.id;
     if (seenFindings.has(duplicateKey))
       issues.push({
         field: `${prefix}.id`,

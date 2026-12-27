@@ -7,9 +7,25 @@ import {
   createFindingSearch,
   findingResult,
   groupFindings,
+  physicalSourceCitation,
+  thirdHeartSoundId,
 } from "../app/physicalExam";
+import { physicalContext } from "../app/physicalContext";
 
 const findings = data as PhysicalFinding[];
+
+it("keeps the appendix folio and independent comparison study separate from the LR", () => {
+  const s3 = findings.find(f => f.id === thirdHeartSoundId)!;
+  expect(physicalSourceCitation(s3)).toContain("Tab. 71.1, S. 786.e25");
+  expect(physicalContext(s3).comparison?.url).toBe("https://doi.org/10.1111/acem.12878");
+  expect(findingResult(s3, 0.1).lrPositive).toBe(7.8);
+  for (const f of findings) {
+    expect(physicalSourceCitation(f)).toMatch(/786\.e\d+ /);
+    if (/bei Kindern/.test(f.findingLabel)) expect(physicalContext(f).hint).toContain("Pädiatrische");
+    if (f.id.endsWith("detecting-ureterolithiasis")) expect(physicalContext(f).hint).toContain("4 %");
+    if (/Wells-Score|Genfer Score/.test(f.findingLabel)) expect(physicalContext(f).hint).toContain("Nicht doppelt");
+  }
+});
 const search = createFindingSearch(findings, conditions, systems);
 
 describe("Körperliche Untersuchung", () => {

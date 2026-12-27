@@ -10,16 +10,16 @@
     "testIds": [
       "thyroid-function-reflex"
     ],
-    "indication": "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung.",
+    "indication": "Verdacht auf eine Schilddrüsenfunktionsstörung bei nicht schwangeren Erwachsenen. Ein einzelnes Symptom oder ein Grenzwert genügt nicht zur Diagnose.",
     "prerequisites": [
-      "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen.",
-      "Ohne zentralen Verdacht TSH zuerst: bei Erhöhung fT4, bei Erniedrigung fT4 und fT3.",
-      "Bei Hypophysenverdacht TSH und fT4 gemeinsam; TSH allein reicht nicht."
+      "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen. Bei Hypophysenverdacht TSH und fT4 gemeinsam beurteilen.",
+      "Hausarztpraxis (DEGAM): erstmals altersbezogen erhöhtes TSH bis 10 mU/l bei unauffälliger Anamnese zunächst kontrollieren. Über 10 mU/l parallel zur Kontrolle weiter abklären.",
+      "Alternative Stufendiagnostik nach NICE ohne zentralen Verdacht: TSH erhöht → fT4, TSH erniedrigt → fT4 und fT3 aus derselben Probe."
     ],
     "results": {
       "normal": "Bei fehlendem zentralem Verdacht und plausibler Messung andere Ursachen der Beschwerden erwägen.",
       "abnormal": "TSH und freie Hormone gemeinsam einordnen; manifeste und subklinische Befundmuster unterscheiden.",
-      "borderline": "Persistenz und Störfaktoren prüfen, keine Diagnose aus einem Grenzwert; Wiederholung im geeigneten Abstand.",
+      "borderline": "Alter, Beschwerden, Medikamente und Messbedingungen prüfen. Eine leichte Erhöhung zunächst bestätigen, nicht aus einem Einzelwert diagnostizieren.",
       "discordant": "Medikation, Zeitpunkt, zentrale Störung und Assayinterferenz mit dem Labor prüfen.",
       "uninterpretable": "Akute Erkrankung oder relevante Interferenz zunächst berücksichtigen; nicht routinemäßig Zusatztests anhängen."
     },
@@ -28,6 +28,13 @@
     "reflection": "Würde ein weiterer Wert die aktuelle Fragestellung beantworten?",
     "sources": [
       {
+        "title": "DEGAM: Erhöhter TSH-Wert in der Hausarztpraxis",
+        "year": 2023,
+        "url": "https://www.degam.de/leitlinie-s2k-053-046",
+        "kind": "Leitlinie",
+        "note": "S2k 053-046, S. 14–15: Altersbezug und Vorgehen beim erstmals erhöhten TSH. Nicht für die Beurteilung einer zentralen Störung oder Schwangerschaft."
+      },
+      {
         "title": "NICE NG145: Thyroid disease",
         "year": 2023,
         "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
@@ -35,15 +42,15 @@
         "note": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen.",
-      "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+      "checkedAt": "2026-12-27",
+      "location": "S2k 053-046, S. 14–15: Altersbezug und Vorgehen beim erstmals erhöhten TSH. Nicht für die Beurteilung einer zentralen Störung oder Schwangerschaft.",
+      "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
     }
   },
   {
@@ -60,16 +67,16 @@
     ],
     "indication": "Hyperprolaktinämie ist zunächst ein Befund, nicht automatisch ein Prolaktinom.",
     "prerequisites": [
-      "Schwangerschaft, Stress, Medikamente, Schilddrüsen- und Nierenfunktion berücksichtigen.",
-      "Bei milder Erhöhung Messung unter geeigneten Bedingungen bestätigen; Makroprolaktin im passenden Kontext prüfen.",
-      "Große Raumforderung bei nur mäßigem Wert: Labor auf Verdünnung/Hook-Effekt ansprechen."
+      "Schwangerschaft, Stress durch die Abnahme, Medikamente, Schilddrüsen- und Nierenfunktion prüfen.",
+      "Bei erhöhtem Prolaktin unter dem Fünffachen der oberen Normgrenze die Messung wiederholen. Bei mäßiger Erhöhung und unpassender Klinik auf Makroprolaktin prüfen.",
+      "Sehr große hypophysäre Raumforderung und unerwartet niedriger Wert: Labor um Verdünnung zum Ausschluss eines Hochdosis-Hook-Effekts bitten."
     ],
     "results": {
       "normal": "Bei plausibler Messung andere Ursachen für Zyklus-, Sexual- oder Fertilitätsbeschwerden prüfen.",
       "abnormal": "Persistierende, nicht anderweitig erklärte Erhöhung endokrinologisch abklären; Bildgebung indikationsbezogen.",
-      "borderline": "Vor einer Bildgebung Stress, Medikamente und Wiederholungsmessung prüfen.",
+      "borderline": "Vor routinemäßiger Bildgebung einen stressbedingten Anstieg, Medikamente und die Kontrollmessung berücksichtigen. Warnzeichen separat beurteilen.",
       "discordant": "Makroprolaktin, Hook-Effekt und Laborinterferenz abhängig von Phänotyp und Bildgebung klären.",
-      "uninterpretable": "Eine gestörte Messung nicht mit einer zweiten unabhängigen Erkrankungswahrscheinlichkeit verrechnen."
+      "uninterpretable": "Bei Verdacht auf eine Messstörung das Ergebnis mit dem Labor klären, bevor daraus eine Diagnose abgeleitet wird."
     },
     "urgent": "Neue Sehstörung oder akuter starker Kopfschmerz bei Hypophysenverdacht erfordert dringliche Abklärung.",
     "burden": "Ungezielte MRT kann zusätzliche Inzidentalome aufdecken; Medikamente nicht eigenständig absetzen.",
@@ -83,15 +90,15 @@
         "note": "Biochemische Diagnostik: Wiederholung bei <5-facher Normobergrenze, Stress, Makroprolaktin und Hook-Effekt."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Biochemische Diagnostik: Wiederholung bei <5-facher Normobergrenze, Stress, Makroprolaktin und Hook-Effekt.",
-      "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+      "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
     }
   },
   {
@@ -200,40 +207,55 @@
     "testIds": [
       "androgen-cycle-context"
     ],
-    "indication": "Erwachsene mit Zyklusstörung oder Hyperandrogenismus; PCOS/PMOS ist eine Ausschlussdiagnose im passenden Kontext.",
+    "indication": "Hyperandrogenismus oder Zyklusstörung bei Erwachsenen: Liegt ein polyzystisches Ovarsyndrom (PCOS, international auch PMOS) vor oder gibt es eine andere Ursache?",
     "prerequisites": [
-      "Schwangerschaft und relevante Differenzialdiagnosen, etwa Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches AGS, gezielt prüfen.",
-      "Bei unregelmäßigen Zyklen plus Hyperandrogenismus ist Ultraschall/AMH zur Diagnose nicht zusätzlich nötig.",
-      "AMH nicht als alleinigen Test oder zusätzlich zur Sonografie zur Doppelzählung verwenden; unter hormoneller Kontrazeption Interpretation einschränken."
+      "Schwangerschaft und andere Ursachen wie Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches adrenogenitales Syndrom abklären.",
+      "Mindestens zwei von drei Kriterien: Hyperandrogenismus, Ovulationsstörung, polyzystische Ovarmorphologie. Bei den ersten beiden sind weder Sonografie noch AMH zur Bestätigung erforderlich.",
+      "AMH kann die Sonografie bei Erwachsenen zur Beurteilung der Ovarmorphologie ersetzen. Nicht allein diagnostisch und kein zusätzliches Kriterium.",
+      "Androgene morgens nüchtern, möglichst in der frühen Follikelphase, bestimmen. Hormonelle Verhütung erschwert die Interpretation."
     ],
     "results": {
       "normal": "Andere Ursachen der Zyklusstörung prüfen, klinischen Verlauf beachten.",
       "abnormal": "Diagnostische Kriterien und Ausschluss relevanter Alternativen zusammenführen; keine universelle LR.",
       "borderline": "Assay, klinische Zeichen und Verlauf prüfen, nicht aus einer isolierten Grenzüberschreitung diagnostizieren.",
-      "discordant": "Klinische und biochemische Befunde samt Medikamentenkontext überprüfen.",
-      "uninterpretable": "Gestörte Androgenmessung zunächst klären, zusätzliche Tests nicht ungezielt akkumulieren."
+      "discordant": "Passen klinischer Befund und Immunoassay nicht zusammen, Messung mit LC-MS/MS überprüfen.",
+      "uninterpretable": "Medikamente, Zyklusphase und Messmethode klären, bevor weitere Untersuchungen veranlasst werden."
     },
-    "urgent": "Rasche Virilisierung oder ausgeprägte progrediente Androgenzeichen erfordern zügige Abklärung anderer Ursachen.",
+    "urgent": "Rasche Virilisierung oder neu aufgetretener ausgeprägter Androgenüberschuss: zügig auch ovarielle und adrenale Tumoren abklären.",
     "burden": "Unnötige Kombination von AMH und Ultraschall kann Überdiagnosen fördern.",
     "reflection": "Welche alternative Ursache muss vor einer Syndromdiagnose geprüft werden?",
     "sources": [
+      {
+        "title": "S2k-Leitlinie: Diagnostik und Therapie des polyzystischen Ovarsyndroms (PCOS)",
+        "year": 2025,
+        "url": "https://register.awmf.org/de/leitlinien/detail/089-004",
+        "kind": "Leitlinie",
+        "note": "Deutsche S2k-Leitlinie 089-004, Kapitel 1: Rotterdam-Kriterien bei Erwachsenen; AMH als Ersatzmarker der Ovarmorphologie, kein Einzeltest."
+      },
       {
         "title": "International evidence-based PCOS/PMOS guideline",
         "year": 2023,
         "url": "https://www.monash.edu/medicine/mchri/pcos/guideline",
         "kind": "Leitlinie",
         "note": "Diagnostischer Algorithmus für Erwachsene; PMOS-Benennung seit Mai 2026, PCOS als Suchbegriff erhalten."
+      },
+      {
+        "title": "Society for Endocrinology: Evaluation of Androgen Excess in Women",
+        "year": 2025,
+        "url": "https://doi.org/10.1111/cen.15265",
+        "kind": "Leitlinie",
+        "note": "Blutentnahme möglichst morgens nüchtern in der frühen Follikelphase. Bei widersprüchlichem Immunoassay mittels LC-MS/MS kontrollieren. Rasche Virilisierung ist ein Warnzeichen."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Diagnostischer Algorithmus für Erwachsene; PMOS-Benennung seit Mai 2026, PCOS als Suchbegriff erhalten.",
-      "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+      "checkedAt": "2026-12-27",
+      "location": "Deutsche S2k-Leitlinie 089-004, Kapitel 1: Rotterdam-Kriterien bei Erwachsenen; AMH als Ersatzmarker der Ovarmorphologie, kein Einzeltest.",
+      "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
     }
   },
   {
@@ -248,17 +270,17 @@
     "testIds": [
       "glucose-hba1c-confirmation"
     ],
-    "indication": "Diabetesdiagnostik mit validiertem HbA1c oder Plasma-Glukosekriterien; Symptome und Krisenkontext unterscheiden.",
+    "indication": "Diabetesverdacht bei nicht schwangeren Erwachsenen: Ist erst ein Laborwert auffällig oder die Diagnose bereits bestätigt?",
     "prerequisites": [
-      "Ohne eindeutige symptomatische Hyperglykämie sind zwei pathologische Ergebnisse erforderlich.",
-      "Bei verändertem Erythrozytenumsatz oder relevanten HbA1c-Interferenzen Plasma-Glukosekriterien bevorzugen.",
-      "Nüchternstatus, Probenverarbeitung, Transfusion, Anämie und Hämoglobinvarianten berücksichtigen."
+      "Qualitätsgesichertes Labor und venöses Plasma verwenden. Nüchtern bedeutet mindestens acht Stunden ohne Kalorienzufuhr.",
+      "Bei verändertem Erythrozytenumsatz, nach Transfusion oder bei relevanten HbA1c-Interferenzen Plasmaglukose heranziehen.",
+      "Bei klassischen Symptomen oder hyperglykämischer Krise und Gelegenheitsplasmaglukose ≥200 mg/dl (11,1 mmol/l) ist keine zweite Messung zur Diagnosesicherung erforderlich."
     ],
     "results": {
       "normal": "Ergebnis im Risikokontext einordnen; keine universelle Ausschluss-LR.",
-      "abnormal": "Ohne eindeutige klinische Hyperglykämie bestätigen; Klassifikation und Ursache danach klären.",
-      "borderline": "Nahe dem diagnostischen Grenzwert Verlauf und Wiederholung typischerweise in 3–6 Monaten prüfen, früher bei Symptomen.",
-      "discordant": "Den oberhalb des Grenzwerts liegenden Test wiederholen und Interferenzen klären.",
+      "abnormal": "Ohne eindeutige Hyperglykämie zeitnah im Labor bestätigen. Bei auffälligem HbA1c in der Typ-2-Diagnostik nach NVL einen Glukosewert hinzuziehen.",
+      "borderline": "Knapp unter dem Grenzwert ohne Symptome: Verlaufskontrolle nach 3–6 Monaten erwägen. Früher bei Symptomen oder Verdacht auf Typ 1.",
+      "discordant": "Störfaktoren prüfen und das auffällige Ergebnis zeitnah klären. Bei fraglichem HbA1c die Plasmaglukose beurteilen.",
       "uninterpretable": "Ungeeigneten HbA1c nicht als Entwarnung nutzen; auf gültige Glukosekriterien zurückgreifen."
     },
     "urgent": "Symptomatische schwere Hyperglykämie oder Krisenverdacht benötigt sofortige klinische Beurteilung.",
@@ -266,22 +288,29 @@
     "reflection": "Ist die Diagnose bestätigt oder wurde erst ein auffälliger Einzelwert gefunden?",
     "sources": [
       {
-        "title": "ADA Standards of Care: Diagnosis and Classification of Diabetes",
-        "year": 2026,
-        "url": "https://doi.org/10.2337/dc26-S002",
+        "title": "ADA: Diagnosis and Classification of Diabetes, Standards of Care 2027",
+        "year": 2027,
+        "url": "https://doi.org/10.2337/dc27-S002",
+        "note": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+        "kind": "Leitlinie"
+      },
+      {
+        "title": "Nationale VersorgungsLeitlinie Typ-2-Diabetes, Version 3.0",
+        "year": 2023,
         "kind": "Leitlinie",
-        "note": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen."
+        "url": "https://doi.org/10.6101/AZQ/000503",
+        "note": "Kapitel 4.1: Diagnose anhand bestätigter Laborwerte. Besonderheiten und mögliche Fehlerquellen bei HbA1c und Plasmaglukose."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen.",
-      "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+      "checkedAt": "2026-12-27",
+      "location": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+      "note": "ADA-Standards 2027 und deutsche NVL Typ-2-Diabetes abgeglichen. Diagnostische Kriterien, keine Testgüte."
     }
   },
   {

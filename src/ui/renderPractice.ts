@@ -16,9 +16,9 @@ export const findingLabels: Record<FindingCategory, string> = {
 export function renderPractice(
   host: HTMLElement,
   current: PracticeQuestion | undefined,
-  finding: FindingCategory,
+  finding: FindingCategory | undefined,
   guidance: ConditionGuidance | undefined,
-  onFinding: (f: FindingCategory) => void,
+  onFinding: (f: FindingCategory | undefined) => void,
 ): void {
   host.replaceChildren();
   if (!current) {
@@ -55,13 +55,15 @@ export function renderPractice(
   const resultSelect = el("select");
   resultSelect.setAttribute("aria-label", "Befundkonstellation");
   resultLabel.append(resultSelect);
+  resultSelect.add(new Option("Befund auswählen", ""));
   for (const [id, label] of Object.entries(findingLabels))
     resultSelect.add(new Option(label, id));
-  resultSelect.value = finding;
-  const interpretation = el("p", current.results[finding]);
+  resultSelect.value = finding ?? "";
+  const interpretation = el("p", finding ? current.results[finding] : "");
+  interpretation.setAttribute("role", "status");
   resultSelect.addEventListener("change", () => {
-    const category = resultSelect.value as FindingCategory;
-    interpretation.textContent = current.results[category];
+    const category = (resultSelect.value || undefined) as FindingCategory | undefined;
+    interpretation.textContent = category ? current.results[category] : "";
     onFinding(category);
   });
   result.append(resultLabel, interpretation);
@@ -111,6 +113,7 @@ export function renderProfileCategories(
   for (const c of profile.resultCategories)
     select.add(new Option(c.label, c.id));
   const explanation = el("p");
+  explanation.setAttribute("role", "status");
   select.addEventListener("change", () => {
     explanation.textContent =
       profile.resultCategories?.find((c) => c.id === select.value)

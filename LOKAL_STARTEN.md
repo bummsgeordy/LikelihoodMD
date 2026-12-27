@@ -2,7 +2,7 @@
 
 Die Datei `index.html` im Projektordner ist die Entwicklungs-Einstiegsdatei der Vite-App und ist nicht für den direkten Doppelklick gedacht.
 
-Auf macOS kannst du stattdessen doppelklicken:
+Auf macOS mit Node.js 26 LTS und npm kannst du stattdessen doppelklicken:
 
 ```text
 Likelihood-Ratio-Rechner starten.command
@@ -10,8 +10,8 @@ Likelihood-Ratio-Rechner starten.command
 
 Der Starter macht automatisch:
 
-1. Falls nötig: `npm install`
-2. Falls nötig: `npm run build`
+1. Bei fehlenden oder unpassenden Paketen: `npm ci --include=dev --ignore-scripts`
+2. `npm run build` einschließlich Datenprüfung
 3. Start eines lokalen Servers für `dist/`
 4. Öffnen der App unter `http://127.0.0.1:5174/`
 
@@ -20,12 +20,12 @@ Das Terminalfenster muss offen bleiben, solange du die App nutzt. Zum Beenden `C
 Alternativ im Terminal:
 
 ```bash
-npm install
+npm ci --include=dev --ignore-scripts
 npm run build
-python3 -m http.server 5174 --bind 127.0.0.1 --directory dist
+npm run preview -- --host 127.0.0.1 --port 5174 --strictPort
 ```
 
-Danach im Browser öffnen:
+Wenn der Port belegt ist, die bisherige Vorschau schließen oder einen anderen Port angeben. Eigene Daten sind an die jeweilige Adresse einschließlich Port gebunden. Bei Verwendung des Standardports im Browser öffnen:
 
 ```text
 http://127.0.0.1:5174/

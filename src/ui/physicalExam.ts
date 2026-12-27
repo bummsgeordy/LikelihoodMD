@@ -22,7 +22,9 @@ import {
   createElement,
   type IconNode,
 } from "lucide";
-import findingsData from "../data/physical-findings.json";
+import catalog from "virtual:physical-catalog";
+import { unpackFindings } from "../lib/physicalCatalog";
+import { physicalContext } from "../app/physicalContext";
 import conditions from "../data/physical-conditions.json";
 import systems from "../data/physical-systems.json";
 import type { PhysicalFinding } from "../types";
@@ -32,6 +34,7 @@ import {
   findingResult,
   formatPhysicalPretestRange,
   groupFindings,
+  physicalSourceCitation,
 } from "../app/physicalExam";
 import {
   describeResult,
@@ -41,10 +44,10 @@ import {
   parseProbabilityPercent,
 } from "../lib/calculations";
 import { element as el, sourceLink } from "./dom";
-import { drawSingleNomogramOnCanvas } from "./renderNomogram";
+import { drawSingleNomogramOnCanvas, prepareNomogramPrint, printingNomograms } from "./renderNomogram";
 
 export { conditions, systems };
-export const findings = findingsData as PhysicalFinding[];
+export const findings = unpackFindings(catalog);
 const topics = new Map(conditions.map((topic) => [topic.id, topic]));
 const regions = new Map(systems.map((system) => [system.id, system]));
 const symbols: Record<string, IconNode> = {
@@ -163,10 +166,12 @@ export function mountPhysicalExam(
         <button type="button" class="exam-link exam-down">LR-Vergleich</button>
       </div>
       <h2 id="physicalFindingHint"></h2>
+      <p class="exam-context" id="physicalContext" hidden></p>
       <div class="exam-prior">
         <label for="physicalPretestNumber">Prätestwahrscheinlichkeit</label>
-        <input id="physicalPretestRange" type="range" min="0" max="100" step="any" aria-label="Prätestwahrscheinlichkeit in Prozent">
-        <div><input id="physicalPretestNumber" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent"> %</div>
+        <input id="physicalPretestRange" type="range" min="0" max="100" step="any" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="physicalPretestHint">
+        <div><input id="physicalPretestNumber" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="physicalPretestHint"> %</div>
+        <p class="exam-note" id="physicalPretestHint"></p>
       </div>
       <p class="exam-alert" role="status" hidden>Bitte eine Prätestwahrscheinlichkeit von 0 bis 100 % eingeben.</p>
       <div class="exam-between">
@@ -174,7 +179,6 @@ export function mountPhysicalExam(
         <span id="physicalPretestValue"></span>
       </div>
       <div class="exam-charts"></div>
-      <p class="exam-note" id="physicalPretestHint"></p>
       <details class="exam-source">
         <summary>Befund, Evidenz und Quelle</summary>
         <p id="physicalInterpretation"></p>
@@ -462,17 +466,22 @@ export function mountPhysicalExam(
     );
     at("#physicalFindingHint").textContent = selected.findingLabel;
     at("#physicalPretestHint").textContent =
-      "Der Startwert ist ein Rechenbeispiel. Prätest in den Studien: " +
-      formatPhysicalPretestRange(selected) +
-      ". Nur zur Orientierung.";
-    const source = selected.source;
-    at("#physicalDetails").replaceChildren(
-      el(
-        "p",
-        `${source.title}; ${source.sourceBox}, Referenzseite ${source.sourcePage}.`,
-      ),
+      "Rechenbeispiel, keine Vorgabe. In den Studien: " + formatPhysicalPretestRange(selected) + ".";
+    const { hint, comparison } = physicalContext(selected);
+    const contextNote = at("#physicalContext");
+    contextNote.hidden = !hint;
+    contextNote.textContent = hint ?? "";
+    const details = at("#physicalDetails");
+    details.replaceChildren(
+      el("p", physicalSourceCitation(selected) + "."),
       el("p", selected.limitations),
     );
+    if (comparison) {
+      const paragraph = el("p");
+      paragraph.append(el("strong", "Zum Vergleich: "), comparison.note, " ",
+        sourceLink(comparison.title, comparison.url));
+      details.append(paragraph);
+    }
     [selected.lrPositive, selected.lrNegative].forEach((ratio, i) => {
       const panel = panels[i];
       panel.lr.textContent =
@@ -499,6 +508,7 @@ export function mountPhysicalExam(
       ...labels,
     );
     const valid = isProbability(p);
+    const singleChart = compact.matches && !printingNomograms();
     alert.hidden = valid;
     input.setAttribute("aria-invalid", String(!valid));
     if (valid && Number(range.value) !== percent) range.value = String(percent);
@@ -511,11 +521,11 @@ export function mountPhysicalExam(
       const post = i
         ? result.postNegativeProbability
         : result.postPositiveProbability;
-      const show = !compact.matches || direction === i;
+      const show = !singleChart || direction === i;
       const available = Number.isFinite(post);
       output.textContent = formatPercent(post);
       tab.setAttribute("aria-pressed", String(show));
-      tab.disabled = !compact.matches || !Number.isFinite(lr);
+      tab.disabled = !singleChart || !Number.isFinite(lr);
       canvas.hidden = !show || !available;
       message.hidden = available || !show || !valid;
       message.textContent = available
@@ -582,7 +592,7 @@ export function mountPhysicalExam(
   };
   new ResizeObserver(scheduleDraw).observe(charts);
   compact.addEventListener("change", scheduleDraw);
-  window.addEventListener("beforeprint", draw);
+  prepareNomogramPrint(draw);
   showResults();
   return {
     restore(id: string | undefined, percent: number | null) {

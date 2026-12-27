@@ -1,6 +1,7 @@
 import "./simulation.css";
-import { simulationExample } from "./lib/simulationExample";
+import { examplePrior, simulationExample } from "./lib/simulationExample";
 import { thirdHeartSoundId } from "./app/physicalExam";
+import { dDimerWarning } from "./app/practice";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
 import {
@@ -11,7 +12,7 @@ import {
   tryResolveLikelihoodRatios,
 } from "./lib/calculations";
 import { lectureCases } from "./lib/learning";
-import { drawNomogramCanvases } from "./ui/renderNomogram";
+import { drawNomogramCanvases, prepareNomogramPrint } from "./ui/renderNomogram";
 import { renderFrequencyTree } from "./ui/frequencyTree";
 import { element as el, sourceLink } from "./ui/dom";
 import { mountTestComparison } from "./ui/lrComparison";
@@ -59,7 +60,10 @@ const logSlider = (value: number, min: number, max: number) =>
   (Math.log(value / min) / Math.log(max / min)) * 1000;
 const fromSlider = (value: number, min: number, max: number) =>
   min * Math.pow(max / min, value / 1000);
-input("pretestNumber").value = numberText(simulationExample.prior * 100);
+const initialPrior = examplePrior(new URLSearchParams(location.hash.slice(1)).get("praetest") ?? "");
+input("pretestNumber").value = numberText(initialPrior * 100);
+if (parseProbabilityPercent(input("comparisonNumber").value) === initialPrior * 100)
+  input("comparisonNumber").value = initialPrior === 0.5 ? "10" : "50";
 input("lrPositiveNumber").value = numberText(simulationExample.positive);
 input("lrNegativeNumber").value = numberText(simulationExample.negative);
 
@@ -124,6 +128,13 @@ function render() {
     plus = parseLR(input("lrPositiveNumber").value),
     minus = parseLR(input("lrNegativeNumber").value);
   const valid = percent !== null && plus !== null && minus !== null;
+  const canCompareProfiles = select("comparisonProfile").options.length > 0;
+  const comparison = select("comparisonMode");
+  comparison.querySelector<HTMLOptionElement>('option[value="profile"]')!.disabled = !canCompareProfiles;
+  if (!canCompareProfiles) comparison.value = "pretest";
+  const mode = comparison.value;
+  $("comparisonPretest").hidden = mode === "profile";
+  $("comparisonProfileWrap").hidden = mode !== "profile";
   $("simulationProfile").textContent = active
     ? select("exampleSelect").selectedOptions[0].text
     : "Freies LR-Szenario";
@@ -139,21 +150,22 @@ function render() {
     });
   }
   $("inputError").textContent = valid
-    ? ""
+    ? dDimerWarning(active?.testId ?? "", percent / 100)
     : "Gültige Prätestwahrscheinlichkeit (0–100 %) und positive, endliche LR-Werte erforderlich.";
+  input("pretestNumber").setAttribute("aria-invalid", String(percent === null));
+  input("lrPositiveNumber").setAttribute("aria-invalid", String(plus === null));
+  input("lrNegativeNumber").setAttribute("aria-invalid", String(minus === null));
   if (!valid) {
+    $("parameterMode").textContent = "";
+    $("resultAnnouncement").textContent = "";
     $("resultLine").textContent = "Keine Berechnung bei ungültiger Eingabe.";
     for (const id of ["nomogramPositive", "nomogramNegative"]) {
-      $<HTMLCanvasElement>(id)
-        .getContext("2d")
-        ?.clearRect(
-          0,
-          0,
-          $<HTMLCanvasElement>(id).width,
-          $<HTMLCanvasElement>(id).height,
-        );
+      const canvas = $<HTMLCanvasElement>(id);
+      canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.textContent = $("resultLine").textContent;
+      canvas.setAttribute("aria-label", canvas.textContent ?? "");
     }
-    for (const id of ["treeA", "treeB", "scenarioAResult", "scenarioBResult"])
+    for (const id of ["treeA", "treeB", "scenarioAResult", "scenarioBResult", "comparisonCaution"])
       $(id).replaceChildren();
     return;
   }
@@ -173,9 +185,6 @@ function render() {
     { direction: "none" },
   );
   $("resultLine").textContent = summarize(profile, p);
-  const mode = select("comparisonMode").value;
-  $("comparisonPretest").hidden = mode === "profile";
-  $("comparisonProfileWrap").hidden = mode !== "profile";
   const other =
     mode === "profile"
       ? profiles.find(
@@ -191,15 +200,16 @@ function render() {
       ? "Profile unterscheiden sich ggf. in Population, Methode und Cut-off. Dies ist kein direkter Überlegenheitsnachweis."
       : "Beide Szenarien verwenden denselben Nenner: 1000 Personen. Die Ausgangswerte sind didaktisch gewählt, keine beobachteten Setting-Prävalenzen.";
   $("scenarioAResult").textContent = summarize(profile, p);
-  renderFrequencyTree($("treeA"), profile, p);
+  renderFrequencyTree($("treeA"), profile, p, 1000, "h4");
   if (other && otherPercent !== null) {
     $("scenarioBResult").textContent =
       summarize(other, otherPercent / 100) +
       " · " +
       other.label +
       " · " +
-      other.population;
-    renderFrequencyTree($("treeB"), other, otherPercent / 100);
+      other.population +
+      " " + dDimerWarning(other.testId, otherPercent / 100);
+    renderFrequencyTree($("treeB"), other, otherPercent / 100, 1000, "h4");
   } else {
     $("scenarioBResult").textContent =
       mode === "profile"
@@ -231,13 +241,12 @@ function selectExample() {
         "muted",
       ),
     );
-    for (const s of active.sources)
-      $("exampleEvidence").append(
-        sourceLink(s.title, s.url),
-        document.createTextNode(" · "),
-      );
+    for (const [index, s] of active.sources.entries()) {
+      if (index) $("exampleEvidence").append(" · ");
+      $("exampleEvidence").append(sourceLink(s.title, s.url));
+    }
     for (const p of profiles.filter(
-      (p) => p.testId === active?.testId && tryResolveLikelihoodRatios(p),
+      (p) => p.id !== active?.id && p.testId === active?.testId && tryResolveLikelihoodRatios(p),
     ))
       select("comparisonProfile").add(new Option(p.label, p.id));
   }
@@ -282,7 +291,9 @@ for (const [suffix, min, max] of [
   });
 document.querySelectorAll("input").forEach((i) =>
   i.addEventListener("change", () => {
-    $("resultAnnouncement").textContent = $("resultLine").textContent;
+    requestAnimationFrame(() => {
+      $("resultAnnouncement").textContent = $("resultLine").textContent;
+    });
   }),
 );
 select("exampleSelect").addEventListener("change", selectExample);
@@ -363,7 +374,7 @@ $("resetCase").addEventListener("click", () => {
   renderCase();
 });
 window.addEventListener("resize", schedule);
-window.addEventListener("beforeprint", render);
+prepareNomogramPrint(render);
 select("exampleSelect").value = "";
 selectExample();
 if (location.hash === examView || new URLSearchParams(location.search).get("ansicht") === "untersuchung")

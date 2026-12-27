@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://likelihoodmd.local/schemas/condition-guidance.schema.json",
+  "$id": "https://example.org/schemas/condition-guidance.schema.json",
   "title": "ConditionGuidance",
   "type": "object",
   "required": [

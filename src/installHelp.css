@@ -1,8 +1,13 @@
 .install-help {
   font: 500 .9rem/1.35 var(--diagnostic-font);
   color: var(--diagnostic-text);
-  background: var(--brand-light);
-  text-align: center;
+  background: #f2f7f5;
+  border-bottom: 1px solid var(--diagnostic-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: max(.375rem, (100% - 74rem) / 2);
+  --brand-strong: #205d4b;
 }
 .install-help[hidden], .install-help [hidden] { display: none; }
 .install-help button {

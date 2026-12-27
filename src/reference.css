@@ -43,7 +43,7 @@
 .reference li::marker { color: var(--accent-strong); font-weight: 700; }
 .reference :is(a, summary) { color: var(--accent-strong); text-underline-offset: .15em; }
 .reference summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
-.reference :is(a,summary):focus-visible { outline: 3px solid #0a70d8; outline-offset: 2px; }
+.reference :is(a,summary):focus-visible { outline: 3px solid #2f795f; outline-offset: 2px; }
 .reference .jump {
   display: inline-flex;
   gap: 6px;
@@ -51,9 +51,9 @@
   min-height: 44px;
   padding: 6px 10px;
   margin: 4px 4px 0 0;
-  border: 1px solid #b7d8ff;
+  border: 1px solid #aec7db;
   border-radius: 6px;
-  background: #eef6ff;
+  background: #edf4fa;
   font-size: .94rem;
   font-weight: 650;
   text-decoration: none;
@@ -62,13 +62,13 @@
 .reference .note {
   margin-block: 16px 8px;
   padding: 10px 12px;
-  background: #eff6ff;
-  border-left: 4px solid #306aba;
+  background: #eff6fa;
+  border-left: 4px solid #376b95;
   color: #233e60;
   font-size: .95rem;
 }
 .reference .units, .reference caption {
-  color: #475569;
+  color: #526362;
   text-align: left;
   font-size: .92rem;
 }
@@ -85,7 +85,7 @@
   padding: 9px 12px;
   text-align: left;
 }
-.reference th { color: #334860; background: #eff3f8; }
+.reference th { color: #344949; background: #eff3f8; }
 .reference tbody th[scope="row"] { background: var(--surface-muted); }
 .numbers :is(td, th:not(:first-child)) { text-align: right; white-space: nowrap; }
 .numbers tbody th { font-weight: 500; }
@@ -132,7 +132,7 @@
   flex-wrap: wrap;
 }
 .reference figcaption { justify-content: space-between; }
-.reference .legend { color: #475569; font-size: .94rem; }
+.reference .legend { color: #526362; font-size: .94rem; }
 .reference .legend span { gap: 6px; }
 .swatch { width: 12px; height: 12px; border-radius: 2px; }
 .bar { margin-top: 6px; height: 18px; border-radius: 4px; overflow: hidden; }

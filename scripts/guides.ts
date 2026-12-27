@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { DEFAULT_TEST_BY_CONDITION } from "../src/app/defaultTests.ts";
-import { findingResult, thirdHeartSoundId } from "../src/app/physicalExam.ts";
+import { findingResult, physicalSourceCitation, thirdHeartSoundId } from "../src/app/physicalExam.ts";
+import { physicalContext } from "../src/app/physicalContext.ts";
 import { diagnosticExamples, heartSoundPriorPercent } from "../src/app/practiceExamples.ts";
 import { estimateOriginLabel, isEligiblePretest, resolveAssumption } from "../src/app/pretest.ts";
 import { formatPercent, formatRatio, posttestProbability, resolveLikelihoodRatios } from "../src/lib/calculations.ts";
@@ -38,10 +39,12 @@ function exampleFor(page: Guide) {
     if (!finding) throw new Error("Beispielbefund fehlt: " + thirdHeartSoundId);
     const prior = heartSoundPriorPercent / 100;
     const result = findingResult(finding, prior);
+    const { comparison } = physicalContext(finding);
     return {
       prior, positive: result.lrPositive, negative: result.lrNegative, negativeFirst: false,
       note: "Frei gewählter Ausgangswert für das Lehrbeispiel. Ziel: Herzinsuffizienz nach Konsensbeurteilung.",
-      evidence: `<p>LR-Werte: ${escape(finding.source.title)}, 6. Auflage, ${escape(finding.source.sourceBox)}. Die fachliche Einzelprüfung des Befunds steht noch aus.</p>`,
+      evidence: `<p>LR-Werte: ${escape(physicalSourceCitation(finding))}. Die fachliche Einzelprüfung des Befunds steht noch aus.</p>`
+        + (comparison ? `<p>${escape(comparison.note)} <a href="${escape(comparison.url)}">${escape(comparison.title)}</a></p>` : ""),
     };
   }
   const example = diagnosticExamples.find(item => item.slug === page.id);

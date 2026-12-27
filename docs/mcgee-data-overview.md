@@ -1,7 +1,7 @@
 # McGee-Datenübersicht
 
 Die körperlichen Untersuchungsbefunde in diesem Projekt basieren auf McGee,
-*Evidence-Based Physical Diagnosis*. Für die App wurden die Angaben als knappe,
+*Evidence-Based Physical Diagnosis*, 6. Auflage, Tabelle 71.1. Für die App wurden die Angaben als knappe,
 deutsch beschriftete Fakteneinträge kuratiert: Körpersystem, Fragestellung,
 Befund, LR+ und LR−, Konfidenzintervalle, Prätestbereich, Quellenbox und
 Reviewstatus.
@@ -34,5 +34,5 @@ Befundbezeichnung geprüft werden.
 - keine Patientendaten
 - keine langen Originaltabellen
 - keine Kopie des Buchlayouts
-- deutsche Kurzlabels mit Originalbezeichnung als Prüfhilfe
+- [deutsche Kurzbezeichnungen](BEFUNDSPRACHE.md) mit Fundstellen statt englischer Originaltexte
 - konkurrierende oder unklare Einträge bleiben sichtbar als `needs-review`

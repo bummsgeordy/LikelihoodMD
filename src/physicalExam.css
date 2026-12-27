@@ -1,9 +1,9 @@
 .exam {
-  --ink: #172a42;
-  --secondary: #526379;
-  --line: #d7e1eb;
-  --blue: #1256b0;
-  --light: #eff6ff;
+  --ink: #253536;
+  --secondary: #526362;
+  --line: #d7e1df;
+  --blue: #254f74;
+  --light: #eff6fa;
   --yes: #096a48;
   --no: #9f470d;
   --space: 16px;
@@ -321,7 +321,7 @@
   top: 0;
   z-index: 1;
   background: #e8eef5;
-  color: #334860;
+  color: #344949;
 }
 .exam :is(.exam-row, .exam-list-heading) > span:nth-child(2),
 .exam .lr-values span:first-child {
@@ -358,7 +358,7 @@
 }
 .exam .exam-detail {
   position: sticky;
-  top: calc(var(--site-height) + 10px);
+  top: calc(var(--nav-height, var(--site-height)) + 10px);
 }
 .exam .exam-path {
   color: var(--blue);
@@ -377,6 +377,14 @@
 #physicalFindingHint {
   margin-top: 6px;
   font-size: 22px;
+}
+.exam .exam-context:not([hidden]) {
+  margin-top: 8px;
+  padding: 5px 9px;
+  border-left: 3px solid #aa570b;
+  background: #fff7eb;
+  color: #733904;
+  font-size: 14px;
 }
 .exam-prior {
   display: grid;
@@ -488,8 +496,12 @@
   grid-row: 2;
   padding: 18px;
 }
-.exam .exam-note {
-  margin: 12px 0;
+.exam .exam-prior .exam-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: .875rem;
+  font-weight: normal;
+  line-height: 1.4;
 }
 .exam-source {
   border-top: 1px solid var(--line);
@@ -734,16 +746,20 @@
 }
 @media print {
   .exam {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
   .exam .exam-pick,
-  .exam .exam-link,
+  .exam .exam-link:is(.exam-up,.exam-down,#examTests),
+  .exam .exam-source:not([open]),
   .exam .exam-prior {
     display: none;
   }
   .exam .exam-detail {
+    order: -1;
     position: static;
-    break-inside: avoid;
+    break-after: page;
   }
   .exam .exam-side {
     display: contents;
@@ -759,9 +775,10 @@
     position: static;
   }
   .exam .exam-compare {
-    break-after: page;
     display: block !important;
   }
+  .exam .exam-charts { break-inside: avoid; }
+  .exam .exam-charts :is(canvas, .exam-unavailable) { grid-column: auto; }
   .exam .exam-charts canvas {
     height: 330px;
   }

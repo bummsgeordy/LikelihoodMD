@@ -8,6 +8,15 @@ import type {
 
 export const thirdHeartSoundId = "herzinsuffizienz-s-3-detecting-consensus-diagnosis-of-heart-failure";
 
+// Keep the legacy numeric reference stable for existing correction files.
+// In the sixth edition these folios correspond to Appendix 71, pp. 786.e3–31 and 786.e35.
+export function physicalSourceCitation({ source }: PhysicalFinding): string {
+  const page = source.sourcePage;
+  const folio = Number.isInteger(page) && ((page >= 20 && page <= 48) || page === 52)
+    ? ", S. 786.e" + (page - 17) : "";
+  return `${source.title}, 6. Auflage, Anhang Tab. 71.1${folio} (${source.sourceBox})`;
+}
+
 export function formatPhysicalLr(lr: PhysicalLikelihoodRatio): string {
   if (lr.notReported || lr.value == null) return "nicht berichtet";
   const ci =

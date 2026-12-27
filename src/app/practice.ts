@@ -3,6 +3,7 @@ import type {
   ClinicalModifier,
   ConditionGuidance,
   ClinicalContext,
+  DiagnosticChain,
   DiagnosticTest,
   PracticeQuestion,
 } from "../types";
@@ -26,6 +27,8 @@ export function applicableQuestion(
   return matching.find((q) => q.id === selectedId) ?? matching[0];
 }
 
+const ultrasoundFirst = new Set(["dvt-ptp-high", "dvt-ptp-intermediate", "klinik-notaufnahme"]);
+
 export function applicableTests(
   tests: DiagnosticTest[],
   conditionId: string,
@@ -35,19 +38,14 @@ export function applicableTests(
   return tests.filter((t) => {
     if (
       t.conditionId !== conditionId ||
-      (question && !question.testIds.includes(t.id))
+      (question && !t.custom && !question.testIds.includes(t.id))
     )
       return false;
     if (t.id === "d-dimer-pe") return settingId !== "pe-ptp-high";
-    if (t.id === "d-dimer-dvt")
-      return ![
-        "dvt-ptp-high",
-        "dvt-ptp-intermediate",
-        "klinik-notaufnahme",
-      ].includes(settingId);
+    if (t.id === "d-dimer-dvt") return !ultrasoundFirst.has(settingId);
     if (t.id === "lung-ultrasound-b-lines-hf")
       return settingId === "klinik-notaufnahme";
-    if (t.id === "ntprobnp" || t.id === "echocardiography-hf")
+    if (["ntprobnp", "ntprobnp-af", "ntprobnp-no-af", "echocardiography-hf"].includes(t.id))
       return settingId !== "klinik-notaufnahme";
     if (/^thyroid-(eu|acr)-tirads-[12]$/.test(settingId))
       return t.id === "thyroid-ultrasound-tirads";
@@ -58,6 +56,35 @@ export function applicableTests(
       return /^thyroid-eu-tirads-[45]$/.test(settingId);
     return true;
   });
+}
+
+// ASH model populations (PE: high, DVT: intermediate/high), not individual decision cutoffs.
+export function dDimerWarning(testId: string, prior: number): string {
+  if (testId === "d-dimer-pe" && prior >= 0.5)
+    return "Nur Rechenbeispiel: Bei hohem Verdacht auf Lungenembolie schließen negative D-Dimere eine Embolie nicht sicher aus. In dieser Situation beginnt die Abklärung mit Bildgebung.";
+  if (testId === "d-dimer-dvt" && prior >= 0.25)
+    return "Nur Rechenbeispiel: Bei dieser Ausgangswahrscheinlichkeit sieht das ASH-Modell primär einen Ultraschall vor. Ein negativer D-Dimer-Test allein genügt hier nicht.";
+  return "";
+}
+
+export function chainContextNote(
+  chain: DiagnosticChain | undefined,
+  test: DiagnosticTest,
+  settingId: string,
+  prior: number,
+): string {
+  if (!chain) return "";
+  if (chain.conditionId !== test.conditionId) return "Unabhängiges Beispiel zu einer anderen Erkrankung.";
+  if (test.id === "dst-macs-context")
+    return "Beispiel für manifestes Cushing-Syndrom, nicht für die MACS-Abklärung.";
+  if (test.id === "lung-ultrasound-b-lines-hf")
+    return "Beispiel für die nicht akute Abklärung, nicht für akute Dyspnoe.";
+  const first = chain.stages[0]?.testId;
+  if (first === "d-dimer-pe" && settingId === "pe-ptp-high")
+    return "Bei hohem klinischem Verdacht ist der gezeigte D-Dimer-Pfad nicht anwendbar. Die Abklärung beginnt mit Bildgebung.";
+  if (first === "d-dimer-dvt" && ultrasoundFirst.has(settingId))
+    return "Für diese Auswahl ist der D-Dimer-Pfad nicht vorgesehen. Die Abklärung beginnt mit Ultraschall.";
+  return dDimerWarning(first, prior);
 }
 
 // Keep findings for different target diagnoses out of the same risk estimate.

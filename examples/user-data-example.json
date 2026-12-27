@@ -62,7 +62,7 @@
       "sensitivity": 0.85,
       "specificity": 0.9,
       "lrPositive": 8.5,
-      "lrNegative": 0.167,
+      "lrNegative": 0.16666666666666666,
       "population": "Beispielpopulation, für die die abweichenden Werte gelten sollen.",
       "rationale": "Szenario für lokale Annahmen.",
       "limitations": "Nicht als kuratierte Evidenz verstehen.",

@@ -1,6 +1,13 @@
 import { chainPathFinalProbability, type DiagnosticChainPath, type DiagnosticChainViewModel } from '../app/diagnosticChains';
 import { formatPercent } from '../lib/calculations';
 
+const decisionLabels = {
+  stop: 'Beenden',
+  continue: 'Weiter untersuchen',
+  clarify: 'Klären',
+  urgent: 'Dringlich'
+};
+
 function resultLabel(path: DiagnosticChainPath): string {
   const first = path.firstResultLabel === 'positiv' ? 'Test 1 positiv' : 'Test 1 negativ';
   if (path.secondResultLabel == null) return `${first} → stoppen`;
@@ -48,9 +55,9 @@ export function renderDiagnosticChains(
 
     const stages = document.createElement('ol');
     stages.className = 'chain-stages';
-    viewModel.stages.slice(0, 2).forEach(stage => {
+    viewModel.stages.forEach(stage => {
       const item = document.createElement('li');
-      item.textContent = `${stage.label}: ${stage.test.name} (${stage.profile.label})`;
+      item.textContent = stage.label;
       stages.append(item);
     });
 
@@ -97,26 +104,41 @@ export function renderDiagnosticChains(
 
     card.append(heading, description, stages);
     if (viewModel.paths.length) card.append(table);
-    const decisions = document.createElement('ol');
-    decisions.className = 'clinical-path';
+    const decisions = document.createElement('ul');
+    decisions.className = 'chain-decisions';
     for (const decision of viewModel.chain.decisions ?? []) {
       const item = document.createElement('li');
-      item.className = `path-${decision.status}`;
+      item.className = `status-${decision.status}`;
+      const state = document.createElement('strong');
+      state.className = 'status-name';
+      state.textContent = decisionLabels[decision.status];
       const label = document.createElement('strong');
       label.textContent = decision.when;
       const text = document.createElement('p');
       text.textContent = decision.action;
-      item.append(label, text); decisions.append(item);
+      item.append(state, label, text);
+      decisions.append(item);
     }
     card.append(decisions, limitations);
     const sources = document.createElement('details');
-    const summary = document.createElement('summary'); summary.textContent = `Quellen (${viewModel.sources.length})`;
+    const summary = document.createElement('summary');
+    summary.textContent = `Profile und Quellen (${viewModel.sources.length})`;
     sources.append(summary);
+    for (const stage of viewModel.stages) {
+      const profile = document.createElement('p');
+      profile.textContent = `${stage.test.name}: ${stage.profile.label}`;
+      sources.append(profile);
+    }
     for (const source of viewModel.sources) {
       if (!/^https?:\/\//.test(source.url)) continue;
-      const p = document.createElement('p'); const link = document.createElement('a');
-      link.href = source.url; link.textContent = source.title; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      p.append(link); sources.append(p);
+      const p = document.createElement('p');
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.textContent = `${source.title} (${source.year})`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      p.append(link, ' ', source.note);
+      sources.append(p);
     }
     card.append(sources);
     container.append(card);

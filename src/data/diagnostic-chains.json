@@ -8,9 +8,9 @@
       "ambulant-endokrinologie"
     ],
     "label": "PA: ARR → selektive orale Natriumbelastung",
-    "description": "Didaktischer Beispielpfad: methodenspezifisches ARR-Screening und optionaler Suppressionstest bei intermediärer Wahrscheinlichkeit vor einer möglichen Subtypisierung.",
+    "description": "Ob nach der Aldosteron-Renin-Ratio (ARR) ein Suppressionstest weiterhilft, hängt auch von der angestrebten Abklärung ab.",
     "rationale": "Ein auffälliges Screening führt nicht automatisch zu einem Suppressionstest. Nach dem Primer 2026 hängt der nächste Schritt von Befundstärke, Wahrscheinlichkeit einer lateralisierten PA, Operationswunsch und lokaler Expertise ab.",
-    "limitations": "Kein Standardpfad für alle Betroffenen. Bei niedrigem Lateralisationpotenzial kann direkt medizinisch behandelt werden; bei starkem biochemischem Phänotyp kann CT/AVS ohne Suppressionstest folgen. Kalium, Medikation, sichere Salzbelastbarkeit, Blutdruck, Nierenfunktion und Vollständigkeit der 24-h-Urinsammlung müssen separat geprüft werden.",
+    "limitations": "Bei stark ausgeprägtem biochemischem Befund kann eine Suppression irreführen. Vor einer Salzbelastung Blutdruck, Herz- und Nierenfunktion sowie Kalium prüfen. Eine unvollständige Urinsammlung verfälscht das Ergebnis.",
     "stages": [
       {
         "id": "pa-arr-screen",
@@ -77,34 +77,34 @@
         "note": "Retrospektive direkte Vergleichsstudie: OSLT zeigte in der untersuchten Kohorte höhere Sensitivität als der sitzende Kochsalzinfusionstest; Übertragbarkeit und Referenzstandard beachten."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Mit Primer 2026 aktualisierter didaktischer Beispielpfad; nicht als obligatorische Sequenz interpretieren.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "Negativ bei hoher Wahrscheinlichkeit / Interferenz",
-        "action": "Standardisierte Wiederholung erwägen; negatives Ergebnis nicht unkritisch ausschließend werten.",
+        "when": "Unauffälliger Befund, geringer Verdacht",
+        "action": "Bei verlässlichen Messbedingungen ist zunächst kein Suppressionstest nötig.",
+        "status": "stop"
+      },
+      {
+        "when": "Hoher Verdacht trotz negativer ARR",
+        "action": "Kalium, Medikamente und Abnahmebedingungen prüfen. Eine standardisierte Wiederholung erwägen.",
         "status": "clarify"
       },
       {
-        "when": "Positives Screening, intermediäre Wahrscheinlichkeit und gewünschte operative Abklärung",
-        "action": "Suppressionstest selektiv fachärztlich wählen; sichere Durchführbarkeit prüfen.",
+        "when": "Positives Screening, mittlere Wahrscheinlichkeit einer einseitigen Ursache",
+        "action": "Bei Wunsch nach operativer Abklärung den Nutzen eines Suppressionstests fachärztlich prüfen. Die orale Natriumbelastung ist eine Option, kein Pflichtschritt.",
         "status": "continue"
-      },
-      {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
-        "status": "clarify"
       }
     ]
   },
@@ -116,9 +116,9 @@
       "ambulant-endokrinologie"
     ],
     "label": "Cushing: LNSC → 1-mg-DST",
-    "description": "Beispielhafte Sequenz zweier Screeningtests bei klinischem Verdacht auf Hyperkortisolismus.",
+    "description": "Bei Verdacht auf ein manifestes Cushing-Syndrom zuerst Glukokortikoide als Ursache prüfen. Für spätes Speichelcortisol sind zwei Messungen vorgesehen.",
     "rationale": "Bei auffälliger Erstuntersuchung kann ein anderes Testprinzip zur Klärung beitragen. Gemeinsame Störfaktoren können beide Ergebnisse beeinflussen. Die Einzel-LR werden nicht multipliziert.",
-    "limitations": "Nicht als starres Leitlinienprotokoll verstehen. Schichtarbeit, Schlafrhythmus, Pseudo-Cushing-Konstellationen, Dexamethasonspiegel und Medikamente können beide Stufen beeinflussen.",
+    "limitations": "Zwei unterschiedliche, übereinstimmend auffällige Tests sprechen für eine Ursachenabklärung, wenn andere Gründe für erhöhtes Cortisol unwahrscheinlich sind. Für Nebenniereninzidentalome gelten eigene Kriterien.",
     "stages": [
       {
         "id": "cushing-lnsc-screen",
@@ -147,7 +147,7 @@
         "year": 2008,
         "url": "https://academic.oup.com/jcem/article/93/5/1526/2598096",
         "kind": "Leitlinie",
-        "note": "Empfiehlt initiale Testoptionen und wiederholte/alternative Testung bei passender klinischer Fragestellung."
+        "note": "Empfehlungen 3.1, 3.4, 3.6–3.9: Medikamentenanamnese, zwei Speichelproben, normale oder auffällige Befunde und diskordante Ergebnisse."
       },
       {
         "title": "Galm et al.: Accuracy of Laboratory Tests for the Diagnosis of Cushing Syndrome",
@@ -157,23 +157,33 @@
         "note": "Tabelle 1 enthält die Einzeltestgüte für LNSC und DST. Keine bedingte LR nach positivem Ersttest."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Didaktische Kette; Testabhängigkeit und Pseudo-Cushing-Konstellationen weiter prüfen.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
+        "when": "Unauffällige Befunde bei geringem Verdacht",
+        "action": "Ohne neue oder fortschreitende Zeichen zunächst keine weitere Testung.",
+        "status": "stop"
+      },
+      {
+        "when": "Mindestens ein auffälliger Wert",
+        "action": "Endokrinologisch prüfen und mit einem anderen geeigneten Verfahren abklären, z. B. dem 1-mg-Dexamethason-Hemmtest.",
+        "status": "continue"
+      },
+      {
+        "when": "Widerspruch, hoher Verdacht oder möglicher zyklischer Verlauf",
+        "action": "Auch bei normalen Einzelwerten fachärztlich weiter abklären. Schlafrhythmus, Stress und Medikamente berücksichtigen.",
         "status": "clarify"
       }
     ]
@@ -186,15 +196,15 @@
       "klinik-notaufnahme"
     ],
     "label": "TVT: D-Dimer → Kompressionssonografie",
-    "description": "Bei niedriger klinischer Wahrscheinlichkeit kann ein negatives hochsensitives D-Dimer die Abklärung beenden. Im mittleren ASH-Modell (25 %) oder bei hoher Wahrscheinlichkeit beginnt der Pfad mit Ultraschall.",
+    "description": "Bei niedriger klinischer Wahrscheinlichkeit kann ein hochsensitiver D-Dimer-Test eine tiefe Venenthrombose (TVT) ausschließen.",
     "rationale": "D-Dimer verändert bei geeigneter Vortestwahrscheinlichkeit vor allem durch ein negatives Ergebnis die Wahrscheinlichkeit; die Sonografie ist der starke zweite Bestätigungs-/Ausschlussbaustein für proximale TVT.",
-    "limitations": "Nicht bei hoher Wahrscheinlichkeit als D-Dimer-first-Protokoll verstehen. Distale TVT, Rezidivthrombose, positive D-Dimer/negative Sonografie und diskordante Klinik brauchen Wiederholung oder erweitertes Vorgehen.",
+    "limitations": "Das ASH-Modell mit 25 % geht primär von Ultraschall aus. Proximale Untersuchung und Ganzbeinuntersuchung unterscheiden. Bei Rezidivverdacht gilt ein eigener Ablauf.",
     "stages": [
       {
         "id": "dvt-ddimer-stage",
         "testId": "d-dimer-dvt",
         "evidenceProfileId": "d-dimer-dvt-high-sensitivity",
-        "label": "Screening/Rule-out: hochsensitives D-Dimer",
+        "label": "Ausschlusstest: hochsensitiver D-Dimer-Test",
         "expectedUse": "screening",
         "continueOn": [
           "positive"
@@ -212,6 +222,13 @@
       }
     ],
     "sources": [
+      {
+        "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+        "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+      },
       {
         "title": "ASH 2018 Guidelines: Diagnosis of Venous Thromboembolism",
         "year": 2018,
@@ -234,33 +251,33 @@
         "note": "Metaanalyse, Ergebnisse der Einzeltests: Proximale Kompressionssonografie 90,1 % / 98,5 %."
       }
     ],
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Didaktische Sequenz; lokale TVT-Algorithmen und Wiederholungsstrategie prüfen.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
         "when": "Negatives hochsensitives D-Dimer bei niedriger klinischer Wahrscheinlichkeit",
-        "action": "Standardpfad endet; keine hypothetische Bildgebung nachrechnen. Hohe klinische Wahrscheinlichkeit gehört direkt in den Bildgebungspfad.",
+        "action": "Im passenden diagnostischen Ablauf ist keine routinemäßige Sonografie erforderlich.",
         "status": "stop"
       },
       {
         "when": "Positives D-Dimer oder primär mittlere (25 %) bis hohe Wahrscheinlichkeit",
-        "action": "Sonografie. Bei mittlerer oder hoher Wahrscheinlichkeit und negativer proximaler Untersuchung ohne Alternativdiagnose serielle Sonografie einplanen.",
+        "action": "Mit Kompressionssonografie abklären. Ein erhöhter D-Dimer-Wert beweist keine TVT.",
         "status": "continue"
       },
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
+        "when": "Proximaler Ultraschall negativ, Verdacht weiter mittel oder hoch",
+        "action": "Wenn keine andere Diagnose die Beschwerden erklärt, ist eine Verlaufssonografie vorgesehen.",
         "status": "clarify"
       }
     ]
@@ -273,15 +290,15 @@
       "klinik-notaufnahme"
     ],
     "label": "LE: D-Dimer → CTPA",
-    "description": "Leitliniennaher LE-Pfad: D-Dimer als Rule-out bei niedriger/intermediärer klinischer Wahrscheinlichkeit; CTPA folgt normalerweise nur bei positivem D-Dimer oder hoher klinischer Wahrscheinlichkeit.",
+    "description": "Bei kreislaufstabilen Erwachsenen mit Verdacht auf eine akute Lungenembolie zuerst die klinische Wahrscheinlichkeit einschätzen.",
     "rationale": "Bei niedriger/intermediärer Wahrscheinlichkeit kann ein negatives hochsensitives D-Dimer eine Lungenembolie meist ohne Bildgebung ausschließen. CTPA ist zweite Stufe nach positivem D-Dimer oder erste Bildgebung bei hoher klinischer Wahrscheinlichkeit.",
-    "limitations": "D-Dimer nicht bei hoher klinischer Wahrscheinlichkeit als Ausschlussstrategie nutzen. Nach negativem D-Dimer bei niedriger/intermediärer Wahrscheinlichkeit endet dieser Standardpfad. Eine negative CTPA ist bei hoher Wahrscheinlichkeit weniger beruhigend; Schwangerschaft, Kontrastmittelrisiko und V/Q-Alternativen berücksichtigen.",
+    "limitations": "Bei Kreislaufinstabilität ist eine sofortige Notfallabklärung erforderlich. Für Schwangerschaft oder bei Kontrastmittelrisiken gesonderte Verfahren prüfen.",
     "stages": [
       {
         "id": "pe-ddimer-stage",
         "testId": "d-dimer-pe",
         "evidenceProfileId": "d-dimer-pe-high-sensitivity",
-        "label": "Screening/Rule-out: hochsensitives D-Dimer",
+        "label": "Ausschlusstest: hochsensitiver D-Dimer-Test",
         "expectedUse": "screening",
         "continueOn": [
           "positive"
@@ -293,12 +310,26 @@
       {
         "id": "pe-ctpa-stage",
         "testId": "ctpa-pe",
-        "evidenceProfileId": "ctpa-pe-pioped-ii",
+        "evidenceProfileId": "ctpa-pe-meta-2020",
         "label": "Bildgebung: CT-Pulmonalisangiografie",
         "expectedUse": "confirmation"
       }
     ],
     "sources": [
+      {
+        "title": "AHA/ACC und Fachgesellschaften: Akute Lungenembolie bei Erwachsenen",
+        "year": 2026,
+        "kind": "Leitlinie",
+        "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+        "note": "Diagnostik bei Verdacht auf akute Lungenembolie: klinische Wahrscheinlichkeit, altersangepasstes D-Dimer und Indikation zur Bildgebung."
+      },
+      {
+        "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+        "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+      },
       {
         "title": "2019 ESC Guidelines for Acute Pulmonary Embolism",
         "year": 2019,
@@ -312,35 +343,42 @@
         "url": "https://www.nice.org.uk/guidance/ng158/chapter/Recommendations",
         "kind": "Leitlinie",
         "note": "Beschreibt PE-Wells/PERC/D-Dimer und CTPA im PE-Pfad."
+      },
+      {
+        "title": "Patel et al.: Systematic review and meta-analysis of test accuracy for the diagnosis of suspected pulmonary embolism",
+        "year": 2020,
+        "url": "https://doi.org/10.1182/bloodadvances.2019001052",
+        "kind": "Review",
+        "note": "Patel et al., Abschnitt CTPA: 16 Studien, 4.392 Teilnehmende. Sensitivität 94 % (95%-KI 89–97 %), Spezifität 98 % (97–99 %)."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Didaktische Sequenz; nach negativem D-Dimer wird der Standardpfad beendet und keine CTPA fortgerechnet.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "Negatives D-Dimer bei geeigneter niedriger / nicht hoher klinischer Wahrscheinlichkeit",
-        "action": "Standardpfad endet; keine hypothetische Bildgebung nachrechnen. Hohe klinische Wahrscheinlichkeit gehört direkt in den Bildgebungspfad.",
+        "when": "Negatives D-Dimer bei niedriger oder mittlerer Wahrscheinlichkeit",
+        "action": "Mit geeignetem hochsensitivem Test und gültigem Grenzwert endet der Standardpfad ohne CT.",
         "status": "stop"
       },
       {
         "when": "Positives D-Dimer oder von Anfang an hohe Wahrscheinlichkeit",
-        "action": "Settinggerechte Bildgebung gemäß Leitlinie. Diskordante Bildgebung wird eigenständig klinisch überprüft.",
+        "action": "Bildgebung, meist CT-Pulmonalisangiografie (CTPA). Bei hohem Verdacht direkt zur Bildgebung.",
         "status": "continue"
       },
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
+        "when": "Klinik und Bildgebung widersprechen sich",
+        "action": "Bildqualität, Lokalisation und Ausgangsverdacht neu bewerten. Ein negativer D-Dimer-Wert hebt eine positive CTPA nicht auf.",
         "status": "clarify"
       }
     ]
@@ -350,13 +388,12 @@
     "conditionId": "herzinsuffizienz",
     "settingIds": [
       "hausarztpraxis",
-      "klinik-notaufnahme",
       "ambulant-kardiologie"
     ],
     "label": "Herzinsuffizienz: NT-proBNP → Echokardiographie",
-    "description": "Settinggerechtes NT-proBNP führt bei entsprechender Konstellation zur Echokardiographie, nicht zur Multiplikation mit einer akuten Lungenultraschall-LR.",
+    "description": "NICE-Beispiel bei Verdacht auf chronische Herzinsuffizienz. Die Schwellen gelten nicht für akute Atemnot.",
     "rationale": "NT-proBNP dient im nicht-akuten Verdachtskontext als erste Einordnung. Echokardiographie klärt Struktur und Funktion; ihre Befunde sind nicht unabhängig und werden nicht als pauschale zweite LR multipliziert.",
-    "limitations": "Nicht auf akute Dyspnoe übertragen. NT-proBNP 125 und 400 pg/ml stammen aus unterschiedlichen Strategien. Vorhofflimmern, Nierenfunktion, Adipositas und Vorbehandlung beeinflussen den Wert; Echo ersetzt keine klinische Diagnosestellung.",
+    "limitations": "Die Überweisungsfristen beziehen sich auf das britische Versorgungssystem. 125 und 400 ng/l gehören zu unterschiedlichen Strategien. Adipositas und Vorbehandlung können den Wert senken, Vorhofflimmern und Nierenfunktionsstörungen ihn erhöhen.",
     "stages": [
       {
         "id": "hf-ntprobnp-stage",
@@ -388,35 +425,35 @@
         "note": "1.2: NT-proBNP im nicht-akuten Kontext, Echokardiographie, Störfaktoren und Überweisung."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Echo bewusst nicht als LR-Stufe modelliert; LUS dient als quantitativ abbildbare didaktische Zusatzstufe.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "reviewPriority": "medium",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "NT-proBNP <400 ng/l, unbehandelte nicht-akute Situation",
-        "action": "Herzinsuffizienz weniger wahrscheinlich. Bei fortbestehendem Verdacht andere Ursachen und fachärztliche Abklärung besprechen.",
+        "when": "Unter 400 ng/l, bisher unbehandelt",
+        "action": "Die Diagnose ist weniger wahrscheinlich. Andere Ursachen prüfen und bei fortbestehendem Verdacht fachärztlich Rücksprache halten.",
         "status": "clarify"
       },
       {
-        "when": "NT-proBNP 400–2000 oder >2000 ng/l (NICE)",
-        "action": "Echo und fachärztliche Beurteilung: innerhalb 6 Wochen bzw. bei >2000 innerhalb 2 Wochen. Akute Beschwerden separat beurteilen.",
+        "when": "400 bis einschließlich 2.000 ng/l",
+        "action": "NICE empfiehlt fachärztliche Beurteilung und Echokardiografie innerhalb von sechs Wochen.",
         "status": "continue"
       },
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
-        "status": "clarify"
+        "when": "Über 2.000 ng/l",
+        "action": "NICE empfiehlt die Beurteilung und Echokardiografie dringlich innerhalb von zwei Wochen.",
+        "status": "urgent"
       }
     ]
   },
@@ -431,7 +468,7 @@
     "label": "Zöliakie: tTG-IgA + Gesamt-IgA → kontextbezogene Bestätigung",
     "description": "Gesamt-IgA, Glutenexposition und Antikörpertiter bestimmen den Bestätigungsweg.",
     "rationale": "tTG-IgA ist der serologische Ersttest unter Glutenexposition. EMA ist ein möglicher hochspezifischer Bestätigungstest, aber nach ESsCD 2025 nicht pauschal obligatorische zweite Stufe.",
-    "limitations": "Nicht ohne ausreichende Glutenexposition anwenden. Bei IgA-Mangel ist ein IgG-basierter Pfad nötig. Für ausgewählte Erwachsene unter 45 Jahren mit IgA-anti-TG2 ≥10× ULN beschreibt ESsCD 2025 eine bedingte No-biopsy-Option; lokale Regeln und Ausschlusskriterien beachten.",
+    "limitations": "Die Ausnahme ohne Biopsie gilt nicht bei Warnzeichen für andere Erkrankungen wie Schluckbeschwerden oder sichtbarem Blut im Stuhl. Lokale Leitlinien beachten.",
     "stages": [
       {
         "id": "celiac-ttg-stage",
@@ -450,7 +487,7 @@
         "id": "celiac-confirm",
         "testId": "celiac-confirmation-context",
         "evidenceProfileId": "celiac-confirmation-context-guideline",
-        "label": "Biopsie oder definierte No-biopsy-Option",
+        "label": "Duodenalbiopsie oder begründete Ausnahme",
         "expectedUse": "confirmation"
       }
     ],
@@ -463,34 +500,39 @@
         "note": "Serologie, Gesamt-IgA, Glutenexposition und IV.1.2: bedingte No-biopsy-Option; keine obligate EMA-Zweitstufe."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "reviewNote": "Didaktische Sequenz; lokale pädiatrische/erwachsene Biopsie- und No-biopsy-Regeln nicht automatisch abbilden.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "reviewPriority": "medium",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "Erwachsene <45 Jahre, IgA-tTG ≥10 × ULN",
-        "action": "Nach zweiter bestätigender Probe unter Gluten kann in spezialisierter Versorgung ohne Warnmerkmale eine No-biopsy-Diagnose gemeinsam erwogen werden; EMA ist nicht generell Pflicht.",
+        "when": "tTG-IgA negativ, Gesamt-IgA normal",
+        "action": "Bei ausreichender Glutenexposition ohne starken Restverdacht meist keine weitere Zöliakiediagnostik.",
+        "status": "stop"
+      },
+      {
+        "when": "Positives tTG-IgA",
+        "action": "Zur Sicherung in der Regel gastroenterologisch mit Duodenalbiopsien abklären. EMA ist kein obligatorischer zweiter Schritt.",
         "status": "continue"
       },
       {
-        "when": "IgA-Mangel, geringer Titer oder klinische Diskordanz",
-        "action": "Passende IgG-Tests bzw. Duodenalbiopsie prüfen; nicht routinemäßig eine EMA-LR fortrechnen.",
+        "when": "Unter 45 Jahren und tTG-IgA ≥ 10-fache obere Normgrenze",
+        "action": "Bei erneut positiver Serologie in einer zweiten Probe unter glutenhaltiger Ernährung kann ohne Warnzeichen fachärztlich gemeinsam eine Diagnose ohne Biopsie erwogen werden (ESsCD 2025).",
         "status": "clarify"
       },
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
+        "when": "IgA-Mangel oder starker Verdacht trotz negativer Serologie",
+        "action": "Bei IgA-Mangel IgG-basierte Tests nutzen. Bei Hinweisen auf Malabsorption kann auch bei negativem IgG eine Biopsie erforderlich sein.",
         "status": "clarify"
       }
     ]
@@ -503,9 +545,9 @@
       "ambulant-endokrinologie"
     ],
     "label": "Basedow: TRAb → Doppler/Szintigrafie-Kontext",
-    "description": "Sequenz bei Thyreotoxikose: TRAb als Haupttest, danach Doppler-Sonografie oder Szintigrafie-Kontext bei unklarer oder diskordanter Ursache.",
-    "rationale": "TRAb ist sehr stark. Ein zweiter bildgebender Kontexttest ist vor allem lehrreich bei TRAb-negativer/diskordanter Thyreotoxikose, nodulärer Schilddrüse oder Abgrenzung zur Thyreoiditis.",
-    "limitations": "Bei klar positivem TRAb und typischer Klinik ist zusätzliche Bildgebung oft nicht nötig. Die quantitative Doppler-Testgüte ist stärker geräte-/untersucherabhängig; Szintigrafie ist bei Schwangerschaft/Stillzeit kontraindiziert und durch Jod/Amiodaron beeinflusst.",
+    "description": "Bei gesicherter Thyreotoxikose zunächst TSH-Rezeptor-Antikörper (TRAK) zur Ursachenklärung bestimmen.",
+    "rationale": "Bei negativen TRAK, widersprüchlicher Klinik oder Knoten kann gezielte Bildgebung helfen, Morbus Basedow von einer Autonomie oder Thyreoiditis zu unterscheiden.",
+    "limitations": "Keine Schilddrüsenszintigrafie in der Schwangerschaft. In der Stillzeit Indikation, Radiopharmakon und erforderliche Stillpause vorab nuklearmedizinisch klären. Der Dopplerbefund ist untersucherabhängig.",
     "stages": [
       {
         "id": "graves-trab-stage",
@@ -530,38 +572,62 @@
     ],
     "sources": [
       {
-        "title": "Endotext: Diagnosis and Treatment of Graves Disease",
-        "year": 2026,
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK285548/",
-        "kind": "Lehrtext",
-        "note": "Beschreibt TRAb als Test der Wahl sowie Szintigrafie und Doppler als Kontexttests bei der Differenzialdiagnose der Thyreotoxikose."
-      },
-      {
         "title": "2018 European Thyroid Association Guideline for the Management of Graves Hyperthyroidism",
         "year": 2018,
         "url": "https://doi.org/10.1159/000490384",
         "kind": "Leitlinie",
         "note": "Unterstützt TRAb-basierte Diagnose und Bildgebung bei unklarer Ätiologie."
+      },
+      {
+        "title": "NICE NG145: Thyroid disease, assessment and management",
+        "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "note": "Abschnitt 1.6: Bei bestätigter Thyreotoxikose TRAK bestimmen, bei negativen TRAK eine Technetium-Szintigrafie erwägen. Sonografie nach klinischem Befund."
+      },
+      {
+        "title": "American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum",
+        "year": 2026,
+        "url": "https://doi.org/10.1177/10507256261445624",
+        "kind": "Leitlinie",
+        "note": "Diagnostik in der Stillzeit: Vorgehen abhängig vom Radiopharmakon. Für 99mTc-Pertechnetat und 123I unterschiedliche Stillpausen; keine 131I-Therapie in der Stillzeit."
+      },
+      {
+        "title": "Endotext: Diagnosis and Treatment of Graves Disease",
+        "year": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK285548/",
+        "kind": "Lehrtext",
+        "note": "Beschreibt TRAb als Test der Wahl sowie Szintigrafie und Doppler als Kontexttests bei der Differenzialdiagnose der Thyreotoxikose."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "kind": "curated",
     "reviewStatus": "needs-review",
     "evidenceQuality": "low",
     "dataCompleteness": "partial",
-    "reviewNote": "Didaktische Kontextkette; Doppler/Szintigrafie nicht pauschal nach jedem positiven TRAb erforderlich.",
+    "reviewNote": "Klinische Verzweigungen anhand der genannten Belege abgeglichen. Menschliche Prüfung offen.",
     "reviewPriority": "high",
     "calculationPolicy": "workflow-only",
     "sourceCheck": {
       "status": "restricted",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "Klinischer Ablauf; keine validierte bedingte gemeinsame Testgüte hinterlegt.",
-      "note": "Keine rechnerische Endwahrscheinlichkeit über populationsübergreifende oder abhängige Tests."
+      "note": "Entscheidungspfade geprüft. Die Quellen stützen keine automatische Multiplikation der LR."
     },
     "decisions": [
       {
-        "when": "Grenzwertig, widersprüchlich oder nicht verwertbar",
-        "action": "Indikation, Population, Präanalytik und alternative Erklärung prüfen; nicht blind eine weitere LR multiplizieren.",
+        "when": "TRAK eindeutig positiv, passender klinischer Befund",
+        "action": "Allein für den Nachweis der Ursache ist häufig keine Szintigrafie nötig.",
+        "status": "stop"
+      },
+      {
+        "when": "TRAK negativ, Ursache unklar",
+        "action": "Je nach Fragestellung Technetium-Szintigrafie erwägen. Sonografie und Doppler können Knoten und Durchblutung beurteilen.",
+        "status": "continue"
+      },
+      {
+        "when": "Labor und Klinik passen nicht zusammen",
+        "action": "Vor weiterer Diagnostik Biotin, Jodexposition, Medikation und Messverfahren prüfen.",
         "status": "clarify"
       }
     ]

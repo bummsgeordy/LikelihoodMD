@@ -115,8 +115,8 @@
         "lrNegative": 0.04496788008565314,
         "population": "Erwachsene in Studien zur Abklärung eines manifesten Cushing-Syndroms. Keine MACS-Diagnostik.",
         "rationale": "Tabelle 1, LNSC, 58 Studien: 95,8 % / 93,4 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-        "limitations": "Unterschiedliche Assays, Schwellen und Kontrollgruppen. Bei unregelmäßigem Schlaf ist der nächtliche Nadir schwer zu beurteilen.",
-        "lastReviewed": "2026-12-20",
+        "limitations": "Unterschiedliche Assays, Schwellen und Kontrollgruppen. Bei unregelmäßigem Schlaf ist der nächtliche Nadir schwer zu beurteilen. Ohne Studien mit ausschließlich gesunden Kontrollen: LR+ 9,2 statt 14,6 (Tabelle 2).",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -182,9 +182,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Tabelle 1, LNSC, 58 Studien: 95,8 % / 93,4 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Tabellen 1 und 2 abgeglichen. Der Wert aus der Sensitivitätsanalyse beschreibt den Einfluss der Kontrollgruppen, keinen zusätzlichen Test."
         },
         "sensitivityInterval": {
           "low": 0.938,
@@ -227,8 +227,8 @@
         "lrNegative": 0.015452538631346591,
         "population": "Erwachsene in Studien zur Abklärung eines manifesten Cushing-Syndroms. Keine MACS-Diagnostik.",
         "rationale": "Tabelle 1, 1-mg-DST, 50 Studien: 98,6 % / 90,6 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-        "limitations": "Die Spezifität hängt von der Kontrollgruppe ab. Östrogene, Dexamethasonabbau und Einnahmefehler prüfen. Nicht für MACS verwenden.",
-        "lastReviewed": "2026-12-20",
+        "limitations": "Die Spezifität hängt von der Kontrollgruppe ab. Östrogene, Dexamethasonabbau und Einnahmefehler prüfen. Nicht für MACS verwenden. Ohne Studien mit ausschließlich gesunden Kontrollen: LR+ 9,1 statt 10,5 (Tabelle 2).",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -304,9 +304,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Tabelle 1, 1-mg-DST, 50 Studien: 98,6 % / 90,6 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Tabellen 1 und 2 abgeglichen. Der Wert aus der Sensitivitätsanalyse beschreibt den Einfluss der Kontrollgruppen, keinen zusätzlichen Test."
         },
         "sensitivityInterval": {
           "low": 0.969,
@@ -330,40 +330,33 @@
   },
   {
     "id": "dst-2mg-48h",
-    "name": "2-mg Dexamethason-Hemmtest über 48 h",
+    "name": "Dexamethason-Hemmtest über 48 h (2 mg/Tag)",
     "category": "Endokrinologie",
     "condition": "Cushing-Syndrom / Hyperkortisolismus",
-    "description": "Low-dose Dexamethason-Suppressionstest über 48 h als zweite DST-Option.",
+    "description": "Niedrig dosierter Hemmtest bei Verdacht auf ein manifestes Cushing-Syndrom.",
     "evidenceProfiles": [
       {
         "id": "dst-2mg-48h-statpearls",
         "testId": "dst-2mg-48h",
-        "label": "48-h-DST, Protokollkontext ohne universelle LR",
+        "label": "48-h-DST bei klinischem Verdacht, Metaanalyse",
         "kind": "curated",
-        "method": "Low-dose Dexamethason-Suppressionstest über 48 h",
-        "cutoff": "Cortisol cut-off abhängig vom Protokoll",
+        "method": "Niedrig dosierter Dexamethason-Hemmtest über zwei Tage",
+        "cutoff": "Fehlende Cortisolsuppression nach 48 h; studien- und assayabhängige Grenzwerte.",
         "procedure": "Dexamethason 0,5 mg alle 6 h über 48 h, Cortisol am Testende bestimmen.",
-        "sensitivity": null,
-        "specificity": null,
-        "population": "Bestätigende Diagnostik bei weiter bestehendem Verdacht.",
-        "rationale": "Als zweite DST-Option im diagnostischen Workflow geführt; ohne eindeutig übertragbare Population und Cut-off wird keine universelle LR berechnet.",
-        "limitations": "Protokoll, Cut-off, Assay, Population und Präanalytik müssen lokal geprüft werden. Die bisherige didaktische LR-Annahme wurde wegen unzureichender quantitativer Primärevidenz zurückgezogen.",
-        "lastReviewed": "2026-06-01",
+        "sensitivity": 0.94,
+        "specificity": 0.849,
+        "population": "Erwachsene mit Verdacht auf manifestes Cushing-Syndrom. Keine Abklärung einer milden autonomen Cortisolsekretion (MACS).",
+        "rationale": "Tabelle 2, 2d DST: 15 Studien, 458 Erkrankte und 269 Kontrollen. Studien mit ausschließlich gesunden Kontrollen ausgeschlossen. Sensitivität 94,0 %, Spezifität 84,9 %.",
+        "limitations": "Mit allen Kontrollgruppen liegt die gepoolte LR+ bei 13,2 statt 6,2 (Tabellen 1 und 2). Kein einheitlicher Grenzwert, keine bedingte Testgüte nach auffälligem 1-mg-DST.",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "StatPearls: Dexamethasone Suppression Test",
-            "year": 2024,
-            "url": "https://www.ncbi.nlm.nih.gov/books/NBK542317/",
-            "kind": "Lehrtext",
-            "note": "Beschreibt Einsatz und Grenzen des 48-h-DST."
-          },
-          {
-            "title": "Endotext: Endocrine Testing Protocols, HPA Axis",
-            "year": 2023,
-            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278940/",
-            "kind": "Lehrtext",
-            "note": "Führt verschiedene Dexamethason-Testprotokolle auf und betont protokoll- und assayabhängige Interpretation."
+            "title": "Galm et al.: Accuracy of Laboratory Tests for the Diagnosis of Cushing Syndrome",
+            "year": 2020,
+            "url": "https://doi.org/10.1210/clinem/dgaa105",
+            "kind": "Review",
+            "note": "Tabelle 2, 2d DST: 15 Studien, 458 Erkrankte und 269 Kontrollen. Studien mit ausschließlich gesunden Kontrollen ausgeschlossen. Sensitivität 94,0 %, Spezifität 84,9 %."
           },
           {
             "title": "Endocrine Society Guideline: Diagnosis of Cushing's Syndrome",
@@ -371,15 +364,22 @@
             "url": "https://academic.oup.com/jcem/article/93/5/1526/2598096",
             "kind": "Leitlinie",
             "note": "Benennt DST-Cut-offs und Interferenzen durch CYP3A4-Induktoren, Östrogene/CBG und Pseudo-Cushing-Kontexte."
+          },
+          {
+            "title": "Endotext: Endocrine Testing Protocols, HPA Axis",
+            "year": 2023,
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278940/",
+            "kind": "Lehrtext",
+            "note": "Führt verschiedene Dexamethason-Testprotokolle auf und betont protokoll- und assayabhängige Interpretation."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "low",
         "dataCompleteness": "complete",
-        "reviewNote": "Kuratierter Startwert; fachliche Prüfung und Aktualität bitte im Reviewprozess bestätigen.",
+        "reviewNote": "Sensitivität und Spezifität aus Tabelle 2, LR daraus berechnet. 95%-Intervalle der publizierten LR; kein Protokoll für einen einzelnen Assay.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
-        "applicabilityWarning": "Protokoll, Cut-off, Assay und Präanalytik müssen lokal geprüft werden; die LR-Werte bleiben wegen starker Protokoll- und Populationsabhängigkeit needs-review.",
+        "applicabilityWarning": "Nicht als unabhängige Bestätigung eines anderen Dexamethason-Hemmtests verrechnen. Einnahme, Interferenzen und Laborverfahren prüfen.",
         "reviewPriority": "medium",
         "preanalytics": [
           "Dexamethason-Einnahmezeit, Dosis und morgendliche Blutentnahmezeit dokumentieren",
@@ -411,13 +411,33 @@
           "Östrogene können vor allem Serum-Gesamtcortisol-basierte DST falsch auffällig machen; alternative Tests oder Pause prüfen.",
           "Bei niedriger Prätestwahrscheinlichkeit und Grenzwertbefund ist Wiederholung/Bestätigung wichtiger als unmittelbare Diagnose."
         ],
-        "calculationMode": "workflow-only",
-        "nonComputableReason": "Für den 48-h-DST ist in diesem Datensatz keine ausreichend populations-, assay- und cut-off-spezifische binäre Testgüte hinterlegt.",
+        "calculationMode": "binary-lr",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Beschreibt Einsatz und Grenzen des 48-h-DST.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, 2d DST: 15 Studien, 458 Erkrankte und 269 Kontrollen. Studien mit ausschließlich gesunden Kontrollen ausgeschlossen. Sensitivität 94,0 %, Spezifität 84,9 %.",
+          "note": "Abgleich mit Galm et al., Tabellen 1 und 2. Die Schätzung ohne rein gesunde Vergleichsgruppen ist weiterhin populationsabhängig."
+        },
+        "lrDerivation": "derived",
+        "lrPositive": 6.225165562913906,
+        "lrNegative": 0.07067137809187285,
+        "purpose": "screening",
+        "specimen": "Serum-Cortisol ± Serum-Dexamethason",
+        "sensitivityInterval": {
+          "low": 0.904,
+          "high": 0.963
+        },
+        "specificityInterval": {
+          "low": 0.765,
+          "high": 0.907
+        },
+        "lrPositiveInterval": {
+          "low": 3.9,
+          "high": 10
+        },
+        "lrNegativeInterval": {
+          "low": 0.043,
+          "high": 0.115
         }
       }
     ],
@@ -1075,7 +1095,7 @@
         "population": "Englische Primärversorgung, Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
         "rationale": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
         "limitations": "Keine Schwelle für akute Dyspnoe. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -1083,7 +1103,7 @@
             "year": 2023,
             "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
             "kind": "Studie",
-            "note": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
+            "note": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
           },
           {
             "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
@@ -1149,16 +1169,16 @@
         ],
         "interpretationCautions": [
           "Niedrige NT-proBNP-Werte sind besonders hilfreich zum Ausschluss im passenden Kontext; erhöhte Werte sind nicht spezifisch.",
-          "Bei bekanntem Vorhofflimmern lag die Spezifität bei 125 pg/ml nur bei 13,2 % (Jones et al. 2025). Der Rechner verwendet die Gesamtgruppe. Eine Änderung der Prätestwahrscheinlichkeit allein bildet den Unterschied nicht ab.",
+          "Bei bekanntem Vorhofflimmern lag die Spezifität bei 125 pg/ml nur bei 13,2 % (Jones et al. 2025). Dieses Profil nutzt die Gesamtgruppe. Für die Untergruppen stehen eigene NT-proBNP-Profile zur Verfügung.",
           "Ein erhöhter Wert sollte zur strukturierten Echokardiographie-/Klinik-Einordnung führen, nicht allein zur Diagnose."
         ],
         "calculationMode": "binary-lr",
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
+          "note": "Testgüte und LR-Intervalle aus der Gesamtgruppe mit NT-proBNP. Keine Anwendung für akute Dyspnoe."
         },
         "sensitivityInterval": {
           "low": 0.942,
@@ -1167,6 +1187,14 @@
         "specificityInterval": {
           "low": 0.497,
           "high": 0.503
+        },
+        "lrPositiveInterval": {
+          "low": 1.88,
+          "high": 1.91
+        },
+        "lrNegativeInterval": {
+          "low": 0.1,
+          "high": 0.12
         }
       },
       {
@@ -1184,7 +1212,7 @@
         "population": "Englische Primärversorgung, Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
         "rationale": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
         "limitations": "Keine Schwelle für akute Dyspnoe. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": false,
         "sources": [
           {
@@ -1192,7 +1220,7 @@
             "year": 2023,
             "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
             "kind": "Studie",
-            "note": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
+            "note": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
           },
           {
             "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
@@ -1258,16 +1286,16 @@
         ],
         "interpretationCautions": [
           "Niedrige NT-proBNP-Werte sind besonders hilfreich zum Ausschluss im passenden Kontext; erhöhte Werte sind nicht spezifisch.",
-          "Bei bekanntem Vorhofflimmern lag die Spezifität bei 400 pg/ml nur bei 35,5 % (Jones et al. 2025). Der Rechner verwendet die Gesamtgruppe. Eine Änderung der Prätestwahrscheinlichkeit allein bildet den Unterschied nicht ab.",
+          "Bei bekanntem Vorhofflimmern lag die Spezifität bei 400 pg/ml nur bei 35,5 % (Jones et al. 2025). Dieses Profil nutzt die Gesamtgruppe. Für die Untergruppen stehen eigene NT-proBNP-Profile zur Verfügung.",
           "Ein erhöhter Wert sollte zur strukturierten Echokardiographie-/Klinik-Einordnung führen, nicht allein zur Diagnose."
         ],
         "calculationMode": "binary-lr",
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
+          "note": "Testgüte und LR-Intervalle aus der Gesamtgruppe mit NT-proBNP. Keine Anwendung für akute Dyspnoe."
         },
         "sensitivityInterval": {
           "low": 0.81,
@@ -1276,6 +1304,14 @@
         "specificityInterval": {
           "low": 0.8,
           "high": 0.805
+        },
+        "lrPositiveInterval": {
+          "low": 4.08,
+          "high": 4.19
+        },
+        "lrNegativeInterval": {
+          "low": 0.22,
+          "high": 0.24
         }
       }
     ],
@@ -1427,8 +1463,8 @@
         "lrNegative": 0.06451612903225812,
         "population": "Erwachsene in Studien zur Abklärung eines manifesten Cushing-Syndroms. Keine MACS-Diagnostik.",
         "rationale": "Tabelle 1, UFC, 76 Studien: 94,0 % / 93,0 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-        "limitations": "Assays und Schwellen variieren. Sammelfehler, eingeschränkte Nierenfunktion und zyklische Verläufe beachten.",
-        "lastReviewed": "2026-12-20",
+        "limitations": "Assays und Schwellen variieren. Sammelfehler, eingeschränkte Nierenfunktion und zyklische Verläufe beachten. Ohne Studien mit ausschließlich gesunden Kontrollen: LR+ 7,0 statt 13,3 (Tabelle 2).",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -1503,9 +1539,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Tabelle 1, UFC, 76 Studien: 94,0 % / 93,0 %. LR aus den gerundeten Sensitivitäts- und Spezifitätswerten berechnet. LR-Intervalle aus der Metaanalyse.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Tabellen 1 und 2 abgeglichen. Der Wert aus der Sensitivitätsanalyse beschreibt den Einfluss der Kontrollgruppen, keinen zusätzlichen Test."
         },
         "sensitivityInterval": {
           "low": 0.916,
@@ -1547,17 +1583,17 @@
         "lrPositive": 9.1,
         "lrNegative": 0.39,
         "population": "Erwachsene mit Verdacht auf sekundäre Nebenniereninsuffizienz.",
-        "rationale": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 250 µg: LR+ 9,1 und LR− 0,39. Gepoolte LR direkt übernommen.",
+        "rationale": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 250 µg: LR+ 9,1 und LR− 0,39. Separat gepoolt: Sensitivität 64 % (52–73 %), Spezifität 93 % (89–96 %).",
         "limitations": "Ein unauffälliger Test schließt eine zentrale Insuffizienz nur eingeschränkt aus. Nicht auf primäre Insuffizienz oder Erholung nach Steroidtherapie übertragen.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
             "title": "ACTH Stimulation Tests for the Diagnosis of Adrenal Insufficiency: Systematic Review and Meta-Analysis",
             "year": 2016,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/26649617/",
+            "url": "https://doi.org/10.1210/jc.2015-1700",
             "kind": "Review",
-            "note": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 250 µg: LR+ 9,1 und LR− 0,39. Gepoolte LR direkt übernommen."
+            "note": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 250 µg: LR+ 9,1 und LR− 0,39. Separat gepoolt: Sensitivität 64 % (52–73 %), Spezifität 93 % (89–96 %)."
           },
           {
             "title": "Endotext: Endocrine Testing Protocols, HPA Axis",
@@ -1623,9 +1659,17 @@
         "lrDerivation": "reported",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 250 µg: LR+ 9,1 und LR− 0,39. Gepoolte LR direkt übernommen.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 250 µg: LR+ 9,1 und LR− 0,39. Separat gepoolt: Sensitivität 64 % (52–73 %), Spezifität 93 % (89–96 %).",
+          "note": "Direkt gepoolte LR mit 95-%-KI für Erwachsene; keine Rückrechnung in eine gemeinsame Vierfeldertafel."
+        },
+        "lrPositiveInterval": {
+          "low": 5.7,
+          "high": 14.6
+        },
+        "lrNegativeInterval": {
+          "low": 0.3,
+          "high": 0.52
         }
       }
     ],
@@ -1646,22 +1690,22 @@
         "method": "TRAb-Assay der 3. Generation",
         "cutoff": "Assayabhängig",
         "procedure": "Serum-TRAb bei biochemischer Hyperthyreose bestimmen.",
-        "sensitivity": 0.983,
+        "sensitivity": 0.974,
         "specificity": 0.992,
-        "lrPositive": 122.87499999999989,
-        "lrNegative": 0.017137096774193564,
+        "lrPositive": 121.74999999999989,
+        "lrNegative": 0.02620967741935486,
         "population": "Unbehandelter Morbus Basedow gegenüber Gesunden und Personen mit anderen Schilddrüsenerkrankungen.",
-        "rationale": "Berichtet für TRAb-Assays der 3. Generation Sensitivität 98,3 % und Spezifität 99,2 %.",
+        "rationale": "Tozzoli et al., Tabellen 3 und 4. 3. Generation: 1.630 Erkrankte und 1.976 Kontrollen, 97,4 % Sensitivität und 99,2 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen.",
         "limitations": "Kontrollgruppen unterscheiden sich von einer Praxispopulation mit gesicherter Thyreotoxikose. Nicht zur Vorhersage eines Rezidivs.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "TSH receptor antibodies for the diagnosis of Graves' disease: systematic review and meta-analysis",
+            "title": "Tozzoli et al.: TSH receptor autoantibody immunoassay in patients with Graves’ disease",
             "year": 2012,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22776786/",
+            "url": "https://doi.org/10.1016/j.autrev.2012.07.003",
             "kind": "Review",
-            "note": "Berichtet für TRAb-Assays der 3. Generation Sensitivität 98,3 % und Spezifität 99,2 %."
+            "note": "Tozzoli et al., Tabellen 3 und 4. 3. Generation: 1.630 Erkrankte und 1.976 Kontrollen, 97,4 % Sensitivität und 99,2 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen."
           },
           {
             "title": "Endotext: Diagnosis and Treatment of Graves' Disease",
@@ -1672,8 +1716,8 @@
           },
           {
             "title": "Hyperthyroidism: A Review",
-            "year": 2024,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10873132/",
+            "year": 2023,
+            "url": "https://doi.org/10.1001/jama.2023.19052",
             "kind": "Review",
             "note": "Fasst Diagnostik der Hyperthyreose zusammen und weist auf falsch positive TRAb durch Biotin hin."
           },
@@ -1690,6 +1734,13 @@
             "url": "https://academic.oup.com/edrv/article/39/5/830/5048350",
             "kind": "Review",
             "note": "Review zu Immunoassay-Interferenzen, darunter Biotin, heterophile Antikörper und Plattformunterschiede."
+          },
+          {
+            "title": "Zhang et al.: Assessment of biotin interference in thyroid function tests",
+            "year": 2020,
+            "url": "https://doi.org/10.1097/MD.0000000000019232",
+            "kind": "Studie",
+            "note": "Ergebnisse und Diskussion: zehn gesunde Erwachsene, 5 bzw. 10 mg Biotin pro Tag über sieben Tage. Falsch hohe TRAK im untersuchten Roche-cobas-e602-Assay möglich. Nicht pauschal auf andere Testsysteme übertragbar."
           }
         ],
         "reviewStatus": "needs-review",
@@ -1707,7 +1758,7 @@
           "Assaytyp dokumentieren: Bindungsassay misst stimulierende und blockierende TRAb nicht getrennt"
         ],
         "medicationInterferences": [
-          "Biotin kann TRAb in streptavidin-basierten Immunoassays falsch positiv beeinflussen",
+          "Biotin kann bei anfälligen Testsystemen falsch hohe TRAK verursachen. Dosis, letzte Einnahme und Labormethode klären.",
           "Antithyreostatika senken TRAb im Verlauf; unter Therapie ist ein negativer/niedriger Wert nicht identisch mit fehlender Erstdiagnose",
           "Immunsuppression oder hochdosierte Glukokortikoide können Autoantikörperkonstellationen klinisch verändern"
         ],
@@ -1732,9 +1783,17 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Berichtet für TRAb-Assays der 3. Generation Sensitivität 98,3 % und Spezifität 99,2 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tozzoli et al., Tabellen 3 und 4. 3. Generation: 1.630 Erkrankte und 1.976 Kontrollen, 97,4 % Sensitivität und 99,2 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen.",
+          "note": "Korrektur der zuvor vertauschten Sensitivität der 3. und Spezifität der 2. Generation. Gepoolte Werte und 95-%-KI tabellenweise zugeordnet."
+        },
+        "sensitivityInterval": {
+          "low": 0.965,
+          "high": 0.981
+        },
+        "specificityInterval": {
+          "low": 0.987,
+          "high": 0.995
         }
       },
       {
@@ -1746,21 +1805,21 @@
         "cutoff": "Assayabhängig",
         "procedure": "Serum-TRAb bei biochemischer Hyperthyreose bestimmen.",
         "sensitivity": 0.971,
-        "specificity": 0.974,
-        "lrPositive": 37.34615384615381,
-        "lrNegative": 0.02977412731006163,
+        "specificity": 0.983,
+        "lrPositive": 57.11764705882348,
+        "lrNegative": 0.029501525940996975,
         "population": "Unbehandelter Morbus Basedow gegenüber Gesunden und Personen mit anderen Schilddrüsenerkrankungen.",
-        "rationale": "Berichtet für TRAb-Assays der 2. Generation Sensitivität 97,1 % und Spezifität 97,4 %.",
+        "rationale": "Tozzoli et al., Tabellen 3 und 4. 2. Generation: 1.451 Erkrankte und 1.819 Kontrollen, 97,1 % Sensitivität und 98,3 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen.",
         "limitations": "Kontrollgruppen unterscheiden sich von einer Praxispopulation mit gesicherter Thyreotoxikose. Nicht zur Vorhersage eines Rezidivs.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": false,
         "sources": [
           {
-            "title": "TSH receptor antibodies for the diagnosis of Graves' disease: systematic review and meta-analysis",
+            "title": "Tozzoli et al.: TSH receptor autoantibody immunoassay in patients with Graves’ disease",
             "year": 2012,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/22776786/",
+            "url": "https://doi.org/10.1016/j.autrev.2012.07.003",
             "kind": "Review",
-            "note": "Berichtet für TRAb-Assays der 2. Generation Sensitivität 97,1 % und Spezifität 97,4 %."
+            "note": "Tozzoli et al., Tabellen 3 und 4. 2. Generation: 1.451 Erkrankte und 1.819 Kontrollen, 97,1 % Sensitivität und 98,3 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen."
           },
           {
             "title": "Endotext: Diagnosis and Treatment of Graves' Disease",
@@ -1771,8 +1830,8 @@
           },
           {
             "title": "Hyperthyroidism: A Review",
-            "year": 2024,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10873132/",
+            "year": 2023,
+            "url": "https://doi.org/10.1001/jama.2023.19052",
             "kind": "Review",
             "note": "Fasst Diagnostik der Hyperthyreose zusammen und weist auf falsch positive TRAb durch Biotin hin."
           },
@@ -1789,6 +1848,13 @@
             "url": "https://academic.oup.com/edrv/article/39/5/830/5048350",
             "kind": "Review",
             "note": "Review zu Immunoassay-Interferenzen, darunter Biotin, heterophile Antikörper und Plattformunterschiede."
+          },
+          {
+            "title": "Zhang et al.: Assessment of biotin interference in thyroid function tests",
+            "year": 2020,
+            "url": "https://doi.org/10.1097/MD.0000000000019232",
+            "kind": "Studie",
+            "note": "Ergebnisse und Diskussion: zehn gesunde Erwachsene, 5 bzw. 10 mg Biotin pro Tag über sieben Tage. Falsch hohe TRAK im untersuchten Roche-cobas-e602-Assay möglich. Nicht pauschal auf andere Testsysteme übertragbar."
           }
         ],
         "reviewStatus": "needs-review",
@@ -1806,7 +1872,7 @@
           "Assaytyp dokumentieren: Bindungsassay misst stimulierende und blockierende TRAb nicht getrennt"
         ],
         "medicationInterferences": [
-          "Biotin kann TRAb in streptavidin-basierten Immunoassays falsch positiv beeinflussen",
+          "Biotin kann bei anfälligen Testsystemen falsch hohe TRAK verursachen. Dosis, letzte Einnahme und Labormethode klären.",
           "Antithyreostatika senken TRAb im Verlauf; unter Therapie ist ein negativer/niedriger Wert nicht identisch mit fehlender Erstdiagnose",
           "Immunsuppression oder hochdosierte Glukokortikoide können Autoantikörperkonstellationen klinisch verändern"
         ],
@@ -1831,9 +1897,17 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Berichtet für TRAb-Assays der 2. Generation Sensitivität 97,1 % und Spezifität 97,4 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tozzoli et al., Tabellen 3 und 4. 2. Generation: 1.451 Erkrankte und 1.819 Kontrollen, 97,1 % Sensitivität und 98,3 % Spezifität. LR aus den gepoolten Anteilen abgeleitet, nicht aus methodenspezifischen Untergruppen.",
+          "note": "Korrektur der zuvor vertauschten Sensitivität der 3. und Spezifität der 2. Generation. Gepoolte Werte und 95-%-KI tabellenweise zugeordnet."
+        },
+        "sensitivityInterval": {
+          "low": 0.961,
+          "high": 0.979
+        },
+        "specificityInterval": {
+          "low": 0.976,
+          "high": 0.988
         }
       }
     ],
@@ -1858,8 +1932,8 @@
         "specificity": 0.972,
         "population": "Patienten mit Schilddrüsenknoten in diagnostischen Studien.",
         "rationale": "Cochrane berichtet beim Cut-off 10 pg/ml einen gepoolten Sensitivitäts-Punktwert von 100 %; 99,7 % ist dessen untere Konfidenzgrenze und kein Ersatz-Punktwert.",
-        "limitations": "Unzureichende Verifikation negativer Befunde in 15 von 16 Studien kann die Testgüte überschätzen. Niedriger PPV bei seltener Erkrankung; Routinebestimmung nicht abschließend geklärt.",
-        "lastReviewed": "2026-09-05",
+        "limitations": "Bei 0,23 % Prävalenz und 10 pg/ml lag der geschätzte positive Vorhersagewert bei 7,7 % (95%-KI 4,9–12,1 %). In 15 von 16 Studien wurden negative Befunde unzureichend überprüft. Der Nutzen der Routinebestimmung ist offen.",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -1870,6 +1944,20 @@
             "note": "Cut-off 10 pg/ml: Sensitivität 100 % (95%-KI 99,7–100), Spezifität 97,2 % (95%-KI 95,9–98,6). Erheblicher Verifikationsbias."
           },
           {
+            "title": "DEGAM: Schilddrüsenknoten bei Erwachsenen",
+            "year": 2025,
+            "url": "https://www.degam.de/leitlinie-s3-053-058",
+            "kind": "Leitlinie",
+            "note": "S3 053-058, Version 1.1: kein Calcitonin zur routinemäßigen Dignitätsbeurteilung in der Hausarztpraxis. Bei begründetem Malignitätsverdacht fachärztliche Abklärung."
+          },
+          {
+            "title": "ETA Clinical Practice Guidelines for thyroid nodule management",
+            "year": 2023,
+            "url": "https://doi.org/10.1530/ETJ-23-0067",
+            "kind": "Leitlinie",
+            "note": "Tabelle 1: keine generelle Empfehlung für oder gegen routinemäßiges Calcitonin. Bei MTC-/MEN2-Anamnese oder verdächtigem Befund gezielt erwägen."
+          },
+          {
             "title": "Revised American Thyroid Association Guidelines for Medullary Thyroid Carcinoma",
             "year": 2015,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4490627/",
@@ -1878,15 +1966,15 @@
           },
           {
             "title": "Thyroid nodule update on diagnosis and management",
-            "year": 2017,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5471878/",
+            "year": 2016,
+            "url": "https://doi.org/10.1186/s40842-016-0035-7",
             "kind": "Review",
             "note": "Nennt falsch positive Calcitoninerhöhungen durch Hypergastrinämie/PPI, Niereninsuffizienz, Autoimmunthyreoiditis, neuroendokrine Tumoren und Medikamente."
           },
           {
             "title": "Spurious hypercalcitoninemia and heterophilic antibodies in patients with thyroid nodules",
-            "year": 2010,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/20848426/",
+            "year": 2011,
+            "url": "https://doi.org/10.1002/hed.21405",
             "kind": "Studie",
             "note": "Beschreibt klinisch relevante falsch positive Calcitoninresultate durch heterophile Antikörper bei Schilddrüsenknoten."
           },
@@ -1908,10 +1996,10 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "complete",
-        "reviewNote": "Quellenabgleich 2026-07-10; konservativer Arbeitswert statt LR− 0, menschliche Freigabe ausstehend.",
+        "reviewNote": "Kein Ersatzwert für die Sensitivität, kein sicherer Ausschluss. Die frühere LR-Berechnung bleibt zurückgezogen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
-        "applicabilityWarning": "Assay, Geschlecht, Nierenfunktion, Medikamente und lokale Cut-offs beeinflussen die Spezifität.",
+        "applicabilityWarning": "Kein pauschaler Routinetest in der Hausarztpraxis. Einen konkreten MTC-Verdacht oder eine familiäre Prädisposition gesondert beurteilen.",
         "reviewPriority": "high",
         "preanalytics": [
           "Calcitonin nicht isoliert interpretieren: Knoten-/Lymphknotenbefund, Geschlecht, Nierenfunktion und CEA-Kontext dokumentieren",
@@ -1955,7 +2043,7 @@
         "nonComputableReason": "Der gerundete 100-%-Punktwert darf keinen sicheren Ausschluss suggerieren. Keine künstliche LR-Untergrenze oder Ersatz-Sensitivität; daher keine Bayes-Rechnung.",
         "sourceCheck": {
           "status": "withdrawn",
-          "checkedAt": "2026-09-05",
+          "checkedAt": "2026-12-27",
           "location": "Cochrane CD010159.pub2, Main results, Cut-off 10 pg/ml",
           "note": "Vorheriger 99,7-%-Ersatzpunktwert und künstliches LR−-Intervall zurückgezogen. Originale Sens/Spec nur zur Transparenz."
         }
@@ -1985,7 +2073,7 @@
         "population": "Erwachsene in diagnostischen Studien mit Dünndarmbiopsie als Referenz, überwiegend spezialisierte Versorgung.",
         "rationale": "Tabelle 2, Erwachsene, je fünf Studien: tTG-IgA 15 U/ml, 90,7 % / 87,4 %.",
         "limitations": "Ausreichende Glutenexposition und Gesamt-IgA prüfen. Keine Übertragung auf IgA-Mangel oder andere Assaygrenzen. Keine LR-Verkettung von tTG und EMA.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -1993,12 +2081,12 @@
             "year": 2022,
             "url": "https://doi.org/10.1111/apt.16729",
             "kind": "Review",
-            "note": "Tabelle 2, Erwachsene, je fünf Studien: tTG-IgA 15 U/ml, 90,7 % / 87,4 %."
+            "note": "Tabelle 2, Erwachsene, je fünf Studien: tTG-IgA 15 U/ml, 90,7 % / 87,4 %. LR−-Intervall durch Kehrwertbildung in umgekehrter Reihenfolge aus der letzten Spalte."
           },
           {
-            "title": "ACG Clinical Guideline: Diagnosis and Management of Celiac Disease",
+            "title": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease",
             "year": 2023,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36602833/",
+            "url": "https://doi.org/10.14309/ajg.0000000000002075",
             "kind": "Leitlinie",
             "note": "Aktuelle ACG-Leitlinie zur Zöliakiediagnostik; tTG-IgA und Gesamt-IgA unter glutenhaltiger Ernährung zentral."
           },
@@ -2058,9 +2146,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Tabelle 2, Erwachsene, je fünf Studien: tTG-IgA 15 U/ml, 90,7 % / 87,4 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, Erwachsene, je fünf Studien: tTG-IgA 15 U/ml, 90,7 % / 87,4 %. LR−-Intervall durch Kehrwertbildung in umgekehrter Reihenfolge aus der letzten Spalte.",
+          "note": "Tabelle 2: LR-Punkte aus der gerundeten Testgüte, Intervalle aus den publizierten LR. Keine bedingte Testgüte."
         },
         "sensitivityInterval": {
           "low": 0.873,
@@ -2069,6 +2157,14 @@
         "specificityInterval": {
           "low": 0.844,
           "high": 0.9
+        },
+        "lrPositiveInterval": {
+          "low": 5.8,
+          "high": 9.1
+        },
+        "lrNegativeInterval": {
+          "low": 0.078125,
+          "high": 0.14705882352941177
         }
       }
     ],
@@ -2214,7 +2310,7 @@
         "lrPositive": 5.9,
         "lrNegative": 0.19,
         "population": "Erwachsene mit Verdacht auf sekundäre Nebenniereninsuffizienz.",
-        "rationale": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 1 µg: LR+ 5,9 und LR− 0,19. Gepoolte LR direkt übernommen.",
+        "rationale": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 1 µg: LR+ 5,9 und LR− 0,19. Separat gepoolt: Sensitivität 83 % (75–89 %), Spezifität 86 % (78–91 %).",
         "limitations": "Ein unauffälliger Test schließt eine zentrale Insuffizienz nur eingeschränkt aus. Nicht auf primäre Insuffizienz oder Erholung nach Steroidtherapie übertragen.",
         "preanalytics": [
           "korrekte Verdünnung extrem wichtig",
@@ -2241,9 +2337,9 @@
           {
             "title": "ACTH Stimulation Tests for the Diagnosis of Adrenal Insufficiency: Systematic Review and Meta-Analysis",
             "year": 2016,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/26649617/",
+            "url": "https://doi.org/10.1210/jc.2015-1700",
             "kind": "Review",
-            "note": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 1 µg: LR+ 5,9 und LR− 0,19. Gepoolte LR direkt übernommen."
+            "note": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 1 µg: LR+ 5,9 und LR− 0,19. Separat gepoolt: Sensitivität 83 % (75–89 %), Spezifität 86 % (78–91 %)."
           },
           {
             "title": "ESE/Endocrine Society Guideline: Glucocorticoid-induced Adrenal Insufficiency",
@@ -2264,7 +2360,7 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "low",
         "dataCompleteness": "complete",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "rule_in",
         "preanalyticRisk": "moderate",
@@ -2274,9 +2370,17 @@
         "lrDerivation": "reported",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Ospina et al., Erwachsene mit Verdacht auf sekundäre Insuffizienz, 1 µg: LR+ 5,9 und LR− 0,19. Gepoolte LR direkt übernommen.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Ospina et al., Tabelle 1, Erwachsene mit Verdacht auf sekundäre Insuffizienz. 1 µg: LR+ 5,9 und LR− 0,19. Separat gepoolt: Sensitivität 83 % (75–89 %), Spezifität 86 % (78–91 %).",
+          "note": "Direkt gepoolte LR mit 95-%-KI für Erwachsene; keine Rückrechnung in eine gemeinsame Vierfeldertafel."
+        },
+        "lrPositiveInterval": {
+          "low": 3.8,
+          "high": 8.9
+        },
+        "lrNegativeInterval": {
+          "low": 0.13,
+          "high": 0.29
         }
       }
     ],
@@ -2485,7 +2589,7 @@
         "preanalytics": [
           "Vortestwahrscheinlichkeit vor der Blutentnahme festlegen; D-Dimer nicht als Screening ohne klinische Fragestellung nutzen",
           "Zeitpunkt seit Symptombeginn und bereits begonnene Antikoagulation dokumentieren",
-          "Assay, Einheit und Cut-off dokumentieren; FEU/DDU und ng/ml/µg/l sind nicht austauschbar",
+          "Bei gleicher Kalibrierung entspricht 1 ng/ml genau 1 µg/l. FEU und DDU sind dagegen nicht austauschbar. Grenzwert des jeweiligen Assays verwenden.",
           "Altersadjustierte oder wahrscheinlichkeitsadaptierte Cut-offs nur verwenden, wenn sie zum Algorithmus und Assay passen",
           "Alter, Schwangerschaft, Malignom, Entzündung/Infektion, OP/Trauma und Hospitalisierung als Kontext dokumentieren"
         ],
@@ -2518,6 +2622,13 @@
             "note": "Metaanalyse, Ergebnisse der Einzeltests: D-Dimer 96,1 % / 35,7 %."
           },
           {
+            "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+            "year": 2023,
+            "kind": "Leitlinie",
+            "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+            "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+          },
+          {
             "title": "ASH 2018 Guidelines: Diagnosis of Venous Thromboembolism",
             "year": 2018,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
@@ -2534,7 +2645,7 @@
           {
             "title": "D-dimer: Common Assay, Challenges Abound, Caution Advised",
             "year": 2019,
-            "url": "https://academic.oup.com/jalm/article/3/5/756/5603126",
+            "url": "https://doi.org/10.1373/jalm.2018.027847",
             "kind": "Review",
             "note": "Labororientierter Review zu D-Dimer-Nutzen als Rule-out-Test, begrenztem PPV und Assay-/Cut-off-Herausforderungen."
           },
@@ -2550,7 +2661,7 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "rule_out",
         "preanalyticRisk": "moderate",
@@ -2564,9 +2675,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Metaanalyse, Ergebnisse der Einzeltests: D-Dimer 96,1 % / 35,7 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Einzeltestgüte abgeglichen. Nur die zum Assay und zur klinischen Strategie gehörenden Schwellen verwenden."
         },
         "sensitivityInterval": {
           "low": 0.926,
@@ -2607,7 +2718,7 @@
         "preanalytics": [
           "Vortestwahrscheinlichkeit vor der Blutentnahme festlegen; D-Dimer nicht als Screening ohne klinische Fragestellung nutzen",
           "Zeitpunkt seit Symptombeginn und bereits begonnene Antikoagulation dokumentieren",
-          "Assay, Einheit und Cut-off dokumentieren; FEU/DDU und ng/ml/µg/l sind nicht austauschbar",
+          "Bei gleicher Kalibrierung entspricht 1 ng/ml genau 1 µg/l. FEU und DDU sind dagegen nicht austauschbar. Grenzwert des jeweiligen Assays verwenden.",
           "Altersadjustierte oder wahrscheinlichkeitsadaptierte Cut-offs nur verwenden, wenn sie zum Algorithmus und Assay passen",
           "Alter, Schwangerschaft, Malignom, Entzündung/Infektion, OP/Trauma und Hospitalisierung als Kontext dokumentieren"
         ],
@@ -2640,6 +2751,20 @@
             "note": "Gepoolte Einzeltestgüte: D-Dimer 97 % / 41 %."
           },
           {
+            "title": "AHA/ACC und Fachgesellschaften: Akute Lungenembolie bei Erwachsenen",
+            "year": 2026,
+            "kind": "Leitlinie",
+            "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+            "note": "Diagnostik bei Verdacht auf akute Lungenembolie: klinische Wahrscheinlichkeit, altersangepasstes D-Dimer und Indikation zur Bildgebung."
+          },
+          {
+            "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+            "year": 2023,
+            "kind": "Leitlinie",
+            "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+            "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+          },
+          {
             "title": "ASH 2018 Guidelines: Diagnosis of Venous Thromboembolism",
             "year": 2018,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
@@ -2663,7 +2788,7 @@
           {
             "title": "D-dimer: Common Assay, Challenges Abound, Caution Advised",
             "year": 2019,
-            "url": "https://academic.oup.com/jalm/article/3/5/756/5603126",
+            "url": "https://doi.org/10.1373/jalm.2018.027847",
             "kind": "Review",
             "note": "Labororientierter Review zu D-Dimer-Nutzen als Rule-out-Test, begrenztem PPV und Assay-/Cut-off-Herausforderungen."
           },
@@ -2679,11 +2804,11 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "rule_out",
         "preanalyticRisk": "moderate",
-        "applicabilityWarning": "Nur bei geeigneter klinischer Wahrscheinlichkeit. Alters- und wahrscheinlichkeitsadjustierte Strategien sind nicht durch diese gepoolte Testgüte abgebildet. Ein positiver Test bestätigt keine Lungenembolie.",
+        "applicabilityWarning": "Bei hoher klinischer Wahrscheinlichkeit oder Kreislaufinstabilität nicht zum Ausschluss verwenden. Ein erhöhter Wert beweist keine Lungenembolie. Hier wird keine altersangepasste Schwelle berechnet.",
         "reviewPriority": "medium",
         "medicationInterferences": [
           "Bereits begonnene Antikoagulation kann D-Dimer senken und die Rule-out-Sicherheit beeinträchtigen",
@@ -2693,9 +2818,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Gepoolte Einzeltestgüte: D-Dimer 97 % / 41 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Einzeltestgüte abgeglichen. Nur die zum Assay und zur klinischen Strategie gehörenden Schwellen verwenden."
         },
         "sensitivityInterval": {
           "low": 0.96,
@@ -2823,9 +2948,97 @@
     "description": "CT-Pulmonalisangiografie als Bildgebung nach positiver D-Dimer-/Wahrscheinlichkeitsstrategie oder bei hoher klinischer Wahrscheinlichkeit.",
     "evidenceProfiles": [
       {
+        "id": "ctpa-pe-meta-2020",
+        "testId": "ctpa-pe",
+        "label": "CTPA: Metaanalyse, 16 Studien",
+        "kind": "curated",
+        "purpose": "confirmation",
+        "specimen": "Bildgebung mit i.v. Kontrastmittel",
+        "method": "CT-Pulmonalisangiografie",
+        "cutoff": "Nachweis einer akuten Lungenembolie in der CTPA gemäß jeweiligem Studienprotokoll.",
+        "procedure": "Bei positiver D-Dimer-/Wahrscheinlichkeitsstrategie oder hoher klinischer Wahrscheinlichkeit CTPA; Kontrastmittelrisiko und Alternativen wie V/Q-Szintigrafie prüfen.",
+        "sensitivity": 0.94,
+        "specificity": 0.98,
+        "lrPositive": 46.99999999999996,
+        "lrNegative": 0.06122448979591842,
+        "population": "Erwachsene mit Verdacht auf akute Lungenembolie, unterschiedliche Referenzverfahren.",
+        "rationale": "Patel et al., Abschnitt CTPA: 16 Studien, 4.392 Teilnehmende. Sensitivität 94 % (95%-KI 89–97 %), Spezifität 98 % (97–99 %).",
+        "limitations": "Einzeltest, nicht speziell nach erhöhtem D-Dimer. Eine technisch nicht beurteilbare Aufnahme ist kein negativer Befund. Bei Widerspruch zum klinischen Verdacht weiter abklären.",
+        "preanalytics": [
+          "Klinische Wahrscheinlichkeit und D-Dimer-Strategie vor Bildgebung dokumentieren",
+          "Nierenfunktion, Kontrastmittelallergie, Schwangerschaft und Strahlen-/Kontrastmittelrisiko prüfen",
+          "Bildqualität, Kontrastbolus und untersuchte Gefäßebene dokumentieren",
+          "Bei hoher klinischer Wahrscheinlichkeit und negativer CTPA diskordante Befunde aktiv prüfen"
+        ],
+        "falsePositiveReasons": [
+          "Bewegungs- oder Flussartefakte",
+          "Überinterpretation isolierter subsegmentaler Defekte",
+          "schlechte Kontrastierung oder Rekonstruktionsartefakte"
+        ],
+        "falseNegativeReasons": [
+          "sehr kleine oder subsegmentale Embolien",
+          "schlechte Bildqualität oder suboptimales Kontrasttiming",
+          "hohe Prätestwahrscheinlichkeit mit diskordant negativem Befund"
+        ],
+        "interpretationCautions": [
+          "CTPA sollte nicht ohne klinische Wahrscheinlichkeit/D-Dimer-Logik als Screening eingesetzt werden.",
+          "Ein positiver Befund bei niedriger Prätestwahrscheinlichkeit hat geringeren PPV als bei mittlerer/hoher Wahrscheinlichkeit.",
+          "Bei kontraindizierter CTPA können V/Q-Szintigrafie oder Sonografiepfade sinnvoller sein."
+        ],
+        "sources": [
+          {
+            "title": "Patel et al.: Systematic review and meta-analysis of test accuracy for the diagnosis of suspected pulmonary embolism",
+            "year": 2020,
+            "url": "https://doi.org/10.1182/bloodadvances.2019001052",
+            "kind": "Review",
+            "note": "Patel et al., Abschnitt CTPA: 16 Studien, 4.392 Teilnehmende. Sensitivität 94 % (95%-KI 89–97 %), Spezifität 98 % (97–99 %)."
+          },
+          {
+            "title": "AHA/ACC und Fachgesellschaften: Akute Lungenembolie bei Erwachsenen",
+            "year": 2026,
+            "kind": "Leitlinie",
+            "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+            "note": "Diagnostik bei Verdacht auf akute Lungenembolie: klinische Wahrscheinlichkeit, altersangepasstes D-Dimer und Indikation zur Bildgebung."
+          },
+          {
+            "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+            "year": 2023,
+            "kind": "Leitlinie",
+            "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+            "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+          }
+        ],
+        "isDefault": true,
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "partial",
+        "lastReviewed": "2026-12-27",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "confirmation",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Einzeltest, nicht speziell nach erhöhtem D-Dimer. Eine technisch nicht beurteilbare Aufnahme ist kein negativer Befund. Bei Widerspruch zum klinischen Verdacht weiter abklären.",
+        "reviewPriority": "medium",
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Patel et al., Abschnitt CTPA: 16 Studien, 4.392 Teilnehmende. Sensitivität 94 % (95%-KI 89–97 %), Spezifität 98 % (97–99 %).",
+          "note": "Gepoolte Testgüte, daraus berechnete LR. Kein Nachweis einer von D-Dimer unabhängigen Testgüte."
+        },
+        "sensitivityInterval": {
+          "low": 0.89,
+          "high": 0.97
+        },
+        "specificityInterval": {
+          "low": 0.97,
+          "high": 0.99
+        }
+      },
+      {
         "id": "ctpa-pe-pioped-ii",
         "testId": "ctpa-pe",
-        "label": "CTPA, PIOPED II (2006)",
+        "label": "CTPA: PIOPED II (2006, historisch)",
         "kind": "curated",
         "purpose": "confirmation",
         "specimen": "Bildgebung mit i.v. Kontrastmittel",
@@ -2890,11 +3103,11 @@
             "note": "Gepoolte Einzeltestgüte: CTPA 94 % / 98 % in einer breiteren Synthese, nicht die hier gewählte PIOPED-II-Kohorte."
           }
         ],
-        "isDefault": true,
+        "isDefault": false,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "confirmation",
         "preanalyticRisk": "moderate",
@@ -2904,9 +3117,17 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-27",
           "location": "Prospektive Studie zur CTPA-Testgüte; prägte die häufig zitierten Arbeitswerte 83 % Sensitivität und 96 % Spezifität.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "PIOPED II: 150 von 181 und 567 von 592 bei auswertbaren Untersuchungen. Historisches Protokoll."
+        },
+        "sensitivityInterval": {
+          "low": 0.76,
+          "high": 0.92
+        },
+        "specificityInterval": {
+          "low": 0.93,
+          "high": 0.97
         }
       }
     ],
@@ -3033,7 +3254,7 @@
         "lrPositive": 219.9999999999998,
         "lrNegative": 0.12048192771084337,
         "population": "Erwachsene in diagnostischen Studien mit Dünndarmbiopsie als Referenz, überwiegend spezialisierte Versorgung.",
-        "rationale": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %.",
+        "rationale": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %. Die separat gepoolte LR+ von 340,7 weicht bei gerundeter Spezifität stark vom Rechenwert 220 ab. Der sehr breite Unsicherheitsbereich ist entscheidend.",
         "limitations": "Ausreichende Glutenexposition und Gesamt-IgA prüfen. Keine Übertragung auf IgA-Mangel oder andere Assaygrenzen. Keine LR-Verkettung von tTG und EMA. Die Spezifität ist unsicher, die LR+ entsprechend instabil.",
         "preanalytics": [
           "Ausreichende Glutenexposition vor Testung sicherstellen",
@@ -3063,7 +3284,7 @@
             "year": 2022,
             "url": "https://doi.org/10.1111/apt.16729",
             "kind": "Review",
-            "note": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %."
+            "note": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %. Die separat gepoolte LR+ von 340,7 weicht bei gerundeter Spezifität stark vom Rechenwert 220 ab. Der sehr breite Unsicherheitsbereich ist entscheidend. LR−-Intervall durch Kehrwertbildung in umgekehrter Reihenfolge aus der letzten Spalte."
           },
           {
             "title": "NIDDK: Celiac Disease Tests",
@@ -3073,9 +3294,9 @@
             "note": "Beschreibt tTG-IgA und EMA-IgA als serologische Tests und betont Glutenexposition für korrekte Testergebnisse."
           },
           {
-            "title": "ACG Clinical Guideline: Diagnosis and Management of Celiac Disease",
+            "title": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease",
             "year": 2023,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36602833/",
+            "url": "https://doi.org/10.14309/ajg.0000000000002075",
             "kind": "Leitlinie",
             "note": "Aktuelle Leitlinie zur Zöliakiediagnostik mit serologischer Testung und Biopsie-/Kontextentscheidung."
           }
@@ -3084,7 +3305,7 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "confirmation",
         "preanalyticRisk": "high",
@@ -3094,9 +3315,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, Erwachsene, je fünf Studien: EMA-IgA 1:5, 88,0 % / 99,6 %. Die separat gepoolte LR+ von 340,7 weicht bei gerundeter Spezifität stark vom Rechenwert 220 ab. Der sehr breite Unsicherheitsbereich ist entscheidend. LR−-Intervall durch Kehrwertbildung in umgekehrter Reihenfolge aus der letzten Spalte.",
+          "note": "Tabelle 2: LR-Punkte aus der gerundeten Testgüte, Intervalle aus den publizierten LR. Keine bedingte Testgüte."
         },
         "sensitivityInterval": {
           "low": 0.752,
@@ -3105,6 +3326,14 @@
         "specificityInterval": {
           "low": 0.923,
           "high": 1
+        },
+        "lrPositiveInterval": {
+          "low": 12.2,
+          "high": 9539.8
+        },
+        "lrNegativeInterval": {
+          "low": 0.06802721088435375,
+          "high": 0.25641025641025644
         }
       }
     ],
@@ -3176,13 +3405,20 @@
             "url": "https://doi.org/10.1159/000490384",
             "kind": "Leitlinie",
             "note": "Empfiehlt TRAb-basierte Diagnostik und Bildgebungskontext bei unklarer Ursache der Thyreotoxikose."
+          },
+          {
+            "title": "American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum",
+            "year": 2026,
+            "url": "https://doi.org/10.1177/10507256261445624",
+            "kind": "Leitlinie",
+            "note": "Diagnostik in der Stillzeit: Vorgehen abhängig vom Radiopharmakon. Für 99mTc-Pertechnetat und 123I unterschiedliche Stillpausen; keine 131I-Therapie in der Stillzeit."
           }
         ],
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "low",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "moderate",
@@ -3221,7 +3457,7 @@
         "population": "Personen mit CKD-Risikofaktoren oder zufällig erniedrigter eGFR.",
         "rationale": "KDIGO empfiehlt bei CKD-Risiko die GFR-Bewertung zusammen mit Urinalbumin; eGFRcr ist Basis, eGFRcr-cys genauer, wenn verfügbar.",
         "limitations": "Kein binärer LR-Test. Einzelwert beweist keine CKD; Muskelmasse, Ernährung, akute Erkrankung und Medikamente können Kreatinin/eGFR verfälschen.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3229,13 +3465,20 @@
             "year": 2024,
             "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
             "kind": "Leitlinie",
-            "note": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist."
+            "note": "KDIGO 2024, Praxispunkt 1.1.1.1 und Empfehlung 1.1.2.1: eGFR und Albuminurie; zur GFR-Einteilung die Kombination aus Kreatinin und Cystatin C verwenden, wenn verfügbar."
+          },
+          {
+            "title": "DEGAM: Chronische Nierenkrankheit in der Hausarztpraxis",
+            "year": 2024,
+            "url": "https://www.degam.de/leitlinie-s3-053-048",
+            "kind": "Leitlinie",
+            "note": "S3 053-048, Version 2.0: Erstabklärung ohne Nierenersatztherapie, Albuminurie und Abschätzung des Progressionsrisikos."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Kategorien und Anwendbarkeit abgeglichen. Keine binäre LR. Fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Als Definitions- und Stagingbaustein verwenden, nicht als einzelner Bayes-LR-Test. Chronizität über mindestens 3 Monate prüfen.",
@@ -3259,10 +3502,10 @@
         "calculationMode": "categorical",
         "nonComputableReason": "Dieses Verfahren liefert eine Kategorie beziehungsweise Risikoklasse statt einer universellen binären Likelihood-Ratio.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "KDIGO 2024, Praxispunkt 1.1.1.1 und Empfehlung 1.1.2.1: eGFR und Albuminurie; zur GFR-Einteilung die Kombination aus Kreatinin und Cystatin C verwenden, wenn verfügbar.",
+          "note": "KDIGO 2024, Einteilung nach GFR und Albuminurie. Prognose nicht als diagnostische Testgüte übernehmen."
         }
       }
     ]
@@ -3288,7 +3531,7 @@
         "population": "CKD-Risikopersonen oder unklare eGFRcr-Befunde.",
         "rationale": "KDIGO bewertet die kombinierte Gleichung als genauer als Einzelmarker.",
         "limitations": "Kein eigenständiger LR-Test. Cystatin C kann durch Entzündung, Schilddrüsenstatus, Steroide und Adipositas beeinflusst werden.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3296,13 +3539,20 @@
             "year": 2024,
             "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
             "kind": "Leitlinie",
-            "note": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist."
+            "note": "KDIGO 2024, Praxispunkt 1.1.1.1 und Empfehlung 1.1.2.1: eGFR und Albuminurie; zur GFR-Einteilung die Kombination aus Kreatinin und Cystatin C verwenden, wenn verfügbar."
+          },
+          {
+            "title": "DEGAM: Chronische Nierenkrankheit in der Hausarztpraxis",
+            "year": 2024,
+            "url": "https://www.degam.de/leitlinie-s3-053-048",
+            "kind": "Leitlinie",
+            "note": "S3 053-048, Version 2.0: Erstabklärung ohne Nierenersatztherapie, Albuminurie und Abschätzung des Progressionsrisikos."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Kategorien und Anwendbarkeit abgeglichen. Keine binäre LR. Fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "moderate",
         "applicabilityWarning": "Verbessert die GFR-Schätzung, ersetzt aber nicht Chronizitäts- und Ursachenklärung.",
@@ -3319,10 +3569,10 @@
         "calculationMode": "categorical",
         "nonComputableReason": "Dieses Verfahren liefert eine Kategorie beziehungsweise Risikoklasse statt einer universellen binären Likelihood-Ratio.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "KDIGO 2024, Praxispunkt 1.1.1.1 und Empfehlung 1.1.2.1: eGFR und Albuminurie; zur GFR-Einteilung die Kombination aus Kreatinin und Cystatin C verwenden, wenn verfügbar.",
+          "note": "KDIGO 2024, Einteilung nach GFR und Albuminurie. Prognose nicht als diagnostische Testgüte übernehmen."
         }
       }
     ]
@@ -3348,7 +3598,7 @@
         "population": "CKD-Risikopersonen, Diabetes, Hypertonie, kardiovaskuläre Erkrankung oder auffällige eGFR.",
         "rationale": "KDIGO klassifiziert CKD nach Ursache, GFR und Albuminurie; UACR trägt wesentlich zu Prognose und Risikoabschätzung bei.",
         "limitations": "Kein binärer LR-Test; Albuminurie kann transient sein und muss bestätigt werden.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3356,13 +3606,20 @@
             "year": 2024,
             "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
             "kind": "Leitlinie",
-            "note": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist."
+            "note": "KDIGO 2024, Praxispunkte 1.3.1.1–1.3.1.3: bevorzugt UACR im ersten Morgenurin; ≥30 mg/g aus einer Spontanprobe mit einer Morgenprobe bestätigen."
+          },
+          {
+            "title": "DEGAM: Chronische Nierenkrankheit in der Hausarztpraxis",
+            "year": 2024,
+            "url": "https://www.degam.de/leitlinie-s3-053-048",
+            "kind": "Leitlinie",
+            "note": "S3 053-048, Version 2.0: Erstabklärung ohne Nierenersatztherapie, Albuminurie und Abschätzung des Progressionsrisikos."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Kategorien und Anwendbarkeit abgeglichen. Keine binäre LR. Fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Albuminurie immer wiederholen und mit eGFR, Sediment und klinischem Kontext interpretieren.",
@@ -3371,7 +3628,7 @@
         "specimen": "Urin",
         "preanalytics": [
           "Sport, Fieber, Harnwegsinfekt, Menstruation und Hyperglykämie können UACR transient erhöhen",
-          "Morgenurin reduziert Variabilität"
+          "UACR ≥30 mg/g in einer Spontanprobe: im Mittelstrahl des ersten Morgenurins bestätigen."
         ],
         "medicationInterferences": [
           "RAAS-Blockade und SGLT2-Hemmer können Albuminurie therapeutisch senken"
@@ -3379,10 +3636,10 @@
         "calculationMode": "categorical",
         "nonComputableReason": "Dieses Verfahren liefert eine Kategorie beziehungsweise Risikoklasse statt einer universellen binären Likelihood-Ratio.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Definiert CKD über Struktur- oder Funktionsauffälligkeiten über mindestens 3 Monate und empfiehlt GFR- plus Albuminurie-Bewertung; eGFRcr-cys ist genauer, wenn Cystatin C verfügbar ist.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "KDIGO 2024, Praxispunkte 1.3.1.1–1.3.1.3: bevorzugt UACR im ersten Morgenurin; ≥30 mg/g aus einer Spontanprobe mit einer Morgenprobe bestätigen.",
+          "note": "KDIGO 2024, Einteilung nach GFR und Albuminurie. Prognose nicht als diagnostische Testgüte übernehmen."
         }
       }
     ]
@@ -3475,9 +3732,16 @@
         "population": "Patienten mit persistierender Hämaturie, Proteinurie oder nephritischem Syndrom.",
         "rationale": "Dysmorphe Erythrozyten, Akanthozyten und Erythrozytenzylinder erhöhen die Wahrscheinlichkeit glomerulärer Erkrankungen deutlich, sind aber untersucherabhängig.",
         "limitations": "Keine einheitlichen LR-Werte für alle GN-Formen; Sensitivität hängt stark von Probe, Timing und Erfahrung ab.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
+          {
+            "title": "Stark et al.: Glomerular Hematuria for the Diagnosis of Glomerulonephritis",
+            "year": 2025,
+            "url": "https://doi.org/10.1159/000545051",
+            "kind": "Studie",
+            "note": "Tabelle 3: Akanthozyten oder Erythrozytenzylinder bei 86/114 Personen mit bioptisch gesicherter Glomerulonephritis, negativer Befund bei 139/162 ohne Glomerulonephritis (Sensitivität 75 %, Spezifität 86 %). Spezialmikroskopie in einer selektierten Biopsiekohorte."
+          },
           {
             "title": "KDIGO 2021 Clinical Practice Guideline for the Management of Glomerular Diseases",
             "year": 2021,
@@ -3496,10 +3760,10 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Studienkontext und Bezugsdiagnose abgeglichen; fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
-        "applicabilityWarning": "Als qualitativer Befund mit hoher klinischer Bedeutung anzeigen; nicht als universeller LR berechnen.",
+        "applicabilityWarning": "Ein unauffälliges Sediment schließt eine Glomerulonephritis nicht aus.",
         "reviewPriority": "medium",
         "purpose": "diagnostic-support",
         "specimen": "Urin",
@@ -3511,12 +3775,12 @@
           "Erythrozytenzylinder oder rascher eGFR-Abfall sind dringliche Warnzeichen."
         ],
         "calculationMode": "workflow-only",
-        "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
+        "nonComputableReason": "Die Testgüte aus einer spezialisierten Biopsiekohorte ist nicht ohne Weiteres auf die Routineuntersuchung in der Praxis übertragbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Leitlinie zu glomerulären Erkrankungen; Urinsediment, Serologie, klinischer Kontext und Nierenbiopsie sind je nach Syndrom diagnostische Bausteine.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 3: Akanthozyten oder Erythrozytenzylinder bei 86/114 Personen mit bioptisch gesicherter Glomerulonephritis, negativer Befund bei 139/162 ohne Glomerulonephritis (Sensitivität 75 %, Spezifität 86 %). Spezialmikroskopie in einer selektierten Biopsiekohorte.",
+          "note": "Bezug: Glomerulonephritis, nicht jede Glomerulopathie. Keine Übernahme als universelles LR-Paar."
         }
       }
     ]
@@ -3542,7 +3806,7 @@
         "population": "Selektierte Patienten mit nephritischem/nephrotischem Syndrom, raschem eGFR-Abfall oder unklarer Proteinurie/Hämaturie.",
         "rationale": "Die Biopsie ist bei vielen glomerulären Erkrankungen für Diagnose, Klassifikation und Therapieentscheidung zentral.",
         "limitations": "Invasiv, Sampling-Fehler möglich; nicht zur unselektierten Abklärung geringfügiger Auffälligkeiten.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3551,12 +3815,19 @@
             "url": "https://kdigo.org/guidelines/gd/",
             "kind": "Leitlinie",
             "note": "Leitlinie zu glomerulären Erkrankungen; Urinsediment, Serologie, klinischer Kontext und Nierenbiopsie sind je nach Syndrom diagnostische Bausteine."
+          },
+          {
+            "title": "KDIGO 2025: IgA-Nephropathie und IgA-Vaskulitis",
+            "kind": "Leitlinie",
+            "year": 2025,
+            "url": "https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf#page=15",
+            "note": "Praxishinweis 1.2.1: spezifische Indikation zur Biopsie bei Verdacht auf IgA-Nephropathie."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Geltungsbereich der jeweiligen Untergruppe beachten. Keine allgemeingültige Testgüte.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Biopsie ist ein Klassifikations-/Bestätigungsschritt, kein Bayes-Screeningtest.",
@@ -3574,10 +3845,13 @@
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
           "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Leitlinie zu glomerulären Erkrankungen; Urinsediment, Serologie, klinischer Kontext und Nierenbiopsie sind je nach Syndrom diagnostische Bausteine.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
-        }
+          "checkedAt": "2026-12-27",
+          "location": "Praxishinweis 1.2.1: spezifische Indikation zur Biopsie bei Verdacht auf IgA-Nephropathie.",
+          "note": "Aktualisierung für die genannte Untergruppe; keine universelle LR für das gesamte Verfahren."
+        },
+        "interpretationCautions": [
+          "Bei möglicher IgA-Nephropathie und Proteinurie ≥0,5 g/Tag oder Äquivalent bei Erwachsenen ohne Kontraindikation eine Nierenbiopsie erwägen. Dies ist keine allgemeine Schwelle für jede Glomerulonephritis."
+        ]
       }
     ]
   },
@@ -3602,7 +3876,7 @@
         "population": "Patienten mit nephritischem Syndrom, RPGN-Verdacht, systemischen Zeichen oder passendem Urinsediment.",
         "rationale": "Serologie kann die Differenzialdiagnose stark lenken, ist aber kein einzelner Test für GN insgesamt.",
         "limitations": "Positive Autoantikörper können unspezifisch sein; negative Serologie schließt nicht jede GN aus.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3611,12 +3885,19 @@
             "url": "https://kdigo.org/guidelines/gd/",
             "kind": "Leitlinie",
             "note": "Leitlinie zu glomerulären Erkrankungen; Urinsediment, Serologie, klinischer Kontext und Nierenbiopsie sind je nach Syndrom diagnostische Bausteine."
+          },
+          {
+            "title": "KDIGO 2024: ANCA-assoziierte Vaskulitis",
+            "kind": "Leitlinie",
+            "year": 2024,
+            "url": "https://kdigo.org/wp-content/uploads/2024/05/KDIGO-2024-ANCA-Vasculitis-Guideline-Update.pdf#page=15",
+            "note": "Praxishinweis 9.1.1: rasche Verschlechterung bei passender Klinik und positiver MPO- oder PR3-ANCA-Serologie."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Geltungsbereich der jeweiligen Untergruppe beachten. Keine allgemeingültige Testgüte.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "moderate",
         "applicabilityWarning": "Nicht als einheitliche LR berechnen; nur syndrombezogen interpretieren.",
@@ -3624,15 +3905,16 @@
         "purpose": "differential-diagnosis",
         "specimen": "Serum/Plasma",
         "interpretationCautions": [
+          "Rascher Nierenfunktionsverlust bei passender Vaskulitis-Klinik und positiven MPO- oder PR3-ANCA: sofortige fachärztliche Notfallabklärung, nicht auf den Biopsiebefund warten.",
           "Bei RPGN-Verdacht zählt Zeit: Serologie darf Biopsie/Therapieentscheidung nicht unnötig verzögern."
         ],
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
           "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Leitlinie zu glomerulären Erkrankungen; Urinsediment, Serologie, klinischer Kontext und Nierenbiopsie sind je nach Syndrom diagnostische Bausteine.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "checkedAt": "2026-12-27",
+          "location": "Praxishinweis 9.1.1: rasche Verschlechterung bei passender Klinik und positiver MPO- oder PR3-ANCA-Serologie.",
+          "note": "Aktualisierung für die genannte Untergruppe; keine universelle LR für das gesamte Verfahren."
         }
       }
     ]
@@ -3658,7 +3940,7 @@
         "population": "Stabiler Thoraxschmerz, zur invasiven Angiografie überwiesen. Ziel ist eine anatomische Stenose ≥50 %.",
         "rationale": "Individualdaten-Metaanalyse, Ergebnisse gegen invasive Koronarangiografie: CCTA 94,6 % / 76,3 %.",
         "limitations": "Selektierte Überweisungskohorte. Keine Aussage über akutes Koronarsyndrom oder die hämodynamische Relevanz einer Stenose.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3674,6 +3956,13 @@
             "url": "https://doi.org/10.1016/j.jacc.2021.07.053",
             "kind": "Leitlinie",
             "note": "Ordnet CCTA bei stabilem Thoraxschmerz nach klinischem Risiko und Patienteneigenschaften ein."
+          },
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
           }
         ],
         "reviewStatus": "needs-review",
@@ -3739,7 +4028,7 @@
         "population": "Stabiler Thoraxschmerz, zur invasiven Angiografie überwiesen. Ziel ist eine anatomische Stenose ≥50 %.",
         "rationale": "Individualdaten-Metaanalyse, Ergebnisse gegen invasive Koronarangiografie: Belastungs-EKG 54,9 % / 60,9 %.",
         "limitations": "Selektierte Überweisungskohorte. Keine Aussage über akutes Koronarsyndrom oder die hämodynamische Relevanz einer Stenose.",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -3755,6 +4044,13 @@
             "url": "https://www.jacc.org/doi/10.1016/j.jacc.2021.07.053",
             "kind": "Leitlinie",
             "note": "Empfiehlt diagnostische Testauswahl bei stabilem und akutem Thoraxschmerz nach Risiko, Fragestellung, EKG-Interpretierbarkeit und Testverfügbarkeit."
+          },
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
           }
         ],
         "reviewStatus": "needs-review",
@@ -3763,7 +4059,7 @@
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "moderate",
-        "applicabilityWarning": "Selektierte Überweisungskohorte. Keine Aussage über akutes Koronarsyndrom oder die hämodynamische Relevanz einer Stenose.",
+        "applicabilityWarning": "Keine verlässliche Ischämiebeurteilung bei nicht interpretierbarer ST-Strecke, etwa bei Linksschenkelblock. Wenn verfügbar, wird zur Erstdiagnostik die Bildgebung bevorzugt.",
         "reviewPriority": "medium",
         "purpose": "functional-testing",
         "specimen": "EKG/Belastung",
@@ -3799,16 +4095,88 @@
   },
   {
     "id": "stress-cmr-cad",
-    "name": "Stress-Kard-MRT",
+    "name": "Stress-MRT des Herzens (CMR)",
     "category": "Kardiologie",
     "conditionId": "obstruktive-koronare-herzkrankheit",
     "condition": "Obstruktive koronare Herzkrankheit",
     "description": "Funktionelle Ischämiediagnostik und Myokardcharakterisierung bei KHK-Verdacht.",
     "evidenceProfiles": [
       {
+        "id": "stress-cmr-cad-ricci-2023",
+        "testId": "stress-cmr-cad",
+        "label": "Stress-MRT · Ricci et al. 2023",
+        "kind": "curated",
+        "method": "Perfusion oder Wandbewegung unter Belastung, Auswertung pro Person",
+        "cutoff": "Anatomisch obstruktive KHK gemäß der jeweiligen Angiografie-Definition, nicht der FFR-Endpunkt.",
+        "procedure": "Koffein/Methylxanthine vor Vasodilatatorstress beachten; MRT-Kontraindikationen prüfen.",
+        "sensitivity": 0.84,
+        "specificity": 0.79,
+        "population": "Stabile Beschwerden bei bekannter oder vermuteter KHK. 30 Studien mit 7.496 symptomatischen Personen im Vergleich mit invasiver Koronarangiografie.",
+        "rationale": "Abbildung 1A, patientenbezogen gegen invasive Angiografie: Sensitivität 84 %, Spezifität 79 %. LR aus diesen Anteilen abgeleitet. Publiziert gerundet LR+ 4,0 und LR− 0,2 mit 95-%-KI.",
+        "limitations": "Unterschiedliche Protokolle und Vorerkrankungen. Keine Aussage über das akute Koronarsyndrom oder das absolute Ereignisrisiko.",
+        "lastReviewed": "2026-12-27",
+        "isDefault": true,
+        "sources": [
+          {
+            "title": "Ricci et al.: Diagnostic and Prognostic Value of Stress Cardiovascular Magnetic Resonance Imaging",
+            "year": 2023,
+            "kind": "Review",
+            "url": "https://doi.org/10.1001/jamacardio.2023.1290",
+            "note": "Abbildung 1A, patientenbezogen gegen invasive Angiografie: Sensitivität 84 %, Spezifität 79 %. LR aus diesen Anteilen abgeleitet. Publiziert gerundet LR+ 4,0 und LR− 0,2 mit 95-%-KI."
+          },
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
+          }
+        ],
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "partial",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "diagnostic-support",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Die MRT prüft die Ischämie; diese Auswertung vergleicht mit anatomischen Stenosen. FFR-basierte Ergebnisse sind davon getrennt.",
+        "reviewPriority": "medium",
+        "purpose": "functional-imaging",
+        "specimen": "Bildgebung",
+        "lrPositive": 4.000000000000001,
+        "lrNegative": 0.20253164556962028,
+        "preanalytics": [
+          "Koffein/Methylxanthine vor vasodilatatorischem Stress vermeiden",
+          "MRT-Sicherheit und Nierenfunktion für Kontrastmittel prüfen"
+        ],
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Abbildung 1A, patientenbezogen gegen invasive Angiografie: Sensitivität 84 %, Spezifität 79 %. LR aus diesen Anteilen abgeleitet. Publiziert gerundet LR+ 4,0 und LR− 0,2 mit 95-%-KI.",
+          "note": "Diagnostische Auswertung pro Person (Abb. 1A), nicht pro Gefäß, gegen FFR oder zur Prognose. Fachliche Freigabe offen."
+        },
+        "sensitivityInterval": {
+          "low": 0.79,
+          "high": 0.88
+        },
+        "specificityInterval": {
+          "low": 0.73,
+          "high": 0.84
+        },
+        "lrPositiveInterval": {
+          "low": 3,
+          "high": 5.3
+        },
+        "lrNegativeInterval": {
+          "low": 0.2,
+          "high": 0.3
+        }
+      },
+      {
         "id": "stress-cmr-cad-meta-start",
         "testId": "stress-cmr-cad",
-        "label": "Stress-CMR, stabiler Thoraxschmerz",
+        "label": "Stress-MRT · Saraste und Knuuti 2020",
         "kind": "curated",
         "method": "Pharmakologische Stress-Perfusions-CMR ± Late Enhancement",
         "cutoff": "Induzierbare Ischämie, anatomische Referenz >50 % Stenose, nicht FFR ≤0,80",
@@ -3818,8 +4186,8 @@
         "population": "Stabiler Thoraxschmerz, zur invasiven Angiografie überwiesen. Ziel ist eine anatomische Stenose über 50 %.",
         "rationale": "Tabelle 1, anatomischer Endpunkt: Stress-CMR 90 % / 80 %. LR-Intervalle aus der Tabelle, Punktwerte aus der gerundeten Testgüte.",
         "limitations": "Selektierte Überweisungskohorte. Keine Aussage über akutes Koronarsyndrom oder die hämodynamische Relevanz einer Stenose.",
-        "lastReviewed": "2026-12-20",
-        "isDefault": true,
+        "lastReviewed": "2026-12-27",
+        "isDefault": false,
         "sources": [
           {
             "title": "Saraste & Knuuti: ESC 2019 guidelines for chronic coronary syndromes, recommendations for cardiovascular imaging",
@@ -3834,6 +4202,13 @@
             "url": "https://www.jacc.org/doi/10.1016/j.jacc.2021.07.053",
             "kind": "Leitlinie",
             "note": "Empfiehlt diagnostische Testauswahl bei stabilem und akutem Thoraxschmerz nach Risiko, Fragestellung, EKG-Interpretierbarkeit und Testverfügbarkeit."
+          },
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
           }
         ],
         "reviewStatus": "needs-review",
@@ -3959,9 +4334,16 @@
         "population": "Thoraxschmerz/Dyspnoe, V. a. strukturelle Herzerkrankung oder Komplikation.",
         "rationale": "Echo hilft bei Differenzialdiagnosen und Funktion, schließt stabile obstruktive KHK aber nicht zuverlässig aus.",
         "limitations": "Normales Ruhe-Echo schließt KHK nicht aus; Wandbewegungsstörungen können alt oder nicht-ischämisch sein.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
+          },
           {
             "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
             "year": 2021,
@@ -3983,10 +4365,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Empfiehlt diagnostische Testauswahl bei stabilem und akutem Thoraxschmerz nach Risiko, Fragestellung, EKG-Interpretierbarkeit und Testverfügbarkeit.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik.",
+          "note": "Stellenwert bei stabilen Beschwerden mit ESC 2024 abgeglichen. Klinischer Ablauf, keine binäre Testgüte."
         }
       }
     ]
@@ -4012,9 +4394,16 @@
         "population": "Hochrisiko, persistierende Beschwerden, pathologische nichtinvasive Diagnostik oder ACS-Kontext.",
         "rationale": "ICA ist Entscheidungs- und Therapieverfahren, nicht erster Screeningtest bei niedriger Prätestwahrscheinlichkeit.",
         "limitations": "Invasiv; anatomische Stenose allein beweist nicht immer Ischämie.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
+          {
+            "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
+            "year": 2024,
+            "url": "https://doi.org/10.1093/eurheartj/ehae177",
+            "kind": "Leitlinie",
+            "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
+          },
           {
             "title": "2021 AHA/ACC Guideline for the Evaluation and Diagnosis of Chest Pain",
             "year": 2021,
@@ -4039,10 +4428,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Empfiehlt diagnostische Testauswahl bei stabilem und akutem Thoraxschmerz nach Risiko, Fragestellung, EKG-Interpretierbarkeit und Testverfügbarkeit.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik.",
+          "note": "Stellenwert bei stabilen Beschwerden mit ESC 2024 abgeglichen. Klinischer Ablauf, keine binäre Testgüte."
         }
       }
     ]
@@ -4061,35 +4450,35 @@
         "label": "PHPT-Kernmuster",
         "kind": "curated",
         "method": "Albuminkorrigiertes oder ionisiertes Calcium plus intaktes PTH",
-        "cutoff": "Hyperkalzämie mit nicht supprimiertem PTH; normokalzämische PHPT nur nach Ausschluss sekundärer Ursachen",
-        "procedure": "Calcium wiederholen, Albumin/ionisiertes Calcium, PTH, Vitamin D und eGFR prüfen.",
+        "cutoff": "Erhöhtes albuminkorrigiertes Calcium und erhöhtes oder unangemessen normales PTH: zweimal im Abstand von mindestens zwei Wochen.",
+        "procedure": "Calcium und PTH zusammen messen. Bei Verdacht auf normokalzämischen PHPT zusätzlich ionisiertes Calcium, 25-OH-Vitamin D und Nierenfunktion prüfen.",
         "sensitivity": null,
         "specificity": null,
         "population": "Hyperkalzämie, Osteoporose, Nephrolithiasis oder zufällig erhöhte Calciumwerte.",
         "rationale": "Leitlinien definieren PHPT über Calcium-PTH-Konstellation und Ausschluss wichtiger Differenzialdiagnosen.",
         "limitations": "Kein einzelner LR-Test; Vitamin-D-Mangel, CKD, Lithium/Thiazide und FHH können die Interpretation verändern.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "Evaluation and Management of Primary Hyperparathyroidism: Fifth International Workshop",
+            "title": "Bilezikian et al.: Evaluation and Management of Primary Hyperparathyroidism. Fifth International Workshop",
             "year": 2022,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36245251/",
+            "url": "https://doi.org/10.1002/jbmr.4677",
             "kind": "Leitlinie",
-            "note": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus."
+            "note": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen."
           },
           {
-            "title": "Guidelines for the Management of Asymptomatic Primary Hyperparathyroidism: Fourth International Workshop",
-            "year": 2014,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393490/",
+            "title": "Bollerslev et al.: European expert consensus on practical management of parathyroid disorders (PARAT 2021)",
+            "year": 2022,
+            "url": "https://doi.org/10.1530/EJE-21-1044",
             "kind": "Leitlinie",
-            "note": "Beschreibt Diagnose über albuminkorrigiertes Calcium und PTH sowie die Rolle von Vitamin-D-Status und Urincalcium/FHH-Abgrenzung."
+            "note": "Frage 1 zur Unterscheidung von FHH und PHPT: Calcium- und Kreatininwerte aus zeitgleicher Blut- und 24-Stunden-Urinsammlung. CCCR unter 0,01 hat begrenzte Trennschärfe; auch bei etwa 18 % der operativ bestätigten PHPT-Fälle."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Zwei internationale Konsensdokumente abgeglichen; menschliche Prüfung offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Als Musterdiagnose interpretieren, nicht als isolierte Prozentrechnung.",
@@ -4107,15 +4496,15 @@
           "Calcium-/Vitamin-D-Supplemente dokumentieren"
         ],
         "interpretationCautions": [
-          "Normales PTH ist bei Hyperkalzämie inadäquat und kann für PHPT sprechen."
+          "Normokalzämischer PHPT: wiederholt erhöhtes PTH bei normalem korrigiertem und ionisiertem Calcium über 3–6 Monate. Sekundäre Ursachen zuerst ausschließen."
         ],
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen.",
+          "note": "Diagnostische Konstellation; kein eigenständiger binärer Test."
         }
       }
     ]
@@ -4133,36 +4522,36 @@
         "testId": "urinary-calcium-cccr-phpt",
         "label": "FHH-Abgrenzung / Calciurie",
         "kind": "curated",
-        "method": "24h-Urincalcium und Calcium-Kreatinin-Clearance-Ratio",
-        "cutoff": "CCCR <0,01 spricht für FHH, Überlappungen möglich; lokale Einheiten prüfen",
-        "procedure": "24h-Sammlung mit Kreatinin-Plausibilität; Nierenfunktion, Vitamin D und Thiazide beachten.",
+        "method": "Calcium-Kreatinin-Clearance-Quotient (CCCR) aus Serum und 24-Stunden-Urin",
+        "cutoff": "CCCR < 0,01: Hinweis auf familiäre hypokalziurische Hyperkalzämie (FHH), kein Beweis.",
+        "procedure": "Calcium und Kreatinin aus Blut und zeitgleich gesammeltem 24-Stunden-Urin bestimmen. Vollständigkeit der Sammlung und Einheiten prüfen.",
         "sensitivity": null,
         "specificity": null,
         "population": "Hyperkalzämie mit nicht supprimiertem PTH, besonders vor OP-Entscheidung oder atypischem Bild.",
         "rationale": "Leitlinien empfehlen Urincalcium/CCCR zur Differenzialdiagnose FHH und zur renalen Risikoeinordnung.",
-        "limitations": "Thiazide, CKD, Vitamin-D-Mangel und Sammelfehler können Werte verfälschen.",
-        "lastReviewed": "2026-06-01",
+        "limitations": "Auch bei primärem Hyperparathyreoidismus kann der Quotient niedrig sein. Nierenfunktion, Vitamin-D-Mangel, Thiazide, frühere Calciumwerte und Familienanamnese berücksichtigen.",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "Evaluation and Management of Primary Hyperparathyroidism: Fifth International Workshop",
+            "title": "Bollerslev et al.: European expert consensus on practical management of parathyroid disorders (PARAT 2021)",
             "year": 2022,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36245251/",
+            "url": "https://doi.org/10.1530/EJE-21-1044",
             "kind": "Leitlinie",
-            "note": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus."
+            "note": "Frage 1 zur Unterscheidung von FHH und PHPT: Calcium- und Kreatininwerte aus zeitgleicher Blut- und 24-Stunden-Urinsammlung. CCCR unter 0,01 hat begrenzte Trennschärfe; auch bei etwa 18 % der operativ bestätigten PHPT-Fälle."
           },
           {
-            "title": "Guidelines for the Management of Asymptomatic Primary Hyperparathyroidism: Fourth International Workshop",
-            "year": 2014,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393490/",
+            "title": "Bilezikian et al.: Evaluation and Management of Primary Hyperparathyroidism. Fifth International Workshop",
+            "year": 2022,
+            "url": "https://doi.org/10.1002/jbmr.4677",
             "kind": "Leitlinie",
-            "note": "Beschreibt Diagnose über albuminkorrigiertes Calcium und PTH sowie die Rolle von Vitamin-D-Status und Urincalcium/FHH-Abgrenzung."
+            "note": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Zwei internationale Konsensdokumente abgeglichen; menschliche Prüfung offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Nicht als alleiniger PHPT-Ausschluss verwenden; Überlappungen mit FHH möglich.",
@@ -4180,10 +4569,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Frage 1 zur Unterscheidung von FHH und PHPT: Calcium- und Kreatininwerte aus zeitgleicher Blut- und 24-Stunden-Urinsammlung. CCCR unter 0,01 hat begrenzte Trennschärfe; auch bei etwa 18 % der operativ bestätigten PHPT-Fälle.",
+          "note": "Diagnostische Konstellation; kein eigenständiger binärer Test."
         }
       }
     ]
@@ -4209,28 +4598,28 @@
         "population": "Hyperkalzämie, erhöhtes PTH oder Verdacht auf sekundären Hyperparathyreoidismus.",
         "rationale": "Vitamin-D-Mangel kann PTH erhöhen, normokalzämische PHPT imitieren oder PHPT maskieren.",
         "limitations": "Kein PHPT-Test, sondern Kontextvariable.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "Evaluation and Management of Primary Hyperparathyroidism: Fifth International Workshop",
+            "title": "Bilezikian et al.: Evaluation and Management of Primary Hyperparathyroidism. Fifth International Workshop",
             "year": 2022,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36245251/",
+            "url": "https://doi.org/10.1002/jbmr.4677",
             "kind": "Leitlinie",
-            "note": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus."
+            "note": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen."
           },
           {
-            "title": "Guidelines for the Management of Asymptomatic Primary Hyperparathyroidism: Fourth International Workshop",
-            "year": 2014,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393490/",
+            "title": "Bollerslev et al.: European expert consensus on practical management of parathyroid disorders (PARAT 2021)",
+            "year": 2022,
+            "url": "https://doi.org/10.1530/EJE-21-1044",
             "kind": "Leitlinie",
-            "note": "Beschreibt Diagnose über albuminkorrigiertes Calcium und PTH sowie die Rolle von Vitamin-D-Status und Urincalcium/FHH-Abgrenzung."
+            "note": "Frage 1 zur Unterscheidung von FHH und PHPT: Calcium- und Kreatininwerte aus zeitgleicher Blut- und 24-Stunden-Urinsammlung. CCCR unter 0,01 hat begrenzte Trennschärfe; auch bei etwa 18 % der operativ bestätigten PHPT-Fälle."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "Zwei internationale Konsensdokumente abgeglichen; menschliche Prüfung offen.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "low",
         "applicabilityWarning": "Nicht als Diagnose- oder Ausschlusstest für PHPT verwenden.",
@@ -4240,10 +4629,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Aktuelle Workshop-Leitlinie zu Diagnostik und Management von primärem Hyperparathyreoidismus.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen.",
+          "note": "Diagnostische Konstellation; kein eigenständiger binärer Test."
         }
       }
     ]
@@ -4267,17 +4656,17 @@
         "sensitivity": null,
         "specificity": null,
         "population": "Resistente Hypertonie, unerklärter Nierenfunktionsabfall, Flash-Lungenödem oder FMD-/Atherosklerose-Kontext.",
-        "rationale": "ACR nennt Ultraschall, CT und MRT als primäre Modalitäten; aktuelle Reviews zeigen heterogene Duplexparameter, daher vorerst keine harte LR-Modellierung.",
+        "rationale": "Bei Verdacht auf renovaskuläre Hypertonie zunächst Duplexsonografie, je nach Nierenfunktion auch MR- oder CT-Angiografie. Bei eGFR <30 ml/min/1,73 m² bevorzugt Duplex oder geeignete MR-Angiografie statt routinemäßiger CT-Angiografie; Kontrastmittelrisiko individuell prüfen.",
         "limitations": "Untersucherabhängig; Adipositas, Darmgas, Nierenlage, Zubehörarterien und FMD-Lokalisation können Befundqualität begrenzen.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "ACR Appropriateness Criteria: Renovascular Hypertension",
-            "year": 2017,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29101991/",
+            "title": "ACR Appropriateness Criteria: Renovascular Hypertension, Update 2026",
+            "year": 2026,
+            "url": "https://doi.org/10.1016/j.jacr.2026.02.010",
             "kind": "Leitlinie",
-            "note": "Beschreibt CT, MRT und Ultraschall als primäre Bildgebungsmodalitäten bei Verdacht auf renovaskuläre Hypertonie abhängig von Nierenfunktion und klinischem Szenario."
+            "note": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt."
           },
           {
             "title": "Accuracy of Duplex Ultrasound for Detecting Renal Artery Stenosis: A Systematic Review",
@@ -4285,12 +4674,19 @@
             "url": "https://journals.sagepub.com/doi/10.1177/15443167231223551",
             "kind": "Review",
             "note": "Systematischer Review: Duplexparameter und Schwellenwerte sind heterogen, weshalb kein universeller gepoolter LR-Wert sinnvoll ist."
+          },
+          {
+            "title": "ACR: Auswahl der Bildgebung nach Nierenfunktion",
+            "year": 2026,
+            "url": "https://acsearch.acr.org/docs/69374/Narrative/",
+            "kind": "Leitlinie",
+            "note": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "ACR 2026, Auswahl der Bildgebung. Keine gemeinsame binäre Testgüte über alle Modalitäten oder Stenosegrade.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Als bildgebender Baustein bei hoher klinischer Prätestwahrscheinlichkeit, nicht als universeller LR-Test.",
@@ -4307,10 +4703,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Beschreibt CT, MRT und Ultraschall als primäre Bildgebungsmodalitäten bei Verdacht auf renovaskuläre Hypertonie abhängig von Nierenfunktion und klinischem Szenario.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt.",
+          "note": "Indikationsbezogene Bildgebung, keine quantitative Testbewertung."
         }
       }
     ]
@@ -4334,23 +4730,30 @@
         "sensitivity": null,
         "specificity": null,
         "population": "Selektierte Patienten mit klinisch relevantem Verdacht auf renovaskuläre Hypertonie.",
-        "rationale": "ACR beschreibt CT/MRT/Ultraschall als primäre Modalitäten; Auswahl hängt stark von Nierenfunktion und Szenario ab.",
+        "rationale": "Bei Verdacht auf renovaskuläre Hypertonie zunächst Duplexsonografie, je nach Nierenfunktion auch MR- oder CT-Angiografie. Bei eGFR <30 ml/min/1,73 m² bevorzugt Duplex oder geeignete MR-Angiografie statt routinemäßiger CT-Angiografie; Kontrastmittelrisiko individuell prüfen.",
         "limitations": "Anatomische Stenose ist nicht automatisch Ursache der Hypertonie; Kontrastmittel und Verkalkung/Artefakte beachten.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
-            "title": "ACR Appropriateness Criteria: Renovascular Hypertension",
-            "year": 2017,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29101991/",
+            "title": "ACR Appropriateness Criteria: Renovascular Hypertension, Update 2026",
+            "year": 2026,
+            "url": "https://doi.org/10.1016/j.jacr.2026.02.010",
             "kind": "Leitlinie",
-            "note": "Beschreibt CT, MRT und Ultraschall als primäre Bildgebungsmodalitäten bei Verdacht auf renovaskuläre Hypertonie abhängig von Nierenfunktion und klinischem Szenario."
+            "note": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt."
+          },
+          {
+            "title": "ACR: Auswahl der Bildgebung nach Nierenfunktion",
+            "year": 2026,
+            "url": "https://acsearch.acr.org/docs/69374/Narrative/",
+            "kind": "Leitlinie",
+            "note": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt."
           }
         ],
         "reviewStatus": "needs-review",
         "evidenceQuality": "expert-opinion",
         "dataCompleteness": "partial",
-        "reviewNote": "Neu angelegt als quellenbasierter Startwert; bitte fachlich prüfen, bevor als reviewed markiert.",
+        "reviewNote": "ACR 2026, Auswahl der Bildgebung. Keine gemeinsame binäre Testgüte über alle Modalitäten oder Stenosegrade.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
         "applicabilityWarning": "Nicht breit bei unkomplizierter Hypertonie einsetzen; nur wenn Ergebnis Management verändern würde.",
@@ -4364,10 +4767,10 @@
         "calculationMode": "workflow-only",
         "nonComputableReason": "Dieses Verfahren ist Teil eines klinischen Diagnose- oder Bestätigungsworkflows und nicht als einzelner binärer LR-Test valide berechenbar.",
         "sourceCheck": {
-          "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Beschreibt CT, MRT und Ultraschall als primäre Bildgebungsmodalitäten bei Verdacht auf renovaskuläre Hypertonie abhängig von Nierenfunktion und klinischem Szenario.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt.",
+          "note": "Indikationsbezogene Bildgebung, keine quantitative Testbewertung."
         }
       }
     ]
@@ -4383,19 +4786,26 @@
       {
         "id": "thyroid-us-tirads-guideline",
         "testId": "thyroid-ultrasound-tirads",
-        "label": "EU-/ACR-/ATA-TIRADS Kontext",
+        "label": "Schilddrüsensonografie: EU-TIRADS, ACR TI-RADS und ATA-Muster",
         "kind": "curated",
         "method": "Hochauflösende Sonographie mit strukturierter Risikoklassifikation",
-        "cutoff": "EU-TIRADS/ACR-TIRADS/ATA-Muster und Größenkriterien; Kategorie-spezifisch",
+        "cutoff": "Getrennte Größen- und Risikokriterien der jeweiligen Klassifikation, keine gemeinsame LR.",
         "procedure": "Noduleigenschaften, Größe, Lymphknoten, TSH und Risikoanamnese dokumentieren.",
         "sensitivity": null,
         "specificity": null,
         "population": "Sonografisch nachgewiesene Schilddrüsenknoten.",
         "rationale": "Leitlinien nutzen Sonographiemuster für Risikostratifikation und FNA-Schwellen; eine universelle LR für alle Knoten wäre irreführend.",
         "limitations": "Untersucherabhängig; Systeme unterscheiden sich; Risiko hängt von Knoten-, Patienten- und Selektionsmerkmalen ab.",
-        "lastReviewed": "2026-06-01",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
+          {
+            "title": "ETA Clinical Practice Guidelines for thyroid nodule management",
+            "year": 2023,
+            "url": "https://doi.org/10.1530/ETJ-23-0067",
+            "kind": "Leitlinie",
+            "note": "ETA 2023, Tabellen 1 und 3: EU-TIRADS und Punktion nach Größe, verdächtigen Lymphknoten oder möglicher extrathyreoidaler Ausdehnung."
+          },
           {
             "title": "European Thyroid Association Guidelines for Ultrasound Malignancy Risk Stratification of Thyroid Nodules in Adults: EU-TIRADS",
             "year": 2017,
@@ -4404,15 +4814,8 @@
             "note": "EU-TIRADS strukturiert sonografische Malignitätsrisiken und FNA-Indikationen; Elastografie kann ergänzen, ersetzt die morphologische Risikostratifikation aber nicht."
           },
           {
-            "title": "2023 European Thyroid Association Clinical Practice Guidelines for thyroid nodule management",
-            "year": 2023,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10448590/",
-            "kind": "Leitlinie",
-            "note": "Aktualisierte europäische Leitlinie zu Schilddrüsenknoten, FNA-Indikation, Risikoklassifikation und Kontextfaktoren."
-          },
-          {
             "title": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules",
-            "year": 2015,
+            "year": 2016,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/",
             "kind": "Leitlinie",
             "note": "ATA-Leitlinie mit sonografischen Mustern, FNA-Schwellen, Calcitonin- und molekularer Diagnostik im Kontext klinischer Beurteilung."
@@ -4446,9 +4849,9 @@
         "nonComputableReason": "Dieses Verfahren liefert eine Kategorie beziehungsweise Risikoklasse statt einer universellen binären Likelihood-Ratio.",
         "sourceCheck": {
           "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "EU-TIRADS strukturiert sonografische Malignitätsrisiken und FNA-Indikationen; Elastografie kann ergänzen, ersetzt die morphologische Risikostratifikation aber nicht.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "checkedAt": "2026-12-27",
+          "location": "ETA 2023, Tabellen 1 und 3: EU-TIRADS und Punktion nach Größe, verdächtigen Lymphknoten oder möglicher extrathyreoidaler Ausdehnung.",
+          "note": "EU-TIRADS geprüft; ACR und ATA sind eigene Systeme, keine direkte Umrechnung. Keine universelle LR."
         }
       }
     ]
@@ -4519,22 +4922,22 @@
     "category": "Endokrinologie / Schilddrüse",
     "conditionId": "schilddrusenknoten-malignitatsrisiko",
     "condition": "Schilddrüsenknoten / Malignitätsrisiko",
-    "description": "Zytologische Abklärung bei sonografisch/FNA-kriteriell geeigneten Knoten.",
+    "description": "Zytologische Einordnung punktierter Schilddrüsenknoten nach Bethesda I bis VI.",
     "evidenceProfiles": [
       {
         "id": "thyroid-fna-bethesda-guideline",
         "testId": "thyroid-fna-bethesda",
-        "label": "FNA: Bethesda II vs. V/VI",
+        "label": "Feinnadelpunktion: Bethesda I bis VI",
         "kind": "curated",
         "method": "Ultraschallgestützte Feinnadelaspiration mit Bethesda-Kategorie",
-        "cutoff": "Positiv: Bethesda V/VI; negativ: Bethesda II. Bethesda I/III/IV werden nicht als klares positives oder negatives Ergebnis modelliert.",
-        "procedure": "FNA nach TIRADS/ATA/EU-TIRADS, Größe, Risikoanamnese und Lymphknotenbefund; Probe zytologisch nach Bethesda berichten.",
+        "cutoff": "Sechs zytologische Kategorien, kein gemeinsamer Grenzwert.",
+        "procedure": "Punktionsindikation nach sonografischer Risikoklasse, Größe, Lymphknoten und Anamnese prüfen. Zytologie nach Bethesda beurteilen.",
         "sensitivity": null,
         "specificity": null,
-        "population": "Schilddrüsenknoten mit FNA-Indikation; dichotome Auswertung nur bei verwertbarer benigner oder suspekter/maligner Zytologie.",
-        "rationale": "FNA ist der Standardtest nach sonografischer Risikostratifikation. Die hier verwendeten Startwerte entsprechen der in Endotext zusammengefassten mittleren Sensitivität und Spezifität und dienen nur für eine binäre Lehrdarstellung.",
+        "population": "Erwachsene mit Schilddrüsenknoten und Indikation zur Feinnadelpunktion.",
+        "rationale": "Die zytologische Kategorie ergänzt die Sonografie. Nicht diagnostisches Material ist kein gutartiger Befund.",
         "limitations": "Bethesda I, III und IV sind keine klar negativen oder positiven Testergebnisse. Follikuläre Neoplasien, Probenqualität, Samplingfehler und lokale Zytologiequalität können die Aussagekraft wesentlich verändern.",
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "sources": [
           {
@@ -4562,22 +4965,21 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "reviewNote": "Dichotomes Lehrprofil ergänzt. Bitte nicht auf indeterminierte Bethesda-Kategorien oder nicht-diagnostische Proben anwenden.",
+        "reviewNote": "Kategoriale Einordnung nach Bethesda 2023 und ETA. Kein binäres LR-Profil.",
         "intendedUse": "diagnostic-support",
         "preanalyticRisk": "high",
-        "applicabilityWarning": "Nur für verwertbare Bethesda-II-gegen-V/VI-Frage geeignet; Bethesda I/III/IV separat bewerten.",
+        "applicabilityWarning": "Bei Widerspruch zwischen Sonografie und Zytologie die Befunde gemeinsam überprüfen.",
         "reviewPriority": "medium",
         "purpose": "cytology",
         "specimen": "Zytologie",
         "preanalytics": [
-          "Probenqualität und Zellularität sichern",
-          "Nicht-diagnostische Punktionen nicht als beruhigend werten",
-          "Bethesda III/IV nicht als positives oder negatives Ergebnis in die LR-Rechnung übernehmen"
+          "Probenqualität und Zellularität prüfen",
+          "Lokalisation der Probe mit dem sonografisch beurteilten Knoten abgleichen"
         ],
         "interpretationCautions": [
-          "Ein positives Ergebnis meint hier Bethesda V/VI, nicht jede auffällige oder indeterminierte Zytologie.",
-          "Ein negatives Ergebnis meint Bethesda II bei ausreichender Probenqualität.",
-          "Die TIRADS-Kategorie bleibt die Prätestwahrscheinlichkeit; FNA aktualisiert diese Wahrscheinlichkeit."
+          "Bethesda I beschreibt unzureichendes Material, nicht das Malignitätsrisiko.",
+          "Bei Bethesda III und IV sind Befundkontext und weitere Abklärung entscheidend.",
+          "Bethesda V ist ein Verdacht, nicht gleichbedeutend mit Bethesda VI."
         ],
         "calculationMode": "categorical",
         "nonComputableReason": "Bethesda ist eine zytologische Klassifikation. Nicht diagnostische und unklare Kategorien sind kein negatives Testergebnis.",
@@ -4615,9 +5017,9 @@
         ],
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "ETA 2023, Abklärung und zytologisches Management",
-          "note": "Kategorien und Anwendbarkeit geprüft; früheres binäres Profil nicht für alle Bethesda-Kategorien gültig."
+          "checkedAt": "2026-12-27",
+          "location": "Dritte Ausgabe, sechs zytologische Kategorien. Keine einheitliche binäre Testgüte über alle Kategorien.",
+          "note": "Bethesda 2023 und ETA 2023: Kategorien ohne dichotome Testgüte."
         }
       }
     ]
@@ -4713,7 +5115,7 @@
         "sources": [
           {
             "title": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules",
-            "year": 2015,
+            "year": 2016,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/",
             "kind": "Leitlinie",
             "note": "ATA-Leitlinie mit sonografischen Mustern, FNA-Schwellen, Calcitonin- und molekularer Diagnostik im Kontext klinischer Beurteilung."
@@ -4753,7 +5155,7 @@
     "category": "Endokrinologie",
     "conditionId": "schilddrusenfunktionsstorung",
     "condition": "Schilddrüsenfunktionsstörung",
-    "description": "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung.",
+    "description": "Verdacht auf eine Schilddrüsenfunktionsstörung bei nicht schwangeren Erwachsenen. Ein einzelnes Symptom oder ein Grenzwert genügt nicht zur Diagnose.",
     "evidenceProfiles": [
       {
         "id": "thyroid-function-reflex-guideline",
@@ -4765,14 +5167,14 @@
         "cutoff": "Kontext- und methodenbezogene Einordnung, kein universeller binärer Grenzwert.",
         "sensitivity": null,
         "specificity": null,
-        "population": "Erwachsene ambulante Versorgung; Auffälliges TSH / Verdacht auf Funktionsstörung",
-        "rationale": "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung.",
+        "population": "Nicht schwangere Erwachsene mit auffälligem TSH oder klinischem Verdacht auf eine Funktionsstörung.",
+        "rationale": "Verdacht auf eine Schilddrüsenfunktionsstörung bei nicht schwangeren Erwachsenen. Ein einzelnes Symptom oder ein Grenzwert genügt nicht zur Diagnose.",
         "limitations": "Ungezielte Hormon-/Antikörperpanels können Zufallsbefunde erzeugen.",
         "nonComputableReason": "Dieser Ablauf wird nicht durch ein belastbares universelles LR-Paar beschrieben.",
         "preanalytics": [
-          "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen.",
-          "Ohne zentralen Verdacht TSH zuerst: bei Erhöhung fT4, bei Erniedrigung fT4 und fT3.",
-          "Bei Hypophysenverdacht TSH und fT4 gemeinsam; TSH allein reicht nicht."
+          "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen. Bei Hypophysenverdacht TSH und fT4 gemeinsam beurteilen.",
+          "Hausarztpraxis (DEGAM): erstmals altersbezogen erhöhtes TSH bis 10 mU/l bei unauffälliger Anamnese zunächst kontrollieren. Über 10 mU/l parallel zur Kontrolle weiter abklären.",
+          "Alternative Stufendiagnostik nach NICE ohne zentralen Verdacht: TSH erhöht → fT4, TSH erniedrigt → fT4 und fT3 aus derselben Probe."
         ],
         "interpretationCautions": [
           "Würde ein weiterer Wert die aktuelle Fragestellung beantworten?"
@@ -4791,7 +5193,7 @@
           {
             "id": "borderline",
             "label": "Grenzwertig",
-            "interpretation": "Persistenz und Störfaktoren prüfen, keine Diagnose aus einem Grenzwert; Wiederholung im geeigneten Abstand."
+            "interpretation": "Alter, Beschwerden, Medikamente und Messbedingungen prüfen. Eine leichte Erhöhung zunächst bestätigen, nicht aus einem Einzelwert diagnostizieren."
           },
           {
             "id": "discordant",
@@ -4806,6 +5208,13 @@
         ],
         "sources": [
           {
+            "title": "DEGAM: Erhöhter TSH-Wert in der Hausarztpraxis",
+            "year": 2023,
+            "url": "https://www.degam.de/leitlinie-s2k-053-046",
+            "kind": "Leitlinie",
+            "note": "S2k 053-046, S. 14–15: Altersbezug und Vorgehen beim erstmals erhöhten TSH. Nicht für die Beurteilung einer zentralen Störung oder Schwangerschaft."
+          },
+          {
             "title": "NICE NG145: Thyroid disease",
             "year": 2023,
             "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
@@ -4813,16 +5222,16 @@
             "note": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen.",
-          "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "S2k 053-046, S. 14–15: Altersbezug und Vorgehen beim erstmals erhöhten TSH. Nicht für die Beurteilung einer zentralen Störung oder Schwangerschaft.",
+          "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
         }
       }
     ]
@@ -4845,14 +5254,14 @@
         "cutoff": "Kontext- und methodenbezogene Einordnung, kein universeller binärer Grenzwert.",
         "sensitivity": null,
         "specificity": null,
-        "population": "Erwachsene ambulante Versorgung; Erhöhtes Prolaktin: persistierend oder störbedingt?",
+        "population": "Ambulante Abklärung bei Erwachsenen: Erhöhtes Prolaktin: persistierend oder störbedingt?",
         "rationale": "Hyperprolaktinämie ist zunächst ein Befund, nicht automatisch ein Prolaktinom.",
         "limitations": "Ungezielte MRT kann zusätzliche Inzidentalome aufdecken; Medikamente nicht eigenständig absetzen.",
         "nonComputableReason": "Dieser Ablauf wird nicht durch ein belastbares universelles LR-Paar beschrieben.",
         "preanalytics": [
-          "Schwangerschaft, Stress, Medikamente, Schilddrüsen- und Nierenfunktion berücksichtigen.",
-          "Bei milder Erhöhung Messung unter geeigneten Bedingungen bestätigen; Makroprolaktin im passenden Kontext prüfen.",
-          "Große Raumforderung bei nur mäßigem Wert: Labor auf Verdünnung/Hook-Effekt ansprechen."
+          "Schwangerschaft, Stress durch die Abnahme, Medikamente, Schilddrüsen- und Nierenfunktion prüfen.",
+          "Bei erhöhtem Prolaktin unter dem Fünffachen der oberen Normgrenze die Messung wiederholen. Bei mäßiger Erhöhung und unpassender Klinik auf Makroprolaktin prüfen.",
+          "Sehr große hypophysäre Raumforderung und unerwartet niedriger Wert: Labor um Verdünnung zum Ausschluss eines Hochdosis-Hook-Effekts bitten."
         ],
         "interpretationCautions": [
           "Welche nichttumoröse Erklärung passt zu diesem Befund?"
@@ -4871,7 +5280,7 @@
           {
             "id": "borderline",
             "label": "Grenzwertig",
-            "interpretation": "Vor einer Bildgebung Stress, Medikamente und Wiederholungsmessung prüfen."
+            "interpretation": "Vor routinemäßiger Bildgebung einen stressbedingten Anstieg, Medikamente und die Kontrollmessung berücksichtigen. Warnzeichen separat beurteilen."
           },
           {
             "id": "discordant",
@@ -4881,7 +5290,7 @@
           {
             "id": "uninterpretable",
             "label": "Nicht verwertbar",
-            "interpretation": "Eine gestörte Messung nicht mit einer zweiten unabhängigen Erkrankungswahrscheinlichkeit verrechnen."
+            "interpretation": "Bei Verdacht auf eine Messstörung das Ergebnis mit dem Labor klären, bevor daraus eine Diagnose abgeleitet wird."
           }
         ],
         "sources": [
@@ -4893,16 +5302,16 @@
             "note": "Biochemische Diagnostik: Wiederholung bei <5-facher Normobergrenze, Stress, Makroprolaktin und Hook-Effekt."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
+          "checkedAt": "2026-12-27",
           "location": "Biochemische Diagnostik: Wiederholung bei <5-facher Normobergrenze, Stress, Makroprolaktin und Hook-Effekt.",
-          "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+          "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
         }
       }
     ]
@@ -5073,7 +5482,7 @@
     "category": "Endokrinologie",
     "conditionId": "hyperandrogenismus-zyklusstorung",
     "condition": "Hyperandrogenismus / Zyklusstörung (PCOS/PMOS)",
-    "description": "Erwachsene mit Zyklusstörung oder Hyperandrogenismus; PCOS/PMOS ist eine Ausschlussdiagnose im passenden Kontext.",
+    "description": "Hyperandrogenismus oder Zyklusstörung bei Erwachsenen: Liegt ein polyzystisches Ovarsyndrom (PCOS, international auch PMOS) vor oder gibt es eine andere Ursache?",
     "evidenceProfiles": [
       {
         "id": "androgen-cycle-context-guideline",
@@ -5085,14 +5494,15 @@
         "cutoff": "Kontext- und methodenbezogene Einordnung, kein universeller binärer Grenzwert.",
         "sensitivity": null,
         "specificity": null,
-        "population": "Erwachsene ambulante Versorgung; Hyperandrogenismus / Zyklusstörung",
-        "rationale": "Erwachsene mit Zyklusstörung oder Hyperandrogenismus; PCOS/PMOS ist eine Ausschlussdiagnose im passenden Kontext.",
+        "population": "Ambulante Abklärung bei Erwachsenen: Hyperandrogenismus / Zyklusstörung",
+        "rationale": "Hyperandrogenismus oder Zyklusstörung bei Erwachsenen: Liegt ein polyzystisches Ovarsyndrom (PCOS, international auch PMOS) vor oder gibt es eine andere Ursache?",
         "limitations": "Unnötige Kombination von AMH und Ultraschall kann Überdiagnosen fördern.",
         "nonComputableReason": "Dieser Ablauf wird nicht durch ein belastbares universelles LR-Paar beschrieben.",
         "preanalytics": [
-          "Schwangerschaft und relevante Differenzialdiagnosen, etwa Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches AGS, gezielt prüfen.",
-          "Bei unregelmäßigen Zyklen plus Hyperandrogenismus ist Ultraschall/AMH zur Diagnose nicht zusätzlich nötig.",
-          "AMH nicht als alleinigen Test oder zusätzlich zur Sonografie zur Doppelzählung verwenden; unter hormoneller Kontrazeption Interpretation einschränken."
+          "Schwangerschaft und andere Ursachen wie Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches adrenogenitales Syndrom abklären.",
+          "Mindestens zwei von drei Kriterien: Hyperandrogenismus, Ovulationsstörung, polyzystische Ovarmorphologie. Bei den ersten beiden sind weder Sonografie noch AMH zur Bestätigung erforderlich.",
+          "AMH kann die Sonografie bei Erwachsenen zur Beurteilung der Ovarmorphologie ersetzen. Nicht allein diagnostisch und kein zusätzliches Kriterium.",
+          "Androgene morgens nüchtern, möglichst in der frühen Follikelphase, bestimmen. Hormonelle Verhütung erschwert die Interpretation."
         ],
         "interpretationCautions": [
           "Welche alternative Ursache muss vor einer Syndromdiagnose geprüft werden?"
@@ -5116,33 +5526,47 @@
           {
             "id": "discordant",
             "label": "Widersprüchlich",
-            "interpretation": "Klinische und biochemische Befunde samt Medikamentenkontext überprüfen."
+            "interpretation": "Passen klinischer Befund und Immunoassay nicht zusammen, Messung mit LC-MS/MS überprüfen."
           },
           {
             "id": "uninterpretable",
             "label": "Nicht verwertbar",
-            "interpretation": "Gestörte Androgenmessung zunächst klären, zusätzliche Tests nicht ungezielt akkumulieren."
+            "interpretation": "Medikamente, Zyklusphase und Messmethode klären, bevor weitere Untersuchungen veranlasst werden."
           }
         ],
         "sources": [
+          {
+            "title": "S2k-Leitlinie: Diagnostik und Therapie des polyzystischen Ovarsyndroms (PCOS)",
+            "year": 2025,
+            "url": "https://register.awmf.org/de/leitlinien/detail/089-004",
+            "kind": "Leitlinie",
+            "note": "Deutsche S2k-Leitlinie 089-004, Kapitel 1: Rotterdam-Kriterien bei Erwachsenen; AMH als Ersatzmarker der Ovarmorphologie, kein Einzeltest."
+          },
           {
             "title": "International evidence-based PCOS/PMOS guideline",
             "year": 2023,
             "url": "https://www.monash.edu/medicine/mchri/pcos/guideline",
             "kind": "Leitlinie",
             "note": "Diagnostischer Algorithmus für Erwachsene; PMOS-Benennung seit Mai 2026, PCOS als Suchbegriff erhalten."
+          },
+          {
+            "title": "Society for Endocrinology: Evaluation of Androgen Excess in Women",
+            "year": 2025,
+            "url": "https://doi.org/10.1111/cen.15265",
+            "kind": "Leitlinie",
+            "note": "Blutentnahme möglichst morgens nüchtern in der frühen Follikelphase. Bei widersprüchlichem Immunoassay mittels LC-MS/MS kontrollieren. Rasche Virilisierung ist ein Warnzeichen."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "Diagnostischer Algorithmus für Erwachsene; PMOS-Benennung seit Mai 2026, PCOS als Suchbegriff erhalten.",
-          "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Deutsche S2k-Leitlinie 089-004, Kapitel 1: Rotterdam-Kriterien bei Erwachsenen; AMH als Ersatzmarker der Ovarmorphologie, kein Einzeltest.",
+          "note": "Voraussetzungen und Befundkategorien abgeglichen. Keine universelle LR; fachliche Freigabe offen."
         }
       }
     ]
@@ -5162,17 +5586,17 @@
         "kind": "curated",
         "calculationMode": "workflow-only",
         "method": "Glukose / HbA1c: diagnostische Bestätigung",
-        "cutoff": "Kontext- und methodenbezogene Einordnung, kein universeller binärer Grenzwert.",
+        "cutoff": "HbA1c ≥6,5 % (48 mmol/mol), Nüchternplasmaglukose ≥126 mg/dl (7,0 mmol/l) oder 2-h-Plasmaglukose ≥200 mg/dl (11,1 mmol/l) im 75-g-oGTT.",
         "sensitivity": null,
         "specificity": null,
-        "population": "Erwachsene ambulante Versorgung; Glukose / HbA1c: Diagnose bestätigen",
-        "rationale": "Diabetesdiagnostik mit validiertem HbA1c oder Plasma-Glukosekriterien; Symptome und Krisenkontext unterscheiden.",
+        "population": "Nicht schwangere Erwachsene. Für die Schwangerschaft gelten eigene Kriterien.",
+        "rationale": "Diabetesverdacht bei nicht schwangeren Erwachsenen: Ist erst ein Laborwert auffällig oder die Diagnose bereits bestätigt?",
         "limitations": "CGM und Verlaufsmarker ersetzen die validierten Diagnosekriterien nicht.",
         "nonComputableReason": "Dieser Ablauf wird nicht durch ein belastbares universelles LR-Paar beschrieben.",
         "preanalytics": [
-          "Ohne eindeutige symptomatische Hyperglykämie sind zwei pathologische Ergebnisse erforderlich.",
-          "Bei verändertem Erythrozytenumsatz oder relevanten HbA1c-Interferenzen Plasma-Glukosekriterien bevorzugen.",
-          "Nüchternstatus, Probenverarbeitung, Transfusion, Anämie und Hämoglobinvarianten berücksichtigen."
+          "Qualitätsgesichertes Labor und venöses Plasma verwenden. Nüchtern bedeutet mindestens acht Stunden ohne Kalorienzufuhr.",
+          "Bei verändertem Erythrozytenumsatz, nach Transfusion oder bei relevanten HbA1c-Interferenzen Plasmaglukose heranziehen.",
+          "Bei klassischen Symptomen oder hyperglykämischer Krise und Gelegenheitsplasmaglukose ≥200 mg/dl (11,1 mmol/l) ist keine zweite Messung zur Diagnosesicherung erforderlich."
         ],
         "interpretationCautions": [
           "Ist die Diagnose bestätigt oder wurde erst ein auffälliger Einzelwert gefunden?"
@@ -5186,17 +5610,17 @@
           {
             "id": "abnormal",
             "label": "Auffällig",
-            "interpretation": "Ohne eindeutige klinische Hyperglykämie bestätigen; Klassifikation und Ursache danach klären."
+            "interpretation": "Ohne eindeutige Hyperglykämie zeitnah im Labor bestätigen. Bei auffälligem HbA1c in der Typ-2-Diagnostik nach NVL einen Glukosewert hinzuziehen."
           },
           {
             "id": "borderline",
             "label": "Grenzwertig",
-            "interpretation": "Nahe dem diagnostischen Grenzwert Verlauf und Wiederholung typischerweise in 3–6 Monaten prüfen, früher bei Symptomen."
+            "interpretation": "Knapp unter dem Grenzwert ohne Symptome: Verlaufskontrolle nach 3–6 Monaten erwägen. Früher bei Symptomen oder Verdacht auf Typ 1."
           },
           {
             "id": "discordant",
             "label": "Widersprüchlich",
-            "interpretation": "Den oberhalb des Grenzwerts liegenden Test wiederholen und Interferenzen klären."
+            "interpretation": "Störfaktoren prüfen und das auffällige Ergebnis zeitnah klären. Bei fraglichem HbA1c die Plasmaglukose beurteilen."
           },
           {
             "id": "uninterpretable",
@@ -5206,23 +5630,30 @@
         ],
         "sources": [
           {
-            "title": "ADA Standards of Care: Diagnosis and Classification of Diabetes",
-            "year": 2026,
-            "url": "https://doi.org/10.2337/dc26-S002",
+            "title": "ADA: Diagnosis and Classification of Diabetes, Standards of Care 2027",
+            "year": 2027,
+            "url": "https://doi.org/10.2337/dc27-S002",
+            "note": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+            "kind": "Leitlinie"
+          },
+          {
+            "title": "Nationale VersorgungsLeitlinie Typ-2-Diabetes, Version 3.0",
+            "year": 2023,
             "kind": "Leitlinie",
-            "note": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen."
+            "url": "https://doi.org/10.6101/AZQ/000503",
+            "note": "Kapitel 4.1: Diagnose anhand bestätigter Laborwerte. Besonderheiten und mögliche Fehlerquellen bei HbA1c und Plasmaglukose."
           }
         ],
-        "lastReviewed": "2026-09-05",
+        "lastReviewed": "2026-12-27",
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-09-05",
-          "location": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen.",
-          "note": "Kontext und Leitlinienempfehlung abgeglichen; keine quantitative Testgüte daraus abgeleitet. Menschliche Freigabe offen."
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+          "note": "ADA-Standards 2027 und deutsche NVL Typ-2-Diabetes abgeglichen. Diagnostische Kriterien, keine Testgüte."
         }
       }
     ]
@@ -5592,5 +6023,405 @@
         }
       }
     ]
+  },
+  {
+    "id": "ntprobnp-af",
+    "name": "NT-proBNP mit bekanntem Vorhofflimmern",
+    "category": "Kardiologie / Allgemeinmedizin",
+    "condition": "Herzinsuffizienz",
+    "description": "Nicht akuter Verdacht in der Primärversorgung ab 45 Jahren. Maßgeblich ist die dokumentierte Vorgeschichte, nicht der Rhythmus bei Blutentnahme.",
+    "evidenceProfiles": [
+      {
+        "id": "ntprobnp-af-125",
+        "testId": "ntprobnp-af",
+        "label": "≥125 pg/ml mit bekanntem Vorhofflimmern",
+        "kind": "curated",
+        "method": "NT-proBNP",
+        "cutoff": "≥125 pg/ml",
+        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
+        "sensitivity": 0.9884836852207294,
+        "specificity": 0.13154514544767662,
+        "lrPositive": 1.1382096375410087,
+        "lrNegative": 0.08754648254086539,
+        "population": "Englische Primärversorgung ab 45 Jahren mit bekanntem Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Tabelle 2, ≥125 pg/ml mit bekanntem Vorhofflimmern: 4120 richtig positive, 48 falsch negative, 1741 richtig negative und 11494 falsch positive Befunde.",
+        "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+        "lastReviewed": "2026-12-27",
+        "isDefault": true,
+        "sources": [
+          {
+            "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+            "year": 2025,
+            "url": "https://doi.org/10.1371/journal.pmed.1004550",
+            "kind": "Studie",
+            "note": "Tabelle 2, ≥125 pg/ml mit bekanntem Vorhofflimmern: 4120 richtig positive, 48 falsch negative, 1741 richtig negative und 11494 falsch positive Befunde."
+          },
+          {
+            "title": "NICE NG106: Chronic heart failure in adults - diagnosis and management",
+            "year": 2018,
+            "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+            "kind": "Leitlinie",
+            "note": "Benennt Faktoren, die natriuretische Peptide erhöhen oder senken, darunter CKD, Vorhofflimmern, Adipositas und Therapieeffekte."
+          }
+        ],
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "complete",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "diagnostic-support",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Nur bei nicht akutem Verdacht mit bekanntem Vorhofflimmern. Die Einteilung beruht auf der Vorgeschichte, nicht auf einem aktuellen EKG.",
+        "reviewPriority": "medium",
+        "preanalytics": [
+          "Akut-dekompensierte und chronische/ambulante Fragestellungen mit unterschiedlichen Cut-offs strikt trennen",
+          "eGFR, Alter, Vorhofflimmern, BMI und akute pulmonale/kardiale Begleiterkrankungen dokumentieren",
+          "Blutentnahme möglichst vor intensiver Akuttherapie dokumentieren; Verlauf unter Therapie nicht wie Erstdiagnostik interpretieren",
+          "Bei Adipositas niedrige Werte vorsichtiger interpretieren, da natriuretische Peptide niedriger sein können"
+        ],
+        "medicationInterferences": [
+          "ARNI senkt NT-proBNP im Verlauf, kann BNP aber anders beeinflussen; BNP und NT-proBNP nicht gleichsetzen",
+          "Diuretika, ACE-Hemmer/ARB, Betablocker, MRA und SGLT2-Hemmer können Werte im Verlauf senken",
+          "Akute Diurese oder Vasodilatation vor Probenentnahme kann die diagnostische Ausgangslage verändern"
+        ],
+        "falsePositiveReasons": [
+          "Nierenfunktionsstörung/eGFR <60 ml/min/1,73 m²",
+          "Vorhofflimmern oder andere Tachyarrhythmien",
+          "Lungenembolie, pulmonale Hypertonie oder Rechtsherzbelastung",
+          "Sepsis, COPD, Hypoxämie oder kritische Erkrankung",
+          "akutes Koronarsyndrom, Myokarditis oder Klappenvitien",
+          "hohes Alter"
+        ],
+        "falseNegativeReasons": [
+          "Adipositas oder sehr hoher BMI",
+          "früh behandelte oder partiell kompensierte Dekompensation",
+          "HFpEF oder vorwiegend rechts-/füllungsdruckabhängige Konstellationen mit niedrigeren Werten",
+          "falsche Anwendung eines chronischen Cut-offs im akuten Kontext oder umgekehrt"
+        ],
+        "interpretationCautions": [
+          "Das Vorhofflimmern ist bereits in der Gruppenzuordnung berücksichtigt. Dieses Merkmal nicht nochmals zur Korrektur der Wahrscheinlichkeit verwenden.",
+          "Alter und Nierenfunktion können NT-proBNP erhöhen, Adipositas kann es senken. Ein auffälliges Ergebnis sichert keine Diagnose."
+        ],
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, ≥125 pg/ml mit bekanntem Vorhofflimmern: 4120 richtig positive, 48 falsch negative, 1741 richtig negative und 11494 falsch positive Befunde.",
+          "note": "Fallzahlen und 95%-Intervalle abgeglichen. Eigene Berechnung der Testgüte und LR aus der Vierfeldertafel. Teilgruppe derselben Kohorte wie Taylor et al."
+        },
+        "sensitivityInterval": {
+          "low": 0.985,
+          "high": 0.991
+        },
+        "specificityInterval": {
+          "low": 0.126,
+          "high": 0.137
+        },
+        "lrPositiveInterval": {
+          "low": 1.13,
+          "high": 1.15
+        },
+        "lrNegativeInterval": {
+          "low": 0.07,
+          "high": 0.12
+        }
+      },
+      {
+        "id": "ntprobnp-af-400",
+        "testId": "ntprobnp-af",
+        "label": "≥400 pg/ml mit bekanntem Vorhofflimmern",
+        "kind": "curated",
+        "method": "NT-proBNP",
+        "cutoff": "≥400 pg/ml",
+        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
+        "sensitivity": 0.9318618042226487,
+        "specificity": 0.35474121647147716,
+        "lrPositive": 1.4441675619305336,
+        "lrNegative": 0.1920785987461648,
+        "population": "Englische Primärversorgung ab 45 Jahren mit bekanntem Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Tabelle 2, ≥400 pg/ml mit bekanntem Vorhofflimmern: 3884 richtig positive, 284 falsch negative, 4695 richtig negative und 8540 falsch positive Befunde.",
+        "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+        "lastReviewed": "2026-12-27",
+        "isDefault": false,
+        "sources": [
+          {
+            "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+            "year": 2025,
+            "url": "https://doi.org/10.1371/journal.pmed.1004550",
+            "kind": "Studie",
+            "note": "Tabelle 2, ≥400 pg/ml mit bekanntem Vorhofflimmern: 3884 richtig positive, 284 falsch negative, 4695 richtig negative und 8540 falsch positive Befunde."
+          },
+          {
+            "title": "NICE NG106: Chronic heart failure in adults - diagnosis and management",
+            "year": 2018,
+            "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+            "kind": "Leitlinie",
+            "note": "Benennt Faktoren, die natriuretische Peptide erhöhen oder senken, darunter CKD, Vorhofflimmern, Adipositas und Therapieeffekte."
+          }
+        ],
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "complete",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "diagnostic-support",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Nur bei nicht akutem Verdacht mit bekanntem Vorhofflimmern. Die Einteilung beruht auf der Vorgeschichte, nicht auf einem aktuellen EKG.",
+        "reviewPriority": "medium",
+        "preanalytics": [
+          "Akut-dekompensierte und chronische/ambulante Fragestellungen mit unterschiedlichen Cut-offs strikt trennen",
+          "eGFR, Alter, Vorhofflimmern, BMI und akute pulmonale/kardiale Begleiterkrankungen dokumentieren",
+          "Blutentnahme möglichst vor intensiver Akuttherapie dokumentieren; Verlauf unter Therapie nicht wie Erstdiagnostik interpretieren",
+          "Bei Adipositas niedrige Werte vorsichtiger interpretieren, da natriuretische Peptide niedriger sein können"
+        ],
+        "medicationInterferences": [
+          "ARNI senkt NT-proBNP im Verlauf, kann BNP aber anders beeinflussen; BNP und NT-proBNP nicht gleichsetzen",
+          "Diuretika, ACE-Hemmer/ARB, Betablocker, MRA und SGLT2-Hemmer können Werte im Verlauf senken",
+          "Akute Diurese oder Vasodilatation vor Probenentnahme kann die diagnostische Ausgangslage verändern"
+        ],
+        "falsePositiveReasons": [
+          "Nierenfunktionsstörung/eGFR <60 ml/min/1,73 m²",
+          "Vorhofflimmern oder andere Tachyarrhythmien",
+          "Lungenembolie, pulmonale Hypertonie oder Rechtsherzbelastung",
+          "Sepsis, COPD, Hypoxämie oder kritische Erkrankung",
+          "akutes Koronarsyndrom, Myokarditis oder Klappenvitien",
+          "hohes Alter"
+        ],
+        "falseNegativeReasons": [
+          "Adipositas oder sehr hoher BMI",
+          "früh behandelte oder partiell kompensierte Dekompensation",
+          "HFpEF oder vorwiegend rechts-/füllungsdruckabhängige Konstellationen mit niedrigeren Werten",
+          "falsche Anwendung eines chronischen Cut-offs im akuten Kontext oder umgekehrt"
+        ],
+        "interpretationCautions": [
+          "Das Vorhofflimmern ist bereits in der Gruppenzuordnung berücksichtigt. Dieses Merkmal nicht nochmals zur Korrektur der Wahrscheinlichkeit verwenden.",
+          "Alter und Nierenfunktion können NT-proBNP erhöhen, Adipositas kann es senken. Ein auffälliges Ergebnis sichert keine Diagnose."
+        ],
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, ≥400 pg/ml mit bekanntem Vorhofflimmern: 3884 richtig positive, 284 falsch negative, 4695 richtig negative und 8540 falsch positive Befunde.",
+          "note": "Fallzahlen und 95%-Intervalle abgeglichen. Eigene Berechnung der Testgüte und LR aus der Vierfeldertafel. Teilgruppe derselben Kohorte wie Taylor et al."
+        },
+        "sensitivityInterval": {
+          "low": 0.924,
+          "high": 0.939
+        },
+        "specificityInterval": {
+          "low": 0.347,
+          "high": 0.363
+        },
+        "lrPositiveInterval": {
+          "low": 1.42,
+          "high": 1.47
+        },
+        "lrNegativeInterval": {
+          "low": 0.17,
+          "high": 0.22
+        }
+      }
+    ],
+    "conditionId": "herzinsuffizienz"
+  },
+  {
+    "id": "ntprobnp-no-af",
+    "name": "NT-proBNP ohne bekanntes Vorhofflimmern",
+    "category": "Kardiologie / Allgemeinmedizin",
+    "condition": "Herzinsuffizienz",
+    "description": "Nicht akuter Verdacht in der Primärversorgung ab 45 Jahren. Maßgeblich ist die dokumentierte Vorgeschichte, nicht der Rhythmus bei Blutentnahme.",
+    "evidenceProfiles": [
+      {
+        "id": "ntprobnp-no-af-125",
+        "testId": "ntprobnp-no-af",
+        "label": "≥125 pg/ml ohne bekanntes Vorhofflimmern",
+        "kind": "curated",
+        "method": "NT-proBNP",
+        "cutoff": "≥125 pg/ml",
+        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
+        "sensitivity": 0.9293462609196506,
+        "specificity": 0.5383644247884761,
+        "lrPositive": 2.013159970381007,
+        "lrNegative": 0.1312377561130815,
+        "population": "Englische Primärversorgung ab 45 Jahren ohne bekanntes Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Tabelle 2, ≥125 pg/ml ohne bekanntes Vorhofflimmern: 9681 richtig positive, 736 falsch negative, 68656 richtig negative und 58871 falsch positive Befunde.",
+        "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+        "lastReviewed": "2026-12-27",
+        "isDefault": true,
+        "sources": [
+          {
+            "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+            "year": 2025,
+            "url": "https://doi.org/10.1371/journal.pmed.1004550",
+            "kind": "Studie",
+            "note": "Tabelle 2, ≥125 pg/ml ohne bekanntes Vorhofflimmern: 9681 richtig positive, 736 falsch negative, 68656 richtig negative und 58871 falsch positive Befunde."
+          },
+          {
+            "title": "NICE NG106: Chronic heart failure in adults - diagnosis and management",
+            "year": 2018,
+            "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+            "kind": "Leitlinie",
+            "note": "Benennt Faktoren, die natriuretische Peptide erhöhen oder senken, darunter CKD, Vorhofflimmern, Adipositas und Therapieeffekte."
+          }
+        ],
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "complete",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "diagnostic-support",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Nur bei nicht akutem Verdacht ohne bekanntes Vorhofflimmern. Die Einteilung beruht auf der Vorgeschichte, nicht auf einem aktuellen EKG.",
+        "reviewPriority": "medium",
+        "preanalytics": [
+          "Akut-dekompensierte und chronische/ambulante Fragestellungen mit unterschiedlichen Cut-offs strikt trennen",
+          "eGFR, Alter, Vorhofflimmern, BMI und akute pulmonale/kardiale Begleiterkrankungen dokumentieren",
+          "Blutentnahme möglichst vor intensiver Akuttherapie dokumentieren; Verlauf unter Therapie nicht wie Erstdiagnostik interpretieren",
+          "Bei Adipositas niedrige Werte vorsichtiger interpretieren, da natriuretische Peptide niedriger sein können"
+        ],
+        "medicationInterferences": [
+          "ARNI senkt NT-proBNP im Verlauf, kann BNP aber anders beeinflussen; BNP und NT-proBNP nicht gleichsetzen",
+          "Diuretika, ACE-Hemmer/ARB, Betablocker, MRA und SGLT2-Hemmer können Werte im Verlauf senken",
+          "Akute Diurese oder Vasodilatation vor Probenentnahme kann die diagnostische Ausgangslage verändern"
+        ],
+        "falsePositiveReasons": [
+          "Nierenfunktionsstörung/eGFR <60 ml/min/1,73 m²",
+          "Vorhofflimmern oder andere Tachyarrhythmien",
+          "Lungenembolie, pulmonale Hypertonie oder Rechtsherzbelastung",
+          "Sepsis, COPD, Hypoxämie oder kritische Erkrankung",
+          "akutes Koronarsyndrom, Myokarditis oder Klappenvitien",
+          "hohes Alter"
+        ],
+        "falseNegativeReasons": [
+          "Adipositas oder sehr hoher BMI",
+          "früh behandelte oder partiell kompensierte Dekompensation",
+          "HFpEF oder vorwiegend rechts-/füllungsdruckabhängige Konstellationen mit niedrigeren Werten",
+          "falsche Anwendung eines chronischen Cut-offs im akuten Kontext oder umgekehrt"
+        ],
+        "interpretationCautions": [
+          "Das Vorhofflimmern ist bereits in der Gruppenzuordnung berücksichtigt. Dieses Merkmal nicht nochmals zur Korrektur der Wahrscheinlichkeit verwenden.",
+          "Alter und Nierenfunktion können NT-proBNP erhöhen, Adipositas kann es senken. Ein auffälliges Ergebnis sichert keine Diagnose."
+        ],
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, ≥125 pg/ml ohne bekanntes Vorhofflimmern: 9681 richtig positive, 736 falsch negative, 68656 richtig negative und 58871 falsch positive Befunde.",
+          "note": "Fallzahlen und 95%-Intervalle abgeglichen. Eigene Berechnung der Testgüte und LR aus der Vierfeldertafel. Teilgruppe derselben Kohorte wie Taylor et al."
+        },
+        "sensitivityInterval": {
+          "low": 0.924,
+          "high": 0.934
+        },
+        "specificityInterval": {
+          "low": 0.536,
+          "high": 0.541
+        },
+        "lrPositiveInterval": {
+          "low": 2,
+          "high": 2.03
+        },
+        "lrNegativeInterval": {
+          "low": 0.12,
+          "high": 0.14
+        }
+      },
+      {
+        "id": "ntprobnp-no-af-400",
+        "testId": "ntprobnp-no-af",
+        "label": "≥400 pg/ml ohne bekanntes Vorhofflimmern",
+        "kind": "curated",
+        "method": "NT-proBNP",
+        "cutoff": "≥400 pg/ml",
+        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
+        "sensitivity": 0.7707593357012575,
+        "specificity": 0.849067256345715,
+        "lrPositive": 5.106640991478296,
+        "lrNegative": 0.2699911727668867,
+        "population": "Englische Primärversorgung ab 45 Jahren ohne bekanntes Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Tabelle 2, ≥400 pg/ml ohne bekanntes Vorhofflimmern: 8029 richtig positive, 2388 falsch negative, 108279 richtig negative und 19248 falsch positive Befunde.",
+        "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+        "lastReviewed": "2026-12-27",
+        "isDefault": false,
+        "sources": [
+          {
+            "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+            "year": 2025,
+            "url": "https://doi.org/10.1371/journal.pmed.1004550",
+            "kind": "Studie",
+            "note": "Tabelle 2, ≥400 pg/ml ohne bekanntes Vorhofflimmern: 8029 richtig positive, 2388 falsch negative, 108279 richtig negative und 19248 falsch positive Befunde."
+          },
+          {
+            "title": "NICE NG106: Chronic heart failure in adults - diagnosis and management",
+            "year": 2018,
+            "url": "https://www.nice.org.uk/guidance/ng106/chapter/Recommendations",
+            "kind": "Leitlinie",
+            "note": "Benennt Faktoren, die natriuretische Peptide erhöhen oder senken, darunter CKD, Vorhofflimmern, Adipositas und Therapieeffekte."
+          }
+        ],
+        "reviewStatus": "needs-review",
+        "evidenceQuality": "moderate",
+        "dataCompleteness": "complete",
+        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "intendedUse": "diagnostic-support",
+        "preanalyticRisk": "moderate",
+        "applicabilityWarning": "Nur bei nicht akutem Verdacht ohne bekanntes Vorhofflimmern. Die Einteilung beruht auf der Vorgeschichte, nicht auf einem aktuellen EKG.",
+        "reviewPriority": "medium",
+        "preanalytics": [
+          "Akut-dekompensierte und chronische/ambulante Fragestellungen mit unterschiedlichen Cut-offs strikt trennen",
+          "eGFR, Alter, Vorhofflimmern, BMI und akute pulmonale/kardiale Begleiterkrankungen dokumentieren",
+          "Blutentnahme möglichst vor intensiver Akuttherapie dokumentieren; Verlauf unter Therapie nicht wie Erstdiagnostik interpretieren",
+          "Bei Adipositas niedrige Werte vorsichtiger interpretieren, da natriuretische Peptide niedriger sein können"
+        ],
+        "medicationInterferences": [
+          "ARNI senkt NT-proBNP im Verlauf, kann BNP aber anders beeinflussen; BNP und NT-proBNP nicht gleichsetzen",
+          "Diuretika, ACE-Hemmer/ARB, Betablocker, MRA und SGLT2-Hemmer können Werte im Verlauf senken",
+          "Akute Diurese oder Vasodilatation vor Probenentnahme kann die diagnostische Ausgangslage verändern"
+        ],
+        "falsePositiveReasons": [
+          "Nierenfunktionsstörung/eGFR <60 ml/min/1,73 m²",
+          "Vorhofflimmern oder andere Tachyarrhythmien",
+          "Lungenembolie, pulmonale Hypertonie oder Rechtsherzbelastung",
+          "Sepsis, COPD, Hypoxämie oder kritische Erkrankung",
+          "akutes Koronarsyndrom, Myokarditis oder Klappenvitien",
+          "hohes Alter"
+        ],
+        "falseNegativeReasons": [
+          "Adipositas oder sehr hoher BMI",
+          "früh behandelte oder partiell kompensierte Dekompensation",
+          "HFpEF oder vorwiegend rechts-/füllungsdruckabhängige Konstellationen mit niedrigeren Werten",
+          "falsche Anwendung eines chronischen Cut-offs im akuten Kontext oder umgekehrt"
+        ],
+        "interpretationCautions": [
+          "Das Vorhofflimmern ist bereits in der Gruppenzuordnung berücksichtigt. Dieses Merkmal nicht nochmals zur Korrektur der Wahrscheinlichkeit verwenden.",
+          "Alter und Nierenfunktion können NT-proBNP erhöhen, Adipositas kann es senken. Ein auffälliges Ergebnis sichert keine Diagnose."
+        ],
+        "calculationMode": "binary-lr",
+        "lrDerivation": "derived",
+        "sourceCheck": {
+          "status": "verified",
+          "checkedAt": "2026-12-27",
+          "location": "Tabelle 2, ≥400 pg/ml ohne bekanntes Vorhofflimmern: 8029 richtig positive, 2388 falsch negative, 108279 richtig negative und 19248 falsch positive Befunde.",
+          "note": "Fallzahlen und 95%-Intervalle abgeglichen. Eigene Berechnung der Testgüte und LR aus der Vierfeldertafel. Teilgruppe derselben Kohorte wie Taylor et al."
+        },
+        "sensitivityInterval": {
+          "low": 0.763,
+          "high": 0.779
+        },
+        "specificityInterval": {
+          "low": 0.847,
+          "high": 0.851
+        },
+        "lrPositiveInterval": {
+          "low": 5.02,
+          "high": 5.19
+        },
+        "lrNegativeInterval": {
+          "low": 0.26,
+          "high": 0.28
+        }
+      }
+    ],
+    "conditionId": "herzinsuffizienz"
   }
 ]

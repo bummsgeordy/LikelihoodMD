@@ -1,7 +1,8 @@
 import { defineConfig } from "vite";
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { relative } from "node:path";
+import { relative, resolve } from "node:path";
+import { packFindings } from "./src/lib/physicalCatalog.ts";
 import { guidePages, renderGuide } from "./scripts/guides.ts";
 
 const site = "https://likelihood.engert.me/";
@@ -20,12 +21,13 @@ function navigation(current: typeof pages[number], root: string, subpage: boolea
   const links = pages.filter(page => page.id !== "about").map(page =>
     `<a href="${root}${page.path}"${page === current ? ` aria-current="${subpage ? "location" : "page"}"` : ""}>${page.label}</a>`
   ).join("\n");
-  return `<header class="site-header" data-tool="likelihood">
+  return `<a class="skip-main" href="#inhalt">Zum Inhalt</a>
+  <header class="site-header" data-tool="likelihood">
     <nav aria-label="Hauptnavigation">
       <a class="site-home" href="${root}" aria-label="LikelihoodMD" title="Zur Startseite">
-        <img src="${root}favicon.svg" alt="" width="38" height="38"><span><small>Klinisch denken</small>LikelihoodMD</span>
+        <img src="${root}favicon.svg" alt="" width="38" height="38"><span>LikelihoodMD</span>
       </a>
-      <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.id === "about" ? "Menü" : current.label}</button>
+      <button class="site-menu" type="button" aria-controls="sitePanel" aria-expanded="false" aria-label="Navigation: ${current.label}">${current.label}</button>
       <div class="site-panel" id="sitePanel">
         <div id="siteLinks">${links}</div>
         <a class="site-partner" href="https://piav.engert.me/" referrerpolicy="no-referrer" title="Vom Symptom zur Verdachtsdiagnose"><img src="${root}piav.svg" alt="" width="20" height="20">TANTE PIAV</a>
@@ -49,6 +51,7 @@ function footer(root: string) {
       </div>
       <div class="project-links">
         <strong>LikelihoodMD</strong>
+        <a href="https://engert.me/" referrerpolicy="no-referrer">Alle Projekte auf engert.me <i data-footer-icon="ExternalLink"></i></a>
         <a href="${root}ueber/">Über das Projekt</a>
         <a href="https://github.com/bummsgeordy/LikelihoodMD" target="_blank" rel="noopener noreferrer">Open Source auf GitHub <i data-footer-icon="ExternalLink"></i></a>
         <a href="https://github.com/bummsgeordy/LikelihoodMD/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT-Lizenz</a>
@@ -59,6 +62,19 @@ function footer(root: string) {
 export default defineConfig({
   base: "./",
   plugins: [
+    {
+      name: "physical-catalog",
+      resolveId(source) {
+        if (source === "virtual:physical-catalog") return "\0virtual:physical-catalog";
+      },
+      load(id) {
+        if (id !== "\0virtual:physical-catalog") return;
+        const path = resolve("src/data/physical-findings.json");
+        this.addWatchFile(path);
+        const catalog = packFindings(JSON.parse(readFileSync(path, "utf8")));
+        return "export default " + JSON.stringify(catalog);
+      },
+    },
     {
       name: "shared-navigation",
       transformIndexHtml: {
@@ -75,11 +91,12 @@ export default defineConfig({
             inLanguage: "de",
           })}</script>` : "";
           return html.replace("<!-- navigation -->", navigation(section, root, section !== page))
+            .replace("<main ", '<main id="inhalt" tabindex="-1" ')
             .replace("</body>", footer(root) + "\n  </body>")
             .replace("</head>", `
     <link rel="canonical" href="${site}${page.path}" />
     ${siteName}
-    <meta name="theme-color" content="#125ab5" />
+    <meta name="theme-color" content="#205d4b" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="LikelihoodMD" />
@@ -121,18 +138,16 @@ ${urls.join("\n")}
           "icons/icon-512.png",
           "icons/apple-touch-icon.png",
         ];
-        const hash = createHash("sha256");
-        for (const file of [...assets, ...shell]) {
-          hash.update(file).update(readFileSync("dist/" + file));
-        }
-        hash.update(readFileSync("public/sw.js"));
-        const revision = hash.digest("hex").slice(0, 16);
-        const worker = readFileSync("public/sw.js", "utf8")
+        const integrity = JSON.stringify(Object.fromEntries(
+          [...shell.map(file => "./" + file), ...assets].map(file => [
+            file, "sha256-" + createHash("sha256").update(readFileSync("dist/" + file)).digest("base64"),
+          ]),
+        ));
+        const template = readFileSync("public/sw.js", "utf8");
+        const revision = createHash("sha256").update(integrity).update(template).digest("hex").slice(0, 16);
+        const worker = template
           .replace("'development-v7'", JSON.stringify(revision))
-          .replace(
-            "const BUILD_ASSETS = [];",
-            "const BUILD_ASSETS = " + JSON.stringify([...shell.map(file => "./" + file), ...assets]) + ";",
-          );
+          .replace("const BUILD_ASSETS = {};", "const BUILD_ASSETS = " + integrity + ";");
         writeFileSync("dist/sw.js", worker);
       },
     },

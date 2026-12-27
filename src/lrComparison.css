@@ -53,11 +53,11 @@
 .lr-compare {
   --yes: #096a48;
   --no: #9f470d;
-  --secondary: #526379;
-  border-block: 1px solid #d7e1eb;
+  --secondary: #526362;
+  border-block: 1px solid #d7e1df;
   padding-block: 14px;
   margin: 16px 0;
-  color: #172a42;
+  color: #253536;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -111,7 +111,7 @@
 .lr-legend span:first-child::before { width: 0; border-left: 2px dashed var(--secondary); border-radius: 0; height: 13px; }
 .lr-legend span:nth-child(3)::before { background: var(--no); border-radius: 1px; }
 .lr-rows h4 { padding: 6px 8px; background: #eaf0f6; font-size: 14px; }
-.lr-rows { border-block: 1px solid #d7e1eb; }
+.lr-rows { border-block: 1px solid #d7e1df; }
 .lr-rows button.lr-test {
   display: grid;
   width: 100%;
@@ -124,16 +124,16 @@
   font-weight: normal;
   line-height: 1.35;
   border: 0;
-  border-top: 1px solid #d7e1eb;
-  color: #172a42;
+  border-top: 1px solid #d7e1df;
+  color: #253536;
   background: white;
   border-radius: 0;
   cursor: pointer;
 }
 .lr-rows button.lr-test:is(:hover, [aria-pressed=true]) {
-  background: #eff6ff;
+  background: #eff6fa;
   color: #1359ad;
-  box-shadow: inset 3px 0 #1256b0;
+  box-shadow: inset 3px 0 #254f74;
 }
 .lr-rows button:focus-visible { outline-offset: -2px; }
 .lr-test b { font-size: 14px; }

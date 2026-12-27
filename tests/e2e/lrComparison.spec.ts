@@ -7,7 +7,9 @@ test("Gemeinsamer Prätest, Sortierung und Sprung zum gewählten Nomogramm", asy
   const rows = section.locator(".lr-test");
   const slider = section.getByRole("slider");
   await page.locator("#toTestCompare").click();
-  await expect(rows).toHaveCount(4);
+  await expect(rows).toHaveCount(5);
+  await expect(section.locator('[data-profile="dst-2mg-48h-statpearls"]')).toContainText("48 h");
+  await expect(section.locator('[data-profile="dst-macs-context-guideline"]')).toHaveCount(0);
   if (page.viewportSize()!.width <= 980) {
     const box = (await section.boundingBox())!;
     const chart = (await page.locator("#nomogramCard").boundingBox())!;
@@ -55,14 +57,19 @@ test("Vortrag: Nur Profile der gewählten Erkrankung, kein Vergleich im freien S
   await page.goto("/simulation/");
   await page.locator("#exampleSelect").selectOption("ntprobnp-400");
   const section = page.locator("#testCompare");
-  await expect(section.locator(".lr-test")).toHaveCount(3);
-  await expect(section.locator("h4")).toHaveCount(2);
+  await expect(section.locator(".lr-test")).toHaveCount(7);
+  await expect(section.locator("h4")).toHaveCount(4);
+  for (const [prefix, title] of [["af", "mit bekanntem"], ["no-af", "ohne bekanntes"]]) {
+    const subgroup = section.locator(`[data-profile^="ntprobnp-${prefix}-"]`);
+    await expect(subgroup).toHaveCount(2);
+    await expect(subgroup.first().locator("xpath=preceding-sibling::h4[1]")).toContainText(title);
+  }
   await page.locator("#pretestNumber").fill("15");
   await section.locator('[data-profile="ntprobnp-125"]').click();
   await expect(page.locator("#exampleSelect")).toHaveValue("ntprobnp-125");
   await expect(page.locator("#resultLine")).toContainText("15,0 %");
   await page.locator("#exampleSelect").selectOption("dst-1mg-statpearls");
-  await expect(section.locator(".lr-test")).toHaveCount(4);
+  await expect(section.locator(".lr-test")).toHaveCount(5);
   await expect(section).not.toContainText("NT-proBNP");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator("#lrPositiveNumber").fill("3");

@@ -143,6 +143,7 @@
       "enum": [
         "observed",
         "transferred-cohort",
+        "modelled",
         "guideline-estimate",
         "expert-estimate",
         "unknown"

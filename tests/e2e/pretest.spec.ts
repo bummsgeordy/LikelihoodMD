@@ -145,7 +145,13 @@ test("risk group limits D-dimer eligibility for DVT and PE", async ({
   await condition.selectOption("lungenembolie");
   await setting.selectOption("pe-ptp-intermediate");
   await tests.selectOption("d-dimer-pe");
+  await page.locator("#pretestNumber").fill("60");
+  await expect(page.locator("#applicabilityNote")).toContainText("Bildgebung");
+  await expect(page.locator("#diagnosticChainContext")).toContainText("Bildgebung");
+  await page.locator("#pretestNumber").fill("5");
+  await expect(page.locator("#applicabilityNote")).toBeHidden();
   await setting.selectOption("pe-ptp-high");
   await expect(tests).toHaveValue("ctpa-pe");
+  await expect(page.locator("#diagnosticChainContext")).toContainText("nicht anwendbar");
   await expect(tests.locator('option[value="d-dimer-pe"]')).toHaveCount(0);
 });

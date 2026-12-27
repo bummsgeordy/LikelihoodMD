@@ -235,6 +235,45 @@ describe("user data export", () => {
     ).toThrow("Ergebniskategorien");
   });
 
+  it("rejects inconsistent embedded profiles and malformed clinical notes", () => {
+    for (const change of [{ testId: "other" }, { medicationInterferences: "abc" },
+      { preanalytics: [null] }, { isDefault: "false" }, { implementationNotes: {} }]) {
+      const payload = buildExport([customTest], [], []);
+      const encoded = JSON.stringify({ ...payload, customTests: [
+        { ...customTest, evidenceProfiles: [{ ...customProfile, ...change }] },
+      ] });
+      expect(() => parseUserDataExport(encoded)).toThrow(/Import ungültig/);
+    }
+  });
+
+  it("does not grant imported values a project source check, or undo withdrawals", () => {
+    const sourceCheck = { status: "verified" as const, checkedAt: "2026-02-01", location: "Tab. 1", note: "extern" };
+    const data = buildExport([customTest], [
+      { ...customProfile, kind: "curated", isDefault: true, sourceCheck },
+      { ...scenarioProfile, sourceCheck: { ...sourceCheck, status: "withdrawn" } },
+    ], [{ ...customAssumption, sourceCheck }], [{ ...customModifier, sourceCheck }]);
+    const imported = parseUserDataExport(JSON.stringify(data));
+    expect(imported.customEvidenceProfiles[0].kind).toBe("custom");
+    expect(imported.customEvidenceProfiles[0].sourceCheck).toBeUndefined();
+    expect(imported.customEvidenceProfiles[1].sourceCheck?.status).toBe("withdrawn");
+    expect(imported.customAssumptions[0].sourceCheck).toBeUndefined();
+    expect(imported.customModifiers[0].sourceCheck).toBeUndefined();
+  });
+
+  it("berechnet nur nachweislich gerundete abgeleitete LR aus älteren Beispielen neu", () => {
+    const data = (profile: EvidenceProfile) => parseUserDataExport(
+      JSON.stringify(buildExport([customTest], [profile], [])),
+    ).customEvidenceProfiles[0];
+    const profile = { ...customProfile, sensitivity: 0.85, specificity: 0.9, lrPositive: 8.5, lrNegative: 0.167 };
+    expect(data(profile).lrNegative).toBeCloseTo(1 / 6, 10);
+    expect(data({ ...profile, lrDerivation: "reported" }).lrNegative).toBe(0.167);
+    expect(() => data({ ...profile, lrNegative: 0.166 })).toThrow(/stimmen nicht/);
+    // Rounding 0.006 to 0.01 would change the LR by more than half.
+    expect(() => data({ ...profile, sensitivity: 0.997, specificity: 0.5,
+      lrPositive: 1.994, lrNegative: 0.01 })).toThrow(/stimmen nicht/);
+    expect(() => data({ ...profile, lrNegative: 0 })).toThrow();
+  });
+
   it("measures the import limit in UTF-8 bytes", () => {
     expect(() => parseUserDataExport("ä".repeat(1024 * 1024 + 1))).toThrow(
       "größer als 2 MiB",
@@ -278,6 +317,16 @@ describe("user data export", () => {
     );
     expect(dispatchEvent).toHaveBeenCalledOnce();
   });
+  it.each(["{", "null", '{"customTests":[null]}', '{"customAssumptions":{}}'])(
+    "keeps unreadable session data available for recovery (%s)", (raw) => {
+      const onUnreadable = vi.fn();
+      const setItem = vi.fn();
+      vi.stubGlobal("window", { localStorage: { getItem: () => raw, setItem } });
+      expect(loadState(onUnreadable)).toEqual(defaultState);
+      expect(onUnreadable).toHaveBeenCalledWith(raw);
+      expect(setItem).not.toHaveBeenCalled();
+    },
+  );
   it("builds a versioned v7 export bundle", () => {
     const payload = buildExport(
       [customTest],

@@ -10,6 +10,35 @@ const example = JSON.parse(
   ),
 );
 
+test("Bei vollem Speicher bleibt ein Import exportierbar und wird nicht als gespeichert gemeldet", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key.startsWith("likelihood-ratio-rechner-state") && value.includes("custom-test-example"))
+        throw new DOMException("Test", "QuotaExceededError");
+      original.call(this, key, value);
+    };
+  });
+  await page.goto("/rechner/");
+  await page.locator("#drawerOpenButton").click();
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "JSON importieren" }).click();
+  await (await chooser).setFiles({
+    name: "vorschlag.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(example)),
+  });
+  await expect(page.locator("#actionMessage")).toContainText("Nur in dieser Sitzung");
+  await expect(page.locator("#adminDrawer #storageWarning")).toBeVisible();
+  await expect(page.locator("#customDataSummary")).toContainText("1 eigene Tests");
+  const pending = page.waitForEvent("download");
+  await page.locator("#exportButton").click();
+  const exported = JSON.parse(await readFile(await (await pending).path(), "utf8"));
+  expect(exported.customTests[0].id).toBe("custom-test-example");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#storageWarning")).toBeVisible();
+  await expect(page.locator("#testSelect")).toHaveValue("custom-test-example");
+});
+
 test("Eigene Profile importieren, Konflikte bestätigen und v7 exportieren", async ({
   page,
 }) => {
@@ -19,14 +48,15 @@ test("Eigene Profile importieren, Konflikte bestätigen und v7 exportieren", asy
     customTests: [{ ...example.customTests[0], evidenceProfiles: [profile] }],
     customEvidenceProfiles: [],
   };
-  const upload = async (data: unknown) =>
-    page
-      .locator("#importFile")
-      .setInputFiles({
-        name: "vorschlag.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(data)),
-      });
+  const upload = async (data: unknown) => {
+    const chooser = page.waitForEvent("filechooser");
+    await page.getByRole("button", { name: "JSON importieren" }).click();
+    await (await chooser).setFiles({
+      name: "vorschlag.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+  };
   await page.goto("/rechner/");
   await page.getByRole("button", { name: /Administration/ }).click();
   await upload(payload);
@@ -50,7 +80,6 @@ test("Eigene Profile importieren, Konflikte bestätigen und v7 exportieren", asy
   await upload(correction);
   await expect(page.locator("#actionMessage")).toContainText("abgebrochen");
   page.once("dialog", (dialog) => dialog.accept());
-  await page.locator("#importFile").setInputFiles([]);
   await upload(correction);
   await expect(page.locator("#actionMessage")).toContainText("zusammengeführt");
   const downloadPromise = page.waitForEvent("download");
@@ -88,9 +117,13 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
   await expect(page.locator("#testSelect")).toHaveValue("prolactin-context");
   await expect(page.locator("#postPositiveValue")).toHaveText("–");
   await page.locator("#practiceSteps details summary").first().click();
-  await page
-    .getByLabel("Befundkonstellation", { exact: true })
-    .selectOption("discordant");
+  const finding = page.getByLabel("Befundkonstellation", { exact: true });
+  await expect(finding).toHaveValue("");
+  await finding.focus();
+  await finding.selectOption("discordant");
+  await expect(finding).toBeVisible();
+  await expect(finding).toBeFocused();
+  await expect(page.locator("#practiceSteps [role=status]")).toContainText(/Hook|Macro|Makro|Assay/);
   await expect(page.locator("#practicePanel")).toContainText(
     /Hook|Macro|Makro|Assay/,
   );
@@ -100,6 +133,7 @@ test("Praxisfragen, Kategorien, Kontext und Eingabe sind konsistent", async ({
   await expect(page.locator("#testSelect")).toHaveValue(
     "morning-cortisol-recovery",
   );
+  await expect(finding).toHaveValue("");
   await page.getByLabel("Anlass", { exact: true }).selectOption("suspicion");
   await expect(page.locator("#testSelect")).toHaveValue("primary-ai-context");
   await page.locator('[data-finder="search"]').click();
@@ -220,6 +254,7 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     ".png": "image/png",
     ".webp": "image/webp",
   };
+  let release: "first" | "mixed" | "complete" = "first";
   const server = createServer(async (request, response) => {
     try {
       let path = new URL(request.url!, "http://localhost").pathname;
@@ -229,7 +264,12 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
         response.writeHead(403).end();
         return;
       }
-      const body = await readFile(file);
+      let body = await readFile(file);
+      if (path === "/sw.js" && release !== "first") {
+        response.setHeader("Cache-Control", "no-store");
+        body = Buffer.from(body.toString().replace(/^const CACHE_VERSION = .+;$/m, `const CACHE_VERSION = "${release}";`));
+      }
+      if (path === "/rechner/index.html" && release === "mixed") body = Buffer.from("<p>Alter Stand</p>");
       response
         .writeHead(200, {
           "Content-Type": mime[extname(file)] ?? "application/octet-stream",
@@ -258,6 +298,37 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await page.waitForFunction(
       () => navigator.serviceWorker.controller !== null,
     );
+    const activeCache = () => page.evaluate(async () => (await caches.keys())
+      .filter(key => key.startsWith("likelihood-ratio-rechner-")));
+    const first = await activeCache();
+    expect(first).toHaveLength(1);
+    release = "mixed";
+    // A successful HTTP status must not replace the app with stale HTML.
+    const failed = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      const result = new Promise<string>(resolve => {
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing!;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "redundant" || worker.state === "installed") resolve(worker.state);
+          });
+        }, { once: true });
+      });
+      await registration.update();
+      return result;
+    });
+    expect(failed).toBe("redundant");
+    expect(await activeCache()).toEqual(first);
+    await expect(page.locator(".offline-update")).toHaveCount(0);
+    release = "complete";
+    await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
+    await Promise.all([
+      page.waitForEvent("load"),
+      page.getByRole("button", { name: "Neue Version laden" }).click(),
+    ]);
+    await expect.poll(activeCache).toEqual([expect.stringMatching(/-complete$/)]);
+    await expect(page.locator("#previewPrior")).toBeVisible();
+    await expect(page.locator(".offline-update")).toHaveCount(0);
     await stop();
     if (info.project.name === "desktop-1440") await context.setOffline(true);
     await page.goto(origin + "/ueber/");

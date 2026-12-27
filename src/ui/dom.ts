@@ -12,7 +12,7 @@ export function element<K extends keyof HTMLElementTagNameMap>(
 export function sourceLink(title: string, url: string): HTMLElement {
   try {
     const parsed = new URL(url);
-    if (!["https:", "http:"].includes(parsed.protocol))
+    if (!["https:", "http:"].includes(parsed.protocol) || parsed.username || parsed.password)
       return element("span", title);
     const link = element("a", title);
     link.href = parsed.href;

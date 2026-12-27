@@ -66,6 +66,16 @@ export function parseProbabilityPercent(value: string): number | null {
   return isProbability(number / 100) ? number : null;
 }
 
+export function parseRangePercent(value: string): { rangeLow?: number; rangeHigh?: number } | null {
+  if (!value.trim()) return {};
+  const parts = value.split(/[-–]/);
+  if (parts.length !== 2) return null;
+  const low = parseProbabilityPercent(parts[0]);
+  const high = parseProbabilityPercent(parts[1]);
+  if (low === null || high === null || low > high) return null;
+  return { rangeLow: low / 100, rangeHigh: high / 100 };
+}
+
 export function likelihoodRatiosFromSensitivitySpecificity(
   sensitivity: number,
   specificity: number,
@@ -90,49 +100,24 @@ export function tryResolveLikelihoodRatios(
     profile.sourceCheck?.status === "withdrawn"
   )
     return null;
-  if (
-    profile.lrDerivation === "derived" &&
-    isProbability(profile.sensitivity) &&
-    isProbability(profile.specificity)
-  ) {
-    const ratios = likelihoodRatiosFromSensitivitySpecificity(
+  // A declared source is binding. Never substitute a different estimate on failure.
+  let ratios: { lrPositive: number; lrNegative: number };
+  if (profile.lrDerivation === "derived") {
+    if (!isProbability(profile.sensitivity) || !isProbability(profile.specificity))
+      return null;
+    ratios = likelihoodRatiosFromSensitivitySpecificity(
       profile.sensitivity,
       profile.specificity,
     );
-    return Number.isFinite(ratios.lrPositive) &&
-      Number.isFinite(ratios.lrNegative) &&
-      ratios.lrPositive > 0 &&
-      ratios.lrNegative > 0
-      ? ratios
-      : null;
-  }
-  if (
+  } else if (
+    profile.lrDerivation === "reported" &&
     typeof profile.lrPositive === "number" &&
     typeof profile.lrNegative === "number"
   ) {
-    const ratios = {
-      lrPositive: profile.lrPositive,
-      lrNegative: profile.lrNegative,
-    };
-    return Number.isFinite(ratios.lrPositive) &&
-      Number.isFinite(ratios.lrNegative) &&
-      ratios.lrPositive > 0 &&
-      ratios.lrNegative > 0
-      ? ratios
-      : null;
-  }
-
-  if (
-    !isProbability(profile.sensitivity) ||
-    !isProbability(profile.specificity)
-  ) {
+    ratios = { lrPositive: profile.lrPositive, lrNegative: profile.lrNegative };
+  } else {
     return null;
   }
-
-  const ratios = likelihoodRatiosFromSensitivitySpecificity(
-    profile.sensitivity,
-    profile.specificity,
-  );
   return Number.isFinite(ratios.lrPositive) &&
     Number.isFinite(ratios.lrNegative) &&
     ratios.lrPositive > 0 &&
@@ -159,7 +144,7 @@ export function predictiveValues(
   sensitivity: number | null,
   specificity: number | null,
 ): { ppv: number | null; npv: number | null } {
-  if (sensitivity == null || specificity == null) {
+  if (!isProbability(pretestProbability) || !isProbability(sensitivity) || !isProbability(specificity)) {
     return { ppv: null, npv: null };
   }
 
@@ -189,8 +174,8 @@ export function calculateResult(
   const { lrPositive, lrNegative } = resolveLikelihoodRatios(profile);
   const { ppv, npv } = predictiveValues(
     pretestProbability,
-    profile.sensitivity,
-    profile.specificity,
+    profile.lrDerivation === "derived" ? profile.sensitivity : null,
+    profile.lrDerivation === "derived" ? profile.specificity : null,
   );
 
   return {
@@ -222,7 +207,9 @@ export function calculateProfileOutcome(
         profile.nonComputableReason ??
         (profile.calculationMode === "categorical"
           ? "Dieses Verfahren liefert Kategorien statt einer universellen binären Likelihood-Ratio."
-          : "Dieses Verfahren ist ein klinischer Workflow und nicht als einzelner binärer LR-Test berechenbar."),
+          : profile.calculationMode === "binary-lr"
+            ? "Für dieses Profil liegt kein vollständiges, gültiges LR-Paar vor."
+            : "Dieses Verfahren ist ein klinischer Workflow und nicht als einzelner binärer LR-Test berechenbar."),
     };
   }
   if (!isProbability(pretestProbability))

@@ -4,7 +4,7 @@
 
 ## Beobachtung und Änderung
 
-Die Kopfzeile markiert den aktuellen Bereich. Auf kleinen Bildschirmen öffnet der Bereichsname das Menü. „Zurück“ folgt dem Browserverlauf. Auf der Startseite führt „Zum Rechner“ zur letzten Auswahl, die vier Praxisbeispiele direkt zum Nomogramm des jeweiligen Labortests oder Untersuchungsbefunds. Die folgende Übersicht bezieht sich auf den Rechner.
+Die Kopfzeile markiert den aktuellen Bereich. Auf kleinen Bildschirmen öffnet der Bereichsname das Menü. „Zurück“ folgt dem Browserverlauf. „Zum Rechner“ öffnet zunächst die körperliche Untersuchung, später die letzte lokale Auswahl. Die vier Praxisfragen öffnen direkt das voreingestellte Nomogramm. Ein zweiter Link führt jeweils zur fachlichen Einordnung. Wer zunächst das Prinzip ausprobieren möchte, wechselt auf der Startseite zwischen 1, 10 und 50 % und übernimmt das Beispiel in die Simulation.
 
 Beurteilung mit leeren Browserprofilen auf Desktop und Smartphone, ergänzt um automatisierte Tests in Chromium und WebKit. Dies ist eine Prüfung der Oberfläche, keine Befragung von Anwenderinnen und Anwendern.
 
@@ -20,7 +20,7 @@ Beurteilung mit leeren Browserprofilen auf Desktop und Smartphone, ergänzt um a
 1. **Die eigene Einschätzung zuerst.** Im Vortragsmodus optional den Startwert verdecken. Zwei Personen nennen unabhängig eine plausible Spanne und die entscheidende Information. Dann Quelle, Population und Ergebnisse aufdecken. Im Praxisbetrieb die direkte Rechnung beibehalten.
 2. **Den Nenner sichtbar machen.** Neben dem Setting zwei Beispiele mit identischem Test öffnen. Bei NT-proBNP etwa die [hausärztliche Testpopulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC9799346/) und die [symptomatische REFER-Kohorte ab 55 Jahren](https://doi.org/10.3399/bjgp16X688393). Die Testgüte zunächst bewusst konstant halten und diese Übertragung als Annahme kennzeichnen. Gegenbeispiel: Bei [bekanntem Vorhofflimmern](https://doi.org/10.1371/journal.pmed.1004550) ändert sich auch die Testgüte. Welche Gruppe passt besser und warum?
 3. **Vor der Testwahl die Konsequenz klären.** Bei einem ausgewählten Befund fragen: „Was würde ich bei positivem, negativem oder unklarem Ergebnis anders machen?“ Anschließend einen Störfaktor und eine alternative Erklärung aufdecken. Keine pauschale Testschwelle oder Punkte für das Weglassen eines Tests.
-4. **Eine Abkürzung auf dem Smartphone erproben.** Bei 390 × 844 Pixeln sind die drei Prozentwerte sichtbar, der Regler liegt weiter unten. Einen Sprung von „Vor dem Test“ direkt zum Eingabefeld gegen die heutige Navigation testen. Die Quellenangabe muss dabei erreichbar bleiben.
+4. **Kurze Wege auf dem Smartphone testen.** „Nomogramm“ führt zu Regler, Ergebnis und ausklappbarer Quelle. Prüfen, ob der Rückweg „Test ändern“ erkannt wird und ob Wechsel zwischen positiven und negativen Ergebnissen eindeutig sind.
 
 ## Mit Fachpersonal überprüfen
 

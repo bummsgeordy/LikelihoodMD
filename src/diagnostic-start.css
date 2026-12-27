@@ -1,6 +1,7 @@
 /* Shared start layout for the two independent offline apps. */
 .diagnostic-start {
-  font: 400 1rem/1.55 var(--diagnostic-font);
+  container: overview / inline-size;
+  font: 400 1.0625rem/1.57 var(--diagnostic-font);
   color: var(--diagnostic-text);
   background: #fff;
   overflow-wrap: anywhere;
@@ -8,8 +9,8 @@
 .diagnostic-start *, .diagnostic-start *::after { box-sizing: border-box; }
 .diagnostic-start :is(h1,h2,p,figure) { margin: 0; }
 .diagnostic-start :is(h1,h2) { line-height: 1.18; text-wrap: balance; color: var(--diagnostic-ink); }
-.diagnostic-start h1 { font-size: 2.45rem; font-weight: 750; margin: 0 0 1rem; }
-.diagnostic-start h2 { font-size: 1.35rem; font-weight: 700; }
+.diagnostic-start h1 { font-size: 2.3rem; font-weight: 600; margin: 0 0 1rem; }
+.diagnostic-start h2 { font-size: 1.55rem; font-weight: 600; }
 .diagnostic-start :is(a,button) {
   color: var(--brand);
   font: inherit;
@@ -25,36 +26,36 @@
 .diagnostic-start :is(a,button):focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .diagnostic-start a:hover, .diagnostic-start p a { text-decoration: underline; }
 .diagnostic-start svg { flex-shrink: 0; }
-.start-wrap { width: min(1200px, 100% - 3rem); margin-inline: auto; }
-.start-lead { border-bottom: 1px solid var(--diagnostic-line); background: #f5f8fb; }
-.start-lead .start-wrap { padding-block: 1.35rem 1.65rem; }
+.start-wrap { width: min(87%, 74rem); margin-inline: auto; }
+.start-lead { border-bottom: 1px solid var(--diagnostic-line); background: #f2f7f5; }
+.start-lead .start-wrap { padding-block: 1.8rem; }
 .comic-strip {
   display: block;
-  width: min(100% - 1.5rem, 55rem);
+  width: min(100% - 1.5rem, 42rem);
   margin-inline: auto;
-  padding-block: 1rem;
+  padding-block: .75rem;
   box-sizing: border-box;
 }
 .comic-strip img { display: block; width: 100%; height: auto; }
 .comic-strip.compact { max-width: 39rem; padding-block: .65rem; }
-.start-intro { font-size: 1.065rem; }
-.start-intro > p { max-width: 92ch; }
+.start-intro { font-size: 1.0625rem; }
+.start-intro > p { max-width: 70ch; }
 .start-intro > p + p { margin-top: .65rem; }
-.start-subject, .diagnostic-start .start-action, .diagnostic-start .start-preview,
+.diagnostic-start .start-action, .diagnostic-start .start-preview,
 .start-lines :is(button,a) strong { display: inline-flex; gap: .55rem; align-items: center; }
-.start-subject { margin-block: 1.05rem .25rem; font-size: .96rem; font-weight: 700; color: var(--brand); }
-.start-actions { display: flex; gap: .4rem 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.start-actions { display: flex; gap: .4rem 1.25rem; flex-wrap: wrap; margin-top: 1rem; }
 .diagnostic-start .start-action {
   padding: .65rem 1.05rem;
   min-height: 46px;
   color: #fff;
-  background: var(--brand);
+  background: #2f795f;
   border-radius: 7px;
   font-size: 1rem;
 }
-.diagnostic-start .start-action:hover { background: var(--brand-strong); text-decoration: none; }
+.diagnostic-start .start-action:hover { background: #205d4b; text-decoration: none; }
 .diagnostic-start .start-preview {
   justify-content: center;
+  color: #254f74;
   font-size: .97rem;
   min-height: 44px;
 }
@@ -77,7 +78,7 @@
 .start-lines :is(button,a) strong { font-weight: 700; }
 .start-lines :is(button,a) span { color: var(--diagnostic-text); font-weight: 400; }
 .path-section { padding-bottom: 2rem; }
-.path-section .path-example { max-width: 90ch; margin: .5rem 0 1rem; }
+.path-section .path-example { max-width: 75ch; margin: .5rem 0 1rem; }
 .diagnostic-path {
   display: grid;
   grid-template-columns: auto minmax(9rem, 1fr) auto minmax(9rem, 1fr) auto;
@@ -136,7 +137,7 @@ a.path-step:hover span { color: var(--brand); }
   border-radius: 5px;
   background: var(--brand-light);
 }
-@media (max-width: 67rem) {
+@container overview (max-width: 78rem) {
   .diagnostic-path {
     grid-template-columns: 1fr;
     gap: .4rem;
@@ -157,16 +158,19 @@ a.path-step:hover span { color: var(--brand); }
   .path-step::after { top: auto; bottom: 1px; left: 16px; transform: rotate(135deg); }
 }
 @media (max-width: 62rem) {
+  .diagnostic-start { font-size: 1rem; line-height: 1.6; }
+}
+@container overview (max-width: 62rem) {
   .start-lead .start-wrap { padding-block: 1.25rem; }
   .diagnostic-start h1 { font-size: 2rem; }
   .start-intro { font-size: 1rem; }
   .start-lines :is(button,a) { grid-template-columns: 13.5rem 1fr auto; }
 }
-@media (max-width: 50rem) {
-  .start-wrap { width: calc(100% - 2rem); }
+@container overview (max-width: 50rem) {
+  .start-wrap { width: 91%; }
   .start-lead .start-wrap { padding-block: 1rem .85rem; }
   .comic-strip { padding-block: .75rem; }
-  .diagnostic-start h1 { font-size: 1.85rem; margin-block: .4rem .8rem; }
+  .diagnostic-start h1 { font-size: 1.75rem; margin-block: .4rem .8rem; }
   .start-actions { gap: .25rem 1rem; }
   .diagnostic-start h2 { font-size: 1.2rem; }
   .start-section { padding-top: 1.4rem; }

@@ -76,12 +76,12 @@ export const lectureCases = [
   {
     title: "Angemessenes Beobachten",
     question:
-      "Ein grenznaher HbA1c ohne eindeutige Hyperglykämie-Symptome. Sofort Diagnose und Therapie?",
+      "HbA1c 6,4 % ohne Symptome bei einem nicht schwangeren Erwachsenen. Ist ein Diabetes damit gesichert?",
     clue: "Bestätigung und Verlässlichkeit des HbA1c müssen geklärt sein.",
     answer:
-      "Ohne eindeutige Hyperglykämie benötigt die Diagnose Bestätigung. Nahe am Grenzwert können Verlauf und Wiederholung nach 3–6 Monaten sinnvoll sein; Störfaktoren, Symptome und Dringlichkeit verändern den Weg.",
+      "Nein. Knapp unter der Grenze von 6,5 % ist eine Kontrolle nach 3–6 Monaten möglich. Einen diagnostisch erhöhten Einzelwert dagegen zeitnah bestätigen. Symptome oder Typ-1-Verdacht erfordern frühere Abklärung.",
     transfer:
       "Parallelfrage: Wie verändert eine Hämolyse die Wahl des Bestätigungstests?",
-    source: "https://doi.org/10.2337/dc26-S002",
+    source: "https://doi.org/10.2337/dc27-S002",
   },
 ] as const;

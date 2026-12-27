@@ -23,6 +23,7 @@ export function cohortCounts(
 ): CohortCounts | null {
   if (
     profile.calculationMode !== "binary-lr" ||
+    profile.lrDerivation !== "derived" ||
     !isProbability(pretest) ||
     !isProbability(profile.sensitivity) ||
     !isProbability(profile.specificity) ||

@@ -26,30 +26,35 @@
         <div class="start-wrap">
           <div class="start-intro">
             <h1>Was sagt ein Befund wirklich aus?</h1>
-            <p>Als niedergelassener Internist, Endokrinologe und Diabetologe frage ich mich oft: Welche Untersuchung hilft meinen Patientinnen und Patienten weiter? Welche kann ich ihnen ersparen?</p>
-            <p>Ich wollte mein Bauchgefühl mit Zahlen abgleichen. Deshalb habe ich LikelihoodMD entwickelt: Hier mache ich sichtbar, wie stark ein Laborwert oder ein körperlicher Befund meine Einschätzung verändert. <a href="./ueber/">Mehr über das Projekt</a></p>
-            <p>Du hast noch keine Verdachtsdiagnose? Mit <a href="https://piav.engert.me/" referrerpolicy="no-referrer">TANTE PIAV</a> gehst du vom Symptom aus und erkundest mögliche Ursachen.</p>
-            <div class="start-subject"><i data-icon="ChartNoAxesCombined"></i>Schritt 2 · Von der Verdachtsdiagnose zur Diagnose oder zum Ausschluss</div>
-            <p>Ich frage zuerst: Was kann ich schon durch die <strong>körperliche Untersuchung</strong> klären? Einen weiteren Test erwäge ich, wenn sein Ergebnis mein Vorgehen ändern könnte.</p>
-            <p>Im Likelihood-Ratio-Rechner vergleichst du die Wahrscheinlichkeit vor und nach der Untersuchung oder dem Test. Reicht der Befund, um die Erkrankung zu bestätigen oder auszuschließen? Oder bleibt die Frage offen?</p>
+            <p>Als Internist, Endokrinologe und Diabetologe frage ich mich in meiner Praxis oft: Welche Untersuchung hilft meinen Patienten weiter? Welche kann ich ihnen ersparen?</p>
+            <p>Mit LikelihoodMD vergleiche ich die Wahrscheinlichkeit einer Erkrankung <strong>vor und nach einem Befund</strong>. So kann ich mein Bauchgefühl mit Zahlen abgleichen.</p>
             <div class="start-actions">
               <a class="start-action" href="./rechner/">Zum Rechner <i data-icon="ArrowRight"></i></a>
-              <a class="start-preview" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
+              <a class="start-preview" href="#examples">Praxisbeispiele <i data-icon="ArrowDown"></i></a>
             </div>
+            <p id="resumeNote" hidden>Der Rechner öffnet sich mit deiner letzten Auswahl auf diesem Gerät.</p>
+            <p class="start-prior">Noch keine Verdachtsdiagnose? <a href="https://piav.engert.me/" referrerpolicy="no-referrer">TANTE PIAV</a> führt vom Symptom zu möglichen Ursachen.</p>
           </div>
+          <figure class="test-preview">
+            <figcaption>Gleicher Test, anderer Ausgangswert</figcaption>
+            <fieldset id="previewPrior" hidden>
+              <legend>Wie wahrscheinlich ist die Erkrankung vor dem Test?</legend>
+              <div>
+                <label><input type="radio" name="prior" value="1" />1&nbsp;%</label>
+                <label><input type="radio" name="prior" value="10" checked />10&nbsp;%</label>
+                <label><input type="radio" name="prior" value="50" />50&nbsp;%</label>
+              </div>
+            </fieldset>
+            <div id="previewBars"></div>
+            <p id="previewInsight" aria-live="polite" aria-atomic="true">Fiktives Beispiel: Ein positives Testergebnis ist nicht gleichbedeutend mit einer sicheren Diagnose.</p>
+            <a class="start-preview" id="previewLink" href="./simulation/">Beispiel in der Simulation öffnen <i data-icon="ArrowRight"></i></a>
+          </figure>
         </div>
       </div>
       <div class="start-wrap">
-        <figure class="test-preview start-section">
-          <figcaption>Ein fiktiver Test, zwei mögliche Ergebnisse</figcaption>
-          <div id="previewBars"></div>
-          <div class="preview-reading">
-            <a href="./wissen/nachtestwahrscheinlichkeit/">Nachtestwahrscheinlichkeit berechnen</a>
-            <a href="./wissen/fagan-nomogramm/">Fagan-Nomogramm verstehen</a>
-          </div>
-        </figure>
         <section class="start-section" aria-labelledby="examples">
           <h2 id="examples">Vier Fragen aus der Praxis</h2>
+          <p class="practice-intro">Bei einem Verdacht beginne ich mit der körperlichen Untersuchung. Einen weiteren Test erwäge ich, wenn sein Ergebnis mein Vorgehen ändern könnte.</p>
           <div class="start-lines">
             <div class="practice-row">
               <a href="./rechner/#beispiel=cushing">
@@ -87,6 +92,10 @@
         </section>
         <section class="start-section" aria-labelledby="explore">
           <h2 id="explore">Zum Vertiefen und Vorführen</h2>
+          <div class="preview-reading">
+            <a href="./wissen/nachtestwahrscheinlichkeit/">Nachtestwahrscheinlichkeit berechnen</a>
+            <a href="./wissen/fagan-nomogramm/">Fagan-Nomogramm verstehen</a>
+          </div>
           <div class="start-lines">
             <a href="./info/vierfeldertafel/">
               <strong>Hintergrund</strong>
@@ -112,7 +121,7 @@
         </section>
         <section class="start-section path-section" aria-labelledby="path-title">
           <h2 id="path-title">Zwei Werkzeuge, ein Diagnoseweg</h2>
-          <p class="path-example">Bei Atemnot vermute ich zum Beispiel eine Herzinsuffizienz. Was höre ich beim Abhören des Herzens? Welche Frage könnte ein zusätzlicher Labortest noch klären?</p>
+          <p class="path-example">Bei Atemnot hilft mir TANTE PIAV, verschiedene Ursachen zu bedenken. Vermute ich eine Herzinsuffizienz, zeigt LikelihoodMD, wie stark ein dritter Herzton oder ein Laborwert den Verdacht verändert. Ob das zur Diagnose oder zum Ausschluss reicht, bleibt eine klinische Entscheidung. <a href="./ueber/">Mehr über das Projekt</a></p>
           <div class="diagnostic-path">
             <div class="path-stop">
               <i data-icon="Activity"></i>

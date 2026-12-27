@@ -114,7 +114,7 @@ npm run smoke:test
 npm run test:e2e
 ```
 
-Die Datenstruktur ist zusätzlich als JSON Schema dokumentiert:
+Die Datenstruktur ist zusätzlich als JSON Schema dokumentiert. `npm run validate:data` prüft die zugehörigen Datensammlungen und den Beispielexport dagegen, bevor es fachliche Zusammenhänge prüft. Die Schema-IDs dienen nur der lokalen Zuordnung, es gibt keine externen Abrufe:
 
 - `schemas/diagnostic-test.schema.json`
 - `schemas/evidence-profile.schema.json`

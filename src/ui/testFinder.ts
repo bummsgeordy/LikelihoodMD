@@ -17,6 +17,13 @@ const symbols: Record<string, IconNode> = {
 const icon = (node: IconNode) =>
   createElement(node, { "aria-hidden": "true", width: "19", height: "19" });
 
+const contextNames: Record<string, string> = {
+  "primary-ai": "Primäre Form",
+  "central-ai": "Zentrale Form",
+  "steroid-recovery": "Nach Glukokortikoiden",
+  "macs-context": "Zufallsbefund: MACS",
+};
+
 interface Selection {
   conditions: ClinicalCondition[];
   index: ReturnType<typeof practiceIndex>;
@@ -44,7 +51,7 @@ export function mountTestFinder(
   host: HTMLElement,
   chooseCondition: (id: string, question?: PracticeQuestion) => void,
   chooseHit: (hit: Hit) => void,
-  chooseContext: (context: ClinicalContext) => void,
+  chooseContext: (context: ClinicalContext, question?: PracticeQuestion) => void,
 ) {
   const at = <T extends HTMLElement = HTMLElement>(id: string) => host.querySelector<T>("#" + id)!;
   const modes = host.querySelectorAll<HTMLButtonElement>("[data-finder]");
@@ -159,9 +166,33 @@ export function mountTestFinder(
     }
   };
 
-  for (const [id, label] of Object.entries(contextLabels))
-    context.add(new Option(label, id));
-  context.onchange = () => chooseContext(context.value as ClinicalContext);
+  // Two questions can share an occasion but lead to different tests (primary
+  // versus central adrenal insufficiency). Keep both accessible in the area view.
+  function populateContexts() {
+    const related = input.questions.filter(q => q.conditionId === input.test.conditionId);
+    context.replaceChildren();
+    for (const id of Object.keys(contextLabels) as ClinicalContext[]) {
+      const questions = related.filter(q => q.contexts.includes(id));
+      if (!questions.length && id !== "suspicion" && id !== input.context) continue;
+      if (questions.length < 2) {
+        context.add(new Option(contextNames[questions[0]?.id] ?? contextLabels[id], id));
+        continue;
+      }
+      for (const [i, q] of questions.entries()) {
+        const option = new Option(contextNames[q.id] ?? q.label, i ? q.id : id);
+        option.dataset.question = q.id;
+        option.dataset.context = id;
+        context.add(option);
+      }
+    }
+    at("contextField").hidden = context.options.length < 2;
+    context.value = Array.from(context.options).find(o => o.dataset.context === input.context &&
+      o.dataset.question === input.question?.id)?.value ?? input.context;
+  }
+  context.onchange = () => {
+    const {dataset, value} = context.selectedOptions[0];
+    chooseContext((dataset.context ?? value) as ClinicalContext, input.questions.find(q => q.id === dataset.question));
+  };
   question.onchange = () => {
     const q = input.questions.find(q => q.id === question.value);
     if (q) chooseCondition(q.conditionId, q);
@@ -195,7 +226,7 @@ export function mountTestFinder(
     question.replaceChildren(cases, diseases);
     question.value = input.question?.id ?? "condition:" + test.conditionId;
     at("questionIndication").textContent = input.question?.indication ?? "";
-    context.value = input.context;
+    populateContexts();
 
     rows.replaceChildren();
     at("testCount").textContent = choices.length === 1 ? "1 Verfahren" : choices.length + " Verfahren";

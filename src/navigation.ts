@@ -17,7 +17,15 @@ menu.append(createElement(ChevronDown, icon));
 back.prepend(createElement(ArrowLeft, icon));
 const partner = header.querySelector<HTMLAnchorElement>(".site-partner")!;
 partner.append(createElement(ArrowUpRight, icon));
-header.classList.add("ready");
+if (CSS.supports("container-type: inline-size")) header.classList.add("ready");
+// Multiline labels and larger system fonts change the space above deep links.
+if ("ResizeObserver" in window) {
+  const alignHeader = () => {
+    const height = header.offsetHeight;
+    if (height) document.documentElement.style.setProperty("--nav-height", height + "px");
+  };
+  new ResizeObserver(() => requestAnimationFrame(alignHeader)).observe(header);
+}
 registerOffline(new URL("sw.js", home.href).href);
 
 const help = document.querySelector<HTMLElement>(".install-help")!;

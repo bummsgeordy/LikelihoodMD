@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { comparisonGroups, sortedFindings } from "../app/lrComparison";
 import { resolveAssumption } from "../app/pretest";
 import { tryResolveLikelihoodRatios } from "../lib/calculations";
+import { applicableTests } from "../app/practice";
+import { cohortCounts } from "../lib/cohortExplanation";
 import raw from "../data/tests.json";
 import findings from "../data/physical-findings.json";
 import conditions from "../data/conditions.json";
@@ -14,6 +16,50 @@ const tests = raw as DiagnosticTest[];
 const profiles = tests.flatMap(t => t.evidenceProfiles);
 
 describe("LR-Vergleich", () => {
+  it("ordnet die gepoolten TRAK-Werte den Generationen zu (Tozzoli, Tabellen 3 und 4)", () => {
+    for (const [id, sensitivity, specificity, lr] of [
+      ["trab-second-generation-meta", 0.971, 0.983, 57.117647],
+      ["trab-third-generation-meta", 0.974, 0.992, 121.75],
+    ] as const) {
+      const profile = profiles.find(p => p.id === id)!;
+      expect(profile).toMatchObject({sensitivity, specificity, lrDerivation: "derived"});
+      expect(profile.sources[0].url).toContain("10.1016/j.autrev.2012.07.003");
+      expect(tryResolveLikelihoodRatios(profile)!.lrPositive).toBeCloseTo(lr, 5);
+    }
+  });
+
+  it("verwendet die anatomische MRT-Referenz pro Person, nicht die FFR-Analyse", () => {
+    const cmr = profiles.filter(p => p.testId === "stress-cmr-cad");
+    const main = cmr.find(p => p.isDefault)!;
+    expect(main).toMatchObject({sensitivity: 0.84, specificity: 0.79, lrPositiveInterval: {low: 3, high: 5.3}});
+    expect(main.sources[0].url).toContain("10.1001/jamacardio.2023.1290");
+    expect(cmr.find(p => p.id === "stress-cmr-cad-meta-start")?.isDefault).toBe(false);
+  });
+
+  it("rekonstruiert die vier Tabellen von Jones et al. ohne Vermischung der Ausgangsrisiken", () => {
+    for (const [test, n, cases, results] of [
+      ["ntprobnp-af", 17403, 4168, [[4120, 11494, 48, 1741], [3884, 8540, 284, 4695]]],
+      ["ntprobnp-no-af", 137944, 10417, [[9681, 58871, 736, 68656], [8029, 19248, 2388, 108279]]],
+    ] as const) {
+      const prior = resolveAssumption(pretest as PretestAssumption[], "herzinsuffizienz", "hausarztpraxis", test)!;
+      expect(prior.probability).toBeCloseTo(cases / n, 12);
+      expect(prior.sources[0].url).toContain("journal.pmed.1004550");
+      const group = profiles.filter(p => p.testId === test);
+      expect(group).toHaveLength(2);
+      group.forEach((p, index) => {
+        const c = cohortCounts(p, prior.probability!, n)!;
+        expect([c.truePositive, c.falsePositive, c.falseNegative, c.trueNegative].map(Math.round)).toEqual(results[index]);
+      });
+    }
+    const acute = applicableTests(tests, "herzinsuffizienz", undefined, "klinik-notaufnahme");
+    expect(acute.map(t => t.id)).toEqual(["lung-ultrasound-b-lines-hf"]);
+  });
+
+  it("hält historische Einzelstudie und neuere CTPA-Synthese getrennt", () => {
+    const ct = profiles.filter(p => p.testId === "ctpa-pe");
+    expect(ct.find(p => p.isDefault)).toMatchObject({sensitivity: 0.94, specificity: 0.98});
+    expect(ct.find(p => p.id === "ctpa-pe-pioped-ii")).toMatchObject({sensitivity: 0.83, isDefault: false});
+  });
   it("vergleicht nur passende, berechenbare Profile und sortiert pro Fragestellung", () => {
     for (const c of conditions) {
       const matching = tests.filter(t => t.conditionId === c.id);
@@ -32,9 +78,9 @@ describe("LR-Vergleich", () => {
   });
 
   it("trennt akute und nicht akute Dyspnoe sowie Screening und Bestätigung", () => {
-    for (const id of ["herzinsuffizienz", "primarer-hyperaldosteronismus"]) {
+    for (const id of ["herzinsuffizienz", "primarer-hyperaldosteronismus", "lungenembolie"]) {
       const groups = comparisonGroups(tests.filter(t => t.conditionId === id), profiles, "negative");
-      expect(groups.size).toBe(2);
+      expect(groups.size).toBe(id === "herzinsuffizienz" ? 4 : 2);
       for (const rows of groups.values())
         expect(new Set(rows.map(r => r.test.id)).size).toBe(1);
     }

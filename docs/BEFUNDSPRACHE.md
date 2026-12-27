@@ -1,10 +1,14 @@
 # Körperliche Untersuchung: Begriffe und Quellen
 
-Grundlage: [McGee’s Evidence-Based Physical Diagnosis, 6. Auflage](https://shop.elsevier.com/books/mcgees-evidence-based-physical-diagnosis/mcgee/978-0-443-25013-2). Für die 82 Fragestellungen und 732 Befunde wurden Bezeichnungen, Abkürzungen und Quellenverweise auf Deutsch durchgesehen. Buchnummern der EBM-Boxen bzw. Kapitel und die bisherigen Referenzseiten bleiben erhalten. Die internen IDs sind stabile Schlüssel, keine Befunddefinitionen.
+Grundlage: [McGee’s Evidence-Based Physical Diagnosis, 6. Auflage](https://shop.elsevier.com/books/mcgees-evidence-based-physical-diagnosis/mcgee/978-0-443-25013-2). Für die 82 Fragestellungen und 732 Befunde wurden Bezeichnungen, Abkürzungen und Quellenverweise auf Deutsch durchgesehen. Der angezeigte Beleg nennt die EBM-Box bzw. das Kapitel und die Fundstelle in Tabelle 71.1. Die internen IDs und Seitenkennungen bleiben aus Kompatibilitätsgründen stabil und sind nicht als gedruckte Seitenzahlen zu lesen.
 
 Der Text vor dem Mittelpunkt nennt das Untersuchungskriterium, der Text danach bei Bedarf den Zielbefund oder Endpunkt. LR+ bedeutet, dass das Kriterium zutrifft. Bei einer Punktespanne gilt der Wert für genau diese Gruppe. Ein nicht berichteter Gegenwert lässt sich nicht durch Umkehren der LR ersetzen.
 
 ## Ausgewählte Abgrenzungen
+
+- **Dritter Herzton:** Die LR+ von 7,8 aus der Buchübersicht ist von der LR+ von 4,0 bei akuter Dyspnoe in der Notaufnahme zu unterscheiden. [Martindale et al.](https://doi.org/10.1111/acem.12878).
+- **Mikrohämaturie:** Der hohe Wert aus einer Gruppe mit 4 % Prätestwahrscheinlichkeit gilt nicht pauschal bei vermuteter Nierenkolik. [Dahm et al., Tabelle 2](https://doi.org/10.1002/emp2.12831).
+- **Hautfaltendicke:** Die hohe LR+ beruht auf einer selektierten Gruppe mit breitem Konfidenzintervall. [Originalstudie](https://doi.org/10.1001/archinte.154.7.777).
 
 - **Auskultation:** Giemen, Pleurareiben und inspiratorisches Quietschen sind unterschiedliche Phänomene. Fachbegriffe nach [Pneumologie und klinischer Untersuchung](https://doi.org/10.1007/s10405-020-00306-9). Zur Beschreibung der [Herzgeräusche nach McGee](https://pubmed.ncbi.nlm.nih.gov/20920693/).
 - **Aortenisthmusstenose:** Kapitel 17 unterscheidet die klinische Beurteilung von Kindern mit unklarem Herzgeräusch von der [alleinigen Prüfung des Femoralispulses bei Neugeborenen](https://pubmed.ncbi.nlm.nih.gov/31597727/). Dem hinterlegten Wertepaar ist die erste Gruppe zugeordnet.

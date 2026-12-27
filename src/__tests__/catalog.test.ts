@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { filterCatalogRows, sortCatalogRows, type CatalogRow } from '../app/catalog';
+import { catalogContexts, filterCatalogRows, sortCatalogRows, type CatalogRow } from '../app/catalog';
+import { resolveAssumption } from '../app/pretest';
+import tests from '../data/tests.json';
+import settings from '../data/clinical-settings.json';
+import assumptions from '../data/pretest-assumptions.json';
+import type { DiagnosticTest, PretestAssumption } from '../types';
 
 const rows: CatalogRow[] = [
   {
@@ -76,6 +81,31 @@ const baseFilters = {
 };
 
 describe('catalog helpers', () => {
+  const all = assumptions as PretestAssumption[];
+  const contexts = (test: DiagnosticTest) => catalogContexts(test, all, [
+    ...settings.map(s => s.id),
+    ...all.filter(a => a.conditionId === test.conditionId && a.settingId && a.settingId !== 'general')
+      .map(a => a.settingId!),
+  ]);
+  it('only offers populations that open with the same prior in the calculator', () => {
+    for (const test of tests as DiagnosticTest[]) {
+      const entries = contexts(test);
+      expect(entries.length, test.id).toBeGreaterThan(0);
+      expect(new Set(entries.map(c => c.assumption?.id)).size, test.id).toBe(entries.length);
+      for (const {settingIds, assumption} of entries)
+        for (const setting of settingIds)
+          expect(resolveAssumption(all, test.conditionId, setting, test.id)?.id, test.id).toBe(assumption?.id);
+    }
+  });
+  it('keeps clinically incompatible groups separate', () => {
+    const forTest = (id: string) => contexts((tests as DiagnosticTest[]).find(t => t.id === id)!);
+    expect(forTest("ntprobnp-af").map(c => c.assumption?.id)).toEqual(["heart-failure-ntprobnp-af"]);
+    expect(forTest("ntprobnp").flatMap(c => c.settingIds)).not.toContain("klinik-notaufnahme");
+    expect(forTest("d-dimer-pe").flatMap(c => c.settingIds)).not.toContain("pe-ptp-high");
+    expect(forTest("dst-1mg").map(c => c.assumption?.id)).not.toContain("macs-incidentaloma-context");
+    expect(forTest("dst-macs-context").map(c => c.assumption?.id)).toEqual(["macs-incidentaloma-context"]);
+  });
+
   it('filters by search and review metadata', () => {
     const filtered = filterCatalogRows(rows, {
       ...baseFilters,
@@ -95,6 +125,8 @@ describe('catalog helpers', () => {
   });
 
   it('sorts numeric LR columns', () => {
-    expect(sortCatalogRows(rows, 'lrPositive').map(row => row.id)).toEqual(['arr', 'ppgl']);
+    const weaker = {...rows[0], id:'other', sortValues:{...rows[0].sortValues,lrPositive:3,lrNegative:0.5}};
+    for (const column of ['lrPositive','lrNegative'] as const)
+      expect(sortCatalogRows([weaker,...rows], column).map(row => row.id)).toEqual(['arr', 'other','ppgl']);
   });
 });

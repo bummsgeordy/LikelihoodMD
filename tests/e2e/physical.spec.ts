@@ -39,6 +39,8 @@ test("Erstbesuch: Untersuchung vor Tests, unabhängige Werte und bewusster Theme
   await expect(physical).toBeFocused();
   await page.locator("#physicalSearch").fill("3. Herzton");
   await page.locator("#physicalMatches .exam-row").filter({hasText:"Konsensbeurteilung"}).first().click();
+  await expect(page.locator("#physicalDetails")).toContainText("S. 786.e25");
+  await expect(page.locator("#physicalDetails a")).toHaveAttribute("href", "https://doi.org/10.1111/acem.12878");
   await page.locator("#physicalPretestNumber").fill("13,7");
   await page.locator("#examTests").click();
   await expect(tests).toHaveAttribute("aria-selected", "true");

@@ -12,7 +12,7 @@ export type LikelihoodRatioDerivation = 'reported' | 'derived';
 export type CalculatorMode = 'diagnostic-tests' | 'physical-exam';
 export type ClinicalContext = 'screening' | 'suspicion' | 'incidental' | 'follow-up';
 export type FindingCategory = 'normal' | 'abnormal' | 'borderline' | 'discordant' | 'uninterpretable';
-export type EstimateOrigin = 'observed' | 'transferred-cohort' | 'guideline-estimate' | 'expert-estimate' | 'unknown';
+export type EstimateOrigin = 'observed' | 'transferred-cohort' | 'modelled' | 'guideline-estimate' | 'expert-estimate' | 'unknown';
 
 export interface SourceCheck {
   status: 'verified' | 'restricted' | 'withdrawn';

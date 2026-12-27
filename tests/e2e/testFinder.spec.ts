@@ -11,6 +11,7 @@ test("Gebiete, Suche und Fragen verwenden dieselbe Auswahl", async ({page}) => {
   await tiles.filter({hasText:"Herz & Gefäße"}).click();
   await expect(page.locator("#conditionSelect option")).toHaveCount(5);
   await page.locator("#conditionSelect").selectOption("lungenembolie");
+  await expect(page.locator("#contextSelect")).toBeHidden();
   await page.locator("#settingSelect").selectOption("pe-ptp-high");
   await page.locator("#pretestNumber").fill("38,2");
   await buttons.nth(1).click();
@@ -22,6 +23,12 @@ test("Gebiete, Suche und Fragen verwenden dieselbe Auswahl", async ({page}) => {
   await expect(page.locator("#questionSelect")).toHaveValue("condition:lungenembolie");
   await expect(page.locator("#pretestNumber")).toHaveValue("38,2");
   await page.locator("#questionSelect").selectOption("primary-ai");
+  await expect(page.locator("#testSelect")).toHaveValue("primary-ai-context");
+  await buttons.first().click();
+  await page.locator("#contextSelect").selectOption("central-ai");
+  await expect(page.locator("#testSelect")).toHaveValue("acth-stimulation-250");
+  await expect(page.locator("#contextSelect")).toHaveValue("central-ai");
+  await page.locator("#contextSelect").selectOption("suspicion");
   await expect(page.locator("#testSelect")).toHaveValue("primary-ai-context");
   await buttons.nth(1).click();
   await search.fill("ACTH 250");

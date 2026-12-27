@@ -7,7 +7,7 @@
   align-items: center;
 }
 .practice-panel {
-  color: #172a42;
+  color: #253536;
   font-size: 15px;
 }
 .practice-panel [hidden], #profileField[hidden] { display: none !important; }
@@ -18,7 +18,7 @@
 }
 .practice-panel .field { margin-bottom: 10px; gap: 4px; }
 .practice-panel label {
-  color: #475569;
+  color: #526362;
   font-size: 14px;
   font-weight: 650;
 }
@@ -40,7 +40,7 @@
   font-size: 15px;
   font-weight: 450;
   line-height: 1.3;
-  color: #172a42;
+  color: #253536;
   background: white;
   margin-top: 3px;
 }
@@ -65,7 +65,7 @@
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 3px;
   padding: 3px;
-  background: #e9eef5;
+  background: #e6efeb;
   border: 1px solid #d5dee9;
   border-radius: 8px;
 }
@@ -77,7 +77,7 @@
   border-radius: 6px;
 }
 .finder-modes button:is(:hover,[aria-pressed=true]) {
-  color: #1256b0;
+  color: #254f74;
   border-color: #a4c4ef;
   background: white;
   box-shadow: 0 1px 3px #334c6a15;
@@ -93,13 +93,13 @@
 }
 #finderAreas button { font-size: 14px; }
 #finderAreas button[aria-pressed=true], .finder-list button[aria-pressed=true] {
-  background: #eaf3ff;
+  background: #edf4fa;
   color: #114f9f;
   border-color: #89b6ee;
 }
 #finderAreas small, .finder-list small {
   display: block;
-  color: #526379;
+  color: #526362;
   margin-top: 2px;
   font-size: 13px;
   font-weight: 450;
@@ -107,9 +107,10 @@
 .finder-query { border: 1px solid #94b5d8; border-radius: 6px; padding-block: 0; }
 .finder-query:focus-within { outline: 2px solid #3279c6; }
 .finder-query input { padding: 0; border: 0; outline: none; font-size: 16px; }
-.finder-info { font-size: 14px; margin: 6px 0; color: #526379; }
+.finder-info { font-size: 14px; margin: 6px 0; color: #526362; }
 .finder-info:empty, .finder-list:empty { display: none; }
 .finder-context label { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+.finder-context:has(#contextField[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .finder-tests-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
 .finder-tests-heading button { color: var(--accent-strong); min-height: 32px; font-size: 13px; padding: 5px 10px; }
 .finder-list {
@@ -117,7 +118,7 @@
   max-height: min(45vh, 360px);
   overflow: auto;
   scrollbar-width: thin;
-  border-block: 1px solid #d7e1eb;
+  border-block: 1px solid #d7e1df;
 }
 #testHits { margin-block: 6px 12px; }
 .finder-list button { border: none; border-radius: 0; }
@@ -141,7 +142,6 @@
 #nomogramCard .lr-current strong { font-size: 15px; color: #174e90; }
 #nomogramCard.is-unavailable :is(.nomogram-toggle, .nomogram-size-toggle, .nomogram-guide) { display:none; }
 #profileCategories:not(:empty) { margin-top: 10px; }
-#backToTestCompare { margin-top: 12px; }
 .chart-prior { margin-bottom: 6px; gap: 0; }
 .chart-prior input[type=range] { height: 28px; margin-block: 0; }
 .chart-prior .range-with-marker { padding-bottom: 23px; }
@@ -229,33 +229,78 @@
   padding-block: 6px;
 }
 .result-evidence {
-  font-size: 14px;
-  padding: 12px 0;
-  border-top: 1px solid #d6dce3;
+  font-size: .94rem;
+  margin: .75rem 0;
+  border-block: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
+.evidence-disclosure summary { color: #205d4b; }
+.result-evidence dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 26%) 1fr;
+  gap: .45rem .75rem;
+  margin: .25rem 0 .75rem;
+}
+.result-evidence dt { font-weight: 650; }
+.result-evidence dd { margin: 0; font-variant-numeric: tabular-nums; }
+.result-evidence p { margin: .5rem 0; }
+#applicabilityNote { font-weight: 600; margin-bottom: .75rem; }
+@media (max-width: 500px) {
+  .result-evidence dl { grid-template-columns: 1fr; gap: .1rem; }
+  .result-evidence dd { margin-bottom: .4rem; }
+}
 .chain-decisions {
-  padding-left: 22px;
+  list-style: none;
+  padding: 0;
 }
 .chain-decisions li {
-  padding: 8px;
-  margin-block: 6px;
-  border-left: 3px solid #758399;
+  --path-color: #235999;
+  padding: 4px 10px;
+  margin-block: 12px;
+  border-left: 4px solid var(--path-color);
+  break-inside: avoid;
 }
-.chain-decisions .status-stop {
-  border-color: #167044;
+.chain-decisions li p { margin: .15rem 0 0; }
+.chain-decisions .status-name {
+  display: block;
+  font-size: .9rem;
+  color: var(--path-color);
 }
-.chain-decisions .status-clarify {
-  border-color: #b45309;
-}
+.chain-decisions .status-stop { --path-color: #116640; }
+.chain-decisions .status-clarify { --path-color: #924509; }
+.chain-decisions .status-urgent { --path-color: #a51933; }
+#printEvidence { display: none; }
 @media print {
-  .finder-modes, #finderAreas, #finderSearch, .finder-jump, .finder-back,
-  .hero-actions,
-  .mode-tabs {
-    display: none;
+  .settings-card, .hero-actions, .mode-tabs, #disclaimerToggleButton, .button-row,
+  #nomogramCard :is(.nomogram-toggle, .finder-back, #profileField, .chart-prior, .result-jumps),
+  #calculatorGrid details:not([open]), #toggleModifierListButton, .chain-select-label,
+  #detailsCard:not(:has(details[open])), #conditionGuidanceCard:not(:has(details[open])) {
+    display: none !important;
   }
-  #nomogramCard .nomogram-panels .nomogram-panel { display:block !important; }
-  .practice-panel details {
+  #calculatorGrid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    font-size: 10.5pt;
+  }
+  #calculatorGrid .calculator-column,
+  #calculatorGrid .side-column { display: contents; }
+  #nomogramCard { order: -2; }
+  #resultsCard { order: -1; }
+  #calculatorGrid .card { padding: .6rem; box-shadow: none; }
+  #nomogramCard .nomogram-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    break-inside: avoid;
+  }
+  #nomogramCard .nomogram-panels .nomogram-panel { display: block !important; }
+  #nomogramCard .nomogram-panel canvas { min-height: 0; height: 330px; }
+  #nomogramCard .nomogram-panel h3 { font-size: 11pt; }
+  #printEvidence {
     display: block;
+    margin-bottom: 0;
+    font-size: 9.5pt;
+    overflow-wrap: anywhere;
   }
+  #calculatorGrid :is(h2,h3) { break-after: avoid; }
+  #calculatorGrid :is(.bars, .metric-grid, .cohort-explanation, .uncertainty-summary) { break-inside: avoid; }
 }

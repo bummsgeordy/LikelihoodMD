@@ -359,6 +359,13 @@
     ],
     "links": [
       {
+        "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+        "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+      },
+      {
         "title": "ASH 2018 Guidelines: Diagnosis of Venous Thromboembolism",
         "year": 2018,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
@@ -373,7 +380,7 @@
         "note": "Empfiehlt 2-Level-Wells-Score, D-Dimer und Sonographie-Pfade für TVT."
       }
     ],
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -391,8 +398,9 @@
     "recommendedTests": [
       "Wells- oder revidierter Genf-Score zur Prätesteinordnung.",
       "PERC nur bei sehr niedriger klinischer Wahrscheinlichkeit.",
-      "Hochsensitives D-Dimer mit lokal validiertem Cut-off; bei >50 Jahren altersadjustierten Cut-off erwägen, wenn passend validiert.",
-      "YEARS ist eine eigene wahrscheinlichkeitsadaptierte Strategie und sollte nicht beliebig mit anderen Scores gemischt werden."
+      "Bei niedrigem oder mittlerem Verdacht und stabilem Kreislauf: validierter hochsensitiver D-Dimer-Test. Über 50 Jahre kann bei geeignetem FEU-Assay Alter × 10 µg/l statt 500 µg/l gelten. Keine Anwendung auf DDU.",
+      "YEARS ist eine eigene wahrscheinlichkeitsadaptierte Strategie und sollte nicht beliebig mit anderen Scores gemischt werden.",
+      "Bei hoher klinischer Wahrscheinlichkeit direkt bildgebend abklären. Kreislaufinstabilität erfordert eine sofortige Notfallabklärung."
     ],
     "pitfalls": [
       "D-Dimer ist häufig falsch positiv bei Alter, Infektion/Entzündung, Malignom, Schwangerschaft/Wochenbett, Trauma, Operation und stationärer Erkrankung.",
@@ -405,6 +413,20 @@
       "Die hinterlegten Prätestwerte sind Arbeitsannahmen; Wells/Genf/PERC/YEARS und klinisches Setting sollen die Annahme konkretisieren."
     ],
     "links": [
+      {
+        "title": "AHA/ACC und Fachgesellschaften: Akute Lungenembolie bei Erwachsenen",
+        "year": 2026,
+        "kind": "Leitlinie",
+        "url": "https://doi.org/10.1016/j.jacc.2025.11.005",
+        "note": "Diagnostik bei Verdacht auf akute Lungenembolie: klinische Wahrscheinlichkeit, altersangepasstes D-Dimer und Indikation zur Bildgebung."
+      },
+      {
+        "title": "AWMF 065-002: Diagnostik und Therapie der Venenthrombose und Lungenembolie",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "url": "https://register.awmf.org/de/leitlinien/detail/065-002",
+        "note": "S2k-Leitlinie: klinische Wahrscheinlichkeit vor der Testwahl, D-Dimere und bildgebende Diagnostik."
+      },
       {
         "title": "2019 ESC Guidelines for Acute Pulmonary Embolism",
         "year": 2019,
@@ -434,7 +456,7 @@
         "note": "Validierte eine wahrscheinlichkeitsadaptierte D-Dimer-Strategie mit drei YEARS-Items."
       }
     ],
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -456,7 +478,7 @@
     ],
     "pitfalls": [
       "Natriuretische Peptide steigen mit Alter, CKD und Vorhofflimmern auch ohne akute Dekompensation.",
-      "Bekanntes Vorhofflimmern verändert sowohl die Häufigkeit von Herzinsuffizienz als auch die Testgüte. Die LR der gesamten hausärztlichen Testgruppe sind dann nur eingeschränkt übertragbar.",
+      "Vorhofflimmern beeinflusst Ausgangsrisiko und Testgüte. Bei 125 pg/ml betrug die Spezifität mit bekanntem Vorhofflimmern 13,2 %, ohne 53,8 % (Jones et al., Tabelle 2).",
       "Adipositas kann BNP/NT-proBNP senken und dadurch falsch beruhigende Werte begünstigen.",
       "ARNI kann BNP anders beeinflussen als NT-proBNP; Verlauf und Medikamentenkontext müssen dokumentiert werden.",
       "HFpEF braucht besonders sorgfältige Einordnung, weil Dyspnoe, Ödeme, CKD, COPD, Adipositas und Vorhofflimmern überlappen."
@@ -503,7 +525,7 @@
         "note": "Subgruppenanalyse derselben englischen Routinedaten, keine unabhängige Replikation. Bei bekanntem Vorhofflimmern 4.168/17.403 Herzinsuffizienzdiagnosen binnen sechs Monaten (23,9 %). Mögliche Untererfassung bei Werten unter 400 pg/ml."
       }
     ],
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -521,7 +543,7 @@
       "TSH, fT4 und fT3 bestätigen zunächst die Hyperthyreose und deren Schwere.",
       "TRAb/TSI ist der zentrale spezifische Labortest zur Bestätigung von Morbus Basedow.",
       "Schilddrüsenultraschall mit Doppler kann diffuse Hypervaskularität und Knotenstatus zeigen.",
-      "Szintigraphie/Radioiodaufnahme hilft bei TRAb-negativer oder knotiger Thyreotoxikose, ist aber in Schwangerschaft kontraindiziert."
+      "Bei negativen TRAK und unklarer Ursache Szintigrafie erwägen. Nicht in der Schwangerschaft; in der Stillzeit nuklearmedizinisch klären."
     ],
     "pitfalls": [
       "TRAb nur im passenden Hyperthyreose-Kontext interpretieren; isolierte Antikörper ohne Thyreotoxikose sind keine aktuelle Basedow-Hyperthyreose.",
@@ -557,14 +579,28 @@
         "note": "Nennt typische Hinweise wie Autoimmunanamnese, diffuse Struma mit Schwirren, Orbitopathie, Dermopathie und Acropachie."
       },
       {
-        "title": "TSH receptor antibodies for the diagnosis of Graves disease: systematic review and meta-analysis",
+        "title": "Tozzoli et al.: TSH receptor autoantibody immunoassay in patients with Graves’ disease",
         "year": 2012,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/22776786/",
+        "url": "https://doi.org/10.1016/j.autrev.2012.07.003",
         "kind": "Review",
-        "note": "Metaanalyse zur hohen diagnostischen Genauigkeit moderner TRAb-Assays."
+        "note": "Tabellen 3 und 4: Sensitivität und Spezifität nach Testgeneration. Nicht mit den getrennten Untergruppen einzelner Methoden verwechseln."
+      },
+      {
+        "title": "NICE NG145: Thyroid disease, assessment and management",
+        "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
+        "year": 2023,
+        "kind": "Leitlinie",
+        "note": "Abschnitt 1.6: Bei bestätigter Thyreotoxikose TRAK bestimmen, bei negativen TRAK eine Technetium-Szintigrafie erwägen. Sonografie nach klinischem Befund."
+      },
+      {
+        "title": "American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum",
+        "year": 2026,
+        "url": "https://doi.org/10.1177/10507256261445624",
+        "kind": "Leitlinie",
+        "note": "Diagnostik in der Stillzeit: Vorgehen abhängig vom Radiopharmakon. Für 99mTc-Pertechnetat und 123I unterschiedliche Stillpausen; keine 131I-Therapie in der Stillzeit."
       }
     ],
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -579,7 +615,7 @@
       "Bei bereits histologisch oder zytologisch gesichertem MTC immer RET-Keimbahntestung und Einordnung auf MEN2-assoziierte Erkrankungen."
     ],
     "recommendedTests": [
-      "Basales Calcitonin kann MTC in Knotenpopulationen unterstützen, ist aber je nach Region/Leitlinie nicht universell als Routine empfohlen.",
+      "Hausarztpraxis: kein routinemäßiges Calcitonin bei jedem Schilddrüsenknoten (DEGAM). Bei konkretem Verdacht, familiärem MTC oder MEN2 gezielte fachärztliche Abklärung.",
       "CEA ergänzt die Tumormarker-Einordnung, ist aber nicht spezifisch genug als alleiniger Screeningtest.",
       "FNA-Zytologie kann MTC übersehen; Calcitonin im FNA-Washout kann bei suspekten Knoten/Lymphknoten helfen.",
       "RET-Keimbahntestung ist zentral bei gesichertem MTC oder familiärem/syndromalem Verdacht."
@@ -606,7 +642,7 @@
       {
         "title": "Prevalence and significance of indeterminate calcitonin values in patients with thyroid nodules: a systematic review and meta-analysis",
         "year": 2023,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10404572/",
+        "url": "https://doi.org/10.1007/s11154-023-09811-7",
         "kind": "Review",
         "note": "Berichtet niedrige MTC-Prävalenz in Schilddrüsenknotenpopulationen und das PPV-Problem grenzwertiger Calcitoninwerte."
       },
@@ -619,13 +655,20 @@
       },
       {
         "title": "2015 ATA Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
-        "year": 2015,
+        "year": 2016,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/",
         "kind": "Leitlinie",
         "note": "Nodulenabklärung, Sonografie-Risikomuster und FNA-Kontext; MTC-spezifische Fragen brauchen zusätzliche Calcitonin/RET-Einordnung."
+      },
+      {
+        "title": "DEGAM: Schilddrüsenknoten bei Erwachsenen",
+        "year": 2025,
+        "url": "https://www.degam.de/leitlinie-s3-053-058",
+        "kind": "Leitlinie",
+        "note": "S3 053-058, Version 1.1: kein Calcitonin zur routinemäßigen Dignitätsbeurteilung in der Hausarztpraxis. Bei begründetem Malignitätsverdacht fachärztliche Abklärung."
       }
     ],
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -633,7 +676,7 @@
   },
   {
     "conditionId": "zoliakie",
-    "summary": "Zöliakie ist häufig genug, dass Case-finding bei Symptomen und Risikogruppen sinnvoll ist, aber selten genug, dass Serologie im Niedrigrisiko-Kontext falsch positive oder schwer interpretierbare Befunde erzeugen kann. Entscheidend ist, dass vor und während der Diagnostik ausreichend Gluten gegessen wird und IgA-Mangel berücksichtigt wird.",
+    "summary": "Zöliakie kann sich auch ohne Durchfall zeigen. Für die Abklärung sind ausreichende Glutenaufnahme und der Gesamt-IgA-Status entscheidend.",
     "whenToTest": [
       "Bei chronischer Diarrhoe, Gewichtsverlust, Malabsorption, Eisenmangelanämie, Folsäure-/Vitamin-D-Mangel, Osteoporose, rezidivierenden Aphthen oder Dermatitis herpetiformis.",
       "Bei Risikogruppen wie Typ-1-Diabetes, Autoimmunthyreopathie, erstgradigen Angehörigen, Down-/Turner-/Williams-Syndrom, Autoimmunhepatitis, Addison-Erkrankung oder selektivem IgA-Mangel.",
@@ -642,8 +685,9 @@
     "recommendedTests": [
       "tTG-IgA plus Gesamt-IgA unter glutenhaltiger Ernährung als Standard-Ersttest bei den meisten Erwachsenen.",
       "Bei IgA-Mangel IgG-basierte Tests wie DGP-IgG oder tTG-IgG verwenden.",
-      "EMA-IgA kann bei unklaren oder grenzwertigen Befunden Spezifität erhöhen.",
-      "Duodenalbiopsie bleibt bei vielen Erwachsenen relevant, besonders bei niedrigerem Antikörpertiter oder diagnostischer Unsicherheit; HLA-DQ2/DQ8 eignet sich vor allem zum Ausschluss bei unklaren Fällen."
+      "Bei unklarer Serologie kann EMA-IgA ergänzen. Die Ergebnisse sind nicht unabhängig. Eine Duodenalbiopsie bleibt der Regelfall.",
+      "ESsCD 2025: Bei Erwachsenen unter 45 Jahren ohne Warnzeichen kann bei tTG-IgA ≥10-facher Normobergrenze und Bestätigung in einer zweiten Blutprobe unter Gluten eine Diagnose ohne Biopsie fachärztlich gemeinsam erwogen werden.",
+      "HLA-DQ2/DQ8 kann in unklaren Fällen vor allem zum Ausschluss beitragen."
     ],
     "pitfalls": [
       "Glutenarme oder glutenfreie Ernährung vor der Testung kann Serologie und Histologie falsch negativ machen.",
@@ -665,9 +709,9 @@
         "note": "Aktuelle europäische Guideline zu Diagnostik, Risikogruppen, Serologie und Biopsiestrategien bei Erwachsenen."
       },
       {
-        "title": "ACG Guideline: Diagnosis and Management of Celiac Disease",
+        "title": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease",
         "year": 2023,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/36602833/",
+        "url": "https://doi.org/10.14309/ajg.0000000000002075",
         "kind": "Leitlinie",
         "note": "US-amerikanische Guideline zur Diagnostik und Betreuung der Zöliakie; DOI 10.14309/ajg.0000000000002075."
       },
@@ -686,7 +730,7 @@
         "note": "AHRQ Review zur diagnostischen Genauigkeit serologischer Tests wie tTG-IgA."
       }
     ],
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -703,7 +747,7 @@
     "recommendedTests": [
       "Albuminkorrigiertes oder ionisiertes Calcium wiederholen.",
       "Intaktes PTH, 25-OH-Vitamin D, Kreatinin/eGFR, Phosphat und Urin-Calcium/Calcium-Kreatinin-Clearance-Ratio.",
-      "FHH-Differenzialdiagnose bei niedriger Calciumausscheidung beachten."
+      "Bei niedriger Calciumausscheidung familiäre hypokalziurische Hyperkalzämie (FHH) mitbedenken. Ein niedriger Quotient allein beweist sie nicht."
     ],
     "pitfalls": [
       "Vitamin-D-Mangel und CKD können sekundären Hyperparathyreoidismus verursachen.",
@@ -716,11 +760,18 @@
     ],
     "links": [
       {
-        "title": "Fifth International Workshop: Evaluation and Management of Primary Hyperparathyroidism",
+        "title": "Bilezikian et al.: Evaluation and Management of Primary Hyperparathyroidism. Fifth International Workshop",
         "year": 2022,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/36245251/",
+        "url": "https://doi.org/10.1002/jbmr.4677",
         "kind": "Leitlinie",
-        "note": "Internationale Leitlinie zu Diagnose, Evaluation und Management."
+        "note": "Empfehlungen 1.1–1.3: Hyperkalzämie und nicht supprimiertes PTH an zwei Terminen im Abstand von mindestens zwei Wochen. Beim normokalzämischen Bild mindestens zwei Messungen über 3–6 Monate und Ausschluss sekundärer Ursachen."
+      },
+      {
+        "title": "Bollerslev et al.: European expert consensus on practical management of parathyroid disorders (PARAT 2021)",
+        "year": 2022,
+        "url": "https://doi.org/10.1530/EJE-21-1044",
+        "kind": "Leitlinie",
+        "note": "Frage 1 zur Unterscheidung von FHH und PHPT: Calcium- und Kreatininwerte aus zeitgleicher Blut- und 24-Stunden-Urinsammlung. CCCR unter 0,01 hat begrenzte Trennschärfe; auch bei etwa 18 % der operativ bestätigten PHPT-Fälle."
       },
       {
         "title": "Primary hyperparathyroidism: clinical manifestations, diagnosis and evaluation",
@@ -728,20 +779,13 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515122/",
         "kind": "Review",
         "note": "Open-Access-Review nach Fifth-Workshop-Empfehlungen."
-      },
-      {
-        "title": "StatPearls: Primary Hyperparathyroidism",
-        "year": 2026,
-        "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
-        "kind": "Lehrtext",
-        "note": "Übersicht zu Epidemiologie, Diagnostik und Differenzialdiagnosen."
       }
     ],
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
-    "reviewNote": "Neue zentrale Guidance aus vorhandenen erweiterten Prätestdaten und Leitlinien ergänzt."
+    "lastReviewed": "2026-12-27",
+    "reviewNote": "Zwei internationale Konsensdokumente abgeglichen; menschliche Prüfung offen."
   },
   {
     "conditionId": "schilddrusenknoten-malignitatsrisiko",
@@ -805,26 +849,26 @@
       "Testwahl abhängig von klinischer Wahrscheinlichkeit, Vorbefunden und lokaler Verfügbarkeit."
     ],
     "recommendedTests": [
-      "Risikofaktor-gewichtete Clinical-Likelihood-/PTP-Einschätzung.",
-      "CCTA oder funktionelle Bildgebung je nach Wahrscheinlichkeit, Patienteneigenschaften und lokaler Expertise.",
-      "Vorbefunde wie EKG, Echo, Kalkscore oder bekannte Atherosklerose zur Re-Klassifikation nutzen."
+      "Klinische Wahrscheinlichkeit unter Berücksichtigung von Alter, Geschlecht, Beschwerden und Risikofaktoren einschätzen.",
+      "Wenn ein Test sinnvoll ist: Koronar-CT vor allem zum Ausschluss anatomischer Stenosen, funktionelle Bildgebung zum Nachweis einer Ischämie.",
+      "Ein Ruhe-Echo prüft Struktur und Pumpfunktion. Regionale Wandbewegungsstörungen können Hinweise liefern, ein normales Echo schließt eine KHK nicht aus."
     ],
     "pitfalls": [
       "ESC-PTP-Tabellen nicht auf akuten Thoraxschmerz übertragen.",
       "Überweisungskohorten, Diabetes, Rauchen und bekannte Gefäßerkrankung verändern die Prätestwahrscheinlichkeit.",
-      "Zu niedrige oder zu hohe Prätestwahrscheinlichkeit macht zusätzliche Tests oft weniger sinnvoll."
+      "Bei Leitungsstörungen wie Linksschenkelblock ist das Belastungs-EKG zur Ischämiediagnostik ungeeignet. Ein auffälliges Ergebnis ist kein anatomischer Stenosenachweis."
     ],
     "settingNotes": [
-      "Hausarztpraxis: häufig niedrigere Prätestwahrscheinlichkeit; Red Flags/Akutzeichen abgrenzen.",
-      "Kardiologie: stärker selektierte Population, mehr Vorbefunde; formale PTP/Clinical Likelihood statt Bauchgefühl nutzen."
+      "Das Risikomodell gilt für stabile Beschwerden ohne bekannte KHK, nicht für das akute Koronarsyndrom.",
+      "Invasive Diagnostik kommt etwa bei sehr hoher Wahrscheinlichkeit, hohem Ereignisrisiko oder schweren anhaltenden Beschwerden infrage."
     ],
     "links": [
       {
         "title": "2024 ESC Guidelines for Chronic Coronary Syndromes",
         "year": 2024,
-        "url": "https://academic.oup.com/eurheartj/article/45/36/3415/7743115",
+        "url": "https://doi.org/10.1093/eurheartj/ehae177",
         "kind": "Leitlinie",
-        "note": "Aktuelle ESC-Leitlinie mit risikofaktor-gewichteter Clinical Likelihood."
+        "note": "Abschnitt 3 und Kernaussagen: risikofaktorgewichtete klinische Wahrscheinlichkeit, Ziel der Bildgebung und Indikationen für invasive Diagnostik."
       },
       {
         "title": "Validation of ESC pre-test probabilities in SCOT-HEART",
@@ -844,7 +888,7 @@
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Keine ESC-Tabelle in der App repliziert; nur Quellen- und Strukturhinweis ergänzt."
   },
   {
@@ -856,9 +900,9 @@
       "Nach AKI oder bei nephrotoxischen Medikamenten Verlaufskontrollen planen."
     ],
     "recommendedTests": [
-      "Kreatinin/eGFR und Urin-Albumin-Kreatinin-Ratio nach KDIGO-CGA-System, bei Unsicherheit Cystatin C.",
-      "Wiederholungsmessung zur Persistenz über mindestens drei Monate.",
-      "Urinstatus/Sediment und Bildgebung je nach Kontext."
+      "eGFR und Albumin-Kreatinin-Quotient im Urin (UACR) zusammen beurteilen. Wenn verfügbar, die kombinierte eGFR aus Kreatinin und Cystatin C zur Einteilung nutzen.",
+      "UACR ≥30 mg/g im Spontanurin möglichst im ersten Morgenurin bestätigen. Vorwerte und Dauer prüfen; bei Verdacht auf akute Schädigung nicht drei Monate abwarten.",
+      "Bei gesicherter CKD G3–G5 kann ein validiertes Modell wie die KFRE das künftige Nierenersatzrisiko abschätzen. Das ist eine Prognose, kein Diagnosetest."
     ],
     "pitfalls": [
       "Akute Erkrankung, Dehydratation oder AKI nicht als CKD fehlklassifizieren.",
@@ -878,6 +922,20 @@
         "note": "Definition, CGA-Klassifikation, GFR-/Albuminurie-Kategorien und Risikomatrix."
       },
       {
+        "title": "DEGAM: Chronische Nierenkrankheit in der Hausarztpraxis",
+        "year": 2024,
+        "url": "https://www.degam.de/leitlinie-s3-053-048",
+        "kind": "Leitlinie",
+        "note": "S3 053-048, Version 2.0: Erstabklärung ohne Nierenersatztherapie, Albuminurie und Abschätzung des Progressionsrisikos."
+      },
+      {
+        "title": "Tangri et al.: Multinational Assessment of Accuracy of Equations for Predicting Risk of Kidney Failure",
+        "year": 2016,
+        "url": "https://doi.org/10.1001/jama.2015.18202",
+        "kind": "Studie",
+        "note": "31 Kohorten mit CKD G3–G5: Risiko für Dialyse oder Transplantation nach zwei und fünf Jahren. Kalibrierung kann regional abweichen; keine diagnostische Prävalenz."
+      },
+      {
         "title": "Estimated GFR, Albuminuria, and Adverse Outcomes",
         "year": 2023,
         "url": "https://jamanetwork.com/journals/jama/fullarticle/2810033",
@@ -895,7 +953,7 @@
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Zentrale Guidance aus erweiterter Prätestdatei ergänzt."
   },
   {
@@ -908,7 +966,7 @@
     ],
     "recommendedTests": [
       "Vor Testung Pseudoresistenz, Messfehler, Non-Adhärenz, Salz/NSAID und Schlafapnoe prüfen.",
-      "Duplexsonografie, CTA oder MRA je nach Nierenfunktion, Vorwahrscheinlichkeit und lokaler Expertise.",
+      "Bei Verdacht auf renovaskuläre Hypertonie zunächst Duplexsonografie, je nach Nierenfunktion auch MR- oder CT-Angiografie. Bei eGFR <30 ml/min/1,73 m² bevorzugt Duplex oder geeignete MR-Angiografie statt routinemäßiger CT-Angiografie; Kontrastmittelrisiko individuell prüfen.",
       "Invasive Diagnostik/Therapie nur bei passender Hochrisikokonstellation und Konsequenz."
     ],
     "pitfalls": [
@@ -921,6 +979,13 @@
       "Nephrologie/Kardiologie: hohe Vorselektion bei Flash-Lungenödem, atherosklerotischer Last oder Nierenfunktionsdynamik."
     ],
     "links": [
+      {
+        "title": "ACR Appropriateness Criteria: Renovascular Hypertension, Update 2026",
+        "year": 2026,
+        "url": "https://doi.org/10.1016/j.jacr.2026.02.010",
+        "kind": "Leitlinie",
+        "note": "Varianten 1 und 2: Erstbildgebung bei Verdacht auf renovaskuläre Hypertonie, nach Nierenfunktion getrennt."
+      },
       {
         "title": "StatPearls: Renal Artery Stenosis",
         "year": 2026,
@@ -939,7 +1004,7 @@
     "reviewStatus": "needs-review",
     "evidenceQuality": "low",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Hochrisikokonstellation wichtiger als generische Setting-Prävalenz."
   },
   {
@@ -953,9 +1018,11 @@
     "recommendedTests": [
       "Frischer Urinstatus mit Sediment/Morphologie, UACR/PCR und Kreatinin/eGFR-Verlauf.",
       "Komplement, ANA, ANCA, Anti-GBM, Hepatitis/HIV und weitere Serologien nach klinischem Muster.",
-      "Nierenbiopsie erwägen, wenn Histologie Management und Prognose beeinflusst oder rascher Verlauf besteht."
+      "Nierenbiopsie erwägen, wenn Histologie Management und Prognose beeinflusst oder rascher Verlauf besteht.",
+      "Bei möglicher IgA-Nephropathie und Proteinurie ≥0,5 g/Tag oder Äquivalent bei Erwachsenen ohne Kontraindikation eine Nierenbiopsie erwägen. Dies ist keine allgemeine Schwelle für jede Glomerulonephritis."
     ],
     "pitfalls": [
+      "Rascher Nierenfunktionsverlust bei passender Vaskulitis-Klinik und positiven MPO- oder PR3-ANCA: sofortige fachärztliche Notfallabklärung, nicht auf den Biopsiebefund warten.",
       "Alte Urinprobe verfälscht Zellmorphologie und Zylinder.",
       "Menstruation, Harnwegsinfekt, Sport oder urologische Blutungsquellen imitieren Hämaturie.",
       "Antikoagulation erklärt Hämaturie nicht automatisch; sie kann Blutung demaskieren."
@@ -985,12 +1052,26 @@
         "url": "https://www.msdmanuals.com/professional/genitourinary-disorders/glomerular-disorders/overview-of-glomerular-disorders",
         "kind": "Lehrtext",
         "note": "Klinische Übersicht zu glomerulären Erkrankungen, Hämaturie, Proteinurie und Biopsieindikation."
+      },
+      {
+        "title": "KDIGO 2025: IgA-Nephropathie und IgA-Vaskulitis",
+        "kind": "Leitlinie",
+        "year": 2025,
+        "url": "https://kdigo.org/wp-content/uploads/2025/09/KDIGO-2025-IgAN-IgAV-Guideline.pdf#page=15",
+        "note": "Praxishinweis 1.2.1: spezifische Indikation zur Biopsie bei Verdacht auf IgA-Nephropathie."
+      },
+      {
+        "title": "KDIGO 2024: ANCA-assoziierte Vaskulitis",
+        "kind": "Leitlinie",
+        "year": 2024,
+        "url": "https://kdigo.org/wp-content/uploads/2024/05/KDIGO-2024-ANCA-Vasculitis-Guideline-Update.pdf#page=15",
+        "note": "Praxishinweis 9.1.1: rasche Verschlechterung bei passender Klinik und positiver MPO- oder PR3-ANCA-Serologie."
       }
     ],
     "reviewStatus": "needs-review",
     "evidenceQuality": "low",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Quantitative Prätestwahrscheinlichkeit bleibt bewusst unsicher; syndromale Hinweise ergänzt."
   },
   {
@@ -1030,14 +1111,14 @@
   },
   {
     "conditionId": "schilddrusenfunktionsstorung",
-    "summary": "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung.",
+    "summary": "Verdacht auf eine Schilddrüsenfunktionsstörung bei nicht schwangeren Erwachsenen. Ein einzelnes Symptom oder ein Grenzwert genügt nicht zur Diagnose.",
     "whenToTest": [
-      "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung."
+      "Verdacht auf eine Schilddrüsenfunktionsstörung bei nicht schwangeren Erwachsenen. Ein einzelnes Symptom oder ein Grenzwert genügt nicht zur Diagnose."
     ],
     "recommendedTests": [
-      "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen.",
-      "Ohne zentralen Verdacht TSH zuerst: bei Erhöhung fT4, bei Erniedrigung fT4 und fT3.",
-      "Bei Hypophysenverdacht TSH und fT4 gemeinsam; TSH allein reicht nicht."
+      "Akute Erkrankung, Biotin und Schilddrüsenmedikation berücksichtigen. Bei Hypophysenverdacht TSH und fT4 gemeinsam beurteilen.",
+      "Hausarztpraxis (DEGAM): erstmals altersbezogen erhöhtes TSH bis 10 mU/l bei unauffälliger Anamnese zunächst kontrollieren. Über 10 mU/l parallel zur Kontrolle weiter abklären.",
+      "Alternative Stufendiagnostik nach NICE ohne zentralen Verdacht: TSH erhöht → fT4, TSH erniedrigt → fT4 und fT3 aus derselben Probe."
     ],
     "pitfalls": [
       "Medikation, Zeitpunkt, zentrale Störung und Assayinterferenz mit dem Labor prüfen.",
@@ -1049,6 +1130,13 @@
     ],
     "links": [
       {
+        "title": "DEGAM: Erhöhter TSH-Wert in der Hausarztpraxis",
+        "year": 2023,
+        "url": "https://www.degam.de/leitlinie-s2k-053-046",
+        "kind": "Leitlinie",
+        "note": "S2k 053-046, S. 14–15: Altersbezug und Vorgehen beim erstmals erhöhten TSH. Nicht für die Beurteilung einer zentralen Störung oder Schwangerschaft."
+      },
+      {
         "title": "NICE NG145: Thyroid disease",
         "year": 2023,
         "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations",
@@ -1056,7 +1144,7 @@
         "note": "Abschnitte 1.2–1.3: Testindikation, TSH-Reflexdiagnostik, zentrale Störung und Interferenzen."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -1074,13 +1162,13 @@
       "Hyperprolaktinämie ist zunächst ein Befund, nicht automatisch ein Prolaktinom."
     ],
     "recommendedTests": [
-      "Schwangerschaft, Stress, Medikamente, Schilddrüsen- und Nierenfunktion berücksichtigen.",
-      "Bei milder Erhöhung Messung unter geeigneten Bedingungen bestätigen; Makroprolaktin im passenden Kontext prüfen.",
-      "Große Raumforderung bei nur mäßigem Wert: Labor auf Verdünnung/Hook-Effekt ansprechen."
+      "Schwangerschaft, Stress durch die Abnahme, Medikamente, Schilddrüsen- und Nierenfunktion prüfen.",
+      "Bei erhöhtem Prolaktin unter dem Fünffachen der oberen Normgrenze die Messung wiederholen. Bei mäßiger Erhöhung und unpassender Klinik auf Makroprolaktin prüfen.",
+      "Sehr große hypophysäre Raumforderung und unerwartet niedriger Wert: Labor um Verdünnung zum Ausschluss eines Hochdosis-Hook-Effekts bitten."
     ],
     "pitfalls": [
       "Makroprolaktin, Hook-Effekt und Laborinterferenz abhängig von Phänotyp und Bildgebung klären.",
-      "Eine gestörte Messung nicht mit einer zweiten unabhängigen Erkrankungswahrscheinlichkeit verrechnen."
+      "Bei Verdacht auf eine Messstörung das Ergebnis mit dem Labor klären, bevor daraus eine Diagnose abgeleitet wird."
     ],
     "settingNotes": [
       "Ungezielte MRT kann zusätzliche Inzidentalome aufdecken; Medikamente nicht eigenständig absetzen.",
@@ -1095,7 +1183,7 @@
         "note": "Biochemische Diagnostik: Wiederholung bei <5-facher Normobergrenze, Stress, Makroprolaktin und Hook-Effekt."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -1186,18 +1274,19 @@
   },
   {
     "conditionId": "hyperandrogenismus-zyklusstorung",
-    "summary": "Erwachsene mit Zyklusstörung oder Hyperandrogenismus; PCOS/PMOS ist eine Ausschlussdiagnose im passenden Kontext.",
+    "summary": "Hyperandrogenismus oder Zyklusstörung bei Erwachsenen: Liegt ein polyzystisches Ovarsyndrom (PCOS, international auch PMOS) vor oder gibt es eine andere Ursache?",
     "whenToTest": [
-      "Erwachsene mit Zyklusstörung oder Hyperandrogenismus; PCOS/PMOS ist eine Ausschlussdiagnose im passenden Kontext."
+      "Hyperandrogenismus oder Zyklusstörung bei Erwachsenen: Liegt ein polyzystisches Ovarsyndrom (PCOS, international auch PMOS) vor oder gibt es eine andere Ursache?"
     ],
     "recommendedTests": [
-      "Schwangerschaft und relevante Differenzialdiagnosen, etwa Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches AGS, gezielt prüfen.",
-      "Bei unregelmäßigen Zyklen plus Hyperandrogenismus ist Ultraschall/AMH zur Diagnose nicht zusätzlich nötig.",
-      "AMH nicht als alleinigen Test oder zusätzlich zur Sonografie zur Doppelzählung verwenden; unter hormoneller Kontrazeption Interpretation einschränken."
+      "Schwangerschaft und andere Ursachen wie Schilddrüsenstörung, Hyperprolaktinämie und nichtklassisches adrenogenitales Syndrom abklären.",
+      "Mindestens zwei von drei Kriterien: Hyperandrogenismus, Ovulationsstörung, polyzystische Ovarmorphologie. Bei den ersten beiden sind weder Sonografie noch AMH zur Bestätigung erforderlich.",
+      "AMH kann die Sonografie bei Erwachsenen zur Beurteilung der Ovarmorphologie ersetzen. Nicht allein diagnostisch und kein zusätzliches Kriterium.",
+      "Androgene morgens nüchtern, möglichst in der frühen Follikelphase, bestimmen. Hormonelle Verhütung erschwert die Interpretation."
     ],
     "pitfalls": [
-      "Klinische und biochemische Befunde samt Medikamentenkontext überprüfen.",
-      "Gestörte Androgenmessung zunächst klären, zusätzliche Tests nicht ungezielt akkumulieren."
+      "Passen klinischer Befund und Immunoassay nicht zusammen, Messung mit LC-MS/MS überprüfen.",
+      "Medikamente, Zyklusphase und Messmethode klären, bevor weitere Untersuchungen veranlasst werden."
     ],
     "settingNotes": [
       "Unnötige Kombination von AMH und Ultraschall kann Überdiagnosen fördern.",
@@ -1205,14 +1294,28 @@
     ],
     "links": [
       {
+        "title": "S2k-Leitlinie: Diagnostik und Therapie des polyzystischen Ovarsyndroms (PCOS)",
+        "year": 2025,
+        "url": "https://register.awmf.org/de/leitlinien/detail/089-004",
+        "kind": "Leitlinie",
+        "note": "Deutsche S2k-Leitlinie 089-004, Kapitel 1: Rotterdam-Kriterien bei Erwachsenen; AMH als Ersatzmarker der Ovarmorphologie, kein Einzeltest."
+      },
+      {
         "title": "International evidence-based PCOS/PMOS guideline",
         "year": 2023,
         "url": "https://www.monash.edu/medicine/mchri/pcos/guideline",
         "kind": "Leitlinie",
         "note": "Diagnostischer Algorithmus für Erwachsene; PMOS-Benennung seit Mai 2026, PCOS als Suchbegriff erhalten."
+      },
+      {
+        "title": "Society for Endocrinology: Evaluation of Androgen Excess in Women",
+        "year": 2025,
+        "url": "https://doi.org/10.1111/cen.15265",
+        "kind": "Leitlinie",
+        "note": "Blutentnahme möglichst morgens nüchtern in der frühen Follikelphase. Bei widersprüchlichem Immunoassay mittels LC-MS/MS kontrollieren. Rasche Virilisierung ist ein Warnzeichen."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
@@ -1225,18 +1328,20 @@
   },
   {
     "conditionId": "diabetes-diagnostik",
-    "summary": "Diabetesdiagnostik mit validiertem HbA1c oder Plasma-Glukosekriterien; Symptome und Krisenkontext unterscheiden.",
+    "summary": "Diabetesverdacht bei nicht schwangeren Erwachsenen: Ist erst ein Laborwert auffällig oder die Diagnose bereits bestätigt?",
     "whenToTest": [
       "Diabetesdiagnostik mit validiertem HbA1c oder Plasma-Glukosekriterien; Symptome und Krisenkontext unterscheiden."
     ],
     "recommendedTests": [
-      "Ohne eindeutige symptomatische Hyperglykämie sind zwei pathologische Ergebnisse erforderlich.",
-      "Bei verändertem Erythrozytenumsatz oder relevanten HbA1c-Interferenzen Plasma-Glukosekriterien bevorzugen.",
-      "Nüchternstatus, Probenverarbeitung, Transfusion, Anämie und Hämoglobinvarianten berücksichtigen."
+      "HbA1c ≥6,5 % (48 mmol/mol), Nüchternplasmaglukose ≥126 mg/dl (7,0 mmol/l) oder 2-h-Plasmaglukose ≥200 mg/dl (11,1 mmol/l) im 75-g-oGTT.",
+      "Qualitätsgesichertes Labor und venöses Plasma verwenden. Nüchtern bedeutet mindestens acht Stunden ohne Kalorienzufuhr.",
+      "Bei verändertem Erythrozytenumsatz, nach Transfusion oder bei relevanten HbA1c-Interferenzen Plasmaglukose heranziehen.",
+      "Bei klassischen Symptomen oder hyperglykämischer Krise und Gelegenheitsplasmaglukose ≥200 mg/dl (11,1 mmol/l) ist keine zweite Messung zur Diagnosesicherung erforderlich."
     ],
     "pitfalls": [
-      "Den oberhalb des Grenzwerts liegenden Test wiederholen und Interferenzen klären.",
-      "Ungeeigneten HbA1c nicht als Entwarnung nutzen; auf gültige Glukosekriterien zurückgreifen."
+      "Ohne eindeutige Hyperglykämie zeitnah im Labor bestätigen. Bei auffälligem HbA1c in der Typ-2-Diagnostik nach NVL einen Glukosewert hinzuziehen.",
+      "Störfaktoren prüfen und das auffällige Ergebnis zeitnah klären. Bei fraglichem HbA1c die Plasmaglukose beurteilen.",
+      "Knapp unter dem Grenzwert ohne Symptome: Verlaufskontrolle nach 3–6 Monaten erwägen. Früher bei Symptomen oder Verdacht auf Typ 1."
     ],
     "settingNotes": [
       "CGM und Verlaufsmarker ersetzen die validierten Diagnosekriterien nicht.",
@@ -1244,14 +1349,21 @@
     ],
     "links": [
       {
-        "title": "ADA Standards of Care: Diagnosis and Classification of Diabetes",
-        "year": 2026,
-        "url": "https://doi.org/10.2337/dc26-S002",
+        "title": "ADA: Diagnosis and Classification of Diabetes, Standards of Care 2027",
+        "year": 2027,
+        "url": "https://doi.org/10.2337/dc27-S002",
+        "note": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+        "kind": "Leitlinie"
+      },
+      {
+        "title": "Nationale VersorgungsLeitlinie Typ-2-Diabetes, Version 3.0",
+        "year": 2023,
         "kind": "Leitlinie",
-        "note": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen."
+        "url": "https://doi.org/10.6101/AZQ/000503",
+        "note": "Kapitel 4.1: Diagnose anhand bestätigter Laborwerte. Besonderheiten und mögliche Fehlerquellen bei HbA1c und Plasmaglukose."
       }
     ],
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",

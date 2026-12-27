@@ -4,6 +4,7 @@ import conditions from '../data/conditions.json';
 import diagnosticChains from '../data/diagnostic-chains.json';
 import physicalConditions from '../data/physical-conditions.json';
 import physicalFindings from '../data/physical-findings.json';
+import { packFindings, unpackFindings } from '../lib/physicalCatalog';
 import physicalSystems from '../data/physical-systems.json';
 import assumptions from '../data/pretest-assumptions.json';
 import tests from '../data/tests.json';
@@ -19,6 +20,11 @@ import {
 import type { ClinicalCondition, ClinicalModifier, DiagnosticChain, DiagnosticTest, PhysicalCondition, PhysicalFinding, PhysicalSystem, PretestAssumption } from '../types';
 
 describe('curated data', () => {
+  it('keeps every physical finding and source intact in the compact offline catalog', () => {
+    const catalog = packFindings(physicalFindings as PhysicalFinding[]);
+    expect(unpackFindings(JSON.parse(JSON.stringify(catalog)))).toStrictEqual(physicalFindings);
+    expect(JSON.stringify(catalog).length).toBeLessThan(JSON.stringify(physicalFindings).length * 0.6);
+  });
   it('validates all curated diagnostic tests', () => {
     const issues = (tests as DiagnosticTest[]).flatMap(validateDiagnosticTest);
     expect(issues).toEqual([]);
@@ -32,6 +38,20 @@ describe('curated data', () => {
   it('validates all curated clinical modifiers', () => {
     const issues = (modifiers as ClinicalModifier[]).flatMap(validateClinicalModifier);
     expect(issues).toEqual([]);
+  });
+
+  it('rejects conflicting effects instead of silently choosing one', () => {
+    const modifier: ClinicalModifier = {
+      ...(modifiers[0] as ClinicalModifier), direction: 'decreases',
+      quantificationStatus: 'likelihood-ratio', likelihoodRatio: 0.3,
+    };
+    expect(validateClinicalModifier(modifier)).toEqual([]);
+    expect(validateClinicalModifier({ ...modifier, probabilityFactor: 0.4 })).toContainEqual(
+      expect.objectContaining({ field: 'quantificationStatus' }),
+    );
+    expect(validateClinicalModifier({ ...modifier, likelihoodRatio: 2 })).toContainEqual(
+      expect.objectContaining({ field: 'direction' }),
+    );
   });
 
   it('validates all curated diagnostic chains', () => {

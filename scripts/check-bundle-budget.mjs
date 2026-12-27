@@ -20,10 +20,12 @@ for (const entry of ["index.html", "rechner/index.html", "simulation/index.html"
   );
   const raw = sizes.reduce((sum, b) => sum + b.byteLength, 0),
     gzip = sizes.reduce((sum, b) => sum + gzipSync(b).byteLength, 0);
-  if (raw > 600000 || gzip > 120000)
+  // Keep the entry point independent of the two clinical catalogues.
+  const [maxRaw, maxGzip] = entry === "rechner/index.html" ? [260000, 80000] : [600000, 120000];
+  if (raw > maxRaw || gzip > maxGzip)
     throw new Error(
       entry +
-        ": initialer statischer Importgraph überschreitet 600000/120000 B: " +
+        `: initialer statischer Importgraph überschreitet ${maxRaw}/${maxGzip} B: ` +
         raw +
         "/" +
         gzip,

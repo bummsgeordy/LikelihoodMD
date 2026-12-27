@@ -1,5 +1,5 @@
 import { formatPercent, posttestProbability } from "./lib/calculations";
-import { drawSingleNomogramOnCanvas } from "./ui/renderNomogram";
+import { drawSingleNomogramOnCanvas, prepareNomogramPrint } from "./ui/renderNomogram";
 
 const slider = document.querySelector<HTMLInputElement>("#prior")!;
 const priorText = document.querySelector<HTMLElement>("#priorText")!;
@@ -45,4 +45,5 @@ reset.addEventListener("click", () => {
 });
 new ResizeObserver(update).observe(chart);
 window.addEventListener("pageshow", update);
+prepareNomogramPrint(render);
 render();

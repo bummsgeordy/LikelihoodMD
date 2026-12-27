@@ -12,12 +12,12 @@ LikelihoodMD verbindet diese Fragen mit einer visuellen Bayes-Berechnung. Ein po
 
 Unter **Klinisch denken** ergänzen sich zwei Werkzeuge: [TANTE PIAV](https://piav.engert.me/) führt vom Symptom zur Verdachtsdiagnose. LikelihoodMD zeigt, wie stark Befunde den Verdacht stützen oder entkräften. Ob das zur Diagnose oder zum Ausschluss reicht, ist klinisch zu beurteilen. Beim Projektwechsel werden keine Eingaben übertragen.
 
-Beim ersten Besuch startet der Rechner mit der **körperlichen Untersuchung**. Was klärt der Befund schon, und würde ein zusätzlicher Test das Vorgehen ändern? Die beiden Ansichten rechnen unabhängig voneinander. Bei weiteren Besuchen bleibt die letzte Auswahl erhalten. Praxisbeispiele und Direktlinks öffnen jeweils das passende Thema.
+Auf der Startseite lässt sich bei unveränderter Testgüte die Ausgangswahrscheinlichkeit wechseln und in die Simulation übernehmen. Beim ersten Besuch startet der Rechner mit der **körperlichen Untersuchung**. Was klärt der Befund schon, und würde ein zusätzlicher Test das Vorgehen ändern? Die beiden Ansichten rechnen unabhängig voneinander. Bei weiteren Besuchen bleibt die letzte Auswahl erhalten. Praxisbeispiele und Direktlinks öffnen jeweils das passende Thema.
 
 ### Diagnostische Tests
 
 1. Über **A · Gebiete** ein Fachgebiet und eine Erkrankung wählen. Alternativ über **B · Suche** direkt nach Beschwerde, Erkrankung, Test oder Evidenzprofil suchen oder über **C · Fragen** mit einer klinischen Fragestellung beginnen. Die Suche liefert keine Rangfolge wahrscheinlicher Diagnosen.
-2. Setting und Anlass prüfen, Verfahren und gegebenenfalls Evidenzprofil wählen. Die Testliste berücksichtigt den klinischen Kontext. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
+2. Versorgungsbereich und, sofern angeboten, Anlass prüfen. Passendes Verfahren und gegebenenfalls Evidenzprofil wählen. Der Wechsel zwischen A, B und C allein verändert die Berechnung nicht.
 3. Population, Quelle und Startannahme prüfen; die Prätestwahrscheinlichkeit bei Bedarf selbst anpassen.
 4. Positive und negative Ergebnisse, Unsicherheit und mögliche nächste Klärung vergleichen. Auf dem Smartphone schalten die Felder „Positiv“ und „Negativ“ das Nomogramm um; beide Zahlen bleiben sichtbar.
 
@@ -27,14 +27,14 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 ## Ansichten
 
-- **Praxisbeispiele:** [Dexamethason-Hemmtest](https://likelihood.engert.me/tests/dexamethason-hemmtest/), [dritter Herzton](https://likelihood.engert.me/befunde/dritter-herzton/), [TRAK](https://likelihood.engert.me/tests/trak-morbus-basedow/) und [tTG-IgA](https://likelihood.engert.me/tests/zoeliakie-ttg-iga/). Die Seiten erklären das jeweilige Testprofil. Der Link zum Rechner öffnet das ursprüngliche Beispiel.
+- **Praxisbeispiele:** [Dexamethason-Hemmtest](https://likelihood.engert.me/tests/dexamethason-hemmtest/), [dritter Herzton](https://likelihood.engert.me/befunde/dritter-herzton/), [TRAK](https://likelihood.engert.me/tests/trak-morbus-basedow/) und [tTG-IgA](https://likelihood.engert.me/tests/zoeliakie-ttg-iga/). Jede Praxisfrage auf der Startseite öffnet direkt den voreingestellten Rechner. Die hier verlinkten Fachseiten erklären Testprofil, Grenzen und Quellen.
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** Der LR-Vergleich stellt die Testprofile einer Erkrankung bei gleichem Prätest gegenüber. Eine Zeile öffnet die passenden Nomogramme, ohne den gemeinsamen Ausgangswert zu wechseln. Die reguläre Testauswahl berücksichtigt dagegen den jeweiligen Quellenkontext. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.
 - **Körperliche Untersuchung:** Suche nach Befund, Erkrankung oder Kürzel (z. B. „TVT“) oder über sechs Körpersysteme. Der LR-Vergleich zeigt die einzelnen Befunde einer Fragestellung bei gleicher Prätestwahrscheinlichkeit. Die Auswahl aktualisiert die Nomogramme. Auf kleinen Displays schalten die beiden Ergebnisfelder zwischen LR+ und LR− um.
 - **[Simulation / Vortrag](https://likelihood.engert.me/simulation/):** Freie Testsimulation ohne vorgegebenen Test, wahlweise mit Katalogprofilen, Szenarien und Häufigkeitsbäumen. Der [LR-Vergleich körperlicher Befunde](https://likelihood.engert.me/simulation/#ansicht=untersuchung) ist direkt erreichbar und übernimmt beim Umschalten den Prätestwert. Sechs Fallfragen, Vortragsmodus und Druckansicht ergänzen die Darstellung.
 - **Hintergrund:** diagnostische Kennzahlen, [Nachtestwahrscheinlichkeit berechnen](https://likelihood.engert.me/wissen/nachtestwahrscheinlichkeit/) und [Fagan-Nomogramm lesen](https://likelihood.engert.me/wissen/fagan-nomogramm/).
-- **CKD-Risiko:** qualitative KDIGO-Klassifikation und belegte, endpunktspezifische Hazard Ratios. Prognostische HR sind keine diagnostischen LR.
-- **Administration:** filterbarer Datenkatalog mit 50 Einträgen je Seite, lokale Ergänzungen und JSON-Import/-Export.
+- **CKD-Risiko:** KDIGO-Klassifikation, endpunktspezifische Hazard Ratios und ein externer Rechner für das absolute Nierenversagensrisiko. Prognostische HR sind keine diagnostischen LR.
+- **Administration:** filterbarer Datenkatalog mit 50 Einträgen je Seite, lokale Ergänzungen und JSON-Import/-Export. „Rechnung zurücksetzen“ lässt eigene Daten bestehen. Nur „Eigene Daten löschen“ entfernt sie nach Bestätigung.
 
 ## Was die Zahlen bedeuten
 
@@ -42,7 +42,7 @@ Die körperliche Untersuchung umfasst 732 Befunde zu 82 Fragestellungen nach McG
 
 Im LR-Vergleich markiert die gestrichelte Linie den Prätest, der Kreis den positiven und das Quadrat den negativen Posttestwert. Sortiert wird nach hoher LR+ oder niedriger LR− innerhalb der jeweiligen Gruppe. [LR+ > 10 bzw. LR− < 0,1](https://doi.org/10.1001/jama.271.9.703) sind Faustregeln für starke Evidenz in der jeweiligen Richtung, keine Entscheidungsschwellen. Fehlende Werte bleiben offen. Die Zeilen sind Alternativen, keine Testkette oder Qualitätsrangliste.
 
-Für 24 Krankheitsbilder sind 92 Prätesteinträge hinterlegt. 90 enthalten einen Startwert, davon sind 20 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Die [Übersicht nach Setting](docs/EVIDENCE_AUDIT.md#grundannahmen-nach-setting) unterscheidet zugeordnete Populationen von allgemeinen Referenzen.
+Zu 24 Krankheitsbildern gibt es 60 Tests mit 69 Evidenzprofilen: 34 für eine Bayes-Rechnung, fünf mit Kategorien und 30 zur klinischen Einordnung. Von 94 Prätesteinträgen enthalten 92 einen Startwert, davon sind 20 unvalidierte Arbeitsannahmen. EU-TIRADS 1 und 2 bleiben ohne Punktwert. Die [Übersicht nach Setting](docs/EVIDENCE_AUDIT.md#grundannahmen-nach-setting) unterscheidet zugeordnete Populationen von allgemeinen Referenzen.
 
 **Studienwerte und Arbeitsannahmen sind nicht dasselbe.** Beobachtete Häufigkeiten, übertragene Kohorten, gerundete Referenzwerte und nicht validierte Arbeitsannahmen sind getrennt gekennzeichnet. Bei einer Arbeitsannahme begründen Quellen den klinischen Kontext, nicht zwingend die gewählte Prozentzahl. Deren Auswahl ist eigens erläutert. Studienintervalle, Unterschiede zwischen Studien und hypothetische Szenariospannen bleiben unterscheidbar; eine Spanne liefert nicht automatisch einen Mittelpunkt.
 
@@ -62,7 +62,7 @@ Keine Patientenakte, kein Login, kein Backend und kein Tracking. Eigene Ergänzu
 
 ## Lokal starten
 
-Node.js 22 verwenden (`.nvmrc`):
+Empfohlen: Node.js 26 LTS (wie in der GitHub-Prüfung, siehe `.nvmrc`):
 
 ```bash
 npm ci
@@ -84,7 +84,7 @@ Vite erzeugt die [Sitemap](https://likelihood.engert.me/sitemap.xml), `robots.tx
 
 Für die Suche sind die Fachseiten eigenständige Ziele. Voreinstellungen wie `/rechner/#beispiel=cushing` und `/simulation/#ansicht=untersuchung` wählen nur eine Ansicht derselben Seite. Ältere Links mit `?beispiel=` oder `?ansicht=` funktionieren weiterhin und können in der Search Console als alternative URLs erscheinen. Für die Indexierung die Fachseite oder die parameterfreie Hauptadresse prüfen.
 
-Seitenkopf und Startlayout (`src/diagnostic-brand.css`, `src/diagnostic-start.css`) sowie Installationshilfe (`src/installGuide*`, `src/installHelp*`) in beiden Repositories ([TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav/tree/main/src) und LikelihoodMD) identisch halten. Lokale Kopien erlauben unabhängige Builds ohne externe Abhängigkeit zur Laufzeit.
+LikelihoodMD orientiert sich an [engert.me](https://engert.me/): gemeinsame Bildzeichen, Typografie, Farben und kurze Einstiege. [TANTE PIAV](https://github.com/bummsgeordy/Tante-Piav) und LikelihoodMD teilen den klinischen Ablauf und ein stabiles [Linkformat](docs/PUBLISHING.md). Die Seiten bleiben unabhängig installierbar und laden keine Gestaltungselemente von anderen Projekten.
 
 Kuratierte Daten liegen in `src/data/`: Erkrankungen, Settings, Tests, Prätestannahmen, Evidenzlücken, Modifikatoren, Diagnostikketten, Guidance, Praxisfragen und Untersuchungsbefunde. `pretest-assumptions.json` ist die einzige kanonische Prätestbasis; `probability: null` bedeutet **kein belastbarer Punktwert**, nicht null Prozent.
 
@@ -107,7 +107,9 @@ npm run test:e2e
 npm audit --audit-level=high
 ```
 
-Der Bundlecheck begrenzt den statischen JavaScript-Einstiegsgraphen je Seite auf 600 kB beziehungsweise 120 kB gzip. Nachgeladene Kontextdaten und die vollständige Offline-Vorhaltung sind zusätzlich zu berücksichtigen. Produktions-Sourcemaps werden nicht veröffentlicht.
+Die Browsertests starten den gebauten Stand auf einem eigenen Port (Standard: 45173, einstellbar über `LIKELIHOODMD_TEST_PORT`). Einen laufenden Server eines anderen Projekts verwenden sie nicht.
+
+Der Bundlecheck begrenzt das initiale JavaScript des Rechners auf 260 kB beziehungsweise 80 kB gzip. Für Startseite und Simulation gelten 600/120 kB. Untersuchungsbefunde, Testdaten und Datenkatalog werden im Rechner getrennt geladen. Nachgeladene Kontextdaten und die vollständige Offline-Vorhaltung sind zusätzlich zu berücksichtigen. Produktions-Sourcemaps werden nicht veröffentlicht.
 
 [Veröffentlichung mit GitHub Desktop](docs/PUBLISHING.md) · [Datenbeiträge](docs/CONTRIBUTING.md)
 

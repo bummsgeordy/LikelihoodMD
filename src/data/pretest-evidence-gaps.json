@@ -257,7 +257,7 @@
       {
         "title": "Prevalence and significance of indeterminate calcitonin values in patients with thyroid nodules: a systematic review and meta-analysis",
         "year": 2023,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10404572/",
+        "url": "https://doi.org/10.1007/s11154-023-09811-7",
         "kind": "Review",
         "note": "Prävalenzangaben beziehen sich auf Schilddrüsenknotenpopulationen."
       },
@@ -412,7 +412,7 @@
       "ambulant-nephrologie"
     ],
     "status": "score-or-risk-stratum-required",
-    "summary": "Für Lungenembolie ist die Prätestwahrscheinlichkeit über klinische Einschätzung, Wells/Genf, PERC/YEARS und Akutsituation zu bestimmen. Für ambulante Fachsettings ohne akute PE-Suspicion wurde keine belastbare allgemeine Prätestwahrscheinlichkeit gefunden.",
+    "summary": "Bei Verdacht auf Lungenembolie bestimmen Kreislaufstabilität und klinische Wahrscheinlichkeit das Vorgehen. Wells oder Genfer Score strukturieren die Wahrscheinlichkeit; PERC und YEARS sind keine Prozentrechner. Für ambulante Fachgebiete allein ist kein einheitlicher Startwert belegt.",
     "searchedQuestion": "Setting-spezifische PE-Prätestwahrscheinlichkeit in Hausarztpraxis und ambulanter Spezialversorgung unabhängig von Score und akuter Symptomatik.",
     "searchedSources": [
       {
@@ -441,7 +441,7 @@
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Notaufnahme-/Akutverdachtsannahme existiert; Score-Strata sind fachlich vorrangig."
   },
   {
@@ -879,15 +879,22 @@
     "searchedQuestion": "Ist eine settingübergreifende binäre Prätestwahrscheinlichkeit geeignet?",
     "searchedSources": [
       {
-        "title": "ADA Standards of Care: Diagnosis and Classification of Diabetes",
-        "year": 2026,
-        "url": "https://doi.org/10.2337/dc26-S002",
+        "title": "ADA: Diagnosis and Classification of Diabetes, Standards of Care 2027",
+        "year": 2027,
+        "url": "https://doi.org/10.2337/dc27-S002",
+        "note": "Tabelle 2.1 und Abschnitt „Confirming the Diagnosis“: nicht schwangere Erwachsene, Bestätigung und HbA1c-Interferenzen. Online veröffentlicht im Dezember 2026.",
+        "kind": "Leitlinie"
+      },
+      {
+        "title": "Nationale VersorgungsLeitlinie Typ-2-Diabetes, Version 3.0",
+        "year": 2023,
         "kind": "Leitlinie",
-        "note": "Tabelle 2.1 und Confirming the Diagnosis: Bestätigung, Diskordanz und HbA1c-Interferenzen."
+        "url": "https://doi.org/10.6101/AZQ/000503",
+        "note": "Kapitel 4.1: Diagnose anhand bestätigter Laborwerte. Besonderheiten und mögliche Fehlerquellen bei HbA1c und Plasmaglukose."
       }
     ],
     "recommendedNextStep": "Indikation, Befundmuster und Voraussetzungen prüfen. Keine Wahrscheinlichkeit aus einem erfundenen Mittelpunkt.",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "evidenceQuality": "unclear",
     "dataCompleteness": "partial"

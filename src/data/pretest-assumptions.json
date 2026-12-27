@@ -516,10 +516,17 @@
     "evidenceLevel": "fallback",
     "population": "Unspezifische gastrointestinale Beschwerden vor Zöliakieserologie, ohne bekannte Hochrisikomerkmale.",
     "probability": 0.01,
-    "rationale": "1 % als vorsichtige Arbeitsannahme nahe der biopsiebestätigten Bevölkerungsprävalenz 0,7 %, nicht als Case-finding-Studienquote.",
+    "rationale": "1 % als Arbeitsannahme bei unspezifischen Beschwerden. Die Metaanalyse fand 0,8 % biopsiebestätigte Zöliakie in der Allgemeinbevölkerung, nicht in dieser Praxisgruppe.",
     "limitations": "Glutenexposition und Gesamt-IgA prüfen. Bei Malabsorption, Eisenmangel oder Familienanamnese höher ansetzen.",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "sources": [
+      {
+        "title": "Karimzadhagh et al.: Global Prevalence of Celiac Disease and Clinical Characteristics in the General Population: A Systematic Review and Meta-Analysis",
+        "year": 2026,
+        "url": "https://doi.org/10.1053/j.gastro.2026.07.028",
+        "kind": "Review",
+        "note": "Ergebnisse, 87 Arbeiten mit 394.274 Personen: biopsiebestätigt 0,8 % (95%-KI 0,6–1,0 %), positive Serologie 1,5 % (1,3–1,8 %). Hohe Heterogenität; keine symptomselektierte Population."
+      },
       {
         "title": "Singh et al.: Global Prevalence of Celiac Disease",
         "year": 2018,
@@ -536,16 +543,16 @@
     "origin": "expert-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract: biopsiebestätigt 0,7 % (95%-KI 0,5–0,9 %); Seroprävalenz ist ein anderer Endpunkt.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-27",
+      "location": "Ergebnisse, 87 Arbeiten mit 394.274 Personen: biopsiebestätigt 0,8 % (95%-KI 0,6–1,0 %), positive Serologie 1,5 % (1,3–1,8 %). Hohe Heterogenität; keine symptomselektierte Population.",
+      "note": "Die Metaanalyse belegt die Größenordnung in der Bevölkerung. Startwert und Szenariospanne sind nicht validiert."
     },
     "rangeLow": 0.005,
     "rangeHigh": 0.05,
     "rangeKind": "scenario",
     "startingPoint": {
       "basis": "working-estimate",
-      "justification": "1 % als vorsichtige Arbeitsannahme nahe der biopsiebestätigten Bevölkerungsprävalenz 0,7 %, nicht als Case-finding-Studienquote."
+      "justification": "1 % als Arbeitsannahme bei unspezifischen Beschwerden. Die Metaanalyse fand 0,8 % biopsiebestätigte Zöliakie in der Allgemeinbevölkerung, nicht in dieser Praxisgruppe."
     }
   },
   {
@@ -999,9 +1006,16 @@
     "evidenceLevel": "direct",
     "population": "Hausärztliches Case-finding bei unspezifischen Beschwerden ohne definierte Hochrisikogruppe.",
     "probability": 0.01,
-    "rationale": "1 % als gerundeter, unvalidierter Case-finding-Anker; die Metaanalyse berichtet 0,7 % biopsiebestätigt in der Bevölkerung.",
+    "rationale": "1 % als Arbeitsannahme bei unspezifischen Beschwerden. Die Metaanalyse fand 0,8 % biopsiebestätigte Zöliakie in der Allgemeinbevölkerung, nicht in dieser Praxisgruppe.",
     "limitations": "Keine allgemeine Quote für symptomatische Personen; Risikogruppe bewusst auswählen.",
     "sources": [
+      {
+        "title": "Karimzadhagh et al.: Global Prevalence of Celiac Disease and Clinical Characteristics in the General Population: A Systematic Review and Meta-Analysis",
+        "year": 2026,
+        "url": "https://doi.org/10.1053/j.gastro.2026.07.028",
+        "kind": "Review",
+        "note": "Ergebnisse, 87 Arbeiten mit 394.274 Personen: biopsiebestätigt 0,8 % (95%-KI 0,6–1,0 %), positive Serologie 1,5 % (1,3–1,8 %). Hohe Heterogenität; keine symptomselektierte Population."
+      },
       {
         "title": "Singh et al.: Global Prevalence of Celiac Disease",
         "year": 2018,
@@ -1014,21 +1028,21 @@
     "dataCompleteness": "partial",
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
     "origin": "expert-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract: biopsiebestätigt 0,7 % (95%-KI 0,5–0,9 %); Seroprävalenz ist ein anderer Endpunkt.",
-      "note": "Quelle stützt den Kontext, nicht den gewählten Punktwert. Projektseitige, unvalidierte Arbeitsannahme."
+      "checkedAt": "2026-12-27",
+      "location": "Ergebnisse, 87 Arbeiten mit 394.274 Personen: biopsiebestätigt 0,8 % (95%-KI 0,6–1,0 %), positive Serologie 1,5 % (1,3–1,8 %). Hohe Heterogenität; keine symptomselektierte Population.",
+      "note": "Die Metaanalyse belegt die Größenordnung in der Bevölkerung. Startwert und Szenariospanne sind nicht validiert."
     },
     "rangeLow": 0.005,
     "rangeHigh": 0.05,
     "rangeKind": "scenario",
     "startingPoint": {
       "basis": "working-estimate",
-      "justification": "1 % als gerundeter, unvalidierter Case-finding-Anker; die Metaanalyse berichtet 0,7 % biopsiebestätigt in der Bevölkerung."
+      "justification": "1 % als Arbeitsannahme bei unspezifischen Beschwerden. Die Metaanalyse fand 0,8 % biopsiebestätigte Zöliakie in der Allgemeinbevölkerung, nicht in dieser Praxisgruppe."
     }
   },
   {
@@ -1190,12 +1204,19 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Erwachsene in internationalen Bevölkerungsstudien einschließlich bereits bekannter Fälle; epidemiologische Orientierung.",
-    "probability": 0.134,
-    "rationale": "Gepoolte Prävalenz aller CKD-Stadien aus der Metaanalyse von Hill et al.",
-    "limitations": "Historische, heterogene Populationen, zum Teil ohne Wiederholungsmessung. CKD benötigt Chronizität; keine Diagnose aus Einzelwert.",
-    "lastReviewed": "2026-09-05",
+    "population": "Bevölkerung ab 20 Jahren weltweit, einschließlich bekannter Erkrankungen.",
+    "probability": 0.142,
+    "rationale": "Altersstandardisierte Modellschätzung für 2023. Bei bekanntem Versorgungsumfeld sind passende lokale Daten vorzuziehen.",
+    "limitations": "Kein Schätzer für unerkannte Fälle in Deutschland. Das Intervall beschreibt die Modellunsicherheit. Eine CKD setzt eine mindestens drei Monate bestehende Veränderung voraus.",
+    "lastReviewed": "2026-12-27",
     "sources": [
+      {
+        "title": "GBD 2023 Chronic Kidney Disease Collaborators: Global, regional, and national burden of chronic kidney disease in adults, 1990–2023",
+        "year": 2025,
+        "url": "https://doi.org/10.1016/S0140-6736(25)01853-7",
+        "kind": "Studie",
+        "note": "Ergebnisse: modellierte altersstandardisierte CKD-Prävalenz 2023 weltweit bei Erwachsenen ab 20 Jahren 14,2 % (95%-Unsicherheitsintervall 13,4–15,2 %)."
+      },
       {
         "title": "Hill et al.: Global Prevalence of Chronic Kidney Disease",
         "year": 2016,
@@ -1209,19 +1230,19 @@
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
-    "origin": "transferred-cohort",
+    "origin": "modelled",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract: CKD Stadien 1–5 gepoolt 13,4 % (95%-KI 11,7–15,1 %); erhebliche Heterogenität.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-27",
+      "location": "Ergebnisse: modellierte altersstandardisierte CKD-Prävalenz 2023 weltweit bei Erwachsenen ab 20 Jahren 14,2 % (95%-Unsicherheitsintervall 13,4–15,2 %).",
+      "note": "Modellierte globale Prävalenz. Keine beobachtete Rate in der Hausarztpraxis."
     },
-    "rangeLow": 0.117,
-    "rangeHigh": 0.151,
+    "rangeLow": 0.134,
+    "rangeHigh": 0.152,
     "rangeKind": "study-interval",
     "startingPoint": {
       "basis": "reported",
-      "justification": "Gepoolte Prävalenz aller CKD-Stadien aus der Metaanalyse von Hill et al."
+      "justification": "Altersstandardisierte Modellschätzung für 2023. Bei bekanntem Versorgungsumfeld sind passende lokale Daten vorzuziehen."
     }
   },
   {
@@ -2191,24 +2212,24 @@
     "limitations": "Historische HbA1c-basierte Erhebung, keine Prävalenz bei bereits auffälligem Labor. Wiederholte Messung bzw. diagnostische Kriterien maßgeblich.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
     "sources": [
       {
-        "title": "RKI Diabetes-Surveillance: Bekannter und unerkannter Diabetes",
-        "year": 2016,
-        "url": "https://diabsurv.rki.de/Webs/Diabsurv/DE/diabetes-in-deutschland/2-111_12_Praevalenz_bekannter_und_unerkannter_Diabetes.html",
+        "title": "RKI: Prävalenz des bekannten und unerkannten Diabetes bei Erwachsenen",
+        "year": 2025,
+        "url": "https://doi.org/10.25646/12290",
         "kind": "Studie",
         "note": "DEGS1 2008–2011, 18–79 Jahre: 2,0 % unerkannt, 7,2 % bekannt; HbA1c-basiert, keine heutige Verdachtskohorte."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-27",
       "location": "DEGS1 2008–2011, 18–79 Jahre: 2,0 % unerkannt, 7,2 % bekannt; HbA1c-basiert, keine heutige Verdachtskohorte.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "note": "DEGS1 bestätigt den historischen Bezugswert. Der gerundete Anteil unter Personen ohne bekannte Diagnose ist eine eigene Umrechnung, kein Wert aus einer Verdachtskohorte."
     },
     "startingPoint": {
       "basis": "rounded",
@@ -2350,17 +2371,24 @@
     "setting": "Zöliakie bei Verwandten ersten Grades",
     "evidenceLevel": "direct",
     "kind": "curated",
-    "probability": 0.075,
+    "probability": 0.07,
     "population": "Verwandte ersten Grades einer Person mit bestätigter Zöliakie, vor eigener Serologie.",
-    "rationale": "Gepoolte Prävalenz der Familien-Metaanalyse, 7,5 %.",
+    "rationale": "7 % biopsiebestätigte Zöliakie bei Verwandten ersten Grades. Der Anteil mit positiver Serologie ist höher und entspricht nicht der Erkrankungshäufigkeit.",
     "limitations": "Altersgemischte Studien; kein individueller Risikoscore. Bereits bekannte Erkrankung und glutenfreie Ernährung getrennt behandeln.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-27",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
     "sources": [
+      {
+        "title": "Karimzadhagh et al.: Global Prevalence and Clinical Manifestations of Celiac Disease Among First-Degree Relatives: A Systematic Review and Meta-Analysis",
+        "year": 2025,
+        "url": "https://doi.org/10.14309/ajg.0000000000003227",
+        "kind": "Review",
+        "note": "Ergebnisse, 34 Studien mit 10.016 Angehörigen ersten Grades: biopsiebestätigt 7 % (95%-KI 6–9 %), positive Serologie 11 % (9–13 %). Altersgemischte Studien."
+      },
       {
         "title": "Singh et al.: Risk of Celiac Disease in First- and Second-Degree Relatives",
         "year": 2015,
@@ -2371,16 +2399,16 @@
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
-      "location": "Abstract: Verwandte ersten Grades 7,5 % (95%-KI 6,3–8,8 %); altersgemischte Studien.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "checkedAt": "2026-12-27",
+      "location": "Ergebnisse, 34 Studien mit 10.016 Angehörigen ersten Grades: biopsiebestätigt 7 % (95%-KI 6–9 %), positive Serologie 11 % (9–13 %). Altersgemischte Studien.",
+      "note": "Prävalenz mit Biopsiebestätigung, keine Vorhersage des individuellen Lebenszeitrisikos."
     },
-    "rangeLow": 0.063,
-    "rangeHigh": 0.088,
+    "rangeLow": 0.06,
+    "rangeHigh": 0.09,
     "rangeKind": "study-interval",
     "startingPoint": {
       "basis": "reported",
-      "justification": "Gepoolte Prävalenz der Familien-Metaanalyse, 7,5 %."
+      "justification": "7 % biopsiebestätigte Zöliakie bei Verwandten ersten Grades. Der Anteil mit positiver Serologie ist höher und entspricht nicht der Erkrankungshäufigkeit."
     }
   },
   {
@@ -3525,7 +3553,7 @@
       {
         "title": "Ruling out acute coronary syndrome in primary care: a diagnostic trial (POB-HELP)",
         "year": 2026,
-        "url": "https://bjgp.org/content/bjgp/early/2026/09/10/BJGP.2026.0167.full.pdf",
+        "url": "https://doi.org/10.3399/BJGP.2026.0167",
         "kind": "Studie",
         "note": "Tabelle 2: ACS im Interventionsarm 58/740, Kontrollarm 8/87."
       }
@@ -3733,5 +3761,87 @@
       "basis": "reported",
       "justification": "Bei 1.158/4.004 erfüllte mindestens eine Messung (Nüchternglukose, 2-h-Glukose oder HbA1c) das Diabeteskriterium."
     }
+  },
+  {
+    "id": "heart-failure-ntprobnp-af",
+    "condition": "Herzinsuffizienz",
+    "conditionId": "herzinsuffizienz",
+    "setting": "Primärversorgung mit bekanntem Vorhofflimmern",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Englische Primärversorgung ab 45 Jahren mit bekanntem Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+    "probability": 0.2394989369648911,
+    "rationale": "Jones et al., Tabelle 2: 4168 von 17403 Getesteten mit bekanntem Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose.",
+    "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+    "lastReviewed": "2026-12-27",
+    "sources": [
+      {
+        "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+        "year": 2025,
+        "url": "https://doi.org/10.1371/journal.pmed.1004550",
+        "kind": "Studie",
+        "note": "Jones et al., Tabelle 2: 4168 von 17403 Getesteten mit bekanntem Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "moderate",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-27",
+      "location": "Jones et al., Tabelle 2: 4168 von 17403 Getesteten mit bekanntem Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose.",
+      "note": "Verhältnis aus den Fallzahlen der jeweiligen Untergruppe. Klinische Übertragbarkeit gesondert beurteilen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "Jones et al., Tabelle 2: 4168 von 17403 Getesteten mit bekanntem Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose."
+    },
+    "applicableTestIds": [
+      "ntprobnp-af"
+    ]
+  },
+  {
+    "id": "heart-failure-ntprobnp-no-af",
+    "condition": "Herzinsuffizienz",
+    "conditionId": "herzinsuffizienz",
+    "setting": "Primärversorgung ohne bekanntes Vorhofflimmern",
+    "settingId": "general",
+    "evidenceLevel": "fallback",
+    "population": "Englische Primärversorgung ab 45 Jahren ohne bekanntes Vorhofflimmern. Neue Herzinsuffizienzdiagnose binnen sechs Monaten.",
+    "probability": 0.07551615148176072,
+    "rationale": "Jones et al., Tabelle 2: 10417 von 137944 Getesteten ohne bekanntes Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose.",
+    "limitations": "Routinedaten ohne einheitlichen Referenztest. Unter 400 pg/ml wurden möglicherweise weniger Personen weiter abgeklärt. Keine Schätzung für akute Dyspnoe oder die Allgemeinbevölkerung.",
+    "lastReviewed": "2026-12-27",
+    "sources": [
+      {
+        "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
+        "year": 2025,
+        "url": "https://doi.org/10.1371/journal.pmed.1004550",
+        "kind": "Studie",
+        "note": "Jones et al., Tabelle 2: 10417 von 137944 Getesteten ohne bekanntes Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose."
+      }
+    ],
+    "kind": "curated",
+    "reviewStatus": "needs-review",
+    "evidenceQuality": "moderate",
+    "dataCompleteness": "partial",
+    "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
+    "origin": "transferred-cohort",
+    "sourceCheck": {
+      "status": "verified",
+      "checkedAt": "2026-12-27",
+      "location": "Jones et al., Tabelle 2: 10417 von 137944 Getesteten ohne bekanntes Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose.",
+      "note": "Verhältnis aus den Fallzahlen der jeweiligen Untergruppe. Klinische Übertragbarkeit gesondert beurteilen."
+    },
+    "startingPoint": {
+      "basis": "reported",
+      "justification": "Jones et al., Tabelle 2: 10417 von 137944 Getesteten ohne bekanntes Vorhofflimmern erhielten binnen sechs Monaten eine Herzinsuffizienzdiagnose."
+    },
+    "applicableTestIds": [
+      "ntprobnp-no-af"
+    ]
   }
 ]

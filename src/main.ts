@@ -1,8 +1,11 @@
 import "./styles.css";
 import "./practice.css";
+import { Database, createElement as createIcon } from "lucide";
 import {
   applicableQuestion,
   applicableTests,
+  chainContextNote,
+  dDimerWarning,
   modifierApplies,
   practiceIndex,
 } from "./app/practice";
@@ -11,13 +14,13 @@ import { mountTestFinder } from "./ui/testFinder";
 import { diagnosticExamples, heartSoundPriorPercent } from "./app/practiceExamples";
 import { testContext, type Hit } from "./app/testFinder";
 import { element, sourceLink } from "./ui/dom";
+import { purposeLabel, qualityLabel, renderResultEvidence } from "./ui/resultEvidence";
 import { mountTestComparison } from "./ui/lrComparison";
 import type { PracticeQuestion } from "./types";
 import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
 
-import curatedTestsRaw from "./data/tests.json";
-import { formatPhysicalLr, formatPhysicalPretestRange, groupFindings, thirdHeartSoundId } from "./app/physicalExam";
+import { formatPhysicalLr, formatPhysicalPretestRange, groupFindings, physicalSourceCitation, thirdHeartSoundId } from "./app/physicalExam";
 
 import {
   calculateResult,
@@ -30,6 +33,8 @@ import {
   likelihoodRatiosFromSensitivitySpecificity,
   tryResolveLikelihoodRatios,
   posttestProbability,
+  parseProbabilityPercent,
+  parseRangePercent,
 } from "./lib/calculations";
 import { cohortExplanationParts } from "./lib/cohortExplanation";
 import { renderFrequencyTree } from "./ui/frequencyTree";
@@ -43,18 +48,19 @@ import {
   illustrativePretestInput,
   pretestInputLabel,
 } from "./app/pretest";
-import { parseProbabilityPercent } from "./lib/calculations";
+
 import {
   buildExport,
   defaultState,
   downloadJson,
+  downloadText,
   loadState,
   mergeUserData,
   parseUserDataExport,
-  resetStoredState,
+  resetCalculation,
   saveState,
 } from "./lib/storage";
-import { drawNomogramCanvases } from "./ui/renderNomogram";
+import { drawNomogramCanvases, prepareNomogramPrint } from "./ui/renderNomogram";
 import type { CatalogRow, CatalogRowKind, CatalogSortKey } from "./app/catalog";
 import {
   clinicalIdFromLabel,
@@ -98,7 +104,7 @@ import type {
   SourceKind,
 } from "./types";
 
-const curatedTests = curatedTestsRaw as DiagnosticTest[];
+let curatedTests: DiagnosticTest[] = [];
 let curatedAssumptions: PretestAssumption[] = [];
 let pretestEvidenceGaps: PretestEvidenceGap[] = [];
 let curatedModifiers: ClinicalModifier[] = [];
@@ -114,12 +120,12 @@ let contextDataPromise: Promise<void> | null = null;
 let startupAssumptionApplied = false;
 
 async function ensureContextData(): Promise<void> {
-  if (conditionGuidance.length > 0 && diagnosticChains.length > 0) return;
+  if (curatedTests.length) return;
   contextDataPromise ??= Promise.all([
     import("./data/condition-guidance.json"),
     import("./data/diagnostic-chains.json"),
     import("./data/practice-questions.json"),
-    import("./data/pretest-evidence-gaps.json"),
+    import("./data/tests.json"),
     import("./data/pretest-assumptions.json"),
     import("./data/clinical-modifiers.json"),
   ]).then(
@@ -127,7 +133,7 @@ async function ensureContextData(): Promise<void> {
       guidanceModule,
       chainsModule,
       practiceModule,
-      gapsModule,
+      testsModule,
       assumptionsModule,
       modifiersModule,
     ]) => {
@@ -135,11 +141,15 @@ async function ensureContextData(): Promise<void> {
       curatedModifiers = modifiersModule.default as ClinicalModifier[];
       conditionGuidance = guidanceModule.default as ConditionGuidance[];
       practiceQuestions = practiceModule.default as PracticeQuestion[];
-      pretestEvidenceGaps = gapsModule.default as PretestEvidenceGap[];
+      curatedTests = testsModule.default as DiagnosticTest[];
       diagnosticChains = chainsModule.default as DiagnosticChain[];
     },
   );
-  await contextDataPromise;
+  try {
+    await contextDataPromise;
+  } finally {
+    contextDataPromise = null;
+  }
 }
 let physicalSystems: PhysicalSystem[] = [];
 let physicalConditions: PhysicalCondition[] = [];
@@ -153,7 +163,10 @@ async function ensurePhysicalFindings(): Promise<void> {
   physicalConditions = examModule.conditions;
   physicalFindings = examModule.findings;
 }
-let state: CalculatorState = loadState();
+let unreadableSession: string | null | undefined;
+let state: CalculatorState = loadState(raw => { unreadableSession = raw; });
+let pendingTest: DiagnosticTest | undefined;
+let modifierDraft = false;
 // Examples select a view of /rechner/, not a separate document. Keep old shared URLs working.
 function exampleFragment() {
   const params = new URLSearchParams(location.hash.slice(1));
@@ -165,10 +178,11 @@ const example = diagnosticExamples.find(item => item.slug === requestedExample);
 const heartSoundExample = requestedExample === "herzton";
 if (example) state.appMode = "diagnostic-tests";
 if (heartSoundExample) state.appMode = "physical-exam";
-let lastFocusBeforeDrawer: HTMLElement | null = null;
 let selectedCatalogRowKey = "";
+let visibleCatalogRows: CatalogRow[] = [];
 let catalogFiltersLoaded = false;
 let renderFrame: number | null = null;
+let fullRenderQueued = false;
 let resizeFrame: number | null = null;
 let catalogPage = 0;
 let catalogTools: typeof import("./app/catalog") | null = null;
@@ -180,18 +194,18 @@ const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root not found.");
 
 app.innerHTML = `
-  <main class="app tool-page">
+  <main class="app tool-page" id="inhalt" tabindex="-1">
     <header class="hero">
       <div class="tool-heading">
         <h1>Likelihood-Ratio-Rechner</h1>
         <div class="hero-actions">
-          <button id="drawerOpenButton" class="menu-button" type="button" aria-controls="adminDrawer" aria-expanded="false">Administration</button>
+          <button id="drawerOpenButton" class="menu-button" type="button" title="Administration" aria-label="Administration" aria-controls="adminDrawer" aria-expanded="false"><span>Administration</span></button>
         </div>
       </div>
       <section class="disclaimer-box" aria-labelledby="disclaimerTitle">
         <div class="disclaimer-summary">
-          <p id="disclaimerTitle">Wie verändert ein Befund die Wahrscheinlichkeit einer Erkrankung? Lehrtool für Fachpersonal, keine Diagnose- oder Therapieentscheidung.</p>
-          <button id="disclaimerToggleButton" class="secondary-button compact-button" type="button" aria-expanded="false" aria-controls="disclaimerContent">
+          <p id="disclaimerTitle">Lehrwerkzeug für Fachpersonal. Keine Diagnose- oder Therapieentscheidung.</p>
+          <button id="disclaimerToggleButton" class="secondary-button compact-button" type="button" title="Hinweise zur Nutzung" aria-expanded="false" aria-controls="disclaimerContent">
             <span aria-hidden="true" id="disclaimerToggleIcon">+</span>
             <span id="disclaimerToggleLabel">Details anzeigen</span>
           </button>
@@ -208,10 +222,14 @@ app.innerHTML = `
       <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
         <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
         <span aria-hidden="true">→</span>
-        <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests" aria-label="Diagnostische Tests" aria-describedby="ifNeeded"><span id="ifNeeded">Bei Bedarf:</span> Diagnostische Tests</button>
+        <button id="diagnosticModeTab" type="button" role="tab" aria-controls="calculatorGrid" data-mode-tab="diagnostic-tests"><span id="ifNeeded">Bei Bedarf:</span> Diagnostische Tests</button>
       </nav>
     </div>
 
+    <aside id="storageWarning" class="message error hidden" role="alert">
+      <span id="storageWarningText"></span>
+      <button type="button" id="backupSession" hidden>Original sichern</button>
+    </aside>
     <p id="loadingStatus" class="muted" role="status">Daten werden geladen …</p>
     <section class="calculator-grid hidden" id="calculatorGrid" role="tabpanel" aria-labelledby="diagnosticModeTab">
       <div class="calculator-column calculator-column-primary">
@@ -244,7 +262,7 @@ app.innerHTML = `
           </div>
           <div class="finder-context">
             <label>Setting<select id="settingSelect" aria-label="Setting"></select></label>
-            <label>Anlass<select id="contextSelect" aria-label="Anlass"></select></label>
+            <label id="contextField">Anlass<select id="contextSelect" aria-label="Anlass"></select></label>
           </div>
           <div class="finder-tests-heading">
             <label for="testSelect" id="testCount">Diagnostische Tests</label>
@@ -275,13 +293,13 @@ app.innerHTML = `
         </div>
         <div class="button-row">
           <button id="copySummaryButton" class="primary-button" type="button">Kurzbericht kopieren</button>
-          <button id="resetButton" type="button">Zurücksetzen</button>
+          <button id="resetButton" type="button">Rechnung zurücksetzen</button>
         </div>
         <p class="message hidden" id="actionMessage" role="status"></p>
       </section>
 
       <section class="card" id="testCompare" tabindex="-1" aria-label="LR-Vergleich diagnostischer Tests"></section>
-      <section class="card" id="resultsCard" aria-labelledby="resultsTitle">
+      <section class="card" id="resultsCard" aria-labelledby="resultsTitle" tabindex="-1">
         <div class="section-heading-row compact-heading">
           <h2 id="resultsTitle">Ergebnisse</h2>
           <span class="calculation-mode-badge" id="calculationModeBadge">Bayes-Berechnung</span>
@@ -302,8 +320,6 @@ app.innerHTML = `
         </div>
         <div class="calculation-unavailable hidden" id="calculationUnavailable"></div>
         <div class="interpretation" id="interpretation">–</div>
-        <div class="uncertainty-summary hidden" id="uncertaintySummary"></div>
-        <div id="resultEvidence" class="result-evidence"></div>
         <div class="cohort-explanation" id="cohortExplanation"></div>
         <div class="modifier-impact hidden" id="resultModifierImpact"></div>
       </section>
@@ -339,6 +355,7 @@ app.innerHTML = `
           <p id="pretestInputError" class="warning" role="status"></p><p class="pretest-suggestion-hint" id="pretestSuggestionHint"></p>
           <button id="useExamplePretestButton" class="secondary-button compact-button hidden" type="button">Lehrbeispiel mit 5 % verwenden</button>
         </div>
+        <p id="applicabilityNote" class="notice hidden"></p>
         <section id="probabilitySummary" class="probability-summary hidden" aria-label="Wahrscheinlichkeiten im Vergleich">
           <span id="summaryTest"></span>
           <div><span>Prätest</span><strong id="summaryPre"></strong></div>
@@ -358,13 +375,29 @@ app.innerHTML = `
             <canvas id="nomogramNegative" width="720" height="405" aria-label="Fagan-Nomogramm für negatives Testergebnis">Prätestwahrscheinlichkeit, LR− und Posttestwahrscheinlichkeit werden zusätzlich in der Ergebniskarte als Text angezeigt.</canvas>
           </section>
         </div>
-        <button type="button" class="secondary-button compact-button" id="backToTestCompare">Zum LR-Vergleich</button>
-        <div class="modifier-impact hidden" id="nomogramModifierImpact"></div>
-        <div class="nomogram-guide">
-          <h3>Nomogramm interpretieren</h3>
-          <p>Das Nomogramm macht sichtbar, wie ein Testergebnis die Wahrscheinlichkeit einer Erkrankung verändert: links steht die Ausgangswahrscheinlichkeit, in der Mitte die Likelihood-Ratio und rechts die daraus entstehende Posttestwahrscheinlichkeit. So wird erkennbar, ob ein Test die klinische Entscheidung wahrscheinlich wirklich verändert.</p>
-          <p class="muted">Weiterlesen: <a href="https://www.healthknowledge.org.uk/content/pre-and-post-test-probability" target="_blank" rel="noopener noreferrer">Health Knowledge</a> und <a href="https://ebm.bmj.com/content/18/4/125" target="_blank" rel="noopener noreferrer">BMJ Evidence-Based Medicine</a>.</p>
+        <div class="uncertainty-summary hidden" id="uncertaintySummary">
+          <strong>Nachtestwerte im Szenario</strong>
+          <div class="result-ranges">
+            <span>Positiv <b id="positiveRange"></b></span>
+            <span>Negativ <b id="negativeRange"></b></span>
+          </div>
+          <p id="rangeBasis"></p>
         </div>
+        <details class="evidence-disclosure result-evidence">
+          <summary id="resultEvidenceLabel">Quelle und Grenzen</summary>
+          <div id="resultEvidence"></div>
+        </details>
+        <p id="printEvidence" class="muted"></p>
+        <div class="result-jumps">
+          <button type="button" class="secondary-button compact-button" id="toResults">Ergebnis einordnen</button>
+          <button type="button" class="secondary-button compact-button" id="backToTestCompare">Zum LR-Vergleich</button>
+        </div>
+        <div class="modifier-impact hidden" id="nomogramModifierImpact"></div>
+        <details class="nomogram-guide evidence-disclosure">
+          <summary>Wie lese ich das Nomogramm?</summary>
+          <p>Links steht die Wahrscheinlichkeit vor dem Test. Die Linie führt über die Likelihood Ratio (LR) in der Mitte zur Wahrscheinlichkeit nach dem Test. Beide äußeren Skalen steigen nach oben. Die mittlere Skala passt sich dem Ausgangswert an.</p>
+          <p><a href="../wissen/fagan-nomogramm/">Fagan-Nomogramm am Beispiel lesen</a> · <a href="../wissen/nachtestwahrscheinlichkeit/">Rechenweg nachvollziehen</a></p>
+        </details>
       </section>
 
       <section class="card decision-card" id="decisionModifierCard" aria-labelledby="decisionModifierTitle">
@@ -387,8 +420,10 @@ app.innerHTML = `
       <aside class="side-column">
         <section class="card" id="detailsCard" aria-labelledby="detailsTitle">
           <h2 id="detailsTitle">Zahlen, Herkunft und Begründung</h2>
-          <div class="details" id="details"></div>
-          <div class="evidence-divider" aria-hidden="true"></div>
+          <details class="evidence-disclosure" id="calculationDetails">
+            <summary>Rechenwerte und Befundinterpretation</summary>
+            <div class="details" id="details"></div>
+          </details>
           <div id="evidencePanel"></div>
         </section>
         <section class="card condition-guidance-card" id="conditionGuidanceCard" aria-labelledby="conditionGuidanceTitle">
@@ -400,14 +435,13 @@ app.innerHTML = `
     </section>
 
     <section class="hidden" id="physicalExamGrid" role="tabpanel" aria-labelledby="physicalModeTab"></section>
-    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-    <aside id="adminDrawer" class="admin-drawer" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+    <dialog id="adminDrawer" class="admin-drawer" aria-labelledby="drawerTitle">
       <div class="drawer-header">
         <div>
           <h2 id="drawerTitle">Daten verwalten</h2>
           <p class="muted">Eigene Inhalte bleiben lokal im Browser, bis du sie exportierst.</p>
         </div>
-        <button id="drawerCloseButton" type="button" aria-label="Datenverwaltung schließen">×</button>
+        <button id="drawerCloseButton" type="button" autofocus aria-label="Datenverwaltung schließen">×</button>
       </div>
 
       <nav class="admin-tabs" aria-label="Verwaltungsbereiche">
@@ -452,7 +486,7 @@ app.innerHTML = `
           <h3>Datenkatalog</h3>
           <button id="catalogFullscreenButton" class="secondary-button compact-button" type="button">Vollbildmodus</button>
         </div>
-        <p class="muted">Zusammenführung von Setting, Erkrankung, Prätest-Annahmen, klinischen Modifikatoren, Tests, Evidenzprofilen, Quellen und Fallstricken. Korrekturen werden als lokale Vorschläge angelegt.</p>
+        <p class="muted">Korrekturen bleiben lokale Vorschläge. Eine Quellenangabe ersetzt keine fachliche Freigabe.</p>
         <div class="admin-filter-grid">
           <div class="field full"><label for="catalogSearchInput">Textsuche</label><input id="catalogSearchInput" type="search" placeholder="Erkrankung, Test, Quelle, Setting, Begründung ..."></div>
           <div class="field"><label for="catalogDomainFilter">Datenbereich</label><select id="catalogDomainFilter"><option value="all">Alle</option><option value="diagnostic-tests">Diagnostische Tests</option><option value="physical-exam">Körperliche Untersuchung</option></select></div>
@@ -461,15 +495,19 @@ app.innerHTML = `
           <div class="field"><label for="catalogTestFilter">Test</label><select id="catalogTestFilter"></select></div>
           <div class="field"><label for="catalogStatusFilter">Datenstatus</label><select id="catalogStatusFilter"><option value="all">Alle</option><option value="curated">Kuratierte Daten</option><option value="custom">Eigene Daten</option><option value="scenario">Szenarien</option></select></div>
           <div class="field"><label for="catalogReviewFilter">Prüfstatus</label><select id="catalogReviewFilter"><option value="all">Alle</option><option value="needs-review">Prüfung ausstehend</option><option value="reviewed">Geprüft</option><option value="draft">Entwurf</option></select></div>
-          <div class="field"><label for="catalogQualityFilter">Evidenzqualität</label><select id="catalogQualityFilter"><option value="all">Alle</option><option value="high">High</option><option value="moderate">Moderate</option><option value="low">Low</option><option value="expert-opinion">Expert opinion</option><option value="unclear">Unclear</option></select></div>
-          <div class="field"><label for="catalogCompletenessFilter">Vollständigkeit</label><select id="catalogCompletenessFilter"><option value="all">Alle</option><option value="complete">Complete</option><option value="partial">Partial</option><option value="minimal">Minimal</option></select></div>
+          <div class="field"><label for="catalogQualityFilter">Evidenzqualität</label><select id="catalogQualityFilter"><option value="all">Alle</option><option value="high">Hoch</option><option value="moderate">Moderat</option><option value="low">Niedrig</option><option value="expert-opinion">Expertenschätzung</option><option value="unclear">Unklar</option></select></div>
+          <div class="field"><label for="catalogCompletenessFilter">Vollständigkeit</label><select id="catalogCompletenessFilter"><option value="all">Alle</option><option value="complete">Vollständig</option><option value="partial">Teilweise</option><option value="minimal">Minimal</option></select></div>
           <div class="field"><label for="catalogSortSelect">Sortierung</label><select id="catalogSortSelect"><option value="condition">Erkrankung</option><option value="setting">Setting</option><option value="test">Test</option><option value="lrPositive">LR+</option><option value="lrNegative">LR−</option><option value="reviewStatus">Reviewstatus</option></select></div>
         </div>
-        <div class="catalog-table-wrap">
-          <table class="catalog-table">
+        <div class="catalog-options">
+          <label><input id="catalogAllColumns" type="checkbox">Alle Spalten</label>
+          <button type="button" class="secondary-button compact-button" id="catalogClear">Filter zurücksetzen</button>
+        </div>
+        <div class="catalog-table-wrap" role="region" aria-label="Katalogtreffer" tabindex="0">
+          <table class="catalog-table" aria-label="Dateneinträge">
             <thead>
               <tr>
-                <th>Typ</th>
+                <th>Eintrag</th>
                 <th>Erkrankung</th>
                 <th>Setting</th>
                 <th>Prätest</th>
@@ -498,10 +536,10 @@ app.innerHTML = `
           <span id="catalogPageStatus"></span>
           <button id="catalogNextPageButton" type="button">Weiter</button>
         </div>
-        <aside id="catalogDetailPanel" class="catalog-detail-panel" aria-live="polite"></aside>
+        <aside id="catalogDetailPanel" class="catalog-detail-panel" tabindex="-1" aria-label="Eintrag im Detail"></aside>
         <div class="button-row">
           <button id="markCatalogNeedsReviewButton" type="button">Zur Prüfung vormerken</button>
-          <button id="markCatalogReviewedButton" class="secondary-button" type="button">Lokal als reviewed markieren</button>
+          <button id="markCatalogReviewedButton" class="secondary-button" type="button">Lokal als geprüft markieren</button>
         </div>
       </section>
 
@@ -512,9 +550,9 @@ app.innerHTML = `
           <div class="field full"><label for="customTestName">Name</label><input id="customTestName" value="Eigener Test"></div>
           <div class="field"><label for="customTestCategory">Kategorie</label><input id="customTestCategory" value="Eigene Tests"></div>
           <div class="field"><label for="customTestCondition">Krankheitsbild</label><input id="customTestCondition" value="Eigene Fragestellung"></div>
-          <div class="field full"><label for="customTestDescription">Beschreibung</label><textarea id="customTestDescription">Bitte beschreiben, wofür dieser Test genutzt wird.</textarea></div>
+          <div class="field full"><label for="customTestDescription">Beschreibung</label><textarea id="customTestDescription" placeholder="Bitte beschreiben, wofür dieser Test genutzt wird."></textarea></div>
         </div>
-        <button id="saveCustomTestButton" class="primary-button" type="button">Test speichern</button>
+        <button id="saveCustomTestButton" class="primary-button" type="button">Weiter zum Evidenzprofil</button>
         <p class="message hidden" id="customTestMessage" role="status"></p>
       </section>
 
@@ -527,15 +565,15 @@ app.innerHTML = `
           <div class="field"><label for="profileMethod">Methode</label><input id="profileMethod" value="Lokale Methode"></div>
           <div class="field"><label for="profileCutoff">Cut-off</label><input id="profileCutoff" value="Lokal definiert"></div>
           <div class="field full"><label for="profileProcedure">Kurz-Durchführung</label><input id="profileProcedure" value="Nach lokalem Laborprotokoll durchführen."></div>
-          <div class="field"><label for="profileSensitivity">Sensitivität (%)</label><input id="profileSensitivity" type="number" min="0" max="100" step="0.1" value="90"></div>
-          <div class="field"><label for="profileSpecificity">Spezifität (%)</label><input id="profileSpecificity" type="number" min="0" max="100" step="0.1" value="80"></div>
-          <div class="field full"><label for="profilePopulation">Population</label><textarea id="profilePopulation">Bitte Population beschreiben.</textarea></div>
-          <div class="field full"><label for="profileRationale">Begründung</label><textarea id="profileRationale">Bitte begründen, warum dieses Evidenzprofil verwendet wird.</textarea></div>
-          <div class="field full"><label for="profileLimitations">Grenzen</label><textarea id="profileLimitations">Bitte Grenzen, Präanalytik und Cut-off-Abhängigkeit beschreiben.</textarea></div>
-          <div class="field"><label for="profileSourceTitle">Quellentitel</label><input id="profileSourceTitle" value="Eigene Quelle"></div>
-          <div class="field"><label for="profileSourceYear">Jahr</label><input id="profileSourceYear" type="number" value="2026"></div>
-          <div class="field full"><label for="profileSourceUrl">Quellen-URL</label><input id="profileSourceUrl" value="https://example.com/local-source"></div>
-          <div class="field full"><label for="profileSourceNote">Quellennotiz</label><textarea id="profileSourceNote">Bitte Quelle und Übertragbarkeit kurz erklären.</textarea></div>
+          <div class="field"><label for="profileSensitivity">Sensitivität (%)</label><input id="profileSensitivity" type="number" min="0" max="100" step="any" placeholder="0 bis 100"></div>
+          <div class="field"><label for="profileSpecificity">Spezifität (%)</label><input id="profileSpecificity" type="number" min="0" max="100" step="any" placeholder="0 bis 100"></div>
+          <div class="field full"><label for="profilePopulation">Population</label><textarea id="profilePopulation" placeholder="Bitte Population beschreiben."></textarea></div>
+          <div class="field full"><label for="profileRationale">Begründung</label><textarea id="profileRationale" placeholder="Bitte begründen, warum dieses Evidenzprofil verwendet wird."></textarea></div>
+          <div class="field full"><label for="profileLimitations">Grenzen</label><textarea id="profileLimitations" placeholder="Bitte Grenzen, Präanalytik und Cut-off-Abhängigkeit beschreiben."></textarea></div>
+          <div class="field"><label for="profileSourceTitle">Quellentitel</label><input id="profileSourceTitle" placeholder="Eigene Quelle"></div>
+          <div class="field"><label for="profileSourceYear">Jahr</label><input id="profileSourceYear" type="number" min="1900" placeholder="JJJJ"></div>
+          <div class="field full"><label for="profileSourceUrl">Quellen-URL</label><input id="profileSourceUrl" type="url" placeholder="https://doi.org/…"></div>
+          <div class="field full"><label for="profileSourceNote">Quellennotiz</label><textarea id="profileSourceNote" placeholder="Bitte Quelle und Übertragbarkeit kurz erklären."></textarea></div>
         </div>
         <p class="preview-box" id="profilePreview"></p>
         <button id="saveProfileButton" class="primary-button" type="button">Evidenzprofil speichern</button>
@@ -549,15 +587,15 @@ app.innerHTML = `
           <div class="field"><label for="customAssumptionSetting">Setting</label><input id="customAssumptionSetting" value="Eigene Praxis"></div>
           <div class="field"><label for="customAssumptionSettingId">Setting-ID</label><input id="customAssumptionSettingId" value="eigene-praxis"></div>
           <div class="field"><label for="customAssumptionEvidenceLevel">Evidenzlevel</label><select id="customAssumptionEvidenceLevel"><option value="direct">Direkte Setting-Daten</option><option value="fallback">Allgemeine Erkrankungsannahme</option></select></div>
-          <div class="field"><label for="customAssumptionProbability">Wahrscheinlichkeit (%)</label><input id="customAssumptionProbability" type="number" min="0" max="100" step="any" value="10"></div>
-          <div class="field"><label for="customAssumptionRange">Spanne (%)</label><input id="customAssumptionRange" value="5-20"></div>
-          <div class="field full"><label for="customAssumptionPopulation">Population</label><textarea id="customAssumptionPopulation">Bitte Patientengruppe beschreiben.</textarea></div>
-          <div class="field full"><label for="customAssumptionRationale">Begründung</label><textarea id="customAssumptionRationale">Bitte erklären, warum diese Ausgangswahrscheinlichkeit plausibel ist.</textarea></div>
-          <div class="field full"><label for="customAssumptionLimitations">Grenzen</label><textarea id="customAssumptionLimitations">Bitte Grenzen und Übertragbarkeit beschreiben.</textarea></div>
-          <div class="field"><label for="customAssumptionSourceTitle">Quellentitel</label><input id="customAssumptionSourceTitle" value="Lokale Annahme"></div>
-          <div class="field"><label for="customAssumptionSourceYear">Jahr</label><input id="customAssumptionSourceYear" type="number" value="2026"></div>
-          <div class="field full"><label for="customAssumptionSourceUrl">Quellen-URL</label><input id="customAssumptionSourceUrl" value="https://example.com/local-assumption"></div>
-          <div class="field full"><label for="customAssumptionSourceNote">Quellennotiz</label><textarea id="customAssumptionSourceNote">Bitte Quelle, lokale Daten oder Expertenschätzung kurz erklären.</textarea></div>
+          <div class="field"><label for="customAssumptionProbability">Wahrscheinlichkeit (%)</label><input id="customAssumptionProbability" type="number" min="0" max="100" step="any" placeholder="0 bis 100"></div>
+          <div class="field"><label for="customAssumptionRange">Spanne (%)</label><input id="customAssumptionRange" placeholder="z. B. 5–20"></div>
+          <div class="field full"><label for="customAssumptionPopulation">Population</label><textarea id="customAssumptionPopulation" placeholder="Bitte Patientengruppe beschreiben."></textarea></div>
+          <div class="field full"><label for="customAssumptionRationale">Begründung</label><textarea id="customAssumptionRationale" placeholder="Bitte erklären, warum diese Ausgangswahrscheinlichkeit plausibel ist."></textarea></div>
+          <div class="field full"><label for="customAssumptionLimitations">Grenzen</label><textarea id="customAssumptionLimitations" placeholder="Bitte Grenzen und Übertragbarkeit beschreiben."></textarea></div>
+          <div class="field"><label for="customAssumptionSourceTitle">Quellentitel</label><input id="customAssumptionSourceTitle" placeholder="Lokale Annahme"></div>
+          <div class="field"><label for="customAssumptionSourceYear">Jahr</label><input id="customAssumptionSourceYear" type="number" min="1900" placeholder="JJJJ"></div>
+          <div class="field full"><label for="customAssumptionSourceUrl">Quellen-URL</label><input id="customAssumptionSourceUrl" type="url" placeholder="https://doi.org/…"></div>
+          <div class="field full"><label for="customAssumptionSourceNote">Quellennotiz</label><textarea id="customAssumptionSourceNote" placeholder="Bitte Quelle, lokale Daten oder Expertenschätzung kurz erklären."></textarea></div>
         </div>
         <button id="saveCustomAssumptionButton" class="primary-button" type="button">Prätest-Annahme speichern</button>
         <p class="message hidden" id="customAssumptionMessage" role="status"></p>
@@ -565,20 +603,20 @@ app.innerHTML = `
 
       <section class="admin-panel" data-panel="modifier">
         <h3>Klinischen Modifikator hinzufügen</h3>
-        <p class="muted">Modifikatoren beschreiben Symptome, Zeichen oder Anamnesefaktoren. Sie ändern die Rechnung nur, wenn ein belastbarer Faktor oder LR hinterlegt und aktiv übernommen wird.</p>
+        <p class="muted">Eigene Angaben sind klinische Hinweise. Auch eine dokumentierte LR oder ein Faktor verändert die Rechnung nicht automatisch.</p>
         <div class="editor-grid">
           <div class="field full"><label for="modifierConditionSelect">Erkrankung</label><select id="modifierConditionSelect"></select></div>
-          <div class="field full"><label for="modifierLabel">Bezeichnung</label><input id="modifierLabel" value="Eigener klinischer Modifikator"></div>
+          <div class="field full"><label for="modifierLabel">Bezeichnung</label><input id="modifierLabel" placeholder="Eigener klinischer Modifikator"></div>
           <div class="field"><label for="modifierCategory">Kategorie</label><select id="modifierCategory"><option>Symptom</option><option>Klinisches Zeichen</option><option>Anamnese</option><option>Kontext</option><option>Labor/Vorbefund</option></select></div>
           <div class="field"><label for="modifierDirection">Richtung</label><select id="modifierDirection"><option value="increases">Erhöht Wahrscheinlichkeit</option><option value="decreases">Senkt Wahrscheinlichkeit</option><option value="uncertain">Unklar</option></select></div>
-          <div class="field"><label for="modifierLikelihoodRatio">Optionaler LR</label><input id="modifierLikelihoodRatio" type="number" min="0.01" step="0.01" placeholder="leer lassen"></div>
-          <div class="field"><label for="modifierProbabilityFactor">Optionaler Faktor</label><input id="modifierProbabilityFactor" type="number" min="0.01" step="0.01" placeholder="leer lassen"></div>
-          <div class="field full"><label for="modifierRationale">Begründung</label><textarea id="modifierRationale">Bitte erklären, warum dieser Modifikator die Prätestwahrscheinlichkeit verändert.</textarea></div>
-          <div class="field full"><label for="modifierLimitations">Grenzen</label><textarea id="modifierLimitations">Bitte Grenzen und Übertragbarkeit beschreiben.</textarea></div>
-          <div class="field"><label for="modifierSourceTitle">Quellentitel</label><input id="modifierSourceTitle" value="Lokale Annahme"></div>
-          <div class="field"><label for="modifierSourceYear">Jahr</label><input id="modifierSourceYear" type="number" value="2026"></div>
-          <div class="field full"><label for="modifierSourceUrl">Quellen-URL</label><input id="modifierSourceUrl" value="https://example.com/local-modifier"></div>
-          <div class="field full"><label for="modifierSourceNote">Quellennotiz</label><textarea id="modifierSourceNote">Bitte Quelle oder klinische Begründung kurz erklären.</textarea></div>
+          <div class="field"><label for="modifierLikelihoodRatio">LR (optional)</label><input id="modifierLikelihoodRatio" type="number" min="0" step="any" placeholder="leer lassen"></div>
+          <div class="field"><label for="modifierProbabilityFactor">Faktor (alternativ)</label><input id="modifierProbabilityFactor" type="number" min="0" step="any" placeholder="leer lassen"></div>
+          <div class="field full"><label for="modifierRationale">Begründung</label><textarea id="modifierRationale" placeholder="Bitte erklären, warum dieser Modifikator die Prätestwahrscheinlichkeit verändert."></textarea></div>
+          <div class="field full"><label for="modifierLimitations">Grenzen</label><textarea id="modifierLimitations" placeholder="Bitte Grenzen und Übertragbarkeit beschreiben."></textarea></div>
+          <div class="field"><label for="modifierSourceTitle">Quellentitel</label><input id="modifierSourceTitle" placeholder="Lokale Annahme"></div>
+          <div class="field"><label for="modifierSourceYear">Jahr</label><input id="modifierSourceYear" type="number" min="1900" placeholder="JJJJ"></div>
+          <div class="field full"><label for="modifierSourceUrl">Quellen-URL</label><input id="modifierSourceUrl" type="url" placeholder="https://doi.org/…"></div>
+          <div class="field full"><label for="modifierSourceNote">Quellennotiz</label><textarea id="modifierSourceNote" placeholder="Bitte Quelle oder klinische Begründung kurz erklären."></textarea></div>
         </div>
         <button id="saveModifierButton" class="primary-button" type="button">Modifikator speichern</button>
         <p class="message hidden" id="modifierMessage" role="status"></p>
@@ -589,16 +627,16 @@ app.innerHTML = `
         <p class="muted">Ein Szenario überschreibt keine Quelle. Es markiert bewusst, warum du andere Werte als das aktive Evidenzprofil nutzt.</p>
         <div class="editor-grid">
           <div class="field full"><label for="scenarioLabel">Szenarioname</label><input id="scenarioLabel" value="Eigenes Szenario"></div>
-          <div class="field"><label for="scenarioSensitivity">Sensitivität (%)</label><input id="scenarioSensitivity" type="number" min="0" max="100" step="0.1" value="90"></div>
-          <div class="field"><label for="scenarioSpecificity">Spezifität (%)</label><input id="scenarioSpecificity" type="number" min="0" max="100" step="0.1" value="80"></div>
+          <div class="field"><label for="scenarioSensitivity">Sensitivität (%)</label><input id="scenarioSensitivity" type="number" min="0" max="100" step="any" value="90"></div>
+          <div class="field"><label for="scenarioSpecificity">Spezifität (%)</label><input id="scenarioSpecificity" type="number" min="0" max="100" step="any" value="80"></div>
           <div class="field full"><label for="scenarioProcedure">Kurz-Durchführung</label><input id="scenarioProcedure" value="Wie aktives Evidenzprofil, lokal angepasst."></div>
-          <div class="field full"><label for="scenarioReason">Grund der Abweichung</label><textarea id="scenarioReason">Bitte beschreiben, warum dieses Szenario vom gewählten Evidenzprofil abweicht.</textarea></div>
+          <div class="field full"><label for="scenarioReason">Grund der Abweichung</label><textarea id="scenarioReason" placeholder="Bitte beschreiben, warum dieses Szenario vom gewählten Evidenzprofil abweicht."></textarea></div>
         </div>
         <p class="preview-box" id="scenarioPreview"></p>
         <button id="saveScenarioButton" class="primary-button" type="button">Szenario speichern</button>
         <p class="message hidden" id="scenarioMessage" role="status"></p>
       </section>
-    </aside>
+    </dialog>
   </main>
 `;
 
@@ -667,9 +705,8 @@ const controls = {
   nomogramSizeToggle: $<HTMLInputElement>("nomogramSizeToggle"),
   diagnosticChainSelect: $<HTMLSelectElement>("diagnosticChainSelect"),
   diagnosticChainsPanel: $("diagnosticChainsPanel"),
-  drawer: $("adminDrawer"),
-  drawerBackdrop: $("drawerBackdrop"),
-  drawerOpenButton: $("drawerOpenButton"),
+  drawer: $<HTMLDialogElement>("adminDrawer"),
+  drawerOpenButton: $<HTMLButtonElement>("drawerOpenButton"),
   drawerCloseButton: $("drawerCloseButton"),
   customDataSummary: $("customDataSummary"),
   adminSettingSelect: $<HTMLSelectElement>("adminSettingSelect"),
@@ -701,16 +738,38 @@ const controls = {
   modifierConditionSelect: $<HTMLSelectElement>("modifierConditionSelect"),
 };
 
-window.addEventListener("likelihoodmd-storage-error", () => {
-  setMessage(
-    controls.actionMessage,
-    "Lokale Änderungen konnten wegen begrenztem Gerätespeicher nicht gespeichert werden. Bitte Daten exportieren und nicht benötigte lokale Vorschläge entfernen.",
-    true,
-  );
-});
+const storageWarning = $("storageWarning");
+const temporaryOnly = "Nur in dieser Sitzung verfügbar. Eigene Daten vor dem Schließen als JSON exportieren.";
+function showStorageWarning(problem: string) {
+  if (!storageWarning.classList.contains("hidden")) return;
+  $("storageWarningText").textContent = problem + " " + temporaryOnly;
+  storageWarning.classList.remove("hidden");
+}
+if (unreadableSession !== undefined) {
+  showStorageWarning(unreadableSession === null
+    ? "Kein Zugriff auf den Browserspeicher."
+    : "Gespeicherte Daten nicht lesbar. Das Original bleibt unverändert.");
+  if (typeof unreadableSession === "string") {
+    const raw = unreadableSession;
+    $("backupSession").hidden = false;
+    $("backupSession").onclick = () => downloadText("likelihoodmd-original.txt", raw);
+  }
+}
+
+function persistState(): boolean {
+  // Never overwrite unreadable data with startup defaults or an example.
+  if (unreadableSession !== undefined) return false;
+  const saved = saveState(state);
+  if (saved) storageWarning.classList.add("hidden");
+  else showStorageWarning("Speichern nicht möglich. Der Browserspeicher ist voll oder gesperrt.");
+  return saved;
+}
 
 function allTests(): DiagnosticTest[] {
-  return [...curatedTests, ...state.customTests];
+  // An older session can contain a test that was saved before its first profile.
+  if (!state.customTests.length) return curatedTests;
+  const available = new Set(state.customEvidenceProfiles.map(p => p.testId));
+  return [...curatedTests, ...state.customTests.filter(t => t.evidenceProfiles.length || available.has(t.id))];
 }
 
 function allProfiles(): EvidenceProfile[] {
@@ -868,7 +927,7 @@ function allConditions(): ClinicalCondition[] {
   return mergeConditions(
     clinicalConditions,
     allTests(),
-    normalizedAssumptions(),
+    [],
   );
 }
 
@@ -1137,7 +1196,7 @@ function clearMessage(element: HTMLElement): void {
 function sourceFromForm(prefix: string, kind: SourceKind): EvidenceSource {
   return {
     title: $<HTMLInputElement>(`${prefix}SourceTitle`).value.trim(),
-    year: Number.parseInt($<HTMLInputElement>(`${prefix}SourceYear`).value, 10),
+    year: $<HTMLInputElement>(`${prefix}SourceYear`).valueAsNumber,
     url: $<HTMLInputElement>(`${prefix}SourceUrl`).value.trim(),
     kind,
     note: $<HTMLTextAreaElement>(`${prefix}SourceNote`).value.trim(),
@@ -1162,14 +1221,24 @@ function uniqueId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-function saveAndRender(): void {
+function saveAndRender(change: "context" | "probability" = "context"): boolean {
   syncDiagnosticChain();
-  saveState(state);
-  if (renderFrame != null) return;
+  const saved = persistState();
+  // A context change must win over any slider events in the same frame.
+  fullRenderQueued ||= change === "context";
+  if (renderFrame != null) return saved;
   renderFrame = window.requestAnimationFrame(() => {
     renderFrame = null;
-    render();
+    const probabilityOnly = !fullRenderQueued;
+    fullRenderQueued = false;
+    render(probabilityOnly);
   });
+  return saved;
+}
+
+function saveAndNotify(target: HTMLElement, message: string): void {
+  const saved = saveAndRender();
+  setMessage(target, saved ? message : temporaryOnly, !saved);
 }
 
 function populateSelect(
@@ -1274,19 +1343,6 @@ function populateSelectors(): void {
     })),
     selectedProfile.id,
   );
-  populateSelect(
-    controls.profileTestSelect,
-    allTests().map((test) => ({ value: test.id, label: test.name })),
-    selectedTest.id,
-  );
-  populateSelect(
-    controls.modifierConditionSelect,
-    allConditions().map((condition) => ({
-      value: condition.id,
-      label: condition.label,
-    })),
-    selectedCondition.id,
-  );
   $("profileField").hidden = profiles.length < 2;
 }
 
@@ -1296,9 +1352,23 @@ function populateAdminSelectors(): void {
   const profiles = profilesForTest(selectedTest.id);
   const selectedProfile = getSelectedProfile();
   const orderedTests = orderedTestsForCondition(selectedCondition.id);
+  const local = pendingTest ? [...state.customTests, pendingTest] : state.customTests;
+  const conditions = allConditions();
+  const draftCondition = controls.modifierConditionSelect.value;
+  populateConditionSelect(
+    controls.modifierConditionSelect,
+    conditions,
+    modifierDraft && conditions.some(c => c.id === draftCondition) ? draftCondition : selectedCondition.id,
+  );
+  populateSelect(
+    controls.profileTestSelect,
+    [...curatedTests, ...local].map(t => ({ value: t.id, label: t.name })),
+    state.adminMode === "profile" && controls.profileTestSelect.value
+      ? controls.profileTestSelect.value : selectedTest.id,
+  );
   populateSelect(
     controls.adminSettingSelect,
-    allSettings().map((setting) => ({
+    settingsForCondition(selectedCondition.id).map((setting) => ({
       value: setting.id,
       label: setting.label,
     })),
@@ -1306,7 +1376,7 @@ function populateAdminSelectors(): void {
   );
   populateConditionSelect(
     controls.adminConditionSelect,
-    allConditions(),
+    conditions,
     selectedCondition.id,
   );
   populateSelect(
@@ -1325,6 +1395,7 @@ function populateAdminSelectors(): void {
     })),
     selectedProfile.id,
   );
+  if (state.adminMode !== "catalog") return;
   populateSelect(
     controls.catalogConditionFilter,
     [
@@ -1344,10 +1415,12 @@ function populateAdminSelectors(): void {
     controls.catalogSettingFilter,
     [
       { value: "all", label: "Alle Settings" },
+      { value: "general", label: "Allgemeine oder testbezogene Referenz" },
       ...allSettings().map((setting) => ({
         value: setting.id,
         label: setting.label,
       })),
+      ...physicalSystems.map((system) => ({ value: system.id, label: system.label })),
     ],
     controls.catalogSettingFilter.value || "all",
   );
@@ -1395,14 +1468,12 @@ function loadCatalogFilters(): void {
     controls.catalogSortSelect.value =
       parsed.sortBy ?? controls.catalogSortSelect.value;
   } catch {
-    window.localStorage.removeItem(CATALOG_FILTER_KEY);
+    // Filtering still works when storage is disabled.
   }
 }
 
 function saveCatalogFilters(): void {
-  window.localStorage.setItem(
-    CATALOG_FILTER_KEY,
-    JSON.stringify({
+  const filters = {
       search: controls.catalogSearchInput.value,
       domain: controls.catalogDomainFilter.value,
       conditionId: controls.catalogConditionFilter.value,
@@ -1413,8 +1484,12 @@ function saveCatalogFilters(): void {
       evidenceQuality: controls.catalogQualityFilter.value,
       dataCompleteness: controls.catalogCompletenessFilter.value,
       sortBy: controls.catalogSortSelect.value,
-    }),
-  );
+  };
+  try {
+    window.localStorage.setItem(CATALOG_FILTER_KEY, JSON.stringify(filters));
+  } catch {
+    setMessage(controls.actionMessage, "Filter nur für diese Sitzung aktiv. Lokaler Speicher nicht verfügbar.", true);
+  }
 }
 
 function setBar(element: HTMLElement, probability: number): void {
@@ -1472,7 +1547,7 @@ function renderPretestStatus(resolution: PretestResolution): void {
     `${available && resolution.status === "direct" ? "✓" : "!"} ${resolution.title}: ${available ? formatPercent(resolution.probability) : "kein numerischer Standard"} · Kontext anzeigen`,
     (open) => {
       state.pretestStatusExpanded = open;
-      saveState(state);
+      persistState();
     },
     Boolean(state.pretestStatusExpanded),
   );
@@ -1494,6 +1569,9 @@ function renderPretestStatus(resolution: PretestResolution): void {
       "Vorschlag " + formatPercent(resolution.probability) + " übernehmen",
     );
   }
+}
+
+function renderPretestInputHint(resolution: PretestResolution): void {
   controls.pretestSuggestionHint.textContent =
     resolution.assumption.probability === null &&
     resolution.assumption.sourceCheck?.status === "verified"
@@ -1627,18 +1705,22 @@ function renderPretestEstimatePanel(
       createEstimateAlert(profile.applicabilityWarning, "moderate"),
     );
 
+  const sources = [...assumption.sources, ...profile.sources].filter(
+    (source, index, items) =>
+      items.findIndex((candidate) => candidate.url === source.url) === index,
+  );
   const detailCount =
     1 +
     modifiersToShow.length +
     (profile.applicabilityWarning ? 1 : 0) +
-    assumption.sources.length;
+    sources.length;
   const contextDetails = createEstimateDetails(
     "context",
     `! Kontext zur Prätest-Datenbasis anzeigen (${detailCount})`,
     Boolean(state.pretestEstimateDetailsOpen),
     (open) => {
       state.pretestEstimateDetailsOpen = open;
-      saveState(state);
+      persistState();
     },
   );
   contextDetails.append(note);
@@ -1649,10 +1731,6 @@ function renderPretestEstimatePanel(
   const sourcesDetails = document.createElement("details");
   sourcesDetails.className = "estimate-sources";
   const summary = document.createElement("summary");
-  const sources = [...assumption.sources, ...profile.sources].filter(
-    (source, index, items) =>
-      items.findIndex((candidate) => candidate.url === source.url) === index,
-  );
   summary.textContent = `Quellen (${sources.length})`;
   const sourceList = document.createElement("ul");
   sources.forEach((source) => {
@@ -1679,7 +1757,7 @@ function renderPretestEstimatePanel(
     Boolean(state.pretestInterferencesOpen),
     (open) => {
       state.pretestInterferencesOpen = open;
-      saveState(state);
+      persistState();
     },
   );
   interferenceDetails.append(highWarningWrap);
@@ -1709,7 +1787,6 @@ function renderModifierSelector(pretestProbability: number): void {
     ? modifiers
     : modifiers.slice(0, 6);
   const selected = selectedModifiers();
-  controls.modifierOptions.textContent = "";
   if (modifiers.length === 0) {
     controls.modifierOptions.textContent =
       "Für diese Erkrankung sind noch keine klinischen Modifikatoren hinterlegt.";
@@ -1719,18 +1796,24 @@ function renderModifierSelector(pretestProbability: number): void {
     return;
   }
 
-  visibleModifiers.forEach((modifier) => {
-    const label = document.createElement("label");
-    label.className = `modifier-option ${modifier.direction}`;
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.value = modifier.id;
-    input.checked = state.selectedModifierIds.includes(modifier.id);
-    const text = document.createElement("span");
-    text.textContent = `${modifier.label} (${directionLabel(modifier.direction)})`;
-    label.append(input, text);
-    controls.modifierOptions.append(label);
-  });
+  const inputs = controls.modifierOptions.querySelectorAll("input");
+  if (inputs.length !== visibleModifiers.length ||
+    visibleModifiers.some((modifier, i) => inputs[i].value !== modifier.id)) {
+    controls.modifierOptions.replaceChildren(...visibleModifiers.map((modifier) => {
+      const label = document.createElement("label");
+      label.className = `modifier-option ${modifier.direction}`;
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = modifier.id;
+      const text = document.createElement("span");
+      text.textContent = `${modifier.label} (${directionLabel(modifier.direction)})`;
+      label.append(input, text);
+      return label;
+    }));
+  }
+  for (const input of controls.modifierOptions.querySelectorAll("input")) {
+    input.checked = state.selectedModifierIds.includes(input.value);
+  }
 
   controls.toggleModifierListButton.classList.toggle(
     "hidden",
@@ -1753,6 +1836,9 @@ function renderModifierSelector(pretestProbability: number): void {
   if (selected.length === 0) {
     controls.modifierSummary.textContent =
       "Keine Modifikatoren ausgewählt. Die Prätestwahrscheinlichkeit bleibt eine klinische Einschätzung.";
+  } else if (selected.some(m => m.role === "test-validity" || m.role === "both")) {
+    controls.modifierSummary.textContent =
+      "Testverwertbarkeit prüfen. Der Befund kann verfälscht sein. Keine automatische Änderung der Prätestwahrscheinlichkeit.";
   } else if (preview != null) {
     controls.modifierSummary.textContent = `Ausgewählt: ${directions}. Quantifizierte Vorschau: ${formatPercent(preview)}. Qualitative Modifikatoren werden zusätzlich nur als Hinweis gewertet.`;
   } else {
@@ -1873,20 +1959,15 @@ function modifierPillText(modifier: ClinicalModifier): string {
 function renderDecisionModifiers(): void {
   const modifiers = modifiersForCondition(state.selectedConditionId);
   controls.decisionModifierContent.textContent = "";
+  if (!modifiers.length) {
+    controls.decisionModifierContent.append(element("p", "Für diese Erkrankung sind noch keine Entscheidungsfaktoren hinterlegt.", "muted"));
+    return;
+  }
   const intro = document.createElement("p");
   intro.className = "muted decision-intro";
   intro.textContent =
-    "Erkrankungsrisiko und Verfälschung des Tests sind verschiedene Fragen. Bereits im Prätestwert oder Score berücksichtigte Befunde nicht nochmals als unabhängige Evidenz zählen.";
+    "Ein Hinweis kann den Verdacht verändern oder den Test verfälschen. Bereits berücksichtigte Befunde nicht doppelt zählen.";
   controls.decisionModifierContent.append(intro);
-
-  if (modifiers.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent =
-      "Für diese Erkrankung sind noch keine kuratierten Entscheidungsfaktoren hinterlegt.";
-    controls.decisionModifierContent.append(empty);
-    return;
-  }
 
   const groups: Array<{
     title: string;
@@ -1932,27 +2013,20 @@ function renderDecisionModifiers(): void {
   const grid = document.createElement("div");
   grid.className = "decision-grid";
   groups.forEach((group) => {
+    if (!group.items.length) return;
     const section = document.createElement("section");
     section.className = `decision-group ${group.className}`;
     const heading = document.createElement("h3");
     heading.textContent = group.title;
     section.append(heading);
-    if (group.items.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "Keine hinterlegt.";
-      section.append(empty);
-    } else {
-      const list = document.createElement("ul");
-      group.items.forEach((modifier) => {
-        const item = document.createElement("li");
-        item.textContent = modifierPillText(modifier);
-        if (modifier.quantificationStatus !== "qualitative")
-          item.className = "quantified";
-        list.append(item);
-      });
-      section.append(list);
-    }
+    const list = document.createElement("ul");
+    group.items.forEach((modifier) => {
+      const item = element("li", modifierPillText(modifier));
+      if (modifier.quantificationStatus !== "qualitative")
+        item.className = "quantified";
+      list.append(item);
+    });
+    section.append(list);
     grid.append(section);
   });
   controls.decisionModifierContent.append(grid);
@@ -1984,13 +2058,8 @@ function renderDetails(
           ? "Eigenes Profil"
           : "Kuratierte Quelle",
     ],
-    ["Test-Erkrankung", test.condition],
-    [
-      "Krankheitsbild-Match",
-      selectedTestMatchesCondition(test) ? "Ja" : "Nein, Kontext-Mismatch",
-    ],
     ["Methode", profile.method],
-    ["Zweck", profile.purpose ?? "Nicht separat hinterlegt"],
+    ["Zweck", purposeLabel(profile.purpose)],
     ["Material", profile.specimen ?? "Nicht separat hinterlegt"],
     [
       "Kurz-Durchführung",
@@ -2034,8 +2103,17 @@ function renderDetails(
             .join("; ")
         : "Keine ausgewählt",
     ],
-    ["Letzte Prüfung", profile.lastReviewed],
-  ];
+    ["Stand des Profils", profile.lastReviewed],
+  ].filter(([, value]) => value !== "Nicht separat hinterlegt");
+  const values = controls.details.querySelectorAll(".detail-value");
+  if (values.length === rows.length) {
+    rows.forEach(([label, value], i) => {
+      const caption = values[i].previousElementSibling!;
+      if (caption.textContent !== label) caption.textContent = label;
+      if (values[i].textContent !== value) values[i].textContent = value;
+    });
+    return;
+  }
   controls.details.textContent = "";
   rows.forEach(([label, value]) => {
     const row = document.createElement("div");
@@ -2059,7 +2137,7 @@ function renderSources(
   section.className = "evidence-disclosure";
   section.dataset.sourceId = item.id;
   const heading = document.createElement("summary");
-  heading.textContent = `${title} · ${item.sources.length} Quellen und Einordnung`;
+  heading.textContent = `${title} · ${item.sources.length} ${item.sources.length === 1 ? "Quelle" : "Quellen"}`;
   const meta = document.createElement("p");
   meta.className = "muted";
   meta.textContent = `Population: ${item.population}`;
@@ -2147,11 +2225,7 @@ function renderAdminOverview(): void {
   controls.adminOverview.append(
     createAdminCard(
       "Kontext und Prätest",
-      pretestResolution.status === "direct"
-        ? "Direktdaten"
-        : pretestResolution.status === "fallback"
-          ? "Fallback"
-          : "Manuell",
+      estimateOriginLabel(assumption),
       pretestResolution.status === "direct"
         ? "badge-success"
         : pretestResolution.status === "fallback"
@@ -2193,7 +2267,7 @@ function renderAdminOverview(): void {
         ["Kategorie", test.category],
         ["Beschreibung", test.description],
         [
-          "Match",
+          "Zuordnung",
           selectedTestMatchesCondition(test)
             ? "Test passt zur gewählten Erkrankung."
             : `Test ist für ${test.condition} hinterlegt, nicht für ${selectedCondition.label}.`,
@@ -2211,7 +2285,7 @@ function renderAdminOverview(): void {
       [
         ["Profil", profile.label],
         ["Methode", profile.method],
-        ["Zweck", profile.purpose ?? "Nicht separat hinterlegt"],
+        ["Zweck", purposeLabel(profile.purpose)],
         ["Material", profile.specimen ?? "Nicht separat hinterlegt"],
         [
           "Kurz-Durchführung",
@@ -2299,14 +2373,8 @@ function settingLabelForId(
   );
 }
 
-function assumptionsForCondition(conditionId: string): PretestAssumption[] {
-  return normalizedAssumptions().filter(
-    (assumption) => assumption.conditionId === conditionId,
-  );
-}
-
-function modifierSummaryForCondition(conditionId: string): string {
-  const modifiers = allModifiers().filter((m) => m.conditionId === conditionId);
+function modifierSummaryForCondition(conditionId: string, testId?: string): string {
+  const modifiers = allModifiers().filter((m) => m.conditionId === conditionId && (!testId || modifierApplies(m.id, testId)));
   if (modifiers.length === 0) return "Keine hinterlegt";
   return modifiers
     .map(
@@ -2321,13 +2389,8 @@ function reviewLabel(value: ReviewStatus): string {
   return "Entwurf";
 }
 
-function qualityLabel(value: EvidenceQuality): string {
-  if (value === "expert-opinion") return "expert opinion";
-  return value;
-}
-
 function completenessLabel(value: DataCompleteness): string {
-  return value;
+  return { complete: "Vollständig", partial: "Teilweise", minimal: "Minimal" }[value];
 }
 
 function textSearchValue(values: unknown[]): string {
@@ -2347,7 +2410,8 @@ function catalogMetadataCells(item: ReviewMetadata): string[] {
 }
 
 function catalogRows(): CatalogRow[] {
-  const assumptionRows: CatalogRow[] = normalizedAssumptions().map(
+  const assumptions = normalizedAssumptions();
+  const assumptionRows: CatalogRow[] = assumptions.map(
     (assumption) => {
       const conditionId =
         assumption.conditionId ?? conditionIdForLabel(assumption.condition);
@@ -2415,7 +2479,7 @@ function catalogRows(): CatalogRow[] {
       conditionLabelForId(gap.conditionId),
       settingLabels,
       "keine belastbare Setting-Schätzung",
-      "Risikostratum/Score erforderlich",
+      "Population prüfen",
       "–",
       "–",
       "–",
@@ -2439,6 +2503,9 @@ function catalogRows(): CatalogRow[] {
       dataCompleteness: gap.dataCompleteness,
       conditionId: gap.conditionId,
       settingId: gap.settingIds[0],
+      settingIds: gap.settingIds,
+      selectionSettingId: gap.settingIds.includes(controls.catalogSettingFilter.value)
+        ? controls.catalogSettingFilter.value : gap.settingIds[0],
       cells,
       searchText: textSearchValue([
         ...cells,
@@ -2469,19 +2536,15 @@ function catalogRows(): CatalogRow[] {
       "Klinischer Modifikator",
       conditionLabelForId(modifier.conditionId),
       "–",
-      "wirkt auf Prätest",
-      `${modifier.label}; ${modifier.category}; Richtung: ${directionLabel(modifier.direction)}; ${modifier.quantificationStatus}${modifier.likelihoodRatio != null ? `; LR ${formatRatio(modifier.likelihoodRatio)}` : ""}${modifier.probabilityFactor != null ? `; Faktor ${formatRatio(modifier.probabilityFactor)}` : ""}`,
+      modifier.role === "test-validity" ? "Testgüte" : modifier.role === "both" ? "Prätest und Testgüte" : "Prätest",
+      `${modifier.label}; ${modifier.category}; Richtung: ${directionLabel(modifier.direction)}${modifier.quantificationStatus === "qualitative" ? "; qualitativ" : ""}${modifier.likelihoodRatio != null ? `; LR ${formatRatio(modifier.likelihoodRatio)}` : ""}${modifier.probabilityFactor != null ? `; Faktor ${formatRatio(modifier.probabilityFactor)}` : ""}`,
       "–",
       "–",
       "–",
       "–",
       "–",
-      modifier.likelihoodRatio != null
-        ? formatRatio(modifier.likelihoodRatio)
-        : "–",
-      modifier.likelihoodRatio != null
-        ? formatRatio(modifier.likelihoodRatio)
-        : "–",
+      "–",
+      "–",
       "–",
       ...catalogMetadataCells(modifier),
       sourceSummary(modifier.sources),
@@ -2507,8 +2570,8 @@ function catalogRows(): CatalogRow[] {
         condition: conditionLabelForId(modifier.conditionId),
         setting: "",
         test: "",
-        lrPositive: modifier.likelihoodRatio ?? null,
-        lrNegative: modifier.likelihoodRatio ?? null,
+        lrPositive: null,
+        lrNegative: null,
         reviewStatus: modifier.reviewStatus,
       },
       detail: {
@@ -2527,28 +2590,28 @@ function catalogRows(): CatalogRow[] {
     );
     if (!test) return [];
     const conditionId = conditionIdForTest(test);
-    const assumptions = assumptionsForCondition(conditionId);
-    const assumptionsForRows =
-      assumptions.length > 0 ? assumptions : [undefined];
-    return assumptionsForRows.map((assumption) => {
-      const outcome = assumption
+    const contexts = catalogTools!.catalogContexts(test, assumptions, settingsForCondition(conditionId).map(s => s.id));
+    const ratios = tryResolveLikelihoodRatios(profile);
+    return contexts.map(({ assumption, settingIds }) => {
+      const eligible = assumption && isEligiblePretest(assumption);
+      const outcome = eligible
         ? calculateProfileOutcome(profile, assumption.probability ?? Number.NaN)
         : null;
       const result = outcome?.status === "computed" ? outcome.result : null;
       const cells = [
         "Test / Evidenzprofil",
         test.condition,
-        settingLabelForId(assumption?.settingId, "Keine Prätest-Annahme"),
-        assumption ? formatPercent(assumption.probability) : "–",
-        modifierSummaryForCondition(conditionId),
+        assumption?.setting ?? "Keine Prätest-Annahme",
+        eligible ? formatPercent(assumption.probability) : "–",
+        modifierSummaryForCondition(conditionId, test.id),
         test.name,
         profile.label,
         profile.cutoff,
         formatPercent(profile.sensitivity),
         formatPercent(profile.specificity),
-        formatRatio(result?.lrPositive ?? profile.lrPositive ?? null),
-        formatRatio(result?.lrNegative ?? profile.lrNegative ?? null),
-        result
+        formatRatio(ratios?.lrPositive ?? null),
+        formatRatio(ratios?.lrNegative ?? null),
+        result?.ppv != null && result.npv != null
           ? `${formatPercent(result.ppv)} / ${formatPercent(result.npv)}`
           : "–",
         ...catalogMetadataCells(profile),
@@ -2556,7 +2619,7 @@ function catalogRows(): CatalogRow[] {
         `Methode: ${profile.method}. Durchführung: ${profile.procedure ?? "Nach Laborprotokoll."} Begründung: ${profile.rationale} Grenzen: ${profile.limitations} ${profileStructuredNotes(profile)}`,
       ];
       return {
-        key: `profile:${profile.id}:${assumption?.settingId ?? "none"}`,
+        key: `profile:${profile.id}:${assumption?.id ?? "none"}`,
         kind: "profile",
         domain: "diagnostic-tests",
         id: profile.id,
@@ -2566,6 +2629,11 @@ function catalogRows(): CatalogRow[] {
         dataCompleteness: profile.dataCompleteness,
         conditionId,
         settingId: assumption?.settingId,
+        assumptionId: assumption?.id,
+        settingIds,
+        selectionSettingId: settingIds.includes(controls.catalogSettingFilter.value)
+          ? controls.catalogSettingFilter.value
+          : settingIds.includes(state.selectedSettingId) ? state.selectedSettingId : settingIds[0],
         testId: test.id,
         cells,
         searchText: textSearchValue([
@@ -2582,14 +2650,15 @@ function catalogRows(): CatalogRow[] {
           condition: test.condition,
           setting: settingLabelForId(assumption?.settingId, ""),
           test: test.name,
-          lrPositive: result?.lrPositive ?? profile.lrPositive ?? null,
-          lrNegative: result?.lrNegative ?? profile.lrNegative ?? null,
+          lrPositive: ratios?.lrPositive ?? null,
+          lrNegative: ratios?.lrNegative ?? null,
           reviewStatus: profile.reviewStatus,
         },
         detail: {
-          title: `${test.name}: ${profile.label}`,
+          title: profile.label.startsWith(test.name) ? profile.label : `${test.name}: ${profile.label}`,
           sources: sourceSummary(profile.sources),
-          population: profile.population,
+          population: profile.population + (assumption && assumption.population !== profile.population
+            ? " Prätest: " + assumption.population : ""),
           rationale: `Test: ${profile.rationale}${assumption ? ` Prätest: ${assumption.rationale}` : ""}`,
           limitations: `${profile.limitations} ${profileStructuredNotes(profile)}${assumption ? ` Prätest-Grenzen: ${assumption.limitations}` : ""}`,
           reviewNote: profile.reviewNote,
@@ -2604,7 +2673,7 @@ function catalogRows(): CatalogRow[] {
     const system = physicalSystems.find(
       (candidate) => candidate.id === finding.systemId,
     );
-    const source = `${finding.source.title}; ${finding.source.sourceBox}, Referenzseite ${finding.source.sourcePage}`;
+    const source = physicalSourceCitation(finding);
     const cells = [
       "Körperlicher Befund",
       condition?.label ?? finding.conditionId,
@@ -2620,8 +2689,8 @@ function catalogRows(): CatalogRow[] {
       formatPhysicalLr(finding.lrNegative),
       "nicht berichtet",
       reviewLabel(finding.reviewStatus),
-      "moderate",
-      "partial",
+      qualityLabel("unclear"),
+      completenessLabel("partial"),
       source,
       `${finding.limitations} ${finding.reviewNote ?? ""}`,
     ];
@@ -2632,7 +2701,7 @@ function catalogRows(): CatalogRow[] {
       id: finding.id,
       status: "curated",
       reviewStatus: finding.reviewStatus,
-      evidenceQuality: "moderate",
+      evidenceQuality: "unclear",
       dataCompleteness: "partial",
       conditionId: finding.conditionId,
       settingId: finding.systemId,
@@ -2668,9 +2737,16 @@ function catalogRows(): CatalogRow[] {
 
 function renderDataCatalog(): void {
   if (!catalogTools) {
-    catalogPromise ??= import("./app/catalog").then((module) => {
+    catalogPromise ??= Promise.all([
+      import("./app/catalog"),
+      import("./data/pretest-evidence-gaps.json"),
+    ]).then(([module, gaps]) => {
+      pretestEvidenceGaps = gaps.default as PretestEvidenceGap[];
       catalogTools = module;
-      if (state.drawerOpen) renderDataCatalog();
+      if (state.drawerOpen && state.adminMode === "catalog") renderDataCatalog();
+    }).catch(() => {
+      catalogPromise = null;
+      setMessage(controls.actionMessage, "Datenkatalog nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.", true);
     });
     return;
   }
@@ -2682,7 +2758,7 @@ function renderDataCatalog(): void {
           const test = allTests().find(
             (candidate) => candidate.id === testFilter,
           );
-          return test ? conditionIdForTest(test) : "";
+          return test ? conditionIdForTest(test) : physicalFindings.find(f => f.id === testFilter)?.conditionId ?? "";
         })();
   const rows = catalogTools.sortCatalogRows(
     catalogTools.filterCatalogRows(
@@ -2706,7 +2782,7 @@ function renderDataCatalog(): void {
   );
   const pageCount = Math.max(1, Math.ceil(rows.length / CATALOG_PAGE_SIZE));
   catalogPage = Math.min(catalogPage, pageCount - 1);
-  const pageRows = rows.slice(
+  const pageRows = visibleCatalogRows = rows.slice(
     catalogPage * CATALOG_PAGE_SIZE,
     (catalogPage + 1) * CATALOG_PAGE_SIZE,
   );
@@ -2718,16 +2794,27 @@ function renderDataCatalog(): void {
   if (!selectedCatalogRowKey && pageRows[0])
     selectedCatalogRowKey = pageRows[0].key;
   controls.catalogTableBody.textContent = "";
+  controls.catalogTableBody.closest(".catalog-table-wrap")!.scrollTop = 0;
   pageRows.forEach((row) => {
     const tr = document.createElement("tr");
     tr.dataset.kind = row.kind;
     tr.dataset.id = row.id;
     tr.dataset.key = row.key;
-    if (row.settingId) tr.dataset.settingId = row.settingId;
+    tr.dataset.settingId = row.selectionSettingId ?? row.settingId ?? "";
     tr.classList.toggle("is-selected", row.key === selectedCatalogRowKey);
     row.cells.forEach((value, index) => {
       const td = document.createElement("td");
       td.textContent = value;
+      if (index === 0) {
+        const detail = element("button", row.detail.title, "catalog-entry");
+        detail.type = "button";
+        detail.setAttribute("aria-controls", "catalogDetailPanel");
+        detail.setAttribute("aria-pressed", String(row.key === selectedCatalogRowKey));
+        td.replaceChildren(detail);
+        const context = row.kind === "assumption" ? row.cells[3] : row.kind === "profile"
+          ? [row.cells[1], row.cells[2], row.cells[3]].join(" · ") : row.cells[1];
+        if (!row.detail.title.includes(context)) td.append(element("span", context, "catalog-context"));
+      }
       if (index === 13) {
         td.textContent = "";
         td.append(reviewBadge(row.reviewStatus));
@@ -2799,6 +2886,8 @@ function completenessBadge(value: DataCompleteness): HTMLElement {
 
 function renderCatalogDetail(row: CatalogRow | undefined): void {
   controls.catalogDetailPanel.textContent = "";
+  controls.markCatalogNeedsReviewButton.hidden = controls.markCatalogReviewedButton.hidden =
+    !row || row.kind === "pretest-gap";
   if (!row) {
     controls.catalogDetailPanel.textContent = "Kein Eintrag ausgewählt.";
     return;
@@ -2814,16 +2903,40 @@ function renderCatalogDetail(row: CatalogRow | undefined): void {
   );
   const list = document.createElement("dl");
   [
+    ["Erkrankung", row.cells[1]],
+    ["Setting", row.cells[2]],
+    ["Prätest", row.cells[3]],
+    ["Grenzwert / Kriterium", row.cells[7]],
+    ["Sensitivität / Spezifität", row.cells[8] === "–" ? "–" : row.cells[8] + " / " + row.cells[9]],
+    ["LR+ / LR−", row.cells[10] === "–" && row.cells[11] === "–" ? "–" : row.cells[10] + " / " + row.cells[11]],
+    ["PPV / NPV", row.cells[12]],
     ["Population / Kontext", row.detail.population],
     ["Quellen", row.detail.sources],
     ["Begründung", row.detail.rationale],
     ["Grenzen / Fallstricke", row.detail.limitations],
-    ["Review-Notiz", row.detail.reviewNote ?? "Keine Review-Notiz hinterlegt."],
+    ["Prüfnotiz", row.detail.reviewNote ?? "–"],
   ].forEach(([label, value]) => {
+    if (!value || value === "–") return;
     const dt = document.createElement("dt");
     dt.textContent = label;
     const dd = document.createElement("dd");
     dd.textContent = value;
+    if (label === "Quellen") {
+      const item = catalogItem(row.kind, row.id);
+      const sources = item && ("sources" in item ? item.sources : "searchedSources" in item ? item.searchedSources : []);
+      if (sources?.length) {
+        const references = element("ul");
+        const prior = row.assumptionId ? allAssumptions().find(a => a.id === row.assumptionId) : undefined;
+        const citations = [...sources, ...(prior?.sources ?? []).filter(s => !sources.some(t => s.url === t.url))];
+        for (const source of citations) {
+          const entry = element("li");
+          if (!sources.includes(source)) entry.append("Prätest: ");
+          entry.append(sourceLink(source.title + " (" + source.year + ")", source.url));
+          references.append(entry);
+        }
+        dd.replaceChildren(references);
+      }
+    }
     list.append(dt, dd);
   });
   const actions = document.createElement("div");
@@ -2834,7 +2947,7 @@ function renderCatalogDetail(row: CatalogRow | undefined): void {
   selectButton.dataset.catalogAction = "select";
   selectButton.dataset.kind = row.kind;
   selectButton.dataset.id = row.id;
-  selectButton.dataset.settingId = row.settingId ?? "";
+  selectButton.dataset.settingId = row.selectionSettingId ?? row.settingId ?? "";
   selectButton.textContent = "Im Rechner öffnen";
   const correctButton = document.createElement("button");
   correctButton.type = "button";
@@ -2851,7 +2964,11 @@ function renderCatalogDetail(row: CatalogRow | undefined): void {
   exportButton.dataset.id = row.id;
   exportButton.textContent = "JSON-Vorschlag exportieren";
   actions.append(selectButton, correctButton, exportButton);
-  controls.catalogDetailPanel.append(heading, meta, list, actions);
+  const back = element("button", "Zurück zur Liste", "compact-button");
+  back.type = "button";
+  back.onclick = () => controls.catalogTableBody.querySelector<HTMLButtonElement>(".is-selected button")?.focus();
+  actions.append(back);
+  controls.catalogDetailPanel.append(heading, meta, actions, list);
 }
 
 function renderEvidence(
@@ -3027,27 +3144,25 @@ function renderPosttestUncertainty(
     profile.lrPositiveInterval != null ||
     profile.lrNegativeInterval != null;
   controls.uncertaintySummary.classList.toggle("hidden", !hasRange);
-  if (!hasRange) {
-    controls.uncertaintySummary.textContent = "";
-    return;
-  }
+  if (!hasRange) return;
   const postPositiveLow = posttestProbability(pretestLow, positiveLow);
   const postPositiveHigh = posttestProbability(pretestHigh, positiveHigh);
   const postNegativeLow = posttestProbability(pretestLow, negativeLow);
   const postNegativeHigh = posttestProbability(pretestHigh, negativeHigh);
   const variesPretest = pretestLow !== pretestHigh;
   const variesLR = positiveLow !== positiveHigh || negativeLow !== negativeHigh;
-  const basis =
-    variesPretest && variesLR
-      ? "Prätestbereich und LR-Intervallen (kombinierte Extremwerte, kein gemeinsames 95-%-Konfidenzintervall)"
-      : variesPretest
-        ? "dem Prätestbereich bei festen LR"
-        : "den LR-Intervallen bei festem Prätestwert";
-  controls.uncertaintySummary.textContent =
-    `Szenariospanne aus ${basis}: ` +
-    `positives Ergebnis ${formatPercent(Math.min(postPositiveLow, postPositiveHigh))}–${formatPercent(Math.max(postPositiveLow, postPositiveHigh))}; ` +
-    `negatives Ergebnis ${formatPercent(Math.min(postNegativeLow, postNegativeHigh))}–${formatPercent(Math.max(postNegativeLow, postNegativeHigh))}. ` +
-    `Die Grenzen sind keine individuelle Konfidenzgarantie.`;
+  const bounds = (low: number, high: number) => {
+    const from = formatPercent(low);
+    const to = formatPercent(high);
+    return from === to ? from : from + "–" + to;
+  };
+  $("positiveRange").textContent = bounds(postPositiveLow, postPositiveHigh);
+  $("negativeRange").textContent = bounds(postNegativeLow, postNegativeHigh);
+  $("rangeBasis").textContent = variesPretest && variesLR
+    ? "Kombinierte Grenzen von Prätestbereich und LR-Intervallen, kein gemeinsames 95-%-Konfidenzintervall."
+    : variesPretest
+      ? "Die Ausgangswahrscheinlichkeit variiert im angegebenen Prätestbereich. Die LR bleiben gleich."
+      : "Die Ausgangswahrscheinlichkeit bleibt gleich. Die Spanne ergibt sich aus den verfügbaren LR-Intervallen.";
 }
 
 function drawNomogram(result: CalculationResult): void {
@@ -3133,18 +3248,16 @@ function renderPhysicalMain(): void {
       state.selectedPhysicalFindingId = finding.id;
       state.physicalPretestPercent = percent;
       if (changed) updateExamContinuation();
-      saveState(state);
+      persistState();
     });
     const button = element("button", "", "exam-link");
     button.id = "examTests";
     button.type = "button";
     button.onclick = () => {
       const id = examToTest.get(state.selectedPhysicalConditionId ?? "");
-      if (!id || !openTopic({ kind: "erkrankung", id })) return;
-      saveAndRender();
-      requestAnimationFrame(() => jumpTo($("settingsTitle")));
+      if (id) void switchView("diagnostic-tests", id);
     };
-    $("physicalPretestHint").after(button);
+    controls.physicalExamGrid.querySelector(".exam-charts")!.after(button);
   }
   exam.restore(state.selectedPhysicalFindingId, state.physicalPretestPercent ?? null);
   updateExamContinuation();
@@ -3197,6 +3310,7 @@ function syncDiagnosticChain(): void {
 }
 
 function setCondition(id: string, question?: PracticeQuestion): void {
+  state.selectedFindingCategory = undefined;
   state.selectedConditionId = id;
   state.selectedPracticeQuestionId = question?.id;
   const context = state.clinicalContext ?? "suspicion";
@@ -3221,6 +3335,7 @@ function selectTest(id: string, profileId?: string): void {
   const previousAssumption = resolvePretestAssumption().assumption.id;
   const profiles = profilesForTest(id);
   const preferred = profileId ?? (state.selectedTestId === id ? state.selectedEvidenceProfileId : undefined);
+  if (state.selectedTestId !== id) state.selectedFindingCategory = undefined;
   state.selectedTestId = id;
   state.selectedEvidenceProfileId =
     profiles.find(p => p.id === preferred)?.id ??
@@ -3247,11 +3362,16 @@ function selectHit(hit: Hit): void {
     requestAnimationFrame(() => jumpTo(controls.nomogramCard));
 }
 
-const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, context => {
+const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, (context, question) => {
+  const previous = currentPracticeQuestion();
   state.clinicalContext = context;
-  state.selectedPracticeQuestionId = undefined;
-  selectDefaultTestForCondition(state.selectedConditionId);
-  resetPretestForContext();
+  state.selectedPracticeQuestionId = question?.id;
+  state.selectedFindingCategory = undefined;
+  if (previous?.id !== currentPracticeQuestion()?.id) {
+    state.selectedModifierIds = [];
+    selectDefaultTestForCondition(state.selectedConditionId);
+    resetPretestForContext();
+  }
   saveAndRender();
 });
 
@@ -3290,18 +3410,20 @@ function updatePracticePanel(): void {
   renderPractice(
     $("practiceSteps"),
     q,
-    state.selectedFindingCategory ?? "borderline",
+    state.selectedFindingCategory,
     conditionGuidance.find((g) => g.conditionId === state.selectedConditionId),
     (finding) => {
       state.selectedFindingCategory = finding;
-      saveAndRender();
+      persistState();
     },
   );
 }
 
 
-function renderMain(): void {
+function renderMain(probabilityOnly = false): void {
   if (!curatedAssumptions.length) return;
+  if (!allTests().some(t => t.conditionId === state.selectedConditionId))
+    setCondition(defaultState.selectedConditionId);
   ensureSettingMatchesCondition(state.selectedConditionId);
   if (
     !applicableTests(
@@ -3360,8 +3482,10 @@ function renderMain(): void {
         profile.calculationMode === "binary-lr",
     ),
   );
-  if (state.pretestInputSource !== "unset")
+  if (state.pretestInputSource !== "unset") {
     $("pretestInputError").textContent = "";
+    controls.pretestNumber.removeAttribute("aria-invalid");
+  }
   if (document.activeElement !== controls.pretestNumber) {
     controls.pretestNumber.value =
       state.pretestInputSource === "unset"
@@ -3371,9 +3495,15 @@ function renderMain(): void {
   controls.pretestValue.textContent = formatPercent(pretestProbability);
   setBar(controls.pretestBar, pretestProbability);
   const isComputable = result != null;
+  $("toResults").hidden = !isComputable;
+  $("toResults").textContent = isComputable && profile.lrDerivation === "derived"
+    ? "Pro 1.000 Personen" : "Ergebnis einordnen";
   $("jumpResult").textContent = isComputable ? "Nomogramm ↓" : "Einordnung ↓";
   $("nomogramTitle").textContent = isComputable || profile.calculationMode === "binary-lr"
     ? "Nomogramm" : "Klinische Einordnung";
+  const applicability = $("applicabilityNote");
+  applicability.textContent = dDimerWarning(test.id, pretestProbability);
+  applicability.classList.toggle("hidden", !applicability.textContent);
   $("probabilitySummary").classList.toggle("hidden", !result);
   if (result) {
     const origin =
@@ -3454,42 +3584,38 @@ function renderMain(): void {
         ? "Keine 1000er-Veranschaulichung ohne gültige Ausgangswahrscheinlichkeit."
         : "Keine 1000er-Veranschaulichung: Für dieses Profil liegt keine direkt anwendbare Sensitivität/Spezifität vor.";
     controls.uncertaintySummary.classList.add("hidden");
-    controls.uncertaintySummary.textContent = "";
     clearNomogram();
   }
   const categoryKey = [
     profile.id,
     state.selectedSettingId,
     state.selectedConditionId,
+    state.clinicalContext,
   ].join("|");
   if (categoryRenderKey !== categoryKey) {
+    probabilityOnly = false;
     renderProfileCategories($("profileCategories"), profile);
+    renderResultEvidence($("resultEvidenceLabel"), $("resultEvidence"), profile);
     categoryRenderKey = categoryKey;
   }
-  const disclosure = $("resultEvidence");
-  disclosure.replaceChildren(
-    element(
-      "p",
-      `${profile.population} | ${profile.method} | ${profile.cutoff}`,
-    ),
-    element("p", profile.applicabilityWarning ?? profile.limitations),
-  );
-  disclosure.append(
-    element(
-      "p",
-      `Quellenprüfung: ${profile.sourceCheck?.status === "verified" ? "Fundstelle abgeglichen" : "Übertragbarkeit / Fundstelle eingeschränkt oder offen"}. Fachliche Freigabe: ${profile.reviewStatus === "reviewed" ? "freigegeben" : "offen"}.`,
-    ),
-  );
-  if (profile.sources[0])
-    disclosure.append(
-      sourceLink(profile.sources[0].title, profile.sources[0].url),
-    );
-  renderScenarioBanner(profile);
-  renderMismatchWarning(test);
-  renderPretestStatus(pretestResolution);
-  renderPretestEstimatePanel(assumption, profile);
+  if (!probabilityOnly) {
+    renderScenarioBanner(profile);
+    renderMismatchWarning(test);
+    renderPretestStatus(pretestResolution);
+    renderPretestEstimatePanel(assumption, profile);
+    renderDecisionModifiers();
+    renderEvidence(profile, assumption, pretestResolution);
+    renderConditionGuidance();
+  }
+  renderPretestInputHint(pretestResolution);
   $("nomogramProfile").textContent = $("profileField").hidden
     ? test.name + " · " + profile.label : test.name;
+  const reference = profile.sources[0];
+  $("printEvidence").textContent = [
+    profile.label, profile.population, profile.cutoff,
+    reference && `${reference.title} (${reference.year})`,
+    profile.kind !== "curated" ? "Eigene Angabe" : profile.reviewStatus !== "reviewed" ? "Fachliche Freigabe offen" : "",
+  ].filter(Boolean).join(" · ");
   const tests = orderedTestsForCondition(state.selectedConditionId);
   const testIds = new Set(tests.map(t => t.id));
   updateTestComparison({
@@ -3498,8 +3624,9 @@ function renderMain(): void {
     selected: profile.id,
     pretest: pretestProbability,
   });
-  renderModifierSelector(pretestProbability);
-  renderDecisionModifiers();
+  if (!probabilityOnly || state.selectedModifierIds.length) {
+    renderModifierSelector(pretestProbability);
+  }
   if (result) renderModifierImpact(profile, result);
   else {
     controls.resultModifierImpact.classList.add("hidden");
@@ -3513,31 +3640,25 @@ function renderMain(): void {
     pretestProbability,
     pretestResolution,
   );
-  renderEvidence(profile, assumption, pretestResolution);
-  renderConditionGuidance();
   const selectedChain = diagnosticChains.find(
     (chain) => chain.id === state.selectedDiagnosticChainId,
   );
-  populateSelect(
-    controls.diagnosticChainSelect,
-    diagnosticChains.map((chain) => ({ value: chain.id, label: chain.label })),
-    selectedChain?.id ?? "",
-  );
-  if (!selectedChain) {
-    const placeholder = new Option("Beispiel auswählen", "", true, true);
-    placeholder.disabled = true;
-    controls.diagnosticChainSelect.prepend(placeholder);
-  }
   const chainContext = $("diagnosticChainContext");
-  chainContext.textContent =
-    selectedChain && selectedChain.conditionId !== state.selectedConditionId
-      ? "Unabhängiges Beispiel zu einer anderen Erkrankung."
-      : test.id === "dst-macs-context"
-        ? "Beispiel für manifestes Cushing-Syndrom, nicht für die MACS-Abklärung."
-        : test.id === "lung-ultrasound-b-lines-hf"
-          ? "Beispiel für die nicht akute Abklärung, nicht für akute Dyspnoe."
-          : "";
+  chainContext.textContent = chainContextNote(selectedChain, test, state.selectedSettingId, pretestProbability);
   chainContext.classList.toggle("hidden", !chainContext.textContent);
+  if (probabilityOnly && selectedChain?.calculationPolicy !== "conditional-lr") return;
+  if (!probabilityOnly) {
+    populateSelect(
+      controls.diagnosticChainSelect,
+      diagnosticChains.map((chain) => ({ value: chain.id, label: chain.label })),
+      selectedChain?.id ?? "",
+    );
+    if (!selectedChain) {
+      const placeholder = new Option("Beispiel auswählen", "", true, true);
+      placeholder.disabled = true;
+      controls.diagnosticChainSelect.prepend(placeholder);
+    }
+  }
   const chainViewModels = selectedChain
     ? [
         calculateDiagnosticChain(
@@ -3557,14 +3678,10 @@ function renderMain(): void {
 
 function renderDrawer(): void {
   if (state.drawerOpen) populateAdminSelectors();
-  controls.drawer.classList.toggle("is-open", state.drawerOpen);
   controls.drawer.classList.toggle(
     "is-fullscreen",
     Boolean(state.catalogFullscreen && state.adminMode === "catalog"),
   );
-  controls.drawer.setAttribute("aria-hidden", String(!state.drawerOpen));
-  controls.drawer.inert = !state.drawerOpen;
-  controls.drawerBackdrop.classList.toggle("hidden", !state.drawerOpen);
   controls.drawerOpenButton.setAttribute(
     "aria-expanded",
     String(state.drawerOpen),
@@ -3577,23 +3694,24 @@ function renderDrawer(): void {
         "is-active",
         button.dataset.adminMode === state.adminMode,
       );
+      button.setAttribute("aria-pressed", String(button.dataset.adminMode === state.adminMode));
     });
   document.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
     panel.classList.toggle("hidden", panel.dataset.panel !== state.adminMode);
   });
-  controls.customDataSummary.textContent = `${state.customTests.length} eigene Tests, ${state.customEvidenceProfiles.length} eigene Evidenzprofile/Szenarien, ${state.customAssumptions.length} eigene Prätest-Annahmen und ${state.customModifiers.length} eigene Modifikatoren lokal gespeichert.`;
+  controls.customDataSummary.textContent = `${state.customTests.length} eigene Tests, ${state.customEvidenceProfiles.length} eigene Evidenzprofile/Szenarien, ${state.customAssumptions.length} eigene Prätest-Annahmen und ${state.customModifiers.length} eigene Modifikatoren.`;
   controls.catalogFullscreenButton.textContent = state.catalogFullscreen
     ? "Normalbreite"
     : "Vollbildmodus";
-  renderAdminOverview();
-  renderDataCatalog();
-  renderProfilePreview();
-  renderScenarioPreview();
+  if (state.adminMode === "data") renderAdminOverview();
+  if (state.adminMode === "catalog") renderDataCatalog();
+  if (state.adminMode === "profile") renderProfilePreview();
+  if (state.adminMode === "scenario") renderScenarioPreview();
 }
 
-function render(): void {
-  renderMode();
-  if (state.appMode === "diagnostic-tests") renderMain();
+function render(probabilityOnly = false): void {
+  if (!probabilityOnly) renderMode();
+  if (state.appMode === "diagnostic-tests") renderMain(probabilityOnly);
   else if (physicalFindings.length > 0) renderPhysicalMain();
   if (state.drawerOpen) renderDrawer();
 }
@@ -3601,20 +3719,22 @@ function render(): void {
 function openDrawer(
   mode: CalculatorState["adminMode"] = state.adminMode,
 ): void {
-  lastFocusBeforeDrawer =
-    document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null;
   state.drawerOpen = true;
   state.adminMode = mode;
+  clearMessage(controls.actionMessage);
+  controls.drawer.querySelector(".drawer-header")!.after(storageWarning, controls.actionMessage);
+  controls.drawer.showModal();
+  controls.drawer.scrollTop = 0;
   renderDrawer();
-  controls.drawerCloseButton.focus();
 }
 
 function closeDrawer(): void {
   state.drawerOpen = false;
+  controls.drawer.close();
+  $("loadingStatus").before(storageWarning);
+  $("resetButton").parentElement!.after(controls.actionMessage);
   renderDrawer();
-  lastFocusBeforeDrawer?.focus();
+  controls.drawerOpenButton.focus({ preventScroll: true });
 }
 
 function toggleDisclaimer(): void {
@@ -3650,42 +3770,10 @@ function handleNomogramSizeToggle(): void {
   }
 }
 
-function parseRangePercent(value: string): {
-  rangeLow?: number;
-  rangeHigh?: number;
-} {
-  const parts = value
-    .split("-")
-    .map((part) => Number.parseFloat(part.trim().replace(",", ".")));
-  if (parts.length !== 2 || parts.some((part) => !Number.isFinite(part)))
-    return {};
-  return {
-    rangeLow: clamp(parts[0], 0, 100) / 100,
-    rangeHigh: clamp(parts[1], 0, 100) / 100,
-  };
-}
-
 function profileFromForm(kind: "custom" | "scenario"): EvidenceProfile {
-  const sensitivity =
-    clamp(
-      Number.parseFloat(
-        $<HTMLInputElement>(
-          kind === "custom" ? "profileSensitivity" : "scenarioSensitivity",
-        ).value,
-      ),
-      0,
-      100,
-    ) / 100;
-  const specificity =
-    clamp(
-      Number.parseFloat(
-        $<HTMLInputElement>(
-          kind === "custom" ? "profileSpecificity" : "scenarioSpecificity",
-        ).value,
-      ),
-      0,
-      100,
-    ) / 100;
+  const prefix = kind === "custom" ? "profile" : "scenario";
+  const sensitivity = $<HTMLInputElement>(prefix + "Sensitivity").valueAsNumber / 100;
+  const specificity = $<HTMLInputElement>(prefix + "Specificity").valueAsNumber / 100;
   const ratios = likelihoodRatiosFromSensitivitySpecificity(
     sensitivity,
     specificity,
@@ -3695,6 +3783,14 @@ function profileFromForm(kind: "custom" | "scenario"): EvidenceProfile {
     return {
       ...baseProfile,
       id: uniqueId("scenario-profile"),
+      // Changing test performance invalidates the original study's intervals and verification.
+      sourceCheck: undefined,
+      sensitivityInterval: undefined,
+      specificityInterval: undefined,
+      lrPositiveInterval: undefined,
+      lrNegativeInterval: undefined,
+      resultCategories: undefined,
+      nonComputableReason: undefined,
       label: $<HTMLInputElement>("scenarioLabel").value.trim(),
       kind: "scenario",
       calculationMode: "binary-lr",
@@ -3746,7 +3842,7 @@ function profileFromForm(kind: "custom" | "scenario"): EvidenceProfile {
     limitations: $<HTMLTextAreaElement>("profileLimitations").value.trim(),
     sources: [sourceFromForm("profile", "Lokale Annahme")],
     lastReviewed: new Date().toISOString().slice(0, 10),
-    isDefault: false,
+    isDefault: profilesForTest(testId).length === 0,
     ...localReviewMetadata("expert-opinion", "partial"),
   };
 }
@@ -3789,15 +3885,13 @@ function saveCustomTest(): void {
     );
     return;
   }
-  state.customTests = [...state.customTests, test];
-  state.appMode = "diagnostic-tests";
-  state.selectedTestId = test.id;
-  setMessage(
-    $("customTestMessage"),
-    "Test gespeichert. Lege nun ein Evidenzprofil für diesen Test an.",
-  );
+  pendingTest = test;
   state.adminMode = "profile";
-  saveAndRender();
+  renderDrawer();
+  controls.profileTestSelect.value = test.id;
+  renderProfilePreview();
+  setMessage($("profileMessage"), "Entwurf: „" + test.name + "“ wird zusammen mit dem ersten gültigen Profil gespeichert.");
+  controls.profileTestSelect.focus();
 }
 
 function saveProfile(kind: "custom" | "scenario"): void {
@@ -3809,24 +3903,37 @@ function saveProfile(kind: "custom" | "scenario"): void {
     setMessage(messageEl, issues.map((issue) => issue.message).join(" "), true);
     return;
   }
+  if (pendingTest?.id === profile.testId) {
+    state.customTests = [...state.customTests, pendingTest];
+    pendingTest = undefined;
+  }
+  const test = [...curatedTests, ...state.customTests].find(t => t.id === profile.testId);
+  if (!test) {
+    setMessage(messageEl, "Bitte einen vorhandenen Test auswählen.", true);
+    return;
+  }
   state.customEvidenceProfiles = [...state.customEvidenceProfiles, profile];
   state.appMode = "diagnostic-tests";
+  if (test.conditionId !== state.selectedConditionId) setCondition(test.conditionId);
+  const previous = resolvePretestAssumption().assumption.id;
   state.selectedTestId = profile.testId;
   state.selectedEvidenceProfileId = profile.id;
-  setMessage(
+  if (resolvePretestAssumption().assumption.id !== previous) resetPretestForContext();
+  saveAndNotify(
     messageEl,
     kind === "scenario"
       ? "Szenario gespeichert."
       : "Evidenzprofil gespeichert.",
   );
-  saveAndRender();
 }
 
 function saveCustomAssumption(): void {
   clearMessage($("customAssumptionMessage"));
-  const range = parseRangePercent(
-    $<HTMLInputElement>("customAssumptionRange").value,
-  );
+  const range = parseRangePercent($<HTMLInputElement>("customAssumptionRange").value);
+  if (!range) {
+    setMessage($("customAssumptionMessage"), "Spanne in Prozent angeben, z. B. 0,5–2 oder 5-20, oder das Feld leer lassen.", true);
+    return;
+  }
   const condition = $<HTMLInputElement>(
     "customAssumptionCondition",
   ).value.trim();
@@ -3846,12 +3953,7 @@ function saveCustomAssumption(): void {
     population: $<HTMLTextAreaElement>(
       "customAssumptionPopulation",
     ).value.trim(),
-    probability:
-      clampProbabilityPercent(
-        Number.parseFloat(
-          $<HTMLInputElement>("customAssumptionProbability").value,
-        ),
-      ) / 100,
+    probability: $<HTMLInputElement>("customAssumptionProbability").valueAsNumber / 100,
     ...range,
     rationale: $<HTMLTextAreaElement>("customAssumptionRationale").value.trim(),
     limitations: $<HTMLTextAreaElement>(
@@ -3873,6 +3975,10 @@ function saveCustomAssumption(): void {
     return;
   }
   state.customAssumptions = [...state.customAssumptions, assumption];
+  if (!allTests().some(t => t.conditionId === assumption.conditionId)) {
+    saveAndNotify($("customAssumptionMessage"), "Annahme gespeichert. Für dieses Krankheitsbild fehlt noch ein Test mit Evidenzprofil.");
+    return;
+  }
   state.appMode = "diagnostic-tests";
   state.selectedAssumptionId = assumption.id;
   state.selectedConditionId =
@@ -3884,22 +3990,19 @@ function saveCustomAssumption(): void {
   );
   state.pretestInputSource =
     assumption.probability == null ? "unset" : "manual";
-  setMessage($("customAssumptionMessage"), "Prätest-Annahme gespeichert.");
-  saveAndRender();
+  saveAndNotify($("customAssumptionMessage"), "Prätest-Annahme gespeichert.");
 }
 
 function modifierFromForm(): ClinicalModifier {
-  const likelihoodRatio = Number.parseFloat(
-    $<HTMLInputElement>("modifierLikelihoodRatio").value,
-  );
-  const probabilityFactor = Number.parseFloat(
-    $<HTMLInputElement>("modifierProbabilityFactor").value,
-  );
-  const hasLikelihoodRatio = Number.isFinite(likelihoodRatio);
-  const hasProbabilityFactor = Number.isFinite(probabilityFactor);
-  const quantificationStatus = hasLikelihoodRatio
+  const optionalNumber = (id: string) => {
+    const field = $<HTMLInputElement>(id);
+    return field.value || field.validity.badInput ? field.valueAsNumber : undefined;
+  };
+  const likelihoodRatio = optionalNumber("modifierLikelihoodRatio");
+  const probabilityFactor = optionalNumber("modifierProbabilityFactor");
+  const quantificationStatus = likelihoodRatio != null
     ? "likelihood-ratio"
-    : hasProbabilityFactor
+    : probabilityFactor != null
       ? "probability-factor"
       : "qualitative";
   return {
@@ -3910,10 +4013,8 @@ function modifierFromForm(): ClinicalModifier {
       .value as ClinicalModifier["category"],
     direction: $<HTMLSelectElement>("modifierDirection")
       .value as ClinicalModifierDirection,
-    ...(hasLikelihoodRatio ? { likelihoodRatio } : {}),
-    ...(hasProbabilityFactor && !hasLikelihoodRatio
-      ? { probabilityFactor }
-      : {}),
+    likelihoodRatio,
+    probabilityFactor,
     quantificationStatus,
     rationale: $<HTMLTextAreaElement>("modifierRationale").value.trim(),
     limitations: $<HTMLTextAreaElement>("modifierLimitations").value.trim(),
@@ -3942,12 +4043,11 @@ function saveModifier(): void {
   }
   state.customModifiers = [...state.customModifiers, modifier];
   state.appMode = "diagnostic-tests";
-  state.selectedConditionId = modifier.conditionId;
+  if (state.selectedConditionId !== modifier.conditionId) setCondition(modifier.conditionId);
   state.selectedModifierIds = [
     ...new Set([...state.selectedModifierIds, modifier.id]),
   ];
-  setMessage($("modifierMessage"), "Klinischer Modifikator gespeichert.");
-  saveAndRender();
+  saveAndNotify($("modifierMessage"), "Klinischer Modifikator gespeichert.");
 }
 
 function fillSourceForm(
@@ -3989,11 +4089,11 @@ function fillAssumptionForm(
   $<HTMLSelectElement>("customAssumptionEvidenceLevel").value =
     assumption.evidenceLevel ?? "direct";
   $<HTMLInputElement>("customAssumptionProbability").value = String(
-    probability == null ? "" : formatPretestPercentInput(probability * 100),
+    probability == null ? "" : probability * 100,
   );
   $<HTMLInputElement>("customAssumptionRange").value =
     assumption.rangeLow != null && assumption.rangeHigh != null
-      ? `${(assumption.rangeLow * 100).toFixed(1)}-${(assumption.rangeHigh * 100).toFixed(1)}`
+      ? `${formatPretestPercentInput(assumption.rangeLow * 100)}–${formatPretestPercentInput(assumption.rangeHigh * 100)}`
       : "";
   $<HTMLTextAreaElement>("customAssumptionPopulation").value =
     assumption.population;
@@ -4031,11 +4131,11 @@ function fillProfileForm(profile: EvidenceProfile): void {
   $<HTMLInputElement>("profileSensitivity").value =
     profile.sensitivity == null
       ? ""
-      : String((profile.sensitivity * 100).toFixed(1));
+      : String(profile.sensitivity * 100);
   $<HTMLInputElement>("profileSpecificity").value =
     profile.specificity == null
       ? ""
-      : String((profile.specificity * 100).toFixed(1));
+      : String(profile.specificity * 100);
   $<HTMLTextAreaElement>("profilePopulation").value = profile.population;
   $<HTMLTextAreaElement>("profileRationale").value =
     `Lokale Korrektur: ${profile.rationale}`;
@@ -4044,6 +4144,7 @@ function fillProfileForm(profile: EvidenceProfile): void {
 }
 
 function fillModifierForm(modifier: ClinicalModifier): void {
+  modifierDraft = true;
   controls.modifierConditionSelect.value = modifier.conditionId;
   $<HTMLInputElement>("modifierLabel").value =
     `${modifier.label} (lokale Korrektur)`;
@@ -4081,77 +4182,55 @@ function catalogItem(
   return allProfiles().find((item) => item.id === id);
 }
 
-function selectCatalogItem(
-  kind: CatalogRowKind,
-  id: string,
-  settingId?: string,
-): void {
+function selectCatalogItem(kind: CatalogRowKind, id: string, settingId?: string): void {
   const item = catalogItem(kind, id);
   if (!item) return;
-  state.appMode = kind === "physical-finding" ? "physical-exam" : "diagnostic-tests";
-  state.selectedPracticeQuestionId = undefined;
-  state.selectedModifierIds = [];
-  Object.assign(state, illustrativePretestInput());
-  if (kind === "assumption") {
-    const assumption = normalizeAssumption(item as PretestAssumption);
-    state.selectedConditionId =
-      assumption.conditionId ?? state.selectedConditionId;
-    if (assumption.settingId && assumption.settingId !== "general")
-      state.selectedSettingId = assumption.settingId;
-    state.manualPretestPercent = clampProbabilityPercent(
-      (assumption.probability ?? Number.NaN) * 100,
-    );
-    state.selectedAssumptionId = assumption.id;
-    state.pretestInputSource = isEligiblePretest(assumption)
-      ? "assumption"
-      : "illustrative";
-    if (!isEligiblePretest(assumption))
-      Object.assign(state, illustrativePretestInput());
-  } else if (kind === "pretest-gap") {
-    const gap = item as PretestEvidenceGap;
-    state.selectedConditionId = gap.conditionId;
-    if (settingId) state.selectedSettingId = settingId;
-  } else if (kind === "modifier") {
-    const modifier = item as ClinicalModifier;
-    state.selectedConditionId = modifier.conditionId;
-    state.selectedModifierIds = [
-      ...new Set([...state.selectedModifierIds, modifier.id]),
-    ];
-  } else if (kind === "physical-finding") {
+  if (kind === "physical-finding") {
     const finding = item as PhysicalFinding;
+    state.appMode = "physical-exam";
     state.selectedPhysicalSystemId = finding.systemId;
     state.selectedPhysicalConditionId = finding.conditionId;
     state.selectedPhysicalFindingId = finding.id;
+    state.physicalPretestPercent = defaultState.physicalPretestPercent;
   } else {
-    const profile = item as EvidenceProfile;
-    const test = allTests().find(
-      (candidate) => candidate.id === profile.testId,
-    );
-    state.selectedTestId = profile.testId;
-    state.selectedEvidenceProfileId = profile.id;
-    if (test) state.selectedConditionId = conditionIdForTest(test);
-    if (settingId && settingId !== "general") {
-      state.selectedSettingId = settingId;
-      const assumption = normalizedAssumptions().find(
-        (candidate) =>
-          candidate.conditionId === state.selectedConditionId &&
-          candidate.settingId === settingId,
-      );
-      if (assumption) {
-        state.selectedAssumptionId = assumption.id;
-        state.manualPretestPercent = clampProbabilityPercent(
-          (assumption.probability ?? Number.NaN) * 100,
-        );
-        state.pretestInputSource = isEligiblePretest(assumption)
-          ? "assumption"
-          : "illustrative";
-        if (!isEligiblePretest(assumption))
-          Object.assign(state, illustrativePretestInput());
-      }
+    const profile = kind === "profile" ? item as EvidenceProfile : undefined;
+    const assumption = kind === "assumption" ? normalizeAssumption(item as PretestAssumption) : undefined;
+    const conditionId = profile
+      ? allTests().find(t => t.id === profile.testId)?.conditionId
+      : assumption?.conditionId ?? (item as ClinicalModifier | PretestEvidenceGap).conditionId;
+    if (!conditionId) return;
+    const settings = settingsForCondition(conditionId).map(s => s.id);
+    const selected = settings.includes(state.selectedSettingId) ? state.selectedSettingId : settings[0];
+    const candidates = settingId && settings.includes(settingId)
+      ? [settingId] : [...new Set([selected, ...settings])];
+    const assumptions = normalizedAssumptions();
+    const tests = allTests().filter(t => t.conditionId === conditionId)
+      .sort((a,b) => Number(b.id === DEFAULT_TEST_BY_CONDITION[conditionId]) - Number(a.id === DEFAULT_TEST_BY_CONDITION[conditionId]));
+    // General references may be shadowed by a more specific setting or test.
+    const options = candidates.flatMap(setting => applicableTests(tests, conditionId, undefined, setting)
+      .map(test => ({ setting, test })));
+    const choice = options.find(({ setting, test }) => {
+      if (profile) return test.id === profile.testId;
+      if (assumption) return resolveAssumption(assumptions, conditionId, setting, test.id)?.id === assumption.id;
+      return kind !== "modifier" || modifierApplies(id, test.id);
+    });
+    if (!choice) {
+      setMessage(controls.actionMessage, "Kein passendes Verfahren für diese Auswahl. Die bisherige Rechnung bleibt erhalten.", true);
+      return;
     }
+    const { setting, test } = choice;
+    state.appMode = "diagnostic-tests";
+    state.selectedSettingId = setting;
+    setCondition(conditionId, testContext(test, practiceQuestions, setting).question);
+    state.selectedTestId = test.id;
+    const profiles = profilesForTest(test.id);
+    state.selectedEvidenceProfileId = profile?.id ?? (profiles.find(p => p.isDefault) ?? profiles[0]).id;
+    if (kind === "modifier") state.selectedModifierIds = [id];
+    resetPretestForContext();
   }
-  setMessage(controls.actionMessage, "Katalogeintrag im Rechner ausgewählt.");
+  closeDrawer();
   saveAndRender();
+  requestAnimationFrame(() => jumpTo(kind === "physical-finding" ? $("physicalDetail") : controls.nomogramCard));
 }
 
 function openCatalogItemForCorrection(kind: CatalogRowKind, id: string): void {
@@ -4188,6 +4267,7 @@ function cloneAsProposal<
     id: uniqueId(`proposal-${item.id}`),
     kind: "custom",
     custom: true,
+    sourceCheck: item.sourceCheck?.status === "withdrawn" ? item.sourceCheck : undefined,
     isDefault: "isDefault" in item ? false : undefined,
     rationale: `Vorschlag/Korrektur: ${item.rationale}`,
     lastReviewed: new Date().toISOString().slice(0, 10),
@@ -4245,7 +4325,9 @@ function exportCatalogProposal(kind: CatalogRowKind, id: string): void {
 
 function selectedCatalogParts(): { kind: CatalogRowKind; id: string } | null {
   if (!selectedCatalogRowKey) return null;
-  const [kind, id] = selectedCatalogRowKey.split(":");
+  const row = visibleCatalogRows.find(item => item.key === selectedCatalogRowKey);
+  if (!row) return null;
+  const {kind, id} = row;
   if (
     (kind === "assumption" ||
       kind === "modifier" ||
@@ -4301,11 +4383,10 @@ function markSelectedCatalogReviewStatus(reviewStatus: ReviewStatus): void {
       ...state.customEvidenceProfiles,
       proposal as EvidenceProfile,
     ];
-  setMessage(
+  saveAndNotify(
     controls.actionMessage,
-    `Katalogeintrag lokal als ${reviewStatus} vorgeschlagen.`,
+    `Katalogeintrag lokal mit Status „${reviewLabel(reviewStatus)}“ vorgeschlagen.`,
   );
-  saveAndRender();
 }
 
 async function copySummary(): Promise<void> {
@@ -4337,6 +4418,7 @@ async function copySummary(): Promise<void> {
     `Test: ${test.name}`,
     `Evidenzprofil: ${profile.label}`,
     mismatch,
+    dDimerWarning(test.id, pretestProbability),
     profile.kind === "scenario"
       ? `Szenario-Begründung: ${profile.deviationReason ?? "–"}`
       : "",
@@ -4386,27 +4468,6 @@ async function importUserData(file: File): Promise<boolean> {
     await file.text(),
     allTests().map((t) => t.id),
   );
-  const testIssues = parsed.customTests.flatMap((test) =>
-    test.evidenceProfiles.length ? validateDiagnosticTest(test) : [],
-  );
-  const profileIssues = parsed.customEvidenceProfiles.flatMap(
-    validateEvidenceProfile,
-  );
-  const assumptionIssues = parsed.customAssumptions.flatMap(
-    validatePretestAssumption,
-  );
-  const modifierIssues = parsed.customModifiers.flatMap(
-    validateClinicalModifier,
-  );
-  if (
-    testIssues.length +
-      profileIssues.length +
-      assumptionIssues.length +
-      modifierIssues.length >
-    0
-  ) {
-    throw new Error("Import enthält unvollständige oder ungültige Einträge.");
-  }
   const protectedIds = new Set([
     ...curatedTests.map((t) => t.id),
     ...curatedTests.flatMap((t) => t.evidenceProfiles.map((p) => p.id)),
@@ -4434,6 +4495,21 @@ async function importUserData(file: File): Promise<boolean> {
     ),
     parsed,
   );
+  // A correction must not move existing evidence to a different clinical test.
+  const priorTest = new Map(allProfiles().map(p => [p.id, p.testId]));
+  for (const profile of merged.data.customEvidenceProfiles) {
+    if (priorTest.has(profile.id) && priorTest.get(profile.id) !== profile.testId)
+      throw new Error("Testzuordnung eines vorhandenen Profils geändert. Bitte eine neue Profil-ID verwenden.");
+  }
+  const affected = new Set([
+    ...parsed.customTests.map(t => t.id),
+    ...parsed.customEvidenceProfiles.map(p => p.testId),
+  ]);
+  for (const test of merged.data.customTests.filter(t => affected.has(t.id))) {
+    const evidenceProfiles = merged.data.customEvidenceProfiles.filter(p => p.testId === test.id);
+    const issues = validateDiagnosticTest({ ...test, evidenceProfiles });
+    if (issues.length) throw new Error(test.name + ": " + issues[0].message);
+  }
   if (
     [
       merged.data.customTests,
@@ -4458,6 +4534,9 @@ async function importUserData(file: File): Promise<boolean> {
   state.customEvidenceProfiles = merged.data.customEvidenceProfiles;
   state.customAssumptions = merged.data.customAssumptions;
   state.customModifiers = merged.data.customModifiers;
+  practiceRenderKey = "";
+  categoryRenderKey = "";
+  controls.modifierOptions.replaceChildren();
   state.selectedTestId =
     parsed.customTests[0]?.id ??
     parsed.customEvidenceProfiles[0]?.testId ??
@@ -4487,10 +4566,20 @@ async function importUserData(file: File): Promise<boolean> {
   return true;
 }
 
-controls.drawerOpenButton.addEventListener("click", () => openDrawer("data"));
+controls.drawerOpenButton.prepend(createIcon(Database, { width: "18", height: "18", "aria-hidden": "true" }));
+controls.drawerOpenButton.addEventListener("click", () => void switchView("admin"));
 controls.disclaimerToggleButton.addEventListener("click", toggleDisclaimer);
 controls.drawerCloseButton.addEventListener("click", closeDrawer);
-controls.drawerBackdrop.addEventListener("click", closeDrawer);
+controls.drawer.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeDrawer();
+});
+controls.drawer.addEventListener("click", (event) => {
+  if (event.target !== controls.drawer) return;
+  const { left, top, right, bottom } = controls.drawer.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom)
+    closeDrawer();
+});
 controls.catalogFullscreenButton.addEventListener("click", () => {
   state.catalogFullscreen = !state.catalogFullscreen;
   saveAndRender();
@@ -4501,41 +4590,49 @@ controls.markCatalogNeedsReviewButton.addEventListener("click", () =>
 controls.markCatalogReviewedButton.addEventListener("click", () =>
   markSelectedCatalogReviewStatus("reviewed"),
 );
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && state.drawerOpen) closeDrawer();
-});
 document
   .querySelectorAll<HTMLButtonElement>("[data-admin-mode]")
   .forEach((button) => {
     button.addEventListener("click", async () => {
       state.adminMode = button.dataset
         .adminMode as CalculatorState["adminMode"];
-      if (state.adminMode === "catalog") await ensurePhysicalFindings();
+      if (state.adminMode === "catalog") {
+        try {
+          await ensurePhysicalFindings();
+        } catch {
+          setMessage(controls.actionMessage, "Körperliche Befunde konnten nicht geladen werden. Bitte die Verbindung prüfen und neu laden.", true);
+        }
+      }
       renderDrawer();
     });
   });
 
-controls.diagnosticModeTab.addEventListener("click", () => {
-  state.appMode = "diagnostic-tests";
-  $("loadingStatus").hidden = true;
-  saveAndRender();
-});
-controls.physicalModeTab.addEventListener("click", async () => {
-  state.appMode = "physical-exam";
+// Keep the current view usable until the requested data arrive. The last click wins.
+let viewRequest = 0;
+async function switchView(view: CalculatorState["appMode"] | "admin", conditionId?: string) {
+  const request = ++viewRequest;
+  const physical = view === "physical-exam";
   const status = $("loadingStatus");
-  status.textContent = "Befunde werden geladen …";
-  status.hidden = !!examModule;
+  status.hidden = physical ? !!examModule : !!curatedTests.length;
+  status.textContent = physical ? "Befunde werden geladen …" : "Testdaten werden geladen …";
   try {
-    await ensurePhysicalFindings();
-    if (state.appMode === "physical-exam") saveAndRender();
-    status.hidden = true;
+    await (physical ? ensurePhysicalFindings() : ensureContextData());
   } catch {
-    state.appMode = "diagnostic-tests";
-    status.textContent = "Befunde nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
+    if (request !== viewRequest) return;
+    status.textContent = (physical ? "Befunde" : "Testdaten") + " nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
     status.hidden = false;
-    saveAndRender();
+    return;
   }
-});
+  if (request !== viewRequest) return;
+  status.hidden = true;
+  if (view === "admin") return openDrawer("data");
+  if (conditionId && !openTopic({ kind: "erkrankung", id: conditionId })) return;
+  state.appMode = view;
+  saveAndRender();
+  if (conditionId) requestAnimationFrame(() => jumpTo($("settingsTitle")));
+}
+controls.diagnosticModeTab.addEventListener("click", () => void switchView("diagnostic-tests"));
+controls.physicalModeTab.addEventListener("click", () => void switchView("physical-exam"));
 [controls.physicalModeTab, controls.diagnosticModeTab].forEach((tab, index, tabs) => {
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
@@ -4564,6 +4661,7 @@ for (const button of chartButtons) button.onclick = () => {
     $(target).scrollIntoView({block: "nearest"});
 };
 $("backToTestCompare").onclick = $("toTestCompare").onclick = () => jumpTo($("testCompare"));
+$("toResults").onclick = () => jumpTo($("resultsCard"));
 const updateTestComparison = mountTestComparison($("testCompare"), profile => {
   const oldContext = resolvePretestAssumption().assumption.id;
   state.selectedTestId = profile.testId;
@@ -4596,15 +4694,13 @@ controls.conditionSelect.addEventListener("change", () => {
 });
 controls.adminSettingSelect.addEventListener("change", () => {
   state.selectedSettingId = controls.adminSettingSelect.value;
+  if (!orderedTestsForCondition(state.selectedConditionId).some(t => t.id === state.selectedTestId))
+    selectDefaultTestForCondition(state.selectedConditionId);
   resetPretestForContext();
   saveAndRender();
 });
 controls.adminConditionSelect.addEventListener("change", () => {
-  state.selectedConditionId = controls.adminConditionSelect.value;
-  selectDefaultTestForCondition(state.selectedConditionId);
-  state.selectedModifierIds = [];
-  resetPretestForContext();
-  saveAndRender();
+  selectCondition(controls.adminConditionSelect.value);
 });
 controls.adminTestSelect.addEventListener("change", () => {
   const previousAssumptionId = resolvePretestAssumption().assumption.id;
@@ -4623,7 +4719,7 @@ controls.adminProfileSelect.addEventListener("change", () => {
   state.selectedEvidenceProfileId = controls.adminProfileSelect.value;
   saveAndRender();
 });
-[
+const catalogFilterControls = [
   controls.catalogSearchInput,
   controls.catalogDomainFilter,
   controls.catalogConditionFilter,
@@ -4634,7 +4730,16 @@ controls.adminProfileSelect.addEventListener("change", () => {
   controls.catalogQualityFilter,
   controls.catalogCompletenessFilter,
   controls.catalogSortSelect,
-].forEach((control) => {
+];
+$("catalogClear").onclick = () => {
+  for (const control of catalogFilterControls) {
+    if (control instanceof HTMLInputElement) control.value = "";
+    else control.selectedIndex = 0;
+  }
+  controls.catalogSearchInput.dispatchEvent(new Event("input"));
+  controls.catalogSearchInput.focus();
+};
+catalogFilterControls.forEach((control) => {
   control.addEventListener(
     control instanceof HTMLInputElement ? "input" : "change",
     () => {
@@ -4675,7 +4780,12 @@ controls.catalogTableBody.addEventListener("click", (event) => {
   }
   if (!row) return;
   selectedCatalogRowKey = row.dataset.key ?? "";
-  renderDataCatalog();
+  for (const tr of controls.catalogTableBody.querySelectorAll<HTMLTableRowElement>("tr")) {
+    tr.classList.toggle("is-selected", tr === row);
+    tr.querySelector(".catalog-entry")?.setAttribute("aria-pressed", String(tr === row));
+  }
+  renderCatalogDetail(visibleCatalogRows.find(item => item.key === selectedCatalogRowKey));
+  jumpTo(controls.catalogDetailPanel);
 });
 controls.catalogPreviousPageButton.addEventListener("click", () => {
   catalogPage = Math.max(0, catalogPage - 1);
@@ -4702,7 +4812,7 @@ function setPretestFromSlider(percent: number) {
   $("pretestInputError").textContent = "";
   state.pretestInputSource = "manual";
   state.manualPretestPercent = snapPretestPercent(percent);
-  saveAndRender();
+  saveAndRender("probability");
 }
 controls.pretestRange.addEventListener("input", () => setPretestFromSlider(controls.pretestRange.valueAsNumber));
 controls.pretestNumber.addEventListener("input", () => {
@@ -4714,7 +4824,7 @@ controls.pretestNumber.addEventListener("input", () => {
     parsed == null
       ? "Gültigen Wert zwischen 0 und 100 % eingeben. Keine Rechnung mit ungültigem Wert."
       : "";
-  saveAndRender();
+  saveAndRender("probability");
 });
 controls.pretestNumber.addEventListener("change", () => {
   commitPretestNumberInput({ snap: false, render: true });
@@ -4776,12 +4886,13 @@ controls.nomogramSizeToggle.addEventListener(
   handleNomogramSizeToggle,
 );
 $("resetButton").addEventListener("click", () => {
-  state = resetStoredState();
-  state.appMode = "diagnostic-tests";
+  state = resetCalculation(state);
+  resetPretestForContext();
+  selectChart("nomogramPositive");
   finder.reset();
   practiceRenderKey = "";
-  setMessage(controls.actionMessage, "Rechner zurückgesetzt.");
-  render();
+  setMessage(controls.actionMessage, "Rechnung zurückgesetzt. Eigene Daten bleiben erhalten.");
+  saveAndRender();
 });
 $("exportButton").addEventListener("click", () => {
   downloadJson(
@@ -4799,15 +4910,19 @@ $("importButton").addEventListener("click", () =>
   $<HTMLInputElement>("importFile").click(),
 );
 $<HTMLInputElement>("importFile").addEventListener("change", (event) => {
-  const file = (event.target as HTMLInputElement).files?.[0];
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
   if (!file) return;
+  if (!controls.drawer.open || state.adminMode !== "data") return;
+  clearMessage(controls.actionMessage);
   importUserData(file)
     .then((imported) =>
       setMessage(
         controls.actionMessage,
-        imported
-          ? "Eigene Daten zusammengeführt."
-          : "Import abgebrochen. Eigene Daten unverändert.",
+        !imported ? "Import abgebrochen. Eigene Daten unverändert."
+          : storageWarning.classList.contains("hidden") ? "Eigene Daten zusammengeführt." : temporaryOnly,
+        imported && !storageWarning.classList.contains("hidden"),
       ),
     )
     .catch((error) =>
@@ -4819,6 +4934,8 @@ $<HTMLInputElement>("importFile").addEventListener("change", (event) => {
     );
 });
 $("clearCustomButton").addEventListener("click", () => {
+  if (!window.confirm("Alle eigenen Tests, Profile, Prätestannahmen und Modifikatoren auf diesem Gerät löschen? Dies kann nicht rückgängig gemacht werden. Bei Bedarf vorher exportieren.")) return;
+  pendingTest = undefined;
   state.customTests = [];
   state.customEvidenceProfiles = [];
   state.customAssumptions = [];
@@ -4830,10 +4947,11 @@ $("clearCustomButton").addEventListener("click", () => {
   state.selectedSettingId = defaultState.selectedSettingId;
   state.selectedConditionId = defaultState.selectedConditionId;
   state.selectedPracticeQuestionId = undefined;
+  state.selectedFindingCategory = undefined;
   state.clinicalContext = "suspicion";
   resetPretestForContext();
-  setMessage(controls.actionMessage, "Eigene Daten gelöscht.");
-  saveAndRender();
+  const saved = saveAndRender();
+  setMessage(controls.actionMessage, saved ? "Eigene Daten gelöscht." : "Die gespeicherten Daten konnten nicht gelöscht werden.", !saved);
 });
 $("useOverviewSelectionButton").addEventListener("click", () => {
   state.appMode = "diagnostic-tests";
@@ -4856,26 +4974,23 @@ $("saveScenarioButton").addEventListener("click", () =>
 );
 $("saveCustomAssumptionButton").addEventListener("click", saveCustomAssumption);
 $("saveModifierButton").addEventListener("click", saveModifier);
-[
-  "profileSensitivity",
-  "profileSpecificity",
-  "scenarioSensitivity",
-  "scenarioSpecificity",
-  "scenarioReason",
-].forEach((id) => {
-  $(id).addEventListener("input", () => {
-    renderProfilePreview();
-    renderScenarioPreview();
-  });
+controls.drawer.querySelector('[data-panel="modifier"]')!.addEventListener("input", () => {
+  modifierDraft = true;
 });
+controls.drawer.querySelector('[data-panel="profile"]')!.addEventListener("input", renderProfilePreview);
+controls.drawer.querySelector('[data-panel="scenario"]')!.addEventListener("input", renderScenarioPreview);
 
+function redrawTestCharts() {
+  if (state.appMode !== "diagnostic-tests" || !curatedTests.length) return;
+  const result = currentCalculation().result;
+  if (result) drawNomogram(result);
+}
+prepareNomogramPrint(redrawTestCharts);
 window.addEventListener("resize", () => {
   if (resizeFrame != null) return;
   resizeFrame = window.requestAnimationFrame(() => {
     resizeFrame = null;
-    if (state.appMode !== "diagnostic-tests") return;
-    const result = currentCalculation().result;
-    if (result) drawNomogram(result);
+    redrawTestCharts();
   });
 });
 
@@ -4913,14 +5028,16 @@ function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
 }
 
 async function prepareCalculator() {
-  // Direct diagnostic links do not need the physical findings catalogue.
   const needsExam = topic ? topic.kind === "untersuchung" : state.appMode === "physical-exam";
-  await Promise.all([ensureContextData(), needsExam ? ensurePhysicalFindings() : undefined]);
+  await (needsExam ? ensurePhysicalFindings() : ensureContextData());
   const destination = topic && openTopic(topic);
-  if (state.appMode === "physical-exam" && !examModule) await ensurePhysicalFindings();
+  if (topic && !destination)
+    await (state.appMode === "physical-exam" ? ensurePhysicalFindings() : ensureContextData());
   return destination;
 }
 
+const viewButtons = [controls.physicalModeTab, controls.diagnosticModeTab, controls.drawerOpenButton];
+for (const button of viewButtons) button.disabled = true;
 void prepareCalculator()
   .then((destination) => {
     if (example) {
@@ -4945,7 +5062,7 @@ void prepareCalculator()
     }
     if (example || heartSoundExample || destination) {
       // Consume the shortcut once so a reload keeps subsequent manual changes.
-      saveState(state);
+      persistState();
       const url = new URL(location.href);
       if (destination || exampleFragment() !== null) url.hash = "";
       url.searchParams.delete("beispiel");
@@ -4960,5 +5077,8 @@ void prepareCalculator()
   .catch((error) => {
     console.error(error);
     $("loadingStatus").textContent =
-      "Rechner nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
+      "Auswahl nicht verfügbar. Bitte den anderen Bereich wählen oder die Seite mit Internetverbindung neu laden.";
+  })
+  .finally(() => {
+    for (const button of viewButtons) button.disabled = false;
   });

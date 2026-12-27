@@ -40,7 +40,7 @@
       },
       {
         "title": "Primary aldosteronism: a common cause of resistant hypertension",
-        "year": 2016,
+        "year": 2017,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5461126/",
         "kind": "Review",
         "note": "Review zur erhöhten PA-Prävalenz bei resistenter Hypertonie."
@@ -1467,7 +1467,7 @@
       },
       {
         "title": "2015 ATA Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
-        "year": 2015,
+        "year": 2016,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/",
         "kind": "Leitlinie",
         "note": "Nodulenabklärung, Sonografie-Risikomuster und FNA-Kontext; MTC-spezifische Fragen brauchen zusätzliche Calcitonin/RET-Einordnung."
@@ -1541,13 +1541,13 @@
       {
         "title": "Prevalence and significance of indeterminate calcitonin values in patients with thyroid nodules: a systematic review and meta-analysis",
         "year": 2023,
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10404572/",
+        "url": "https://doi.org/10.1007/s11154-023-09811-7",
         "kind": "Review",
         "note": "Berichtet niedrige MTC-Prävalenz in Schilddrüsenknotenpopulationen und das PPV-Problem grenzwertiger Calcitoninwerte."
       },
       {
         "title": "2015 ATA Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
-        "year": 2015,
+        "year": 2016,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739132/",
         "kind": "Leitlinie",
         "note": "Nodulenabklärung, Sonografie-Risikomuster und FNA-Kontext; MTC-spezifische Fragen brauchen zusätzliche Calcitonin/RET-Einordnung."
@@ -1575,9 +1575,16 @@
     "category": "Anamnese",
     "direction": "increases",
     "quantificationStatus": "qualitative",
-    "rationale": "Erstgradige Angehörige haben in Leitlinien/Reviews ein deutlich erhöhtes Lebenszeitrisiko gegenüber der Allgemeinbevölkerung.",
+    "rationale": "Bei Angehörigen ersten Grades ist die Prävalenz höher als in der Allgemeinbevölkerung. Die Familienanamnese begründet eine eigene Ausgangslage, keinen zusätzlichen Test.",
     "limitations": "Risiko hängt von HLA, Symptomen und Familienstruktur ab; negative Serologie kann bei späterer Entwicklung erneut relevant werden.",
     "sources": [
+      {
+        "title": "Karimzadhagh et al.: Global Prevalence and Clinical Manifestations of Celiac Disease Among First-Degree Relatives: A Systematic Review and Meta-Analysis",
+        "year": 2025,
+        "url": "https://doi.org/10.14309/ajg.0000000000003227",
+        "kind": "Review",
+        "note": "Ergebnisse, 34 Studien mit 10.016 Angehörigen ersten Grades: biopsiebestätigt 7 % (95%-KI 6–9 %), positive Serologie 11 % (9–13 %). Altersgemischte Studien."
+      },
       {
         "title": "European Society for the Study of Coeliac Disease 2025 Updated Guidelines, Part 1: Diagnostic Approach",
         "year": 2025,
@@ -1597,16 +1604,18 @@
     "reviewStatus": "needs-review",
     "evidenceQuality": "moderate",
     "dataCompleteness": "partial",
-    "lastReviewed": "2026-06-01",
+    "lastReviewed": "2026-12-27",
     "reviewNote": "Qualitativer Modifikator aus Leitlinien/Reviews; keine automatische mathematische Prätestanpassung.",
     "riskStratum": "erstgradige-angehoerige",
     "role": "disease-risk",
     "sourceCheck": {
-      "status": "restricted",
-      "checkedAt": "2026-09-05",
-      "location": "Quellenangabe des Bestands; qualitative Orientierung",
-      "note": "Keine unabhängige quantitative Risikoadjustierung freigegeben."
-    }
+      "status": "verified",
+      "checkedAt": "2026-12-27",
+      "location": "Ergebnisse, 34 Studien mit 10.016 Angehörigen ersten Grades: biopsiebestätigt 7 % (95%-KI 6–9 %), positive Serologie 11 % (9–13 %). Altersgemischte Studien.",
+      "note": "Risikogruppe belegt; aus der Prävalenz folgt kein individueller Multiplikator."
+    },
+    "overlapWarning": "Bei der Auswahl „Zöliakie bei Verwandten ersten Grades“ ist die Familienanamnese schon berücksichtigt.",
+    "mapsToPretestAssumptionId": "celiac-first-degree"
   },
   {
     "id": "celiac-type1-diabetes-autoimmune-thyroid",

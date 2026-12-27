@@ -11,9 +11,13 @@ Ein Push auf `main` startet die Pages-Prüfung und Veröffentlichung. Ein lokale
 
 ## GitHub Actions
 
-Unter **Settings → Pages** muss **GitHub Actions** ausgewählt sein. Der Workflow prüft Daten, Unit-Tests, Abhängigkeiten, reproduzierbaren Evidenzbericht, Build, relative Seitenpfade, Bundlebudget und Browserfunktionen mit Chromium/WebKit.
+Unter **Settings → Pages** muss **GitHub Actions** ausgewählt sein. Der Workflow liest die Node.js-Version aus [`.nvmrc`](../.nvmrc). Er prüft Daten, Unit-Tests, Abhängigkeiten, den reproduzierbaren Evidenzbericht, den Build, relative Seitenpfade, die Größe des initialen JavaScripts und Browserfunktionen mit Chromium und WebKit.
 
 Schlägt ein Lauf fehl, zuerst im betroffenen Job den ersten fehlgeschlagenen Schritt öffnen. Ein rotes `validate` bedeutet nicht automatisch einen Fehler im Pages-Hosting. Den Fehler lokal beheben, Bericht gegebenenfalls neu erzeugen und den geprüften Commit pushen.
+
+## Direktlinks
+
+TANTE PIAV verlinkt auf den Rechner über öffentliche Kennungen, z. B. `/rechner/#erkrankung=morbus-basedow`, `/rechner/#untersuchung=appendizitis` und `/rechner/#frage=central-ai`. Bestehende Kennungen erhalten oder auf kompatible Ziele abbilden. Für klinische Beispiele `#beispiel=` nutzen, für die Sitemap nur kanonische Seiten ohne Voreinstellungen. Keine individuellen Befunde in Links aufnehmen.
 
 ## Datenpflege
 
@@ -25,9 +29,9 @@ Das Exportformat ist **v7** mit optionalem numerischem Prätestwert (`null` bede
 
 ## Offline-Aktualisierung
 
-Der Build erzeugt eine inhaltsabhängige Cache-Revision und hält Hauptseite, Simulation, Informationsseiten und Datenmodule lokal vor. Ein vollständiger Online-Aufruf ist Voraussetzung. Unterseiten erhalten bei Verbindungsfehlern ihren eigenen Cacheinhalt, nicht die Hauptseite als Ersatz.
+Der Build erzeugt eine inhaltsabhängige Version mit SHA-256-Prüfsummen für alle Offline-Dateien. Der Service Worker akzeptiert ein Update erst, wenn alle Dateien zur gleichen Version gehören. Ein vollständiger Online-Aufruf ist Voraussetzung. Unterseiten erhalten bei Verbindungsfehlern ihren eigenen Cacheinhalt, nicht die Hauptseite als Ersatz.
 
-Nach einem Update die App online öffnen und neu laden. Externe Leitlinienlinks sind nicht Teil des Offline-Caches. Browserspeicher kann gelöscht werden; eigene Ergänzungen als JSON sichern.
+Nach einem Update die App online öffnen und „Neue Version laden“ wählen. Externe Leitlinienlinks sind nicht Teil des Offline-Caches. Browserspeicher kann gelöscht werden; eigene Ergänzungen als JSON sichern.
 
 ## Repository-Schutz
 

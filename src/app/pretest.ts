@@ -69,7 +69,8 @@ export function estimateOriginLabel(assumption: PretestAssumption): string {
       : "unknown");
   return {
     observed: "Beobachtete Häufigkeit",
-    "transferred-cohort": "Übertragene Kohortendaten",
+    "transferred-cohort": "Übertragene Studiendaten",
+    modelled: "Modellierte Häufigkeit",
     "guideline-estimate": "Leitlinien-/Review-Schätzung",
     "expert-estimate": "Arbeitsannahme (nicht validiert)",
     unknown: "Herkunft nicht ausreichend geklärt",
@@ -92,6 +93,8 @@ export function isEligiblePretest(assumption: PretestAssumption): boolean {
 }
 
 export function pretestRangeLabel(assumption: PretestAssumption): string {
+  if (assumption.origin === "modelled" && assumption.rangeKind === "study-interval")
+    return "95%-Unsicherheitsintervall des Modells";
   return {
     "study-interval": "95%-Intervall der Quelle",
     "between-study": "Berichtete Spannweite",

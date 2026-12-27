@@ -19,8 +19,9 @@ import {
   validateClinicalModifier,
 } from "./validation";
 
-const STORAGE_KEY = "likelihood-ratio-rechner-state-v7";
+import { STORAGE_KEY } from "./sessionKey";
 const PREVIOUS_STORAGE_KEYS = [
+  "likelihood-ratio-rechner-state-v6",
   "likelihood-ratio-rechner-state-v5",
   "likelihood-ratio-rechner-state-v4",
   "likelihood-ratio-rechner-state-v3",
@@ -52,6 +53,24 @@ const defaultReview = {
   dataCompleteness: "minimal" as DataCompleteness,
 };
 
+// A local export cannot confer the project's independent source verification.
+// Preserve a withdrawal: clearing it could re-enable an invalid calculation.
+function markLocal(item: EvidenceProfile | PretestAssumption | ClinicalModifier): void {
+  if (item.kind !== "scenario") item.kind = "custom";
+  if (item.sourceCheck?.status === "verified") delete item.sourceCheck;
+  if (!("testId" in item)) item.custom = true;
+}
+
+function markLocalData(data: Pick<UserDataExport, "customTests" | "customEvidenceProfiles" | "customAssumptions" | "customModifiers">): void {
+  data.customTests.forEach(test => {
+    test.custom = true;
+    test.evidenceProfiles.forEach(markLocal);
+  });
+  data.customEvidenceProfiles.forEach(markLocal);
+  data.customAssumptions.forEach(markLocal);
+  data.customModifiers.forEach(markLocal);
+}
+
 function withReviewFields<
   T extends Partial<EvidenceProfile | PretestAssumption | ClinicalModifier>,
 >(item: T): T {
@@ -63,6 +82,23 @@ function withReviewFields<
   };
 }
 
+// Older exports also stored the rounded display values. Recalculate only
+// redundant, derived LR; independently reported LR must remain untouched.
+function reconcileRoundedLR(profile: EvidenceProfile) {
+  const { sensitivity, specificity, lrPositive, lrNegative } = profile;
+  if ((profile.lrDerivation != null && profile.lrDerivation !== "derived") ||
+    typeof sensitivity !== "number" || typeof specificity !== "number" ||
+    typeof lrPositive !== "number" || typeof lrNegative !== "number") return;
+  const expected = likelihoodRatiosFromSensitivitySpecificity(sensitivity, specificity);
+  const matches = (stored: number, exact: number) => stored > 0 && exact > 0 && Number.isFinite(exact) &&
+    (Math.abs(stored - exact) < 1e-8 ||
+      (Math.abs(stored - exact) / exact < 0.005 &&
+        [2, 3, 4, 5, 6, 7].some(places => Number(exact.toFixed(places)) === stored)));
+  if (matches(lrPositive, expected.lrPositive) && matches(lrNegative, expected.lrNegative) &&
+    (Math.abs(lrPositive - expected.lrPositive) > 1e-8 || Math.abs(lrNegative - expected.lrNegative) > 1e-8))
+    return expected;
+}
+
 function withProfileFields(profile: EvidenceProfile): EvidenceProfile {
   const calculationMode =
     profile.calculationMode ??
@@ -72,6 +108,7 @@ function withProfileFields(profile: EvidenceProfile): EvidenceProfile {
       : "workflow-only");
   return {
     ...withReviewFields(profile),
+    ...(calculationMode === "binary-lr" && reconcileRoundedLR(profile)),
     intendedUse: profile.intendedUse ?? profile.purpose ?? "diagnostic-support",
     preanalyticRisk: profile.preanalyticRisk ?? "unclear",
     applicabilityWarning: profile.applicabilityWarning ?? profile.limitations,
@@ -338,20 +375,30 @@ function migrateLegacyState(parsed: Record<string, unknown>): CalculatorState {
   return migrated;
 }
 
-export function loadState(): CalculatorState {
+export function loadState(onUnreadable?: (raw: string | null) => void): CalculatorState {
+  let raw: string | null = null;
   try {
-    const raw =
-      window.localStorage.getItem(STORAGE_KEY) ??
-      window.localStorage.getItem("likelihood-ratio-rechner-state-v6") ??
-      PREVIOUS_STORAGE_KEYS.map((key) => window.localStorage.getItem(key)).find(
-        (value) => value !== null,
-      );
-    if (raw) {
+    for (const key of [STORAGE_KEY, ...PREVIOUS_STORAGE_KEYS]) {
+      raw = window.localStorage.getItem(key);
+      if (raw !== null) break;
+    }
+    if (raw !== null) {
       const parsed = JSON.parse(raw) as Partial<CalculatorState>;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+        throw new Error("Ungültiger lokaler Stand");
+      for (const entries of [parsed.customAssumptions, parsed.customEvidenceProfiles,
+        parsed.customModifiers, parsed.customTests]) {
+        if (entries != null && (!Array.isArray(entries) ||
+          entries.some(entry => !entry || typeof entry.id !== "string")))
+          throw new Error("Eigene Daten sind nicht lesbar");
+      }
+      if (parsed.customTests?.some(test => typeof test.name !== "string" ||
+        (test.evidenceProfiles != null && !Array.isArray(test.evidenceProfiles))))
+        throw new Error("Eigener Test ist nicht lesbar");
       const legacySelection = legacySelectionFromAssumptionId(
         parsed.selectedAssumptionId,
       );
-      return {
+      const restored: CalculatorState = {
         ...defaultState,
         ...parsed,
         // Sessions from before the mode switch contained only diagnostic tests.
@@ -373,7 +420,7 @@ export function loadState(): CalculatorState {
           "uninterpretable",
         ].includes(parsed.selectedFindingCategory ?? "")
           ? parsed.selectedFindingCategory
-          : "borderline",
+          : undefined,
         selectedSettingId:
           parsed.selectedSettingId ??
           legacySelection?.selectedSettingId ??
@@ -382,6 +429,9 @@ export function loadState(): CalculatorState {
           parsed.selectedConditionId ??
           legacySelection?.selectedConditionId ??
           defaultState.selectedConditionId,
+        customTests: (parsed.customTests ?? []).map(test => ({
+          ...test, evidenceProfiles: (test.evidenceProfiles ?? []).map(withProfileFields),
+        })),
         customAssumptions: (parsed.customAssumptions ?? []).map(
           (assumption) => ({
             ...withReviewFields(assumption),
@@ -412,24 +462,19 @@ export function loadState(): CalculatorState {
         pretestEstimateDetailsOpen: Boolean(parsed.pretestEstimateDetailsOpen),
         drawerOpen: false,
       };
+      markLocalData(restored);
+      return restored;
     }
-    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacy) {
-      const migrated = migrateLegacyState(JSON.parse(legacy));
+    raw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (raw !== null) {
+      const migrated = migrateLegacyState(JSON.parse(raw));
       saveState(migrated);
       return migrated;
     }
-    for (const key of PREVIOUS_STORAGE_KEYS) {
-      const previous = window.localStorage.getItem(key);
-      if (previous) {
-        const migrated = migrateLegacyState(JSON.parse(previous));
-        saveState(migrated);
-        return migrated;
-      }
-    }
-    return { ...defaultState };
+    return structuredClone(defaultState);
   } catch {
-    return { ...defaultState };
+    onUnreadable?.(raw);
+    return structuredClone(defaultState);
   }
 }
 
@@ -446,18 +491,14 @@ export function saveState(state: CalculatorState): boolean {
   }
 }
 
-export function resetStoredState(): CalculatorState {
-  try {
-    [
-      STORAGE_KEY,
-      "likelihood-ratio-rechner-state-v6",
-      LEGACY_STORAGE_KEY,
-      ...PREVIOUS_STORAGE_KEYS,
-    ].forEach((key) => window.localStorage.removeItem(key));
-  } catch {
-    window.dispatchEvent(new CustomEvent("likelihoodmd-storage-error"));
-  }
-  return structuredClone(defaultState);
+// Clearing a calculation is not permission to discard locally authored material.
+export function resetCalculation(state: CalculatorState): CalculatorState {
+  const { customTests, customEvidenceProfiles, customAssumptions, customModifiers } = state;
+  return {
+    ...structuredClone(defaultState),
+    appMode: "diagnostic-tests",
+    customTests, customEvidenceProfiles, customAssumptions, customModifiers,
+  };
 }
 
 export function buildExport(
@@ -761,6 +802,7 @@ export function parseUserDataExport(
           .map((i) => `${i.field}: ${i.message}`)
           .join("\n"),
       );
+    markLocalData(data);
     return data;
   } catch (error) {
     throw new Error(
@@ -771,9 +813,11 @@ export function parseUserDataExport(
 }
 
 export function downloadJson(filename: string, payload: unknown): void {
-  const blob = new Blob([JSON.stringify(payload, null, 2)], {
-    type: "application/json",
-  });
+  downloadText(filename, JSON.stringify(payload, null, 2), "application/json");
+}
+
+export function downloadText(filename: string, text: string, type = "text/plain"): void {
+  const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -781,5 +825,5 @@ export function downloadJson(filename: string, payload: unknown): void {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

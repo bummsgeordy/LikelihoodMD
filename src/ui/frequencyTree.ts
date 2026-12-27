@@ -8,6 +8,7 @@ export function renderFrequencyTree(
   profile: EvidenceProfile,
   probability: number,
   denominator = 1000,
+  heading: "h3" | "h4" = "h3",
 ): void {
   host.replaceChildren();
   const c = cohortCounts(profile, probability, denominator);
@@ -38,7 +39,7 @@ export function renderFrequencyTree(
     kind: string,
   ) => {
     const section = el("section", "", kind);
-    section.append(el("h4", `${formatExpectedCount(count)} ${title}`));
+    section.append(el(heading, `${formatExpectedCount(count)} ${title}`));
     const outcomes = el("div", "", "frequency-leaves");
     outcomes.append(
       el("p", `${first}: ${formatExpectedCount(a)}`),

@@ -19,9 +19,14 @@ if (indexHtml.includes('/src/start.ts')) throw new Error('dist/index.html refere
 if (!indexHtml.includes('./assets/')) throw new Error('dist/index.html nutzt keine relativen Assets.');
 
 const server = http.createServer((request, response) => {
-  const requestUrl = request.url === '/' ? '/index.html' : decodeURIComponent(request.url ?? '/index.html');
-  let filePath = path.normalize(path.join(dist, requestUrl));
-  if (!filePath.startsWith(dist)) {
+  let filePath;
+  try {
+    filePath = path.resolve(dist, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
+  } catch {
+    response.writeHead(400).end();
+    return;
+  }
+  if (filePath !== dist && !filePath.startsWith(dist + path.sep)) {
     response.writeHead(403);
     response.end('Forbidden');
     return;

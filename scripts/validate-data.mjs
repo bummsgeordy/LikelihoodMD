@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 
 const root = process.cwd();
 const tests = JSON.parse(fs.readFileSync(path.join(root, 'src/data/tests.json'), 'utf8'));
@@ -41,6 +43,34 @@ const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 const errors = [];
 const knownConditionIds = new Set(conditions.map(condition => condition.id));
 const knownSettingIds = new Set(clinicalSettings.map(setting => setting.id));
+
+// Keep the published exchange schemas in sync with the real data. They are
+// resolved locally; conditional requirements can refer to fields on the parent.
+const schemas = fs.readdirSync('schemas').filter(name => name.endsWith('.schema.json'))
+  .map(name => JSON.parse(fs.readFileSync(path.join('schemas', name), 'utf8')));
+const ajv = new Ajv({ schemas, allErrors: true, strict: true, strictRequired: false });
+addFormats(ajv);
+const example = JSON.parse(fs.readFileSync('examples/user-data-example.json', 'utf8'));
+for (const [type, records] of Object.entries({
+  'diagnostic-test': tests,
+  'condition-guidance': conditionGuidance,
+  'practice-question': practiceQuestions,
+  'clinical-modifier': modifiers,
+  'pretest-assumption': assumptions,
+  'user-data-export': [example],
+})) {
+  const validate = ajv.getSchema(`https://example.org/schemas/${type}.schema.json`);
+  if (!validate) throw new Error('JSON-Schema fehlt: ' + type);
+  records.forEach((record, i) => {
+    if (!validate(record)) {
+      errors.push(ajv.errorsText(validate.errors, { dataVar: type + ':' + (record?.id ?? i) }));
+    }
+  });
+}
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
 
 function slugifyClinicalLabel(value) {
   return String(value)
@@ -185,6 +215,9 @@ assumptions.forEach((assumption, index) => {
     errors.push(`${prefix}.conditionId passt nicht zum Krankheitsbild`);
   }
   if (!pretestEvidenceLevels.has(assumption.evidenceLevel)) errors.push(`${prefix}.evidenceLevel unbekannt`);
+  if (!['observed', 'transferred-cohort', 'modelled', 'guideline-estimate', 'expert-estimate', 'unknown'].includes(assumption.origin)) {
+    errors.push(`${prefix}.origin unbekannt`);
+  }
   if (assumption.evidenceLevel === 'fallback' && assumption.settingId !== 'general') {
     errors.push(`${prefix}.fallback braucht settingId general`);
   }
@@ -295,6 +328,22 @@ diagnosticChains.forEach((chain, index) => {
     if (!hasText(chain[field])) errors.push(`${prefix}.${field} fehlt`);
   });
   if (!knownConditionIds.has(chain.conditionId)) errors.push(`${prefix}.conditionId unbekannt`);
+  if (!['workflow-only', 'conditional-lr'].includes(chain.calculationPolicy)) {
+    errors.push(`${prefix}.calculationPolicy unbekannt`);
+  } else if (chain.calculationPolicy === 'conditional-lr' &&
+    (chain.sourceCheck?.status !== 'verified' || !hasText(chain.conditionalEvidence) || chain.stages?.length !== 2)) {
+    errors.push(`${prefix} benötigt eine belegte bedingte Testgüte für genau zwei Stufen`);
+  }
+  if (!Array.isArray(chain.decisions) || !chain.decisions.length) {
+    errors.push(`${prefix}.decisions fehlt`);
+  } else {
+    chain.decisions.forEach((decision, decisionIndex) => {
+      if (!['continue', 'stop', 'clarify', 'urgent'].includes(decision?.status)
+        || !hasText(decision.when) || !hasText(decision.action)) {
+        errors.push(`${prefix}.decisions[${decisionIndex}] ohne gültigen Status, Anlass oder Handlung`);
+      }
+    });
+  }
   if (!Array.isArray(chain.stages) || chain.stages.length < 2) {
     errors.push(`${prefix}.stages braucht mindestens zwei Stufen`);
   } else {
@@ -369,7 +418,8 @@ function validatePhysicalLr(lr, prefix) {
   }
   if (!Number.isFinite(lr.value) || lr.value <= 0) errors.push(`${prefix}.value ungültig`);
   if ((lr.ciLow === undefined) !== (lr.ciHigh === undefined)) errors.push(`${prefix}.CI unvollständig`);
-  if (lr.ciLow !== undefined && (lr.ciLow < 0 || lr.ciHigh < lr.ciLow)) errors.push(`${prefix}.CI unplausibel`);
+  if (lr.ciLow !== undefined && (!Number.isFinite(lr.ciLow) || !Number.isFinite(lr.ciHigh)
+    || lr.ciLow < 0 || lr.ciLow > lr.value || lr.ciHigh < lr.value)) errors.push(`${prefix}.CI enthält den LR-Wert nicht`);
 }
 
 physicalFindings.forEach((finding, index) => {
@@ -386,11 +436,15 @@ physicalFindings.forEach((finding, index) => {
   ['title', 'sourceBox', 'note'].forEach(field => {
     if (!hasText(finding.source?.[field])) errors.push(`${prefix}.source.${field} fehlt`);
   });
-  if (!Number.isFinite(finding.source?.sourcePage)) errors.push(`${prefix}.source.sourcePage fehlt`);
+  const page = finding.source?.sourcePage;
+  if (!Number.isInteger(page) || !((page >= 20 && page <= 48) || page === 52))
+    errors.push(`${prefix}.source.sourcePage: keine geprüfte Buchseite`);
+  if (physicalConditions.find(c => c.id === finding.conditionId)?.systemId !== finding.systemId)
+    errors.push(`${prefix}.systemId passt nicht zum Krankheitsbild`);
   validatePhysicalLr(finding.lrPositive, `${prefix}.lrPositive`);
   validatePhysicalLr(finding.lrNegative, `${prefix}.lrNegative`);
   if (finding.lrPositive?.notReported && finding.lrNegative?.notReported) errors.push(`${prefix}.lr komplett fehlend`);
-  const duplicateKey = `${finding.conditionId}:${finding.id}:${finding.source?.sourceBox}`;
+  const duplicateKey = finding.id;
   if (physicalFindingKeys.has(duplicateKey)) errors.push(`${prefix}.duplicate`);
   physicalFindingKeys.add(duplicateKey);
 });

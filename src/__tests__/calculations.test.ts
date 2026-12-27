@@ -5,11 +5,21 @@ import {
   clampProbabilityPercent,
   likelihoodRatiosFromSensitivitySpecificity,
   oddsToProbability,
+  parseRangePercent,
   posttestProbability,
   predictiveValues,
   probabilityToOdds
 } from '../lib/calculations';
 import type { EvidenceProfile } from '../types';
+import { validateEvidenceProfile } from '../lib/validation';
+
+it('verarbeitet Prätestspannen in Prozent ohne Dezimalpunkt oder Bindestrich zu verwechseln', () => {
+  expect(parseRangePercent('0,5 – 2')).toEqual({ rangeLow: 0.005, rangeHigh: 0.02 });
+  expect(parseRangePercent('0.006-1.6')).toEqual({ rangeLow: 0.00006, rangeHigh: 0.016 });
+  expect(parseRangePercent('')).toEqual({});
+  for (const invalid of ['-2-3', '2–1', '1-101', '1,2,3', '1 bis 2', '1-'])
+    expect(parseRangePercent(invalid)).toBeNull();
+});
 
 const exampleProfile: EvidenceProfile = {
   id: 'example-profile',
@@ -42,6 +52,18 @@ const exampleProfile: EvidenceProfile = {
 };
 
 describe('Bayes calculations', () => {
+  it('does not silently switch between reported and derived LR', () => {
+    for (const profile of [
+      { ...exampleProfile, sensitivity: null, lrPositive: 9, lrNegative: 0.2 },
+      { ...exampleProfile, lrDerivation: "reported" as const, lrPositive: 9 },
+      { ...exampleProfile, lrDerivation: undefined },
+    ]) {
+      expect(calculateProfileOutcome(profile, 0.1).status).toBe("not-computable");
+      expect(validateEvidenceProfile(profile)).not.toHaveLength(0);
+    }
+    expect(validateEvidenceProfile({ ...exampleProfile, lrPositive: 9, lrNegative: 0.2 }))
+      .toContainEqual(expect.objectContaining({ field: "lrDerivation" }));
+  });
   it('converts probabilities to odds and back', () => {
     expect(probabilityToOdds(0.25)).toBeCloseTo(1 / 3, 5);
     expect(oddsToProbability(1 / 3)).toBeCloseTo(0.25, 5);

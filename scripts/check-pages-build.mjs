@@ -1,6 +1,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const distPath = join(process.cwd(), 'dist');
 const indexPath = join(distPath, 'index.html');
@@ -95,7 +96,7 @@ if (!manifest.includes('"display": "standalone"') || !manifest.includes('./icons
 }
 
 const serviceWorker = readFileSync(serviceWorkerPath, 'utf8');
-if (serviceWorker.includes("'development-v7'") || serviceWorker.includes('const BUILD_ASSETS = [];')) {
+if (serviceWorker.includes("'development-v7'") || serviceWorker.includes('const BUILD_ASSETS = {};')) {
   console.error('sw.js enthält noch Entwicklungsplatzhalter statt einer Revision und gebauter Offline-Assets.');
   process.exit(1);
 }
@@ -109,6 +110,16 @@ if (['./index.html', './rechner/index.html', './simulation/index.html', './info/
     .some(file => !serviceWorker.includes(file) || !existsSync(join(distPath, file)))) {
   console.error('Im Offline-Cache fehlen Seiten oder App-Dateien.');
   process.exit(1);
+}
+
+const buildAssets = JSON.parse(serviceWorker.match(/^const BUILD_ASSETS = (.+);$/m)?.[1] ?? 'null');
+assert(buildAssets && !Array.isArray(buildAssets), 'Offline-Prüfsummen fehlen');
+for (const [file, integrity] of Object.entries(buildAssets)) {
+  const expected = createHash('sha256').update(readFileSync(join(distPath, file))).digest('base64');
+  assert.equal(integrity, 'sha256-' + expected, 'Falsche Offline-Version: ' + file);
+}
+for (const asset of readdirSync(join(distPath, 'assets'))) {
+  assert(buildAssets['./assets/' + asset], 'Nicht im Offlinepaket: ' + asset);
 }
 
 const site = 'https://likelihood.engert.me/';

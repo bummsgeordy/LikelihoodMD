@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f5f8",
-  "theme_color": "#125ab5",
+  "background_color": "#f2f7f5",
+  "theme_color": "#205d4b",
   "shortcuts": [
     { "name": "Rechner", "url": "./rechner/" },
     { "name": "Simulation / Vortrag", "url": "./simulation/" },

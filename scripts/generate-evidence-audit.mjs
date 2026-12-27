@@ -79,7 +79,7 @@ const missingNegative = findings.filter(finding => finding.lrNegative.notReporte
 
 const document = `# Evidenz-Audit
 
-Stand: 2026-12-20 · Datenschema v7
+Stand: 2026-12-27 · Datenschema v7
 
 Dieser Bericht dokumentiert den maschinell prüfbaren Stand der kuratierten Daten. Ein Quellenabgleich oder eine strukturelle Prüfung setzt einen Eintrag **nicht** automatisch auf \`reviewed\`. Die fachliche Einzelprüfung durch einen benannten Reviewer bleibt erforderlich.
 
@@ -88,14 +88,14 @@ Die fachlichen Änderungen mit Primärbelegen, zurückgezogenen Aussagen und off
 ## Zentrale Korrekturen
 
 - Nicht quantifizierbare Verfahren sind \`categorical\` oder \`workflow-only\`; LR 1/1 wird nicht als Platzhalter verwendet.
-- LR− 0 und nicht endliche LR werden blockiert. Calcitonin wird mit sichtbarer Unsicherheit statt absolutem Ausschluss dargestellt.
+- LR− 0 und nicht endliche LR werden blockiert. Bei separat gepoolten LR werden keine Testgüten zurückgerechnet.
 - Troponin ist vom stabilen KHK-Kontext getrennt und als serieller ACS-/Myokardschaden-Workflow geführt.
 - Diagnostikketten enthalten bedingte Fortsetzungen und Stopppfade; nach negativem D-Dimer wird im geeigneten Standardpfad keine Bildgebung fortgerechnet.
 - \`pretest-assumptions.json\` ist die einzige kanonische Prätestbasis. Evidenzlücken werden separat dokumentiert.
 - 1000er-Veranschaulichungen werden nur aus direkt hinterlegter Sensitivität und Spezifität erzeugt.
 - Seltene Wahrscheinlichkeiten werden nicht auf 0,1 % angehoben; fehlende Quellen-Punktwerte sind von ausdrücklich begründeten Projekt-Arbeitsannahmen getrennt.
 - Calcitonin bleibt wegen Verifikationsbias und problematischem Null-LR ein Workflow; die untere Sensitivitäts-KI-Grenze wird nicht als Punktwert verwendet.
-- Alle Bestandsketten verzichten ohne belegte bedingte Testgüte auf numerische Endwahrscheinlichkeiten.
+- TRAK nach Assaygeneration, NT-proBNP nach Population und Grenzwert sowie D-Dimer nach Einheit und klinischer Wahrscheinlichkeit unterscheiden. Keine Verkettung unbedingter LR.
 - EU-TIRADS 3–5 erhalten gekennzeichnete Projekt-Startanker innerhalb der berichteten Spannen, keine vermeintlichen Leitlinien-Punktwerte. EU-TIRADS 1/2 bleiben ohne FNA-Rechnung; Bethesda wird kategorisch dargestellt.
 
 ## Profilübersicht
@@ -176,7 +176,7 @@ ${questions.map(q => `| ${escapeCell(q.label)} | ${escapeCell(q.sourceCheck?.loc
 - LR− nicht berichtet: ${missingNegative}
 - Öffentlicher Status: alle Einträge \`needs-review\`
 
-Fragestellungen, Befundkriterien und Buchverweise wurden [sprachlich vereinheitlicht](BEFUNDSPRACHE.md). Diese redaktionelle Prüfung ist keine fachliche Freigabe der LR oder ihrer Übertragbarkeit. Vor einer breiteren Wiederverwendung bleiben fachliche und urheberrechtliche Einzelprüfungen erforderlich.
+Die Zahlenkombinationen aus LR, KI und Prätestbereich wurden den Buchseiten in Tabelle 71.1 (6. Auflage) zugeordnet. Das ist keine Validierung jedes einzelnen Befundkriteriums anhand der Primärstudien. Fragestellungen, Befundkriterien und Buchverweise wurden [sprachlich vereinheitlicht](BEFUNDSPRACHE.md). Diese redaktionelle Prüfung ist keine fachliche Freigabe der LR oder ihrer Übertragbarkeit. Vor einer breiteren Wiederverwendung bleiben fachliche und urheberrechtliche Einzelprüfungen erforderlich.
 
 ## Verbleibende Grenzen
 

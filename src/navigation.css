@@ -1,6 +1,26 @@
 @import "./diagnostic-brand.css";
 
-:root { scroll-padding-top: calc(var(--site-height) + 8px); }
+:root { scroll-padding-top: calc(var(--nav-height, var(--site-height)) + 8px); }
+.skip-main {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  z-index: 15;
+  padding: .6rem 1rem;
+  color: #fff;
+  background: #205d4b;
+  font: 600 1rem/1.5 var(--diagnostic-font);
+  transform: translateY(-180%);
+}
+.skip-main:focus { transform: none; }
+#inhalt:focus { outline: none; }
+:where(main) :where(a, button, summary, select, input, textarea):focus-visible {
+  outline: 3px solid #376b95;
+  outline-offset: 3px;
+}
+:root { accent-color: #2f795f; }
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
 body:has(.project-about) { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 .project-about { flex: 1; }
 .site-header { z-index: 10; }
@@ -11,7 +31,7 @@ body:has(.project-about) { margin: 0; min-height: 100vh; display: flex; flex-dir
 }
 .site-header:not(.ready) nav { flex-wrap: wrap; }
 .site-header:not(.ready) #siteLinks { flex-wrap: wrap; }
-@media (min-width: 70.001rem) and (max-width: 78rem) {
+@container site-nav (min-width: 70.001em) and (max-width: 78em) {
   .site-header #siteLinks a { padding-inline: .4rem; }
   .site-header .site-back span { display: none; }
   .site-header .site-back { min-width: 44px; justify-content: center; }
@@ -19,7 +39,7 @@ body:has(.project-about) { margin: 0; min-height: 100vh; display: flex; flex-dir
 .offline-update {
   display: block;
   margin: .4rem auto;
-  background: #125ab5;
+  background: #205d4b;
   color: #fff;
   font: 600 .95rem/1.5 system-ui, sans-serif;
   padding: .5rem .85rem;
@@ -27,4 +47,8 @@ body:has(.project-about) { margin: 0; min-height: 100vh; display: flex; flex-dir
   border-radius: 6px;
   cursor: pointer;
 }
-@media print { .offline-update { display: none; } }
+@media print {
+  .offline-update, .skip-main { display: none; }
+  :focus { outline: none !important; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

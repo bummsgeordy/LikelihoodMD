@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TANTE PIAV">
-  <rect width="64" height="64" rx="14" fill="#087371"/>
-  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M15 32h12c9 0 8-16 20-16M27 32c9 0 8 16 20 16M27 32h20"/>
-    <g fill="#fff" stroke="none">
-      <circle cx="15" cy="32" r="5"/>
-      <circle cx="47" cy="16" r="5"/>
-      <circle cx="47" cy="48" r="5"/>
-      <circle cx="47" cy="32" r="5" fill="#9ef2d8"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>TANTE PIAV</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g>
+<path d="M32 31V11M32 30L14 17M32 30L50 17" stroke="#213F59" stroke-width="4"/>
+<circle cx="32" cy="9" r="6.5" fill="#B54E70"/>
+<circle cx="14" cy="15" r="6.5" fill="#2F795F"/>
+<circle cx="50" cy="15" r="6.5" fill="#86B293"/>
+</g>
+<path fill="#213F59" d="M2 36Q18 36 32 44Q46 36 62 36V55Q45 54 32 61Q19 54 2 55Z"/>
+<path fill="#58A47F" d="M6 31Q19 31 30.5 39V54Q20 48 6 48Z"/>
+<path fill="#376B95" d="M58 31Q45 31 33.5 39V54Q44 48 58 48Z"/>
+<path d="M6 31Q20 32 30.5 39V54Q19 48 6 48M58 31Q44 32 33.5 39V54Q45 48 58 48" stroke="white" stroke-width="2.2"/>
+</g>
 </svg>

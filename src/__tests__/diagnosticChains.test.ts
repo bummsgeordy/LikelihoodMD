@@ -13,6 +13,7 @@ describe('clinical pathways',()=>{
       expect(model?.stages).toHaveLength(2);
       expect(model?.paths).toEqual([]);
       expect(chain.calculationPolicy).toBe('workflow-only');
+      expect(chain.decisions?.map(d => d.status)).toEqual(expect.arrayContaining(['continue', 'clarify']));
     }
   });
   it('retains D-dimer stop decisions without hypothetical imaging probabilities',()=>{
