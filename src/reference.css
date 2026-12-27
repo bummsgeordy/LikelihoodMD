@@ -36,7 +36,7 @@
 .reference svg { flex: none; }
 .reference :is(h2,h3) svg { color: var(--accent-strong); margin-top: .13em; }
 .reference-band p { margin: 0 0 12px; }
-.reference-band :is(table, code) + p { margin-top: 10px; }
+.reference-band :is(.table-pan, code) + p { margin-top: 10px; }
 .reference-band p:last-child { margin-bottom: 0; }
 .reference :is(ul,ol) { margin: 10px 0; padding-left: 1.35rem; }
 .reference li + li { margin-top: 7px; }
@@ -73,6 +73,20 @@
   font-size: .92rem;
 }
 .reference caption { padding-bottom: 8px; }
+@media screen {
+  .table-pan {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .table-pan:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+  /* With larger text, keep each range intact and pan only the table. */
+  .table-pan table { min-width: 17rem; }
+  .table-pan[tabindex] .matrix th:first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 var(--border);
+  }
+}
 .reference table {
   width: 100%;
   border-collapse: collapse;
@@ -91,7 +105,7 @@
 .numbers tbody th { font-weight: 500; }
 #verifiedHazards tbody td:first-of-type, .category-table td:nth-child(2),
 #example .numbers tbody tr:nth-last-child(-n+2) td { font-weight: 650; }
-.category-table td:nth-child(2) { white-space: nowrap; }
+.category-table :is(th:first-child, td:nth-child(2)) { white-space: nowrap; }
 .reference .matrix { table-layout: fixed; }
 .matrix :is(th,td) { text-align: center; padding: 12px 6px; }
 .matrix tr > :first-child { text-align: left; padding-left: 12px; }
@@ -161,6 +175,8 @@
   .risk-table small { display: none; }
   .risk-table tr > :first-child { width: 21%; }
   .risk-table span { display: block; font-size: .8rem; }
+  .table-pan .diagnostic-table { min-width: 12.5rem; }
+  .table-pan .category-table { min-width: 14rem; }
   .reference .diagnostic-table tr > :first-child { width: 30%; }
   .diagnostic-table .margin-cell { display: none; }
   .matrix strong { font-size: 1.15rem; }

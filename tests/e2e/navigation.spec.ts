@@ -37,6 +37,36 @@ test("Bei doppelter Grundschrift bleiben Navigation und Inhalte in der verfügba
   }
 });
 
+test("Infotabellen halten Grenzwerte bei großer Schrift in ihrer Zelle", async ({ page }, info) => {
+  test.skip(!["mobile-390", "webkit-390"].includes(info.project.name), "Schmale Ansicht je Engine");
+  await page.setViewportSize({ width: 320, height: 844 });
+  for (const route of ["/info/ckd-risiko/", "/info/vierfeldertafel/"]) {
+    await page.goto(route);
+    const pane = page.locator(".table-pan").first();
+    await expect(pane).not.toHaveAttribute("tabindex", "0");
+    const zoom = await page.addStyleTag({ content: "html { font-size: 200% !important }" });
+    await expect(pane).toHaveAttribute("tabindex", "0");
+    await expect(pane).toHaveAccessibleName(/horizontal verschiebbar/);
+    const overflow = await page.locator("th, td").evaluateAll(cells => cells
+      .filter(el => el.scrollWidth > el.clientWidth + 1)
+      .map(el => el.textContent?.trim()));
+    expect(overflow, route).toEqual([]);
+    await pane.focus();
+    await expect(pane).toBeFocused();
+    const edge = await pane.evaluate(el => {
+      el.scrollLeft = el.scrollWidth;
+      const cells = [...el.querySelectorAll("tbody tr:first-child > *")].filter(cell => cell.clientWidth);
+      const left = cells[0].getBoundingClientRect();
+      const right = cells.at(-1)!.getBoundingClientRect();
+      return Math.max(document.documentElement.scrollWidth - innerWidth,
+        el.getBoundingClientRect().left - left.left, left.right - right.left, right.right - el.getBoundingClientRect().right);
+    });
+    expect(edge, route).toBeLessThanOrEqual(1);
+    await zoom.evaluate(el => el.parentNode!.removeChild(el));
+    await expect(pane).not.toHaveAttribute("tabindex", "0");
+  }
+});
+
 test("Alle Bereiche zeigen dieselben Ziele, den aktuellen Bereich und einen echten Rückweg", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Hauptnavigation" });

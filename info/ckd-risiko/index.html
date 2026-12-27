@@ -24,54 +24,56 @@
         <div>
           <h2 id="matrixTitle"><i data-icon="Grid2x2"></i>Risikomatrix nach KDIGO</h2>
           <p class="units">eGFR in ml/min/1,73 m² · Albumin-Kreatinin-Quotient im Urin (UACR) in mg/g</p>
-          <table class="matrix risk-table" aria-label="KDIGO-Risikomatrix nach eGFR und Albuminurie">
-            <thead>
-              <tr>
-                <th scope="col">eGFR</th>
-                <th scope="col">A1 <span>&lt;30</span><small>normal bis leicht erhöht</small></th>
-                <th scope="col">A2 <span>30–300</span><small>moderat erhöht</small></th>
-                <th scope="col">A3 <span>&gt;300</span><small>stark erhöht</small></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">G1 <span>≥90</span><small>Unauffällig oder hoch</small></th>
-                <td class="risk-low">niedrig¹</td>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G2 <span>60–89</span><small>Leicht vermindert</small></th>
-                <td class="risk-low">niedrig¹</td>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G3a <span>45–59</span><small>Leicht bis moderat vermindert</small></th>
-                <td class="risk-moderate">moderat</td>
-                <td class="risk-high">hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G3b <span>30–44</span><small>Moderat bis stark vermindert</small></th>
-                <td class="risk-high">hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G4 <span>15–29</span><small>Stark vermindert</small></th>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G5 <span>&lt;15</span><small>Nierenversagen</small></th>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-                <td class="risk-very-high">sehr hoch</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="matrix risk-table" aria-label="KDIGO-Risikomatrix nach eGFR und Albuminurie">
+              <thead>
+                <tr>
+                  <th scope="col">eGFR</th>
+                  <th scope="col">A1 <span>&lt;30</span><small>normal bis leicht erhöht</small></th>
+                  <th scope="col">A2 <span>30–300</span><small>moderat erhöht</small></th>
+                  <th scope="col">A3 <span>&gt;300</span><small>stark erhöht</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">G1 <span>≥90</span><small>Unauffällig oder hoch</small></th>
+                  <td class="risk-low">niedrig¹</td>
+                  <td class="risk-moderate">moderat</td>
+                  <td class="risk-high">hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G2 <span>60–89</span><small>Leicht vermindert</small></th>
+                  <td class="risk-low">niedrig¹</td>
+                  <td class="risk-moderate">moderat</td>
+                  <td class="risk-high">hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G3a <span>45–59</span><small>Leicht bis moderat vermindert</small></th>
+                  <td class="risk-moderate">moderat</td>
+                  <td class="risk-high">hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G3b <span>30–44</span><small>Moderat bis stark vermindert</small></th>
+                  <td class="risk-high">hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G4 <span>15–29</span><small>Stark vermindert</small></th>
+                  <td class="risk-very-high">sehr hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G5 <span>&lt;15</span><small>Nierenversagen</small></th>
+                  <td class="risk-very-high">sehr hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                  <td class="risk-very-high">sehr hoch</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="units">¹ G1 oder G2 mit A1: Ohne weitere Zeichen einer Nierenschädigung liegt keine CKD vor.</p>
         </div>
         <aside>
@@ -90,77 +92,81 @@
         <div>
           <h2><i data-icon="ListOrdered"></i>GFR-Kategorien</h2>
           <p class="units">Geschätzte glomeruläre Filtrationsrate in ml/min/1,73 m²</p>
-          <table class="category-table">
-            <thead>
-              <tr>
-                <th scope="col">Stufe</th>
-                <th scope="col">eGFR</th>
-                <th scope="col">Einordnung</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">G1</th>
-                <td>≥ 90</td>
-                <td>normal oder hoch</td>
-              </tr>
-              <tr>
-                <th scope="row">G2</th>
-                <td>60–89</td>
-                <td>leicht vermindert</td>
-              </tr>
-              <tr>
-                <th scope="row">G3a</th>
-                <td>45–59</td>
-                <td>leicht bis moderat vermindert</td>
-              </tr>
-              <tr>
-                <th scope="row">G3b</th>
-                <td>30–44</td>
-                <td>moderat bis stark vermindert</td>
-              </tr>
-              <tr>
-                <th scope="row">G4</th>
-                <td>15–29</td>
-                <td>stark vermindert</td>
-              </tr>
-              <tr>
-                <th scope="row">G5</th>
-                <td>&lt; 15</td>
-                <td>Nierenversagen</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="category-table">
+              <thead>
+                <tr>
+                  <th scope="col">Stufe</th>
+                  <th scope="col">eGFR</th>
+                  <th scope="col">Einordnung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">G1</th>
+                  <td>≥ 90</td>
+                  <td>normal oder hoch</td>
+                </tr>
+                <tr>
+                  <th scope="row">G2</th>
+                  <td>60–89</td>
+                  <td>leicht vermindert</td>
+                </tr>
+                <tr>
+                  <th scope="row">G3a</th>
+                  <td>45–59</td>
+                  <td>leicht bis moderat vermindert</td>
+                </tr>
+                <tr>
+                  <th scope="row">G3b</th>
+                  <td>30–44</td>
+                  <td>moderat bis stark vermindert</td>
+                </tr>
+                <tr>
+                  <th scope="row">G4</th>
+                  <td>15–29</td>
+                  <td>stark vermindert</td>
+                </tr>
+                <tr>
+                  <th scope="row">G5</th>
+                  <td>&lt; 15</td>
+                  <td>Nierenversagen</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div>
           <h2><i data-icon="ListOrdered"></i>Albuminurie-Kategorien</h2>
           <p class="units">Albumin-Kreatinin-Quotient im Urin</p>
-          <table class="category-table">
-            <thead>
-              <tr>
-                <th scope="col">Stufe</th>
-                <th scope="col">UACR mg/g</th>
-                <th scope="col">UACR mg/mmol</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">A1</th>
-                <td>&lt; 30</td>
-                <td>&lt; 3</td>
-              </tr>
-              <tr>
-                <th scope="row">A2</th>
-                <td>30–300</td>
-                <td>3–30</td>
-              </tr>
-              <tr>
-                <th scope="row">A3</th>
-                <td>&gt; 300</td>
-                <td>&gt; 30</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="category-table">
+              <thead>
+                <tr>
+                  <th scope="col">Stufe</th>
+                  <th scope="col">UACR mg/g</th>
+                  <th scope="col">UACR mg/mmol</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">A1</th>
+                  <td>&lt; 30</td>
+                  <td>&lt; 3</td>
+                </tr>
+                <tr>
+                  <th scope="row">A2</th>
+                  <td>30–300</td>
+                  <td>3–30</td>
+                </tr>
+                <tr>
+                  <th scope="row">A3</th>
+                  <td>&gt; 300</td>
+                  <td>&gt; 30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p>A1 steht für eine normale bis leicht erhöhte, A2 für eine moderat erhöhte und A3 für eine stark erhöhte Albuminurie.</p>
           <p>Zur Umrechnung: UACR in mg/g × 0,113 ≈ UACR in mg/mmol. Umgekehrt gilt der Faktor 8,84. Die Kategoriegrenzen sind gerundet.</p>
           <p>Die vollständige KDIGO-Klassifikation berücksichtigt neben GFR und Albuminurie auch die Ursache der Nierenerkrankung (CGA: Cause, GFR, Albuminuria).</p>
@@ -171,22 +177,24 @@
         <div>
           <h2 id="hazardTitle"><i data-icon="ChartNoAxesColumn"></i>Hazard Ratios nach Endpunkt</h2>
           <p class="units">Kreatininbasierte eGFR 45–59 gegenüber 90–104 ml/min/1,73 m² (Referenz). In beiden Gruppen: UACR &lt;10 mg/g.</p>
-          <table class="numbers" aria-labelledby="hazardTitle">
-            <caption>Adjustierte Hazard Ratios (HR) mit 95-%-Konfidenzintervall (KI)</caption>
-            <thead><tr><th scope="col">Endpunkt</th><th scope="col">HR</th><th scope="col">95-%-KI</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Gesamtsterblichkeit</th><td>1,3</td><td>1,2–1,4</td></tr>
-              <tr><th scope="row">Kardiovaskuläre Sterblichkeit</th><td>1,4</td><td>1,3–1,4</td></tr>
-              <tr><th scope="row">Nierenversagen mit Nierenersatztherapie</th><td>12,7</td><td>11,1–14,6</td></tr>
-              <tr><th scope="row">Akute Nierenschädigung</th><td>3,5</td><td>3,3–3,7</td></tr>
-              <tr><th scope="row">Hospitalisierung</th><td>1,3</td><td>1,2–1,3</td></tr>
-              <tr><th scope="row">Koronare Herzkrankheit</th><td>1,4</td><td>1,3–1,5</td></tr>
-              <tr><th scope="row">Schlaganfall</th><td>1,4</td><td>1,3–1,5</td></tr>
-              <tr><th scope="row">Herzinsuffizienz</th><td>1,6</td><td>1,5–1,7</td></tr>
-              <tr><th scope="row">Vorhofflimmern</th><td>1,2</td><td>1,2–1,3</td></tr>
-              <tr><th scope="row">Periphere arterielle Verschlusskrankheit</th><td>1,5</td><td>1,3–1,6</td></tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="numbers" aria-labelledby="hazardTitle">
+              <caption>Adjustierte Hazard Ratios (HR) mit 95-%-Konfidenzintervall (KI)</caption>
+              <thead><tr><th scope="col">Endpunkt</th><th scope="col">HR</th><th scope="col">95-%-KI</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Gesamtsterblichkeit</th><td>1,3</td><td>1,2–1,4</td></tr>
+                <tr><th scope="row">Kardiovaskuläre Sterblichkeit</th><td>1,4</td><td>1,3–1,4</td></tr>
+                <tr><th scope="row">Nierenversagen mit Nierenersatztherapie</th><td>12,7</td><td>11,1–14,6</td></tr>
+                <tr><th scope="row">Akute Nierenschädigung</th><td>3,5</td><td>3,3–3,7</td></tr>
+                <tr><th scope="row">Hospitalisierung</th><td>1,3</td><td>1,2–1,3</td></tr>
+                <tr><th scope="row">Koronare Herzkrankheit</th><td>1,4</td><td>1,3–1,5</td></tr>
+                <tr><th scope="row">Schlaganfall</th><td>1,4</td><td>1,3–1,5</td></tr>
+                <tr><th scope="row">Herzinsuffizienz</th><td>1,6</td><td>1,5–1,7</td></tr>
+                <tr><th scope="row">Vorhofflimmern</th><td>1,2</td><td>1,2–1,3</td></tr>
+                <tr><th scope="row">Periphere arterielle Verschlusskrankheit</th><td>1,5</td><td>1,3–1,6</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p><a href="https://doi.org/10.1001/jama.2023.17002">CKD Prognosis Consortium, JAMA 2023, Tabelle 2</a></p>
           <details>
             <summary>Warum die frühere A–D-Zahlenmatrix entfällt</summary>

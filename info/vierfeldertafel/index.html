@@ -20,36 +20,38 @@
       <section class="reference-band split" aria-labelledby="matrixTitle">
         <div>
           <h2 id="matrixTitle"><i data-icon="Grid2x2"></i>Vierfeldertafel diagnostischer Tests</h2>
-          <table class="matrix diagnostic-table" aria-labelledby="matrixTitle">
-            <thead>
-              <tr>
-                <th scope="col">Test</th>
-                <th scope="col">Erkrankt</th>
-                <th scope="col">Nicht erkrankt</th>
-                <th scope="col" class="margin-cell">Vorhersagewert</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Positiv</th>
-                <td class="tp"><strong>TP</strong>richtig positiv</td>
-                <td class="fp"><strong>FP</strong>falsch positiv</td>
-                <td class="margin-cell"><b>PPV</b><br />TP / (TP + FP)</td>
-              </tr>
-              <tr>
-                <th scope="row">Negativ</th>
-                <td class="fn"><strong>FN</strong>falsch negativ</td>
-                <td class="tn"><strong>TN</strong>richtig negativ</td>
-                <td class="margin-cell"><b>NPV</b><br />TN / (FN + TN)</td>
-              </tr>
-              <tr class="margin-cell">
-                <th scope="row">Testgüte</th>
-                <td><b>Sensitivität</b><br />TP / (TP + FN)</td>
-                <td><b>Spezifität</b><br />TN / (FP + TN)</td>
-                <td><b>Prävalenz</b><br />(TP + FN) / alle</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="matrix diagnostic-table" aria-labelledby="matrixTitle">
+              <thead>
+                <tr>
+                  <th scope="col">Test</th>
+                  <th scope="col">Erkrankt</th>
+                  <th scope="col">Nicht erkrankt</th>
+                  <th scope="col" class="margin-cell">Vorhersagewert</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Positiv</th>
+                  <td class="tp"><strong>TP</strong>richtig positiv</td>
+                  <td class="fp"><strong>FP</strong>falsch positiv</td>
+                  <td class="margin-cell"><b>PPV</b><br />TP / (TP + FP)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Negativ</th>
+                  <td class="fn"><strong>FN</strong>falsch negativ</td>
+                  <td class="tn"><strong>TN</strong>richtig negativ</td>
+                  <td class="margin-cell"><b>NPV</b><br />TN / (FN + TN)</td>
+                </tr>
+                <tr class="margin-cell">
+                  <th scope="row">Testgüte</th>
+                  <td><b>Sensitivität</b><br />TP / (TP + FN)</td>
+                  <td><b>Spezifität</b><br />TN / (FP + TN)</td>
+                  <td><b>Prävalenz</b><br />(TP + FN) / alle</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <aside>
           <h2>Die Vierfeldertafel lesen</h2>
@@ -108,19 +110,21 @@
         <div>
           <h2 id="exampleTitle"><i data-icon="ChartNoAxesColumn"></i>Gleicher Test, andere Prävalenz</h2>
           <p>Prävalenz = Anteil der Erkrankten an allen Untersuchten: (TP + FN) / alle. Hier vergleichen wir je 1.000 Personen bei 90 % Sensitivität und 90 % Spezifität.</p>
-          <table class="numbers" aria-label="Beispiel zur Prävalenzabhängigkeit">
-            <thead><tr><th scope="col">Prävalenz</th><th scope="col">1 %</th><th scope="col">50 %</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Erkrankt</th><td>10</td><td>500</td></tr>
-              <tr><th scope="row">Nicht erkrankt</th><td>990</td><td>500</td></tr>
-              <tr><th scope="row">Richtig positiv</th><td>9</td><td>450</td></tr>
-              <tr><th scope="row">Falsch positiv</th><td>99</td><td>50</td></tr>
-              <tr><th scope="row">Falsch negativ</th><td>1</td><td>50</td></tr>
-              <tr><th scope="row">Richtig negativ</th><td>891</td><td>450</td></tr>
-              <tr><th scope="row">PPV</th><td>8,3 %</td><td>90 %</td></tr>
-              <tr><th scope="row">NPV</th><td>99,9 %</td><td>90 %</td></tr>
-            </tbody>
-          </table>
+          <div class="table-pan">
+            <table class="numbers" aria-label="Beispiel zur Prävalenzabhängigkeit">
+              <thead><tr><th scope="col">Prävalenz</th><th scope="col">1 %</th><th scope="col">50 %</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Erkrankt</th><td>10</td><td>500</td></tr>
+                <tr><th scope="row">Nicht erkrankt</th><td>990</td><td>500</td></tr>
+                <tr><th scope="row">Richtig positiv</th><td>9</td><td>450</td></tr>
+                <tr><th scope="row">Falsch positiv</th><td>99</td><td>50</td></tr>
+                <tr><th scope="row">Falsch negativ</th><td>1</td><td>50</td></tr>
+                <tr><th scope="row">Richtig negativ</th><td>891</td><td>450</td></tr>
+                <tr><th scope="row">PPV</th><td>8,3 %</td><td>90 %</td></tr>
+                <tr><th scope="row">NPV</th><td>99,9 %</td><td>90 %</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
         <div>
           <h2>Wie viele positive Tests sind richtig positiv?</h2>
