@@ -29,6 +29,30 @@ it("keeps the appendix folio and independent comparison study separate from the 
 const search = createFindingSearch(findings, conditions, systems);
 
 describe("Körperliche Untersuchung", () => {
+  it("trennt Krankheitsnachweis, Prognose und einzelne Scoreklassen", () => {
+    const prognosis = search("Prognose");
+    expect(prognosis).toHaveLength(70);
+    for (const f of prognosis) {
+      expect(f.endpointType).toBe("prognosis");
+      expect(physicalContext(f).hint).toContain("Prognose");
+    }
+    const crb = search("CRB-65");
+    expect(crb).toHaveLength(5);
+    expect(crb.every(f => f.lrNegative.notReported && f.endpointType === "prognosis")).toBe(true);
+    expect(physicalContext(crb[0]).comparison?.url).toContain("NG250");
+    expect(search("Pneumonie")[0].endpointType).toBeUndefined();
+    const normal = search("Alle Vitalzeichen im Normbereich")[0];
+    expect(physicalContext(normal).comparison?.url).toContain("10.3122/");
+    expect(findingResult(normal, 0.1).postPositiveProbability).toBeLessThan(0.1);
+    for (const condition of conditions) {
+      const groups = groupFindings(findings, condition);
+      for (const [, group] of groups)
+        expect(new Set(group.map(f => f.endpointType)).size).toBe(1);
+      if (groups.some(([, group]) => !group[0].endpointType))
+        expect(groups[0][1][0].endpointType).toBeUndefined();
+    }
+  });
+
   it("findet alle Einträge über Körpersystem und Frage genau einmal", () => {
     const ids = systems.flatMap((system) =>
       conditions

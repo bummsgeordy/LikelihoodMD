@@ -7,6 +7,28 @@ const session = (page: Page) =>
 test.describe("Unabhängige Rechnerbereiche", () => {
   test.use({ serviceWorkers: "block" });
 
+  test("Ein neuer PIAV-Link hat Vorrang vor einer noch ladenden Untersuchung", async ({ page }) => {
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    const examScript = "**/assets/physicalExam-*.js";
+    await page.route(examScript, async route => {
+      await pending;
+      await route.continue();
+    }, { times: 1 });
+    const requested = page.waitForRequest(examScript);
+    try {
+      await page.goto("/rechner/#beispiel=herzton", { waitUntil: "domcontentloaded" });
+      await requested;
+      await page.evaluate(() => { location.hash = "frage=central-ai"; });
+    } finally {
+      release();
+    }
+    await expect(page.locator("#questionSelect")).toHaveValue("central-ai");
+    await expect(page.locator("#diagnosticModeTab")).toHaveAttribute("aria-selected", "true");
+    await expect(page).toHaveURL(/\/rechner\/$/);
+    expect((await session(page)).selectedPracticeQuestionId).toBe("central-ai");
+  });
+
   test("Drucken zeigt beide gezeichneten Nomogramme und stellt die Bildschirmansicht wieder her", async ({ page }) => {
     for (const [view, scope] of [
       ["/rechner/#beispiel=zoeliakie", "#nomogramCard"],

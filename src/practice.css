@@ -143,8 +143,7 @@
 #nomogramCard.is-unavailable :is(.nomogram-toggle, .nomogram-size-toggle, .nomogram-guide) { display:none; }
 #profileCategories:not(:empty) { margin-top: 10px; }
 .chart-prior { margin-bottom: 6px; gap: 0; }
-.chart-prior input[type=range] { height: 28px; margin-block: 0; }
-.chart-prior .range-with-marker { padding-bottom: 23px; }
+.chart-prior input[type=range] { height: 28px; }
 .chart-prior p:empty { display: none; }
 .chart-prior p { margin: 4px 0; font-size: 13px; }
 .probability-summary {
@@ -216,7 +215,6 @@
   .finder-title h2 { flex-basis: 100%; }
   .probability-summary strong { font-size: 14px; }
   #finderAreas button { padding: 6px 3px; gap: 3px; }
-  .chart-prior .pretest-suggestion-marker { font-size: 11px; }
 }
 .guidance-section summary,
 .evidence-disclosure summary {

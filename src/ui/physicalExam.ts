@@ -83,7 +83,10 @@ function findingRow(
   row.dataset.finding = finding.id;
   const text = el("span", "", "exam-row-text");
   text.append(el("strong", findingParts(finding).name));
-  if (context) text.append(el("small", context));
+  if (context) {
+    const prefix = finding.endpointType === "prognosis" && !context.startsWith("Prognose") ? "Prognose: " : "";
+    text.append(el("small", prefix + context));
+  }
   row.append(text);
   [finding.lrPositive, finding.lrNegative].forEach((lr, i) => {
     const value = lr.value == null || lr.notReported ? null : number(lr.value);
@@ -417,8 +420,10 @@ export function mountPhysicalExam(
     list.replaceChildren();
     const groups = groupFindings(findings, topic);
     for (const [endpoint, group] of groups) {
-      if (groups.length > 1 || endpoint !== topic.label)
-        list.append(el("h4", endpoint, "exam-group"));
+      if (groups.length > 1 || endpoint !== topic.label) {
+        const prefix = group[0].endpointType === "prognosis" ? "Prognose: " : "";
+        list.append(el("h4", prefix + endpoint, "exam-group"));
+      }
       for (const finding of sortedFindings(group, order)) {
         const item = comparisonRow(finding, () => choose(finding, "list"));
         comparisons.push(item);
@@ -465,6 +470,11 @@ export function mountPhysicalExam(
       el("strong", topic.label),
     );
     at("#physicalFindingHint").textContent = selected.findingLabel;
+    const isPrognosis = selected.endpointType === "prognosis";
+    const priorLabel = isPrognosis ? "Ausgangsrisiko" : "Prätestwahrscheinlichkeit";
+    at('label[for="physicalPretestNumber"]').textContent = priorLabel;
+    input.setAttribute("aria-label", priorLabel + " in Prozent");
+    range.setAttribute("aria-label", priorLabel + " in Prozent");
     at("#physicalPretestHint").textContent =
       "Rechenbeispiel, keine Vorgabe. In den Studien: " + formatPhysicalPretestRange(selected) + ".";
     const { hint, comparison } = physicalContext(selected);
@@ -512,7 +522,8 @@ export function mountPhysicalExam(
     alert.hidden = valid;
     input.setAttribute("aria-invalid", String(!valid));
     if (valid && Number(range.value) !== percent) range.value = String(percent);
-    at("#physicalPretestValue").textContent = "Prätest " + formatPercent(p);
+    at("#physicalPretestValue").textContent =
+      (selected.endpointType === "prognosis" ? "Ausgangsrisiko " : "Prätest ") + formatPercent(p);
     at("#physicalBaseline").textContent = formatPercent(p);
     comparison.style.setProperty("--prior", (valid ? p * 100 : 0) + "%");
     for (const item of comparisons) item.update(p);

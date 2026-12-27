@@ -220,6 +220,7 @@ export interface PhysicalFinding {
   id: string;
   systemId: string;
   conditionId: string;
+  endpointType?: "prognosis";
   findingLabel: string;
   positiveCriterion: string;
   negativeCriterion: string;

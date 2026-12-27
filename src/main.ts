@@ -218,7 +218,7 @@ app.innerHTML = `
     </header>
 
     <div class="clinical-path">
-      <span class="clinical-origin"><a href="https://piav.engert.me/symptome/" referrerpolicy="no-referrer" title="Symptome und Befunde in TANTE PIAV erkunden">Symptom</a> → Verdachtsdiagnose</span>
+      <span class="clinical-origin"><a href="https://piav.engert.me/symptome/" referrerpolicy="no-referrer" title="Symptome und Befunde in TANTE PIAV erkunden">Symptom</a> <span>→ Verdachts<wbr>diagnose</span></span>
       <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
         <button id="physicalModeTab" type="button" role="tab" aria-controls="physicalExamGrid" data-mode-tab="physical-exam">Körperliche Untersuchung</button>
         <span aria-hidden="true">→</span>
@@ -2681,7 +2681,7 @@ function catalogRows(): CatalogRow[] {
       `McGee: ${formatPhysicalPretestRange(finding)}`,
       "–",
       finding.findingLabel,
-      "Untersuchungsbefund nach McGee",
+      finding.endpointType === "prognosis" ? "Prognose nach McGee" : "Untersuchungsbefund nach McGee",
       finding.positiveCriterion,
       "–",
       "–",
@@ -3231,7 +3231,8 @@ const examToTest = new Map([
 ]);
 
 function updateExamContinuation() {
-  const id = examToTest.get(state.selectedPhysicalConditionId ?? "");
+  const current = physicalFindings.find(row => row.id === state.selectedPhysicalFindingId);
+  const id = current?.endpointType === "prognosis" ? undefined : examToTest.get(state.selectedPhysicalConditionId ?? "");
   const target = clinicalConditions.find(condition => condition.id === id);
   const button = $("examTests");
   button.hidden = !target;
@@ -3242,7 +3243,7 @@ function renderPhysicalMain(): void {
   if (!examModule) return;
   if (!exam) {
     exam = examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent) => {
-      const changed = state.selectedPhysicalConditionId !== finding.conditionId;
+      const changed = state.selectedPhysicalFindingId !== finding.id;
       state.selectedPhysicalSystemId = finding.systemId;
       state.selectedPhysicalConditionId = finding.conditionId;
       state.selectedPhysicalFindingId = finding.id;
@@ -5038,8 +5039,14 @@ async function prepareCalculator() {
 
 const viewButtons = [controls.physicalModeTab, controls.diagnosticModeTab, controls.drawerOpenButton];
 for (const button of viewButtons) button.disabled = true;
+// A second shortcut can arrive while the first view's data is still loading.
+const initialHash = location.hash;
+window.addEventListener("hashchange", () => {
+  if (topicLink() || exampleFragment()) location.reload();
+});
 void prepareCalculator()
   .then((destination) => {
+    if (location.hash !== initialHash && (topicLink() || exampleFragment())) return;
     if (example) {
       state.selectedSettingId = example.settingId;
       state.selectedFindingCategory = undefined;
@@ -5069,10 +5076,6 @@ void prepareCalculator()
       history.replaceState(history.state, "", url);
       jumpTo(destination ? $(destination) : heartSoundExample ? $("physicalDetail") : controls.nomogramCard);
     }
-    // Pasting a different topic into an already open calculator only changes the fragment.
-    window.addEventListener("hashchange", () => {
-      if (topicLink() || exampleFragment()) location.reload();
-    });
   })
   .catch((error) => {
     console.error(error);

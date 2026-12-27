@@ -54,6 +54,27 @@ test("Erstbesuch: Untersuchung vor Tests, unabhängige Werte und bewusster Theme
   await expect(tests).toBeFocused();
 });
 
+test("Prognose ist als Ereignisrisiko erkennbar, auch nach einem Wechsel im selben Thema", async ({ page }) => {
+  await page.goto("/rechner/#beispiel=herzton");
+  const search = page.locator("#physicalSearch");
+  const context = page.locator("#physicalContext");
+  await expect(page.locator("#examTests")).toBeVisible();
+  await search.fill("Frühsterblichkeit");
+  await expect(page.locator("#physicalMatches .exam-row")).toContainText("Prognose");
+  await search.press("Enter");
+  await expect(context).toContainText("Prognose");
+  await expect(page.locator("#examTests")).toBeHidden();
+  await expect(page.locator("#physicalPretestNumber")).toHaveAccessibleName("Ausgangsrisiko in Prozent");
+  await search.fill("CRB-65");
+  await page.locator("#physicalMatches .exam-row").filter({ hasText: "2 Punkte" }).click();
+  await expect(context).toContainText("Sterberisiko");
+  await expect(page.locator("#physicalDetails a")).toHaveAttribute("href", /NG250/);
+  await search.fill("Vitalzeichen im Normbereich");
+  await search.press("Enter");
+  await expect(context).toContainText("senkt");
+  await expect(page.locator("#physicalPretestNumber")).toHaveAccessibleName("Prätestwahrscheinlichkeit in Prozent");
+});
+
 test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   page,
 }) => {

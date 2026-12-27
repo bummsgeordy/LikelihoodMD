@@ -429,6 +429,8 @@ physicalFindings.forEach((finding, index) => {
   });
   if (!physicalSystemIds.has(finding.systemId)) errors.push(`${prefix}.systemId unbekannt`);
   if (!physicalConditionIds.has(finding.conditionId)) errors.push(`${prefix}.conditionId unbekannt`);
+  if (finding.endpointType !== undefined && finding.endpointType !== "prognosis")
+    errors.push(`${prefix}.endpointType unbekannt`);
   if (!reviewStatuses.has(finding.reviewStatus)) errors.push(`${prefix}.reviewStatus unbekannt`);
   if (!Number.isFinite(finding.pretestRange?.low) || !Number.isFinite(finding.pretestRange?.high) || finding.pretestRange.low < 0 || finding.pretestRange.high > 100 || finding.pretestRange.low > finding.pretestRange.high) {
     errors.push(`${prefix}.pretestRange unplausibel`);

@@ -4,7 +4,7 @@
 
 - Startbeispiel mit drei Ausgangswahrscheinlichkeiten und Übergang zur Simulation. Die letzte Auswahl ist über den Rechner wieder erreichbar. Darstellung und Navigation an engert.me angeglichen.
 - 34 berechenbare Profile. TRAK-Assaygenerationen und D-Dimer-Einheiten korrigiert; Vorhofflimmern bei NT-proBNP getrennt. Ergänzt: 48-Stunden-Dexamethasontest, CT-Angiografie und Stress-MRT. [Änderungen und Belege](docs/PRACTICE_REVIEW.md).
-- Befundquellen mit Seiten der Tabelle 71.1. Bei ausgewählten starken Effekten weist der Rechner auf abweichende Populationen hin.
+- Befundquellen mit Seiten der Tabelle 71.1. Bei ausgewählten starken Effekten weist der Rechner auf abweichende Populationen hin. Prognose und Krankheitsnachweis sind [getrennt gekennzeichnet](docs/BEFUNDSPRACHE.md).
 - Zurücksetzen betrifft nur die Rechnung; eigene Daten werden separat und nach Bestätigung gelöscht. Bei Speicherfehlern bleiben Änderungen exportierbar. Korrigierter Rundungswert im JSON-Beispiel.
 - Testgüte, Unsicherheit und Quellen direkt am Ergebnis. Die Druckansicht beginnt auch auf dem Smartphone mit dem gewählten Befund und den verfügbaren Nomogrammen.
 - Klinische Fragen ohne voreingestellte Befundkategorie. Primäre und zentrale Nebenniereninsuffizienz sind auch über das Fachgebiet getrennt wählbar.

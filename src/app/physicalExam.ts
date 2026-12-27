@@ -121,11 +121,10 @@ export function groupFindings(
   }
   // The foot infection link is diagnostic. Do not start with the amputation prognosis.
   const primary = question.id === "diabetischer-fuss" ? "Osteomyelitis" : question.label;
-  // Keep the main question first, then related endpoints, never rank by LR.
-  return [...groups].sort(
-    ([a], [b]) =>
-      Number(b.startsWith(primary)) - Number(a.startsWith(primary)),
-  );
+  // A complication of a known condition is not a test for that condition.
+  const rank = ([target, rows]: [string, PhysicalFinding[]]) =>
+    rows[0].endpointType === "prognosis" ? 2 : target.startsWith(primary) ? 0 : 1;
+  return [...groups].sort((a, b) => rank(a) - rank(b));
 }
 
 export function createFindingSearch(
@@ -146,7 +145,8 @@ export function createFindingSearch(
           : text.includes(word),
       ),
     );
-    const index = [text, normalize(system.label), ...related.flat()].join(" ");
+    const index = [text, normalize(system.label), ...related.flat(),
+      finding.endpointType === "prognosis" ? "prognose" : ""].join(" ");
     return { finding, name, topic, text, index };
   });
   return (input: string) => {
@@ -171,7 +171,8 @@ export function createFindingSearch(
             : index.includes(word),
         ),
       )
-      .sort((a, b) => rank(a) - rank(b))
+      .sort((a, b) => rank(a) - rank(b) ||
+        Number(a.finding.endpointType === "prognosis") - Number(b.finding.endpointType === "prognosis"))
       .map(({ finding }) => finding);
   };
 }

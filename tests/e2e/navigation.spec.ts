@@ -14,6 +14,16 @@ test("Bei doppelter Grundschrift bleiben Navigation und Inhalte in der verfügba
   for (const route of ["/", "/rechner/#beispiel=cushing", "/simulation/"]) {
     await page.goto(route);
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    if (route.includes("/rechner/")) {
+      await expect(page.locator("#pretestSuggestionMarker")).toContainText("Vorschlag");
+      for (const selector of [".clinical-origin", ".estimate-panel-heading", "#pretestSuggestionMarker"]) {
+        const element = page.locator(selector);
+        await expect(element).toBeVisible();
+        const overflow = await element.evaluate(el =>
+          Math.max(el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight));
+        expect(overflow, selector).toBeLessThanOrEqual(1);
+      }
+    }
     const menu = page.locator(".site-menu");
     await expect(menu).toBeVisible();
     await menu.press("Enter");

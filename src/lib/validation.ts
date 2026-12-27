@@ -998,6 +998,8 @@ export function validatePhysicalData(
         message: "Unbekanntes Krankheitsbild.",
       });
     const duplicateKey = finding.id;
+    if (finding.endpointType !== undefined && finding.endpointType !== "prognosis")
+      issues.push({ field: `${prefix}.endpointType`, message: "Unbekannte Art der Zielgröße." });
     if (seenFindings.has(duplicateKey))
       issues.push({
         field: `${prefix}.id`,
