@@ -57,6 +57,23 @@ test("Simulation trennt einen Befund vom Erwartungswert vor einem Test", async (
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("Willis erklärt beide Testausgänge und trennt die frei gewählte Schwelle vom Bit-Wert", async ({ page }) => {
+  await page.goto("/simulation/informationsgewinn/#testwahl");
+  await expect(page.locator("#expectedBits")).toContainText("57,9 % weniger Unsicherheit");
+  await expect(page.locator("#positiveReading")).toContainText("53,8 %");
+  await expect(page.locator("#negativeReading")).toContainText("0,17 %");
+  await page.locator("#decisionExercise summary").click();
+  await page.fill("#decisionThreshold", "20");
+  await expect(page.locator("#decisionReading")).toContainText("18,3 %");
+  await page.locator('[data-prior="50"]').click();
+  await expect(page.locator("#decisionReading")).toContainText("46,0 %");
+  await expect(page.locator("#expectedBits")).toContainText("71,7 % weniger Unsicherheit");
+  await expect(page.locator("#explanation")).toContainText("Beide Ausgänge");
+  await page.selectOption("#profile", "ttg-iga-adults-meta");
+  await expect(page.locator("#decisionThreshold")).toHaveValue("");
+  await expect(page.locator("#clinicalQuestion")).toContainText("Gesamt-IgA");
+});
+
 test("Willis übernimmt auch weitere Profile und individuelle Prätestwerte", async ({ page }) => {
   await page.goto("/simulation/");
   await page.selectOption("#exampleSelect", "ttg-iga-adults-meta");

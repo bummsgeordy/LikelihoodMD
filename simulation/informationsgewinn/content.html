@@ -1,5 +1,7 @@
 <h2>Welcher Befund hilft mir weiter?</h2>
-  <p class="tool-intro">Das Nomogramm zeigt, wie wahrscheinlich eine Erkrankung nach einem Befund ist. Brian Willis stellt eine zweite Frage: <strong>Wie viel klarer ist jetzt das Gesamtbild?</strong> Und für die Praxis kommt eine dritte dazu: Was würde ich anders machen?</p>
+  <p class="tool-intro"><strong>Vor dem Test:</strong> Wie viel Unsicherheit nimmt mir die Untersuchung im Durchschnitt? Das ist der erwartete Informationsgewinn. Häufige Ergebnisse zählen dabei stärker als seltene.</p>
+  <p class="tool-intro"><strong>Was ist ein Bit?</strong> Steht es 50 zu 50, ob die Erkrankung vorliegt, ist die Frage maximal offen: 1 Bit. Ein perfekter Test würde dieses eine Bit vollständig auflösen. Bei 10 % Anfangsverdacht sind von vornherein nur 0,469 Bit offen.</p>
+  <p class="tool-intro"><strong>Für die Entscheidung:</strong> Vergleiche Tests für dieselbe Frage bei gleichem Anfangsverdacht. Mehr Bit bedeuten im Mittel mehr Klarheit, nicht automatisch mehr Nutzen. Würde ich nach einem positiven Befund etwas anderes tun als nach einem negativen?</p>
   <nav class="chapters" aria-label="Abschnitte">
     <a href="#alternativen">1 · Diagnosen abwägen</a>
     <a href="#testwahl">2 · Test auswählen</a>
@@ -45,7 +47,7 @@
   </section>
   <section class="reference-band" id="testwahl" aria-labelledby="testTitle">
     <h2 id="testTitle">2. Was kann der Test vorab klären?</h2>
-    <p>Vor der Untersuchung kenne ich den Ausgang nicht. Deshalb zählen beide Möglichkeiten: Wie häufig kommt jedes Ergebnis vor und wie viel Unsicherheit bleibt jeweils übrig?</p>
+    <p>Die Prozentwerte zeigen, wie wahrscheinlich die Erkrankung ist. Die Bit-Werte zeigen, wie offen die Frage noch ist. Bei 50 % ist die Unsicherheit am größten, bei 0 % und 100 % ist sie null.</p>
     <div class="columns">
       <div>
         <label for="profile">Klinisches Beispiel</label>
@@ -65,8 +67,12 @@
           <div id="negativePlot"></div>
           <div class="plot-scale" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
         </figure>
-        <p id="outcomeRates"></p>
+        <p class="units">Der schwarze Strich markiert den Ausgangswert. Die Farben zeigen die Richtung der Änderung.</p>
         <p class="warning" id="clinicalCaution"></p>
+        <h3>Was bedeutet der Befund praktisch?</h3>
+        <p id="positiveReading"></p>
+        <p id="negativeReading"></p>
+        <p id="clinicalQuestion"></p>
         <a id="openSimulation" class="jump" href="{{root}}simulation/">Gleiches Beispiel im Nomogramm</a>
       </div>
       <div>
@@ -80,7 +86,7 @@
         </figure>
         <p id="expectedBits" class="reading"></p>
         <p id="explanation"></p>
-        <p class="units">Bei 50 % ist die Ja-nein-Frage am offensten (1 Bit). Die Farben zeigen die Veränderung gegenüber vorher. Willis nennt keine allgemeingültigen Bit-Grenzwerte für gute oder schlechte Tests.</p>
+        <p class="units">Der Anteil bezieht sich auf die Unsicherheit, nicht auf den Anteil richtiger Diagnosen. Es gibt keine allgemeine Bit-Grenze, ab der ein Test sinnvoll ist.</p>
         <p id="consequences"></p>
         <table id="thresholds" hidden>
           <caption id="comparisonTitle"></caption>
@@ -91,8 +97,17 @@
             <tr><th scope="row">Gewinn in Bit</th><td></td><td></td></tr>
           </tbody>
         </table>
+        <details id="decisionExercise">
+          <summary>Würde sich mein Vorgehen ändern?</summary>
+          <p>Gedankenexperiment: Ab welcher Wahrscheinlichkeit würdest du einen bestimmten nächsten Schritt erwägen? Lege ihn vorab fest. Die Schwelle ist frei gewählt, keine Leitlinienempfehlung.</p>
+          <label for="decisionThreshold">Eigene Schwelle in %</label>
+          <input type="text" inputmode="decimal" autocomplete="off" id="decisionThreshold" aria-describedby="decisionReading">
+          <p id="decisionReading" role="status"></p>
+          <p class="units">Die Häufigkeit eines Wechsels sagt nicht, ob die Entscheidung richtig ist. Was wiegt schwerer: eine übersehene Erkrankung oder eine unnötige Folgeuntersuchung?</p>
+        </details>
         <details>
           <summary>Wie wird der Mittelwert berechnet?</summary>
+          <p id="outcomeRates"></p>
           <p id="weighting"></p>
           <p>Wir rechnen mit ungerundeten Zwischenwerten. Grundlage sind gemeinsam berichtete Sensitivität und Spezifität. Die Schätzunsicherheit dieser Werte ist hier nicht eingerechnet.</p>
         </details>
@@ -136,6 +151,7 @@
     <h2 id="sourceTitle">Quellen und Einordnung</h2>
     <p><a href="https://doi.org/10.1093/fampra/cmag083">Willis (2026), Information theory and diagnostic reasoning in primary care</a>: konzeptioneller Beitrag, keine Studie zur Wirksamkeit einer Teststrategie. Eigene Darstellung nach Abb. 1–2 und Anhang, Hustenfall nach Fall 4.</p>
     <p><a href="https://doi.org/10.3390/e22010097">Benish (2020), Informationstheorie in der Diagnostik</a>: theoretische Grundlage des mittleren Informationsgewinns. Die klinischen Berechnungen und Diskussionsfragen sind Ergänzungen von LikelihoodMD. <a href="https://doi.org/10.1530/EJE-14-0481">Carlé et al. (2014), Tabelle 2 und Abb. 3</a>.</p>
+    <p><a href="https://pubmed.ncbi.nlm.nih.gov/7366635/">Pauker und Kassirer (1980)</a>: Entscheidungsschwellen. Das Gedankenexperiment betrachtet nur einen selbst gewählten nächsten Schritt, nicht das vollständige Modell mit zwei Schwellen. Zum Cushing-Beispiel: <a href="https://www.endocrine.org/clinical-practice-guidelines/diagnosis-of-cushing-syndrome">Endocrine Society, Empfehlungen 3.6 bis 3.9</a>.</p>
     <details>
       <summary>Formeln: Entropie, Überraschung und Informationsgewinn</summary>
       <p>Entropie H = −Σ p · log₂(p), mit Nullbeitrag für p = 0. Überraschung eines möglichen Ereignisses = −log₂(p). Die Entropieabnahme für einen einzelnen Befund kann negativ sein.</p>

@@ -3,6 +3,7 @@ import { symptoms, symptomBands } from "../data/thyroidSymptoms";
 import tests from "../data/tests.json";
 import { posttestProbability, tryResolveLikelihoodRatios } from "../lib/calculations";
 import { entropyBits, expectedInformation, fourAlternatives } from "../lib/information";
+import { bits, decisionReading, explainAverage, gainReading, practiceQuestion } from "../lib/informationReading";
 import type { DiagnosticTest } from "../types";
 
 describe("Carlé et al., Tabelle 2 und Abbildung 3", () => {
@@ -33,10 +34,28 @@ describe("Carlé et al., Tabelle 2 und Abbildung 3", () => {
 });
 
 describe("Informationsgewinn", () => {
+  it("unterscheidet mittleren Gewinn, einzelne Befunde und Entscheidungswechsel", () => {
+    const dst = (tests as DiagnosticTest[]).find(t => t.id === "dst-1mg")!.evidenceProfiles[0];
+    const low = expectedInformation(dst, 0.1)!;
+    expect(gainReading(low)).toContain("57,9 %");
+    expect(explainAverage(low)).toContain("negativen Befunde (81,7 %");
+    expect(decisionReading(low, 0.1, "20")).toContain("18,3 %");
+    expect(decisionReading(low, 0.1, "10")).toContain("81,7 %");
+    expect(decisionReading(low, 0.1, "0,1")).toContain("Weder");
+    expect(decisionReading(low, 0.1, "100")).toContain("kleiner als 100");
+    const even = expectedInformation(dst, 0.5)!;
+    expect(gainReading(even)).toContain("71,7 %");
+    expect(explainAverage(even)).toContain("Beide Ausgänge");
+    expect(explainAverage(expectedInformation(dst, 0.99)!)).toContain("negatives Ergebnis");
+    expect(gainReading(expectedInformation(dst, 0)!)).not.toContain("%");
+    expect(bits(0.00001, 3)).toBe("<0,001 Bit");
+  });
+
   it("stimmt in allen geeigneten Profilen mit dem Nomogramm überein", () => {
     for (const profile of (tests as DiagnosticTest[]).flatMap(test => test.evidenceProfiles)) {
       const ratios = tryResolveLikelihoodRatios(profile);
       if (!ratios || !expectedInformation(profile, 0.5)) continue;
+      expect(practiceQuestion(profile.testId)).not.toEqual(practiceQuestion("unbekannt"));
       for (const prior of [0, 0.00006, 0.1, 0.5, 0.95, 1]) {
         const info = expectedInformation(profile, prior)!;
         expect(info.positive.weight + info.negative.weight).toBeCloseTo(1, 12);

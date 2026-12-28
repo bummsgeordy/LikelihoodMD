@@ -14,6 +14,7 @@ import {
 } from "./lib/calculations";
 import { lectureCases } from "./lib/learning";
 import { expectedInformation } from "./lib/information";
+import { gainReading } from "./lib/informationReading";
 import { drawNomogramCanvases, prepareNomogramPrint } from "./ui/renderNomogram";
 import { renderFrequencyTree } from "./ui/frequencyTree";
 import { element as el, sourceLink } from "./ui/dom";
@@ -24,7 +25,6 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const input = (id: string) => $<HTMLInputElement>(id);
 const select = (id: string) => $<HTMLSelectElement>(id);
-const bits = (v: number, digits = 2) => v.toFixed(digits).replace(".", ",") + " Bit";
 const profiles = tests.flatMap((t) => t.evidenceProfiles);
 select("exampleSelect").add(
   new Option("Freies LR-Szenario (keine klinische Testgüte)", ""),
@@ -194,9 +194,7 @@ function render() {
   $("resultLine").textContent = summarize(profile, p);
   const information = expectedInformation(profile, p);
   $("simulationBits").textContent = information
-    ? $("simulationProfile").textContent + " bei " + formatPercent(p) + " Prätest: im Mittel " +
-      bits(information.before, 3) + " → " + bits(information.after, 3) +
-      ". Erwarteter Informationsgewinn: " + bits(information.reduction, 3) + "."
+    ? $("simulationProfile").textContent + " bei " + formatPercent(p) + " Prätest: " + gainReading(information)
     : "Für den Mittelwert verwenden wir nur Profile mit gemeinsam belegter Sensitivität und Spezifität. Für diese Auswahl fehlen solche Daten.";
   const other =
     mode === "profile"

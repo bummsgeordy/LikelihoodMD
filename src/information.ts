@@ -3,12 +3,12 @@ import type { DiagnosticTest } from "./types";
 import { formatPercent, formatRatio, tryResolveLikelihoodRatios } from "./lib/calculations";
 import { cohortCounts, formatExpectedCount } from "./lib/cohortExplanation";
 import { entropyBits, expectedInformation, fourAlternatives } from "./lib/information";
+import { bits, decisionReading, explainAverage, gainReading, practiceQuestion } from "./lib/informationReading";
 import { dDimerWarning } from "./app/practice";
 import { examplePrior, teachingProfiles } from "./lib/simulationExample";
 import { element, sourceLink } from "./ui/dom";
 
 const at = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const bits = (n: number, precision = 2) => n.toFixed(precision).replace(".", ",") + " Bit";
 const share = at<HTMLInputElement>("diagnosisShare");
 
 function drawDistribution(id: string, shares: number[]) {
@@ -47,6 +47,8 @@ const tests = rawTests as DiagnosticTest[];
 const profiles = tests.flatMap(test => test.evidenceProfiles);
 const priorButtons = document.querySelectorAll<HTMLButtonElement>("[data-prior]");
 const slider = at<HTMLInputElement>("infoPrior");
+const threshold = at<HTMLInputElement>("decisionThreshold");
+let lastTest: string | undefined;
 const simulationURL = new URL("simulation/", document.querySelector<HTMLAnchorElement>(".site-home")!.href);
 let prior = examplePrior("10");
 
@@ -109,6 +111,8 @@ function updateProfile() {
   for (const button of priorButtons)
     button.setAttribute("aria-pressed", String(Number(button.dataset.prior) === prior * 100));
   const test = tests.find(t => t.id === profile.testId)!;
+  if (lastTest !== test.id) threshold.value = "";
+  lastTest = test.id;
   at("population").replaceChildren(element("strong", test.name + " · "), profile.population);
   slider.value = String(prior * 100);
   slider.setAttribute("aria-valuetext", formatPercent(prior));
@@ -118,25 +122,34 @@ function updateProfile() {
   for (const key of ["positive", "negative"] as const) {
     const branch = info[key];
     const label = key === "positive" ? "Positiv" : "Negativ";
+    const reading = at(key + "Reading");
     if (branch.posterior === null || branch.entropy === null) {
-      at(key + "Plot").textContent = at(key + "Entropy").textContent = label + ": im Modell nicht möglich";
+      reading.textContent = at(key + "Plot").textContent = at(key + "Entropy").textContent = label + ": im Modell nicht möglich";
       continue;
     }
+    const positive = key === "positive";
+    reading.replaceChildren(element("strong", label + " bei " + formatPercent(branch.weight) + " der Getesteten: "),
+      positive ? "Der Verdacht steigt von " + formatPercent(prior) + " auf " +
+        formatPercent(branch.posterior) + ". Was müsste ich noch bestätigen?" :
+        "Die Wahrscheinlichkeit sinkt auf " + formatPercent(branch.posterior) + ". Ist dieses Restrisiko vertretbar?");
+    if (!info.before) reading.textContent = "";
     plot(key + "Plot", label + " · LR " + formatRatio(key === "positive" ? lr.lrPositive : lr.lrNegative, 3), branch.posterior, prior);
     plot(key + "Entropy", label, branch.entropy, info.before, true);
   }
   plot("meanEntropy", "Im Mittel", info.after, info.before, true);
   at("outcomeRates").textContent = "Im Modell fallen " + formatPercent(info.positive.weight) +
-    " der Tests positiv und " + formatPercent(info.negative.weight) + " negativ aus. Der schwarze Strich markiert jeweils den Ausgangswert.";
-  at("clinicalCaution").textContent = dDimerWarning(profile.testId, prior);
-  at("expectedBits").textContent = "Erwarteter Gewinn: " + bits(info.reduction, 3) +
-    (info.before > 0 ? " · " + formatPercent(info.reduction / info.before) + " der anfänglichen Unsicherheit" : "");
-  const lessClear = (info.positive.entropy ?? 0) > info.before + 1e-10 ? "positives" :
-    (info.negative.entropy ?? 0) > info.before + 1e-10 ? "negatives" : null;
-  at("explanation").textContent = !info.before
-    ? "Wer die Diagnose schon vorab für sicher oder ausgeschlossen hält, lässt im Modell keine Aktualisierung zu."
-    : lessClear ? "Ein " + lessClear + " Ergebnis rückt die Wahrscheinlichkeit näher an 50 %. Die Ja-nein-Frage wird dadurch offener. Im Mittel über beide Ausgänge sinkt die Unsicherheit trotzdem."
-    : "Keines der beiden Ergebnisse erhöht hier die Unsicherheit. Im Mittel zählt das häufigere Ergebnis stärker.";
+    " der Tests positiv und " + formatPercent(info.negative.weight) + " negativ aus.";
+  const warning = dDimerWarning(profile.testId, prior);
+  at("clinicalCaution").textContent = warning;
+  at("decisionExercise").hidden = Boolean(warning) || !info.before;
+  at("expectedBits").textContent = gainReading(info);
+  at("explanation").textContent = explainAverage(info);
+  at("clinicalQuestion").textContent = practiceQuestion(test.id);
+  const updateDecision = () => {
+    at("decisionReading").textContent = decisionReading(info, prior, threshold.value);
+  };
+  threshold.oninput = updateDecision;
+  updateDecision();
   const compare = ["ntprobnp", "ntprobnp-af", "ntprobnp-no-af"].includes(test.id);
   at("thresholds").hidden = !compare;
   at("consequences").textContent = compare

@@ -29,6 +29,10 @@
 .information button[aria-pressed="true"] { background:var(--accent-strong); color:white; }
 .information :is(input,select,button):focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 .information .reading { padding:.7em; border-left:4px solid var(--accent); background:#e9f5ef; font-size:1.15em; color:#184f3c; font-weight:700; }
+.information #expectedBits { font-size:1.05em; }
+.information #clinicalQuestion { border-left:3px solid #254f74; padding-left:.75em; }
+.information #decisionThreshold { display:block; max-width:9em; margin:.3em 0 .6em; padding:.45em; background:white; color:var(--text); border:1px solid #728e93; border-radius:6px; }
+.information #decisionReading { font-weight:600; }
 .information details { border-top: 1px solid var(--border); }
 .information details[open] { padding-bottom:.7em; }
 .information .note { margin-top:1em; }
