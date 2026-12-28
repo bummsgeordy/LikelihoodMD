@@ -117,7 +117,6 @@ function listHeading(title: string) {
 export function mountPhysicalExam(
   root: HTMLElement,
   onChange: (finding: PhysicalFinding, percent: number | null) => void,
-  startWithComparison = false,
 ) {
   const search = createFindingSearch(findings, conditions, systems);
   const compact = matchMedia("(max-width: 900px)");
@@ -219,7 +218,7 @@ export function mountPhysicalExam(
   clear.hidden = true;
   at(".exam-search").prepend(icon(Search));
   at(".exam-search").append(clear);
-  regionPicker.open = !compact.matches && !startWithComparison;
+  regionPicker.open = !compact.matches;
   const summary = at("#physicalRegions summary");
   summary.prepend(icon(LayoutGrid));
   summary.append(el("span", conditions.length + " Fragen"), icon(ChevronDown));

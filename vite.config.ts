@@ -89,6 +89,17 @@ export default defineConfig({
           const section = "section" in page ? pages.find(item => item.id === page.section)! : page;
           const root = "../".repeat(page.path.split("/").length - 1) || "./";
           const guide = guidePages.find(item => item.id === page.id);
+          if (section.id === "simulation") {
+            const willis = page.id === "information";
+            const partial = (path: string) => readFileSync(resolve("simulation", path), "utf8");
+            const workbench = partial("workbench.html")
+              .replace("<!-- information -->", partial("informationsgewinn/content.html"))
+              .replaceAll("{{root}}", root)
+              .replace("{{tests}}", String(!willis)).replace("{{willis}}", String(willis))
+              .replace("{{hideTests}}", willis ? "hidden" : "")
+              .replace("{{hideWillis}}", willis ? "" : "hidden");
+            html = html.replace("<!-- simulation -->", workbench);
+          }
           if (guide) html = renderGuide(html, guide);
           const siteName = page.id === "start" ? `<script type="application/ld+json">${JSON.stringify({
             "@context": "https://schema.org", "@type": "WebSite", name: "LikelihoodMD", url: site,

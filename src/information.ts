@@ -3,6 +3,7 @@ import type { DiagnosticTest } from "./types";
 import { formatPercent, formatRatio, tryResolveLikelihoodRatios } from "./lib/calculations";
 import { cohortCounts, formatExpectedCount } from "./lib/cohortExplanation";
 import { entropyBits, expectedInformation, fourAlternatives } from "./lib/information";
+import { dDimerWarning } from "./app/practice";
 import { examplePrior, teachingProfiles } from "./lib/simulationExample";
 import { element, sourceLink } from "./ui/dom";
 
@@ -45,18 +46,58 @@ const select = at<HTMLSelectElement>("profile");
 const tests = rawTests as DiagnosticTest[];
 const profiles = tests.flatMap(test => test.evidenceProfiles);
 const priorButtons = document.querySelectorAll<HTMLButtonElement>("[data-prior]");
+const slider = at<HTMLInputElement>("infoPrior");
+const simulationURL = new URL("simulation/", document.querySelector<HTMLAnchorElement>(".site-home")!.href);
 let prior = examplePrior("10");
 
-function compareThresholds() {
+function plot(id: string, label: string, value: number, baseline: number, uncertainty = false) {
+  const root = at(id);
+  const delta = value - baseline;
+  const flat = Math.abs(delta) < 1e-10;
+  const direction = flat ? "gleich" : delta > 0 ? "↑ mehr" : "↓ weniger";
+  const text = uncertainty ? bits(value, 3) : formatPercent(value);
+  const change = id === "priorPlot" || id === "initialEntropy" ? "" :
+    uncertainty ? " · " + direction : flat ? " · gleich" : delta > 0 ? " ↑" : " ↓";
+  root.style.setProperty("--tone", flat ? "#254f74" :
+    uncertainty ? (delta < 0 ? "#176459" : "#8a4375") :
+    delta > 0 ? "#16694e" : "#99430c");
+  const legend = element("div", label, "plot-label");
+  legend.append(element("strong", text + change));
+  const track = element("div", "", "plot-track");
+  track.setAttribute("aria-hidden", "true");
+  const bar = element("span");
+  bar.style.width = value * 100 + "%";
+  const before = element("i");
+  before.style.left = baseline * 100 + "%";
+  track.append(bar, before);
+  root.replaceChildren(legend, track);
+}
+
+export function showTeachingProfile(id: string, percent: number) {
+  if (!Array.from(select.options).some(option => option.value === id)) return false;
+  select.value = id;
+  prior = percent / 100;
+  updateProfile();
+  return true;
+}
+
+function compareThresholds(test: DiagnosticTest) {
   const rows = at<HTMLTableElement>("thresholds").tBodies[0].rows;
-  at("comparisonTitle").textContent = "NT-proBNP bei " + formatPercent(prior) + " Prätest · je 1.000 Personen";
-  ["ntprobnp-125", "ntprobnp-400"].forEach((id, i) => {
-    const profile = profiles.find(p => p.id === id)!;
+  at("comparisonTitle").textContent = test.name + " bei " + formatPercent(prior) + " Prätest · je 1.000 Personen";
+  const gains = [125, 400].map((threshold, i) => {
+    const profile = test.evidenceProfiles.find(p => p.id === test.id + "-" + threshold)!;
     const counts = cohortCounts(profile, prior)!;
     rows[0].cells[i + 1].textContent = formatExpectedCount(counts.falseNegative);
     rows[1].cells[i + 1].textContent = formatExpectedCount(counts.falsePositive);
-    rows[2].cells[i + 1].textContent = expectedInformation(profile, prior)!.reduction.toFixed(3).replace(".", ",");
+    const gain = expectedInformation(profile, prior)!.reduction;
+    rows[2].cells[i + 1].textContent = gain.toFixed(3).replace(".", ",");
+    return gain;
   });
+  if (prior === 0 || prior === 1) return "An beiden Schwellen bleibt die Ausgangswahrscheinlichkeit unverändert.";
+  const difference = gains[0].toFixed(3) === gains[1].toFixed(3)
+    ? "Beide Schwellen liefern gerundet gleich viel Information."
+    : (gains[0] > gains[1] ? "125" : "400") + " pg/ml verringert die Unsicherheit im Mittel stärker.";
+  return difference + " Bei 125 pg/ml werden weniger Erkrankte übersehen, aber mehr Menschen ohne Herzinsuffizienz positiv getestet.";
 }
 
 function updateProfile() {
@@ -69,23 +110,37 @@ function updateProfile() {
     button.setAttribute("aria-pressed", String(Number(button.dataset.prior) === prior * 100));
   const test = tests.find(t => t.id === profile.testId)!;
   at("population").replaceChildren(element("strong", test.name + " · "), profile.population);
+  slider.value = String(prior * 100);
+  slider.setAttribute("aria-valuetext", formatPercent(prior));
+  at("infoPriorValue").textContent = formatPercent(prior);
+  plot("priorPlot", "Vorher", prior, prior);
+  plot("initialEntropy", "Vorher", info.before, info.before, true);
   for (const key of ["positive", "negative"] as const) {
     const branch = info[key];
-    at(key + "Frequency").textContent = formatPercent(branch.weight) + " aller Tests";
-    at(key + "Post").textContent = formatPercent(branch.posterior) + " Nachtest";
-    at(key + "Entropy").textContent = branch.entropy === null ? "–" : bits(branch.entropy, 3) + " verbleiben";
+    const label = key === "positive" ? "Positiv" : "Negativ";
+    if (branch.posterior === null || branch.entropy === null) {
+      at(key + "Plot").textContent = at(key + "Entropy").textContent = label + ": im Modell nicht möglich";
+      continue;
+    }
+    plot(key + "Plot", label + " · LR " + formatRatio(key === "positive" ? lr.lrPositive : lr.lrNegative, 3), branch.posterior, prior);
+    plot(key + "Entropy", label, branch.entropy, info.before, true);
   }
-  at("expectedBits").textContent = bits(info.before, 3) + " → " + bits(info.after, 3) +
-    " · Gewinn: " + bits(info.reduction, 3);
-  const positiveRaisesEntropy = (info.positive.entropy ?? 0) > info.before;
-  at("explanation").textContent = positiveRaisesEntropy
-    ? "Ein positives Ergebnis rückt die Wahrscheinlichkeit näher an 50 %. Der Verdacht wächst, aber die Ja-nein-Frage wird offener. Im Mittel über beide Ausgänge sinkt die Unsicherheit trotzdem."
-    : "Bei diesem Ausgangswert machen beide Ergebnisse die Ja-nein-Frage klarer. Im Durchschnitt wiegt das häufigere Ergebnis stärker.";
-  const compare = profile.testId === "ntprobnp";
+  plot("meanEntropy", "Im Mittel", info.after, info.before, true);
+  at("outcomeRates").textContent = "Im Modell fallen " + formatPercent(info.positive.weight) +
+    " der Tests positiv und " + formatPercent(info.negative.weight) + " negativ aus. Der schwarze Strich markiert jeweils den Ausgangswert.";
+  at("clinicalCaution").textContent = dDimerWarning(profile.testId, prior);
+  at("expectedBits").textContent = "Erwarteter Gewinn: " + bits(info.reduction, 3) +
+    (info.before > 0 ? " · " + formatPercent(info.reduction / info.before) + " der anfänglichen Unsicherheit" : "");
+  const lessClear = (info.positive.entropy ?? 0) > info.before + 1e-10 ? "positives" :
+    (info.negative.entropy ?? 0) > info.before + 1e-10 ? "negatives" : null;
+  at("explanation").textContent = !info.before
+    ? "Wer die Diagnose schon vorab für sicher oder ausgeschlossen hält, lässt im Modell keine Aktualisierung zu."
+    : lessClear ? "Ein " + lessClear + " Ergebnis rückt die Wahrscheinlichkeit näher an 50 %. Die Ja-nein-Frage wird dadurch offener. Im Mittel über beide Ausgänge sinkt die Unsicherheit trotzdem."
+    : "Keines der beiden Ergebnisse erhöht hier die Unsicherheit. Im Mittel zählt das häufigere Ergebnis stärker.";
+  const compare = ["ntprobnp", "ntprobnp-af", "ntprobnp-no-af"].includes(test.id);
   at("thresholds").hidden = !compare;
-  if (compare) compareThresholds();
   at("consequences").textContent = compare
-    ? "Die niedrigere Schwelle übersieht weniger Erkrankte. Dafür fällt der Test bei mehr Menschen ohne Herzinsuffizienz positiv aus. Die Messung bleibt dieselbe."
+    ? compareThresholds(test)
     : "Von 1.000 Personen wären im Modell etwa " +
     formatExpectedCount(counts.falseNegative) + " trotz Erkrankung negativ und " +
     formatExpectedCount(counts.falsePositive) + " ohne Erkrankung positiv.";
@@ -96,8 +151,16 @@ function updateProfile() {
     " · Spezifität " + formatPercent(profile.specificity) + " · LR+ " + formatRatio(lr.lrPositive) +
     " · LR− " + formatRatio(lr.lrNegative, 3);
   at("limits").textContent = profile.limitations;
-  at("study").replaceChildren(sourceLink(profile.sources[0].title, profile.sources[0].url));
-  at<HTMLAnchorElement>("openSimulation").href = "../#profil=" + profile.id + "&praetest=" + prior * 100;
+  const study = at("study");
+  study.replaceChildren();
+  for (const source of profile.sources) {
+    const line = element("p");
+    line.append(sourceLink(source.title, source.url));
+    study.append(line);
+  }
+  if (profile.reviewStatus === "needs-review") study.append("Fachliche Freigabe ausstehend.");
+  at<HTMLAnchorElement>("openSimulation").href = simulationURL.href + "#profil=" + encodeURIComponent(profile.id) +
+    "&praetest=" + Number((prior * 100).toFixed(10));
 }
 
 drawDistribution("beforeFinding", [0.25, 0.25, 0.25, 0.25]);
@@ -105,7 +168,28 @@ share.oninput = updateFinding;
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-share]")) {
   button.onclick = () => { share.value = button.dataset.share!; updateFinding(); };
 }
-for (const example of teachingProfiles) select.add(new Option(example.label, example.id));
+const featured = element("optgroup");
+featured.label = "Lehrbeispiele";
+for (const example of teachingProfiles) featured.append(new Option(example.label, example.id));
+select.append(featured);
+const groups = new Map<string, HTMLOptGroupElement>();
+for (const test of tests) {
+  for (const profile of test.evidenceProfiles) {
+    if (teachingProfiles.some(item => item.id === profile.id) ||
+        !tryResolveLikelihoodRatios(profile) || !cohortCounts(profile, 0.5)) continue;
+    if (!groups.has(test.condition)) {
+      const group = element("optgroup");
+      group.label = test.condition;
+      groups.set(test.condition, group);
+      select.append(group);
+    }
+    groups.get(test.condition)!.append(new Option(test.name + " · " + profile.label, profile.id));
+  }
+}
+slider.oninput = () => {
+  prior = Math.round(slider.valueAsNumber * 10) / 1000;
+  updateProfile();
+};
 select.onchange = updateProfile;
 for (const button of priorButtons) {
   button.onclick = () => { prior = examplePrior(button.dataset.prior!); updateProfile(); };
@@ -116,9 +200,6 @@ at("compareThresholds").onclick = () => {
   updateProfile();
   select.focus({ preventScroll: true });
   at("testwahl").scrollIntoView();
-};
-at("lectureToggle").onclick = () => {
-  at("lectureToggle").setAttribute("aria-pressed", String(document.body.classList.toggle("lecture")));
 };
 updateFinding();
 updateProfile();

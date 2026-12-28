@@ -137,19 +137,37 @@ test("Der Projektwechsel bleibt auch auf der Startseite ein externer Link", asyn
   await expect(page).toHaveURL("https://piav.engert.me/");
 });
 
-test("Startseite führt direkt zur körperlichen Untersuchung im Vortrag", async ({ page }) => {
+test("Startseite führt zur körperlichen Untersuchung im Rechner", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Vergleiche in der Simulation/ }).click();
-  await expect(page.locator("#examMode")).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("link", { name: /Vergleiche im Rechner/ }).click();
+  await expect(page.locator("#physicalModeTab")).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#physicalCompare")).toBeVisible();
   await expect(page.locator("#physicalSearch")).toHaveValue("");
-  await page.locator("#testMode").click();
-  await expect(page).toHaveURL("/simulation/");
-  await expect(page.locator("#nomogramPositive")).toBeVisible();
-  await page.locator("#examMode").click();
-  await expect(page).toHaveURL("/simulation/#ansicht=untersuchung");
   await page.locator(".site-back").click();
   await expect(page).toHaveURL("/");
+});
+
+test("Simulation bleibt beim Reiterwechsel im selben Dokument", async ({ page }) => {
+  await page.goto("/simulation/");
+  await page.locator("#exampleSelect").selectOption("dst-1mg-statpearls");
+  await page.locator("#pretestNumber").fill("12,3");
+  await page.locator("#lectureToggle").click();
+  await expect(page.getByRole("tab")).toHaveCount(2);
+  await page.locator("#testMode").press("ArrowRight");
+  await expect(page.locator("#willisMode")).toBeFocused();
+  await expect(page.locator("#willisMode")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#testWorkbench")).toBeHidden();
+  await page.locator("#diagnosisShare").press("End");
+  await page.locator("#testMode").click();
+  await expect(page.locator("#lectureToggle")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#pretestNumber")).toHaveValue("12,3");
+  await expect(page.locator("#exampleSelect")).toHaveValue("dst-1mg-statpearls");
+  await expect(page.locator("#resultLine")).toContainText("Prätest 12,3 %");
+  await page.goBack();
+  await expect(page.locator("#diagnosisShare")).toHaveValue("100");
+  await expect(page.locator("#willisWorkbench")).toBeVisible();
+  await page.goForward();
+  await expect(page.locator("#nomogramPositive")).toBeVisible();
 });
 
 test("Infoseiten: Tabellen, Vergleich und Druckansicht bleiben lesbar", async ({ page }) => {

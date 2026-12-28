@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { symptoms, symptomBands } from "../data/thyroidSymptoms";
 import tests from "../data/tests.json";
-import { posttestProbability } from "../lib/calculations";
+import { posttestProbability, tryResolveLikelihoodRatios } from "../lib/calculations";
 import { entropyBits, expectedInformation, fourAlternatives } from "../lib/information";
 import type { DiagnosticTest } from "../types";
 
@@ -33,6 +33,21 @@ describe("Carlé et al., Tabelle 2 und Abbildung 3", () => {
 });
 
 describe("Informationsgewinn", () => {
+  it("stimmt in allen geeigneten Profilen mit dem Nomogramm überein", () => {
+    for (const profile of (tests as DiagnosticTest[]).flatMap(test => test.evidenceProfiles)) {
+      const ratios = tryResolveLikelihoodRatios(profile);
+      if (!ratios || !expectedInformation(profile, 0.5)) continue;
+      for (const prior of [0, 0.00006, 0.1, 0.5, 0.95, 1]) {
+        const info = expectedInformation(profile, prior)!;
+        expect(info.positive.weight + info.negative.weight).toBeCloseTo(1, 12);
+        expect(info.positive.posterior).toBeCloseTo(posttestProbability(prior, ratios.lrPositive), 10);
+        expect(info.negative.posterior).toBeCloseTo(posttestProbability(prior, ratios.lrNegative), 10);
+        expect(info.after).toBeLessThanOrEqual(info.before + 1e-12);
+        expect(info.reduction).toBeLessThanOrEqual(info.before);
+      }
+    }
+  });
+
   it("reproduziert die beiden Verteilungen nach Willis", () => {
     const example = fourAlternatives(0.7);
     expect(example.before).toBe(2);

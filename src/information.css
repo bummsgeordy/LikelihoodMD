@@ -1,9 +1,8 @@
 @import "./reference.css";
 
-.information { --tool-width: 1200px; font-variant-numeric: tabular-nums; }
-.information .parent { display: inline-block; font-weight: 650; margin-bottom: .45rem; }
+.information { font-variant-numeric: tabular-nums; }
 .information .tool-intro { max-width: 92ch; }
-.information :is(.chapters,.actions,.choices) { display: flex; flex-wrap: wrap; gap: .5em; }
+.information :is(.chapters,.choices) { display: flex; flex-wrap: wrap; gap: .5em; }
 .information .chapters { gap: .5em 1.5em; margin-bottom: 1em; }
 .chapters a { font-weight: 650; }
 .information section { scroll-margin-top: calc(var(--nav-height, var(--site-height)) + .75rem); }
@@ -33,19 +32,24 @@
 .information details { border-top: 1px solid var(--border); }
 .information details[open] { padding-bottom:.7em; }
 .information .note { margin-top:1em; }
-.branches { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em; margin:1em 0; }
-.branches > div { border-top: 3px solid var(--positive); padding-top:.45em; }
-.branches > div + div { border-color:var(--negative); }
-.branches strong { display:block; font-size:1.13em; }
-.branches span { color:var(--muted); font-size:.95em; }
+.information figcaption { font-size:1.08em; font-weight:700; color:var(--text); }
+#uncertainty { margin-top:0; }
+.plot-label, .plot-scale { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3em; }
+.plot-label { margin-top:.8em; }
+.plot-label strong { color:var(--tone); }
+.plot-scale { color:var(--muted); font-size:.85em; margin-top:.25em; }
+.plot-track { position:relative; height:1em; margin-top:.18em; border-radius:3px; background:#e4eceb; }
+.plot-track span { display:block; height:100%; background:var(--tone); border-radius:3px; }
+.plot-track::after { content:""; position:absolute; inset:0 auto 0 50%; border-left:1px dashed #667876; }
+.plot-track i { position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--text); box-shadow:0 0 0 1px white; transform:translateX(-1px); z-index:1; }
+.plot-track { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+.information label { margin-top:0; }
 @media (min-width: 800px) {
-  .lecture .information { font-size:1.25rem; --tool-width:1440px; }
+  .lecture .information { font-size:1.25rem; }
 }
 @media (max-width: 650px) {
-  .information .tool-heading { flex-wrap:wrap; }
   .information .chapters { display:grid; }
   .information .choices button { flex:auto; }
-  .information .branches { gap:.6em; }
 }
 @media print {
   .information :is(button,input,.chapters,.parent) { display:none; }

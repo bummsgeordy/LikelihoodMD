@@ -43,25 +43,46 @@ test("Simulation trennt einen Befund vom Erwartungswert vor einem Test", async (
   await page.locator("#resetEntropy").click();
   await expect(page.locator("#diagnosisShare")).toHaveValue("70");
   await expect(page.locator("#expectedBits")).toContainText("0,272 Bit");
+  await expect(page.locator("#positivePlot")).toContainText("53,8 %");
+  await expect(page.locator("#positiveEntropy")).toContainText("mehr");
+  await expect(page.locator("#negativeEntropy")).toContainText("weniger");
   await page.locator("#openSimulation").click();
   await expect(page.locator("#exampleSelect")).toHaveValue("dst-1mg-statpearls");
   await page.locator("#pretestNumber").fill("10");
   await page.locator("#informationExample").click();
   await expect(page.locator("#exampleSelect")).toHaveValue("dst-1mg-statpearls");
-  await expect(page.locator("#expectedBits")).toContainText("0,272 Bit");
+  await expect(page.locator("#simulationBits")).toContainText("0,272 Bit");
   await page.locator("#lrPositiveNumber").fill("6");
-  await expect(page.locator("#expectedBits")).toContainText("fehlen solche Daten");
+  await expect(page.locator("#simulationBits")).toContainText("fehlen solche Daten");
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Willis übernimmt auch weitere Profile und individuelle Prätestwerte", async ({ page }) => {
+  await page.goto("/simulation/");
+  await page.selectOption("#exampleSelect", "ttg-iga-adults-meta");
+  await page.fill("#pretestNumber", "12,3");
+  await page.locator("#showInformation").click();
+  await expect(page.locator("#profile")).toHaveValue("ttg-iga-adults-meta");
+  await expect(page.locator("#infoPriorValue")).toHaveText("12,3 %");
+  await page.locator("#infoPrior").press("End");
+  await expect(page.locator("#expectedBits")).toContainText("0,000 Bit");
+  await page.locator("#testMode").click();
+  await expect(page.locator("#pretestNumber")).toHaveValue("12,3");
+  await page.locator("#willisMode").click();
+  await expect(page.locator("#infoPriorValue")).toContainText("100");
 });
 
 test("Willis: gleiche Messung, zwei Schwellen und Übernahme ins Nomogramm", async ({ page }) => {
   await page.goto("/simulation/");
-  await page.locator(".mode-tabs a").click();
+  await page.locator("#willisMode").click();
   await page.locator("#compareThresholds").evaluate(button => { button.closest("details")!.open = true; });
   await page.locator("#compareThresholds").click();
   await expect(page.locator("#profile")).toHaveValue("ntprobnp-125");
   await expect(page.locator("#thresholds tbody tr").first().locator("td")).toHaveText(["5,4", "18,3"]);
   await expect(page.locator("#thresholds tbody tr").nth(1).locator("td")).toHaveText(["450", "177,3"]);
+  await expect(page.locator("#consequences")).toContainText("400 pg/ml verringert");
+  await page.locator("#profile").selectOption("ntprobnp-af-125");
+  await expect(page.locator("#thresholds tbody tr").first().locator("td")).toHaveText(["1,2", "6,8"]);
   await page.locator("#profile").selectOption("ntprobnp-400");
   await page.locator('[data-prior="1"]').click();
   await expect(page.locator("#comparisonTitle")).toContainText("1,0 %");

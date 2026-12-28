@@ -60,16 +60,16 @@ select:focus-visible {
 .sim-heading h2 { margin: 0; }
 .sim-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
 #informationsgewinn, #testProfiles { scroll-margin-top: calc(var(--nav-height, var(--site-height)) + .75rem); }
-#expectedBits { font-weight: 650; color: var(--accent-strong); }
-#informationsgewinn a, .learning-app .mode-tabs a { display:inline-block; text-align:center; }
+#simulationBits { font-weight: 650; color: var(--accent-strong); }
+#informationsgewinn a { display:inline-block; text-align:center; }
+.learning-app .mode-tabs { margin-bottom:var(--tool-gap); }
+.learning-app .mode-tabs button { font-weight:650; cursor:pointer; }
+.learning-app .mode-tabs button[aria-selected="true"] { background:white; border-color:#78a99b; color:#205d4b; box-shadow:0 1px 3px var(--shadow); }
+.learning-app .mode-tabs button:focus-visible { outline:3px solid var(--accent-strong); }
 @media (max-width: 650px) {
-  .learning-app .mode-tabs a { grid-column:1/-1; }
   #informationsgewinn a { margin-top:.5rem; }
 }
 #simulationProfile { color: #155799; font-weight: 600; }
-#examWorkbench {
-  margin-bottom: 18px;
-}
 label {
   display: block;
   font-weight: 650;
@@ -174,7 +174,7 @@ canvas {
 #caseContent a {
   font-size: 15px;
 }
-.learning-app > footer {
+#testWorkbench > footer {
   font-size: 14px;
   padding: 10px 22px;
 }

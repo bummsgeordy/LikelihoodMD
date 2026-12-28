@@ -1,6 +1,7 @@
 import "./simulation.css";
 import { examplePrior, simulationExample, teachingProfiles } from "./lib/simulationExample";
-import { thirdHeartSoundId } from "./app/physicalExam";
+import "./information.css";
+import { showTeachingProfile } from "./information";
 import { dDimerWarning } from "./app/practice";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
@@ -63,8 +64,9 @@ const logSlider = (value: number, min: number, max: number) =>
 const fromSlider = (value: number, min: number, max: number) =>
   min * Math.pow(max / min, value / 1000);
 const preset = new URLSearchParams(location.hash.slice(1));
-const initialProfile = teachingProfiles.find(p => p.id === preset.get("profil"));
-const initialPrior = examplePrior(preset.get("praetest") ?? "");
+const initialProfile = profiles.find(p => p.id === preset.get("profil") && tryResolveLikelihoodRatios(p) && expectedInformation(p, 0.5));
+const initialPercent = parseProbabilityPercent(preset.get("praetest") ?? "");
+const initialPrior = initialProfile && initialPercent !== null ? initialPercent / 100 : examplePrior(preset.get("praetest") ?? "");
 input("pretestNumber").value = numberText(initialPrior * 100);
 if (parseProbabilityPercent(input("comparisonNumber").value) === initialPrior * 100)
   input("comparisonNumber").value = initialPrior === 0.5 ? "10" : "50";
@@ -160,7 +162,7 @@ function render() {
   input("lrPositiveNumber").setAttribute("aria-invalid", String(plus === null));
   input("lrNegativeNumber").setAttribute("aria-invalid", String(minus === null));
   if (!valid) {
-    $("expectedBits").textContent = "Keine Berechnung bei ungültiger Eingabe.";
+    $("simulationBits").textContent = "Keine Berechnung bei ungültiger Eingabe.";
     $("parameterMode").textContent = "";
     $("resultAnnouncement").textContent = "";
     $("resultLine").textContent = "Keine Berechnung bei ungültiger Eingabe.";
@@ -191,7 +193,7 @@ function render() {
   );
   $("resultLine").textContent = summarize(profile, p);
   const information = expectedInformation(profile, p);
-  $("expectedBits").textContent = information
+  $("simulationBits").textContent = information
     ? $("simulationProfile").textContent + " bei " + formatPercent(p) + " Prätest: im Mittel " +
       bits(information.before, 3) + " → " + bits(information.after, 3) +
       ". Erwarteter Informationsgewinn: " + bits(information.reduction, 3) + "."
@@ -300,7 +302,7 @@ for (const [suffix, min, max] of [
     );
     schedule();
   });
-document.querySelectorAll("input").forEach((i) =>
+document.querySelectorAll("#testWorkbench input").forEach((i) =>
   i.addEventListener("change", () => {
     requestAnimationFrame(() => {
       $("resultAnnouncement").textContent = $("resultLine").textContent;
@@ -312,49 +314,65 @@ $("informationExample").onclick = () => {
   select("exampleSelect").value = teachingProfiles[0].id;
   selectExample();
 };
-let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
-let findingId = thirdHeartSoundId;
-const examView = "#ansicht=untersuchung";
-
-async function switchWorkbench(compare: boolean) {
-  const url = new URL(location.href);
-  url.searchParams.delete("ansicht");
-  url.hash = compare ? examView : "";
-  history.replaceState(history.state, "", url);
-  const status = $("examStatus");
-  $("testMode").setAttribute("aria-pressed", String(!compare));
-  $("examMode").setAttribute("aria-pressed", String(compare));
-  $("testWorkbench").hidden = compare;
-  $("examWorkbench").hidden = !compare;
-  status.hidden = true;
-  if (!compare) {
-    syncRanges();
-    schedule();
+// Both URLs serve the same workbench. Keep relative site links valid when
+// the history entry changes depth without loading another document.
+const home = document.querySelector<HTMLAnchorElement>(".site-home")!.href;
+const testURL = new URL("simulation/", home);
+const willisURL = new URL("informationsgewinn/", testURL);
+for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]:not([href^="#"])'))
+  link.href = new URL(link.getAttribute("href")!, document.baseURI).href;
+const modes = [$("testMode"), $("willisMode")];
+function syncView() {
+  if (location.hash === "#ansicht=untersuchung" || new URLSearchParams(location.search).get("ansicht") === "untersuchung") {
+    location.replace(new URL("rechner/#beispiel=herzton", home));
     return;
   }
-  if (!exam) {
-    status.textContent = "Befunde werden geladen …";
-    status.hidden = false;
-    try {
-      const { mountPhysicalExam } = await import("./ui/physicalExam");
-      if ($("examWorkbench").hidden) return;
-      exam ??= mountPhysicalExam($("examWorkbench"), (finding, percent) => {
-        findingId = finding.id;
-        input("pretestNumber").value = percent === null ? "" : numberText(percent);
-      }, true);
-      status.hidden = true;
-    } catch {
-      if ($("examWorkbench").hidden) return;
-      void switchWorkbench(false);
-      status.textContent = "Befunde nicht verfügbar. Bitte die Seite mit Internetverbindung neu laden.";
-      status.hidden = false;
-      return;
-    }
-  }
-  exam.restore(findingId, parseProbabilityPercent(input("pretestNumber").value));
+  const willis = location.pathname.replace(/index\.html$/, "") === willisURL.pathname;
+  modes.forEach((tab, i) => {
+    const activeTab = willis === (i === 1);
+    tab.setAttribute("aria-selected", String(activeTab));
+    tab.tabIndex = activeTab ? 0 : -1;
+    $(tab.getAttribute("aria-controls")!).hidden = !activeTab;
+  });
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!;
+  canonical.href = new URL(willis ? "/simulation/informationsgewinn/" : "/simulation/", canonical.href).href;
+  document.title = willis ? "Informationsgewinn nach Willis: Welche Untersuchung hilft weiter? | LikelihoodMD"
+    : "Likelihood-Ratios im Nomogramm simulieren | LikelihoodMD";
+  if (!willis) schedule();
 }
-$("testMode").addEventListener("click", () => void switchWorkbench(false));
-$("examMode").addEventListener("click", () => void switchWorkbench(true));
+function switchView(willis: boolean, target = willis ? willisURL.href : testURL.href) {
+  if (location.href !== target) history.pushState(null, "", target);
+  syncView();
+  modes[Number(willis)].focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+modes.forEach((tab, i) => {
+  tab.onclick = () => { if (tab.tabIndex !== 0) switchView(i === 1); };
+  tab.onkeydown = event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    switchView(event.key === "End" || (event.key !== "Home" && i === 0));
+  };
+});
+$("showInformation").onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  switchView(true);
+  const percent = parseProbabilityPercent(input("pretestNumber").value);
+  if (active && percent !== null && showTeachingProfile(active.id, percent))
+    $("testwahl").scrollIntoView();
+};
+$("openSimulation").onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const url = $<HTMLAnchorElement>("openSimulation").href;
+  const example = new URLSearchParams(new URL(url).hash.slice(1));
+  select("exampleSelect").value = example.get("profil")!;
+  input("pretestNumber").value = numberText(Number(example.get("praetest")));
+  selectExample();
+  switchView(false, url);
+};
+window.addEventListener("popstate", syncView);
 for (const id of ["comparisonMode", "comparisonProfile"])
   select(id).addEventListener("change", schedule);
 $("lectureToggle").addEventListener("click", () => {
@@ -392,10 +410,5 @@ window.addEventListener("resize", schedule);
 prepareNomogramPrint(render);
 select("exampleSelect").value = initialProfile?.id ?? "";
 selectExample();
-if (location.hash === examView || new URLSearchParams(location.search).get("ansicht") === "untersuchung")
-  void switchWorkbench(true);
-window.addEventListener("hashchange", () => {
-  if (location.hash === examView) void switchWorkbench(true);
-  else if (!$("examWorkbench").hidden && !location.hash) void switchWorkbench(false);
-});
+syncView();
 renderCase();

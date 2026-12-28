@@ -137,36 +137,14 @@ test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   ).toBe(true);
 });
 
-test("Vortrag: optionaler LR-Vergleich erhält das Testprofil und teilt den Prätest", async ({
-  page,
-}) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/simulation/");
-  await page.locator("#exampleSelect").selectOption("dst-1mg-statpearls");
-  await page.locator("#pretestNumber").fill("12,3");
-  await page.locator("#lectureToggle").click();
-  await page.locator("#examMode").click();
-  await expect(page.locator("#testWorkbench")).toBeHidden();
-  await expect(page.locator("#physicalPretestNumber")).toHaveValue("12,3");
+test("Alte Vortragslinks führen zur körperlichen Untersuchung im Rechner", async ({ page }) => {
+  await page.goto("/simulation/#ansicht=untersuchung");
+  await expect(page.locator("#physicalModeTab")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");
   await page.locator("#physicalSearch").fill("Cushing Striae");
   await page.locator("#physicalMatches .exam-row").click();
   await expect(page.locator("#physicalTopic")).toHaveText("Cushing-Syndrom");
   await page.locator("#physicalPretestNumber").fill("5");
   await expect(page.locator("#physicalBaseline")).toHaveText("5,0 %");
   await expectVisibleChart(page, "Positive");
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
-  await page.locator("#testMode").click();
-  await expect(page.locator("#pretestNumber")).toHaveValue("5");
-  await expect(page.locator("#exampleSelect")).toHaveValue(
-    "dst-1mg-statpearls",
-  );
-  await expect(page.locator("#resultLine")).toContainText("Prätest 5,0 %");
-  await page.locator("#examMode").click();
-  await expect(page.locator("#physicalFindingHint")).toContainText("Striae");
-  expect(errors).toEqual([]);
 });
