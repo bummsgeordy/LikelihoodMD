@@ -16,6 +16,7 @@ const pages = [
 ];
 const routes = [...pages, ...guidePages,
   { id: "thyroidSymptoms", path: "rechner/hypothyreose/", section: "main" },
+  { id: "information", path: "simulation/informationsgewinn/", section: "simulation" },
 ];
 
 // Generate ordinary relative links, including the active page, even without JavaScript.

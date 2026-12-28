@@ -19,17 +19,20 @@ export function fourAlternatives(first: number) {
   return { distribution, before, after, reduction: before - after };
 }
 
-// Mutual information H(D) − E[H(D|result)]. LR pairs alone do not supply
-// the result frequencies. Keep the same data requirements as the frequency tree.
+// Mutual information H(D) − E[H(D|result)]. Use the same evidence
+// requirements as the frequency tree, without inverting rounded LRs.
 export function expectedInformation(profile: EvidenceProfile, prior: number) {
   const counts = cohortCounts(profile, prior, 1);
   if (!counts) return null;
-  const contribution = (cases: number, controls: number) => {
+  const branch = (cases: number, controls: number) => {
     const weight = cases + controls;
-    return weight === 0 ? 0 : weight * entropyBits([cases / weight, controls / weight]);
+    if (weight === 0) return { weight, posterior: null, entropy: null };
+    const posterior = cases / weight;
+    return { weight, posterior, entropy: entropyBits([posterior, controls / weight]) };
   };
   const before = entropyBits([prior, 1 - prior]);
-  const after = contribution(counts.truePositive, counts.falsePositive) +
-    contribution(counts.falseNegative, counts.trueNegative);
-  return { before, after, reduction: Math.max(0, before - after) };
+  const positive = branch(counts.truePositive, counts.falsePositive);
+  const negative = branch(counts.falseNegative, counts.trueNegative);
+  const after = positive.weight * (positive.entropy ?? 0) + negative.weight * (negative.entropy ?? 0);
+  return { before, after, reduction: Math.max(0, before - after), positive, negative };
 }

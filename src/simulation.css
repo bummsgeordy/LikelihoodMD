@@ -60,16 +60,11 @@ select:focus-visible {
 .sim-heading h2 { margin: 0; }
 .sim-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
 #informationsgewinn, #testProfiles { scroll-margin-top: calc(var(--nav-height, var(--site-height)) + .75rem); }
-#informationsgewinn summary { color: var(--accent-strong); font-weight: 650; cursor: pointer; }
-#entropyResult, #expectedBits { font-weight: 650; color: var(--accent-strong); }
-.distribution { margin: .7rem 0; font-variant-numeric: tabular-nums; }
-.distribution > div { display: flex; margin: .2rem 0; color: white; font-weight: 650; }
-.distribution > div span { text-align: center; padding: .2rem 0; background: #254f74; min-width: 0; flex: none; }
-.distribution > div span:nth-child(2) { background: #2f735f; }
-.distribution > div span:nth-child(3) { background: #895523; }
-.distribution > div span:nth-child(4) { background: #705582; }
-@media print {
-  .distribution > div { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+#expectedBits { font-weight: 650; color: var(--accent-strong); }
+#informationsgewinn a, .learning-app .mode-tabs a { display:inline-block; text-align:center; }
+@media (max-width: 650px) {
+  .learning-app .mode-tabs a { grid-column:1/-1; }
+  #informationsgewinn a { margin-top:.5rem; }
 }
 #simulationProfile { color: #155799; font-weight: 600; }
 #examWorkbench {

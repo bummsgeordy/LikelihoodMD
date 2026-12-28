@@ -289,7 +289,7 @@ test("Öffentliche Seiten: Kontrast, Beschriftungen und Seitengröße", async ({
   for (const route of ["/", "/rechner/", "/rechner/#beispiel=cushing", "/simulation/",
     "/info/ckd-risiko/", "/info/vierfeldertafel/", "/ueber/", "/tests/dexamethason-hemmtest/",
     "/tests/trak-morbus-basedow/", "/tests/zoeliakie-ttg-iga/", "/befunde/dritter-herzton/",
-    "/wissen/fagan-nomogramm/", "/wissen/nachtestwahrscheinlichkeit/", "/rechner/hypothyreose/"]) {
+    "/wissen/fagan-nomogramm/", "/wissen/nachtestwahrscheinlichkeit/", "/rechner/hypothyreose/", "/simulation/informationsgewinn/"]) {
     await page.goto(route);
     if (route === "/rechner/") await expect(page.locator("#physicalSearch")).toBeVisible();
     if (route.includes("beispiel")) await expect(page.locator("#resultEvidenceLabel")).toBeVisible();

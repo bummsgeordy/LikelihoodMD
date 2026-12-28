@@ -1,5 +1,5 @@
 import "./simulation.css";
-import { examplePrior, simulationExample } from "./lib/simulationExample";
+import { examplePrior, simulationExample, teachingProfiles } from "./lib/simulationExample";
 import { thirdHeartSoundId } from "./app/physicalExam";
 import { dDimerWarning } from "./app/practice";
 import testsRaw from "./data/tests.json";
@@ -12,7 +12,7 @@ import {
   tryResolveLikelihoodRatios,
 } from "./lib/calculations";
 import { lectureCases } from "./lib/learning";
-import { expectedInformation, fourAlternatives } from "./lib/information";
+import { expectedInformation } from "./lib/information";
 import { drawNomogramCanvases, prepareNomogramPrint } from "./ui/renderNomogram";
 import { renderFrequencyTree } from "./ui/frequencyTree";
 import { element as el, sourceLink } from "./ui/dom";
@@ -24,31 +24,6 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
 const input = (id: string) => $<HTMLInputElement>(id);
 const select = (id: string) => $<HTMLSelectElement>(id);
 const bits = (v: number, digits = 2) => v.toFixed(digits).replace(".", ",") + " Bit";
-const diagnosisShare = input("diagnosisShare");
-function drawDistribution(id: string, shares: number[]) {
-  const bar = $(id).querySelector("div")!;
-  bar.replaceChildren(...shares.map((share, i) => {
-    const part = el("span", share >= 0.1 ? "ABCD"[i] : "");
-    part.style.width = (100 * share) + "%";
-    return part;
-  }));
-}
-function showInformationExample() {
-  const example = fourAlternatives(diagnosisShare.valueAsNumber / 100);
-  drawDistribution("afterFinding", example.distribution);
-  $("afterFinding").querySelector(":scope > span")!.textContent =
-    "A " + diagnosisShare.value + " % · B, C und D je " + Math.round(100 * example.distribution[1]) + " %";
-  diagnosisShare.setAttribute("aria-valuetext", diagnosisShare.value + " %");
-  $("entropyResult").textContent = "Unsicherheit: " + bits(example.before) + " → " +
-    bits(example.after) + " · Abnahme: " + bits(example.reduction);
-}
-drawDistribution("beforeFinding", [0.25, 0.25, 0.25, 0.25]);
-diagnosisShare.oninput = showInformationExample;
-$("resetEntropy").onclick = () => {
-  diagnosisShare.value = diagnosisShare.defaultValue;
-  showInformationExample();
-};
-showInformationExample();
 const profiles = tests.flatMap((t) => t.evidenceProfiles);
 select("exampleSelect").add(
   new Option("Freies LR-Szenario (keine klinische Testgüte)", ""),
@@ -87,7 +62,9 @@ const logSlider = (value: number, min: number, max: number) =>
   (Math.log(value / min) / Math.log(max / min)) * 1000;
 const fromSlider = (value: number, min: number, max: number) =>
   min * Math.pow(max / min, value / 1000);
-const initialPrior = examplePrior(new URLSearchParams(location.hash.slice(1)).get("praetest") ?? "");
+const preset = new URLSearchParams(location.hash.slice(1));
+const initialProfile = teachingProfiles.find(p => p.id === preset.get("profil"));
+const initialPrior = examplePrior(preset.get("praetest") ?? "");
 input("pretestNumber").value = numberText(initialPrior * 100);
 if (parseProbabilityPercent(input("comparisonNumber").value) === initialPrior * 100)
   input("comparisonNumber").value = initialPrior === 0.5 ? "10" : "50";
@@ -332,7 +309,7 @@ document.querySelectorAll("input").forEach((i) =>
 );
 select("exampleSelect").addEventListener("change", selectExample);
 $("informationExample").onclick = () => {
-  select("exampleSelect").value = "dst-1mg-statpearls";
+  select("exampleSelect").value = teachingProfiles[0].id;
   selectExample();
 };
 let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
@@ -413,7 +390,7 @@ $("resetCase").addEventListener("click", () => {
 });
 window.addEventListener("resize", schedule);
 prepareNomogramPrint(render);
-select("exampleSelect").value = "";
+select("exampleSelect").value = initialProfile?.id ?? "";
 selectExample();
 if (location.hash === examView || new URLSearchParams(location.search).get("ansicht") === "untersuchung")
   void switchWorkbench(true);

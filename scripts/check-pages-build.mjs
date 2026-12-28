@@ -105,7 +105,7 @@ if (!serviceWorker.includes('CACHE_VERSION') || !serviceWorker.includes('precach
   process.exit(1);
 }
 
-if (['./index.html', './rechner/index.html', './simulation/index.html', './info/ckd-risiko/index.html',
+if (['./index.html', './rechner/index.html', './simulation/index.html', './simulation/informationsgewinn/index.html', './info/ckd-risiko/index.html',
      './info/vierfeldertafel/index.html', './ueber/index.html', './favicon.svg', './likelihood-header.webp', './manifest.webmanifest']
     .some(file => !serviceWorker.includes(file) || !existsSync(join(distPath, file)))) {
   console.error('Im Offline-Cache fehlen Seiten oder App-Dateien.');

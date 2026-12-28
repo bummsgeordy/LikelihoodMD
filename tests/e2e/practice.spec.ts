@@ -364,6 +364,8 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await expect(tab.locator("#physicalNomogramPositive")).toBeVisible();
     await tab.locator("#examHistory").click();
     await expect(tab.locator("#symptomChart")).toHaveAttribute("aria-label", /9,4 %/);
+    await tab.goto(origin + "/simulation/informationsgewinn/");
+    await expect(tab.locator("#expectedBits")).toContainText("0,272 Bit");
     await tab.goto(origin + "/tests/dexamethason-hemmtest/");
     await tab.reload();
     await expect(tab.locator("#guideChart")).toHaveAttribute("aria-label", /35,6 %/);

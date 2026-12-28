@@ -33,11 +33,18 @@ test("Anamnese: von der Untersuchung zum Nomogramm und weiter zur Laborfrage", a
 
 test("Simulation trennt einen Befund vom Erwartungswert vor einem Test", async ({ page }) => {
   await page.goto("/simulation/#informationsgewinn");
+  await page.locator("#informationsgewinn a").click();
+  await expect(page).toHaveURL(/\/simulation\/informationsgewinn\/$/);
+  await expect(page.locator("#siteLinks [aria-current]")).toHaveText("Simulation / Vortrag");
+  await expect(page.locator("#binaryReading")).toContainText("0,81 Bit → 0,88 Bit");
   await expect(page.locator("#entropyResult")).toContainText("2,00 Bit → 1,36 Bit · Abnahme: 0,64 Bit");
   await page.locator("#diagnosisShare").press("End");
   await expect(page.locator("#entropyResult")).toContainText("Abnahme: 2,00 Bit");
   await page.locator("#resetEntropy").click();
   await expect(page.locator("#diagnosisShare")).toHaveValue("70");
+  await expect(page.locator("#expectedBits")).toContainText("0,272 Bit");
+  await page.locator("#openSimulation").click();
+  await expect(page.locator("#exampleSelect")).toHaveValue("dst-1mg-statpearls");
   await page.locator("#pretestNumber").fill("10");
   await page.locator("#informationExample").click();
   await expect(page.locator("#exampleSelect")).toHaveValue("dst-1mg-statpearls");
@@ -45,4 +52,23 @@ test("Simulation trennt einen Befund vom Erwartungswert vor einem Test", async (
   await page.locator("#lrPositiveNumber").fill("6");
   await expect(page.locator("#expectedBits")).toContainText("fehlen solche Daten");
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Willis: gleiche Messung, zwei Schwellen und Übernahme ins Nomogramm", async ({ page }) => {
+  await page.goto("/simulation/");
+  await page.locator(".mode-tabs a").click();
+  await page.locator("#compareThresholds").evaluate(button => { button.closest("details")!.open = true; });
+  await page.locator("#compareThresholds").click();
+  await expect(page.locator("#profile")).toHaveValue("ntprobnp-125");
+  await expect(page.locator("#thresholds tbody tr").first().locator("td")).toHaveText(["5,4", "18,3"]);
+  await expect(page.locator("#thresholds tbody tr").nth(1).locator("td")).toHaveText(["450", "177,3"]);
+  await page.locator("#profile").selectOption("ntprobnp-400");
+  await page.locator('[data-prior="1"]').click();
+  await expect(page.locator("#comparisonTitle")).toContainText("1,0 %");
+  await page.locator("#lectureToggle").click();
+  expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  await page.locator("#openSimulation").click();
+  await expect(page.locator("#exampleSelect")).toHaveValue("ntprobnp-400");
+  await expect(page.locator("#pretestNumber")).toHaveValue("1");
+  await expect(page.locator("#nomogramPositive")).toHaveAttribute("aria-label", /4,0 %/);
 });
