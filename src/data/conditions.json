@@ -203,6 +203,7 @@
   {
     "id": "schilddrusenfunktionsstorung",
     "label": "Schilddrüsenfunktionsstörung",
+    "synonyms": ["Hypothyreose", "Schilddrüsenunterfunktion", "Hyperthyreose", "Schilddrüsenüberfunktion"],
     "category": "Endokrinologie",
     "description": "Klinische Konstellation und Vorbefunde vor einem Laborpanel klären. Ein isoliertes Symptom beweist keine Funktionsstörung."
   },

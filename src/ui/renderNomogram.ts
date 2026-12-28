@@ -44,7 +44,7 @@ export function printingNomograms() {
 
 export function drawSingleNomogramOnCanvas(
   canvas: HTMLCanvasElement,
-  result: CalculationResult,
+  result: Pick<CalculationResult, "pretestProbability">,
   ratio: number,
   post: number,
   color: string,

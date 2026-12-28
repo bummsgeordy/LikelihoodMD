@@ -1,0 +1,45 @@
+@import "./reference.css";
+
+.thyroid-model:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.thyroid-model :is(button,input,select) {
+  font: inherit;
+  color: var(--text);
+  background: white;
+  border: 1px solid #79958b;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: .45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.thyroid-model [hidden] { display: none; }
+.thyroid-model label { font-weight: 650; hyphens: auto; }
+.thyroid-model button { cursor: pointer; color: var(--accent-strong); font-weight: 600; }
+.thyroid-model button:hover { background: var(--brand-light, #edf4fa); }
+.thyroid-model button[aria-pressed="true"] { background: var(--accent-strong); color: white; }
+.thyroid-model :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.thyroid-model :is(select,canvas) { width: 100%; }
+.thyroid-model canvas { height: 370px; border: 1px solid var(--border); border-radius: 6px; }
+.thyroid-model select { height: 2.8rem; text-overflow: ellipsis; margin-top: .25rem; }
+#resetStudy { margin-top: .5rem; }
+.prior-input { display: grid; grid-template-columns: 1fr 6rem; align-items: center; gap: .35rem; margin-top: .8rem; }
+.prior-input input[type="range"] { grid-column: 1/-1; accent-color: var(--accent); width: 100%; margin: 0; padding: 0; }
+.symptom-outcomes, #bands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .65rem 0; }
+.symptom-outcomes strong, #bands strong { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+#observations, .symptom-outcomes span, #bands span { font-size: .94rem; }
+#priorError { color: var(--danger); }
+@media (max-width: 780px) {
+  .thyroid-model:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .thyroid-model canvas { height: 320px; }
+}
+@media print {
+  .thyroid-model button:not([aria-pressed="true"]), .prior-input, #singlePanel :is(select,label) { display:none; }
+  .thyroid-model:not([hidden]) { grid-template-columns: minmax(0,2fr) minmax(0,3fr); break-inside: avoid; }
+  .thyroid-model button[aria-pressed] { color: black; }
+  .thyroid-model canvas { height: 330px; }
+}

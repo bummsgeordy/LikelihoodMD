@@ -21,6 +21,13 @@ Die Strukturprüfung umfasst sämtliche kuratierten Datensammlungen. Bei den 34 
 | Schilddrüse | Die Malignitätsraten im [ACR-Entwicklungsdatensatz, Tabelle 1](https://doi.org/10.1210/jendso/bvaa031) sind keine lokalen Prävalenzen. Bei [MIBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC9221758/) ist die Einheit der vorselektierte Knoten, nicht die Person. Die [Dopplerstudie](https://pmc.ncbi.nlm.nih.gov/articles/PMC10522265/) betrifft die Abgrenzung Basedow gegenüber Thyreoiditis. |
 | Stabile KHK | Anatomische Obstruktion und funktionelle Ischämie nicht gleichsetzen. Schwelle und Referenzverfahren bei [PROMISE](https://pubmed.ncbi.nlm.nih.gov/30520944/), [COME-CCT](https://doi.org/10.1186/s13244-024-01702-y) und [Stress-MRT](https://pmc.ncbi.nlm.nih.gov/articles/PMC7391397/) getrennt ausgewiesen. Beim MRT vorrangig [Ricci et al., Abb. 1A](https://doi.org/10.1001/jamacardio.2023.1290): 30 Studien mit 7496 Personen, anatomischer Referenzstandard, nicht FFR. [ESC 2024](https://doi.org/10.1093/eurheartj/ehae177). |
 
+## Volltextabgleich vom 28. Dezember 2026
+
+- [Carlé et al., Eur J Endocrinol 2014;171:593–602](https://doi.org/10.1530/EJE-14-0481): Tabelle 2, 34 anamnestische Merkmale mit Häufigkeiten, LR für Vorliegen und Fehlen sowie diagnostischer Odds Ratio und 95%-Intervallen. Abbildung 3: sechs disjunkte Gruppen für die Anzahl der 13 ausgewählten Symptome. Keine Multiplikation korrelierter Beschwerden. Eigene Ansicht außerhalb der körperlichen Befunde und des Laborkatalogs. Die Fall-Kontroll-Auswahl (140:560) liefert keinen Prätestwert. Ziel ist eine manifeste Autoimmunhypothyreose; Auswahl und Auswertung des Scores erfolgten in derselben Stichprobe. [Altersanalyse derselben Kohorte](https://doi.org/10.1016/j.amjmed.2016.06.013), keine unabhängige Validierung.
+- [Willis, Family Practice 2026;43:cmag083](https://doi.org/10.1093/fampra/cmag083): Abbildungen 1–2 und mathematischer Anhang, eigene interaktive Berechnung der Entropiedifferenz für einen beobachteten Befund. Methodischer Beitrag, keine Testgütestudie. Getrennt davon: erwarteter Informationsgewinn über beide Testausgänge nach [Benish 2020](https://doi.org/10.3390/e22010097), nur für gemeinsam belegte Sensitivität und Spezifität. Weder Maß für den Patientennutzen noch Testempfehlung.
+
+Die Quellenprüfung ist keine fachliche Freigabe. Die beiden Ergänzungen verändern keine bestehenden LR-Profile oder Prätestannahmen.
+
 ## Korrigiert oder zurückgezogen
 
 | Bereich | Änderung und Beleg |

@@ -270,6 +270,7 @@ app.innerHTML = `
           </div>
           <select id="testSelect" hidden></select>
           <div class="finder-list" id="testRows" role="group" aria-labelledby="testCount"></div>
+          <a id="thyroidSymptoms" href="./hypothyreose/" hidden>Verdacht auf Hypothyreose: Symptome im Nomogramm vergleichen</a>
           <div id="practiceSteps"></div>
         </div>
       </section>
@@ -3503,6 +3504,7 @@ function renderMain(probabilityOnly = false): void {
   $("nomogramTitle").textContent = isComputable || profile.calculationMode === "binary-lr"
     ? "Nomogramm" : "Klinische Einordnung";
   const applicability = $("applicabilityNote");
+  $("thyroidSymptoms").hidden = test.id !== "thyroid-function-reflex";
   applicability.textContent = dDimerWarning(test.id, pretestProbability);
   applicability.classList.toggle("hidden", !applicability.textContent);
   $("probabilitySummary").classList.toggle("hidden", !result);

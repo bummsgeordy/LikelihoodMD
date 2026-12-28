@@ -14,7 +14,9 @@ const pages = [
   { id: "simulation", path: "simulation/", label: "Simulation / Vortrag" },
   { id: "about", path: "ueber/", label: "Über" },
 ];
-const routes = [...pages, ...guidePages];
+const routes = [...pages, ...guidePages,
+  { id: "thyroidSymptoms", path: "rechner/hypothyreose/", section: "main" },
+];
 
 // Generate ordinary relative links, including the active page, even without JavaScript.
 function navigation(current: typeof pages[number], root: string, subpage: boolean) {
@@ -85,7 +87,8 @@ export default defineConfig({
           if (!page) return html;
           const section = "section" in page ? pages.find(item => item.id === page.section)! : page;
           const root = "../".repeat(page.path.split("/").length - 1) || "./";
-          if ("section" in page) html = renderGuide(html, page);
+          const guide = guidePages.find(item => item.id === page.id);
+          if (guide) html = renderGuide(html, guide);
           const siteName = page.id === "start" ? `<script type="application/ld+json">${JSON.stringify({
             "@context": "https://schema.org", "@type": "WebSite", name: "LikelihoodMD", url: site,
             inLanguage: "de",

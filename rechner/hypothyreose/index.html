@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hypothyreose: Symptome und Likelihood Ratios | LikelihoodMD</title>
+    <meta name="description" content="Welche Beschwerden sprechen für eine manifeste Autoimmunhypothyreose? Einzelne Symptome und sechs Symptomgruppen nach Carlé im Nomogramm vergleichen.">
+    <link rel="icon" href="../../favicon.svg">
+    <link rel="stylesheet" href="../../src/thyroidSymptoms.css">
+  </head>
+  <body>
+    <!-- navigation -->
+    <main class="tool-page reference">
+      <header class="tool-heading">
+        <h1>Wie viel spricht für eine Hypothyreose?</h1>
+        <button id="printButton" type="button" class="print-action" hidden>Drucken</button>
+      </header>
+      <p class="tool-intro">Anamnese bei Verdacht auf eine <strong>manifeste Autoimmunhypothyreose</strong>. Nicht auf eine latente Hypothyreose übertragen. Beschwerden allein entscheiden nicht über die Labordiagnostik.</p>
+      <noscript>Für das interaktive Nomogramm ist JavaScript erforderlich.</noscript>
+      <section id="thyroidModel" class="reference-band thyroid-model" aria-label="Symptome nach Carlé" hidden>
+        <div>
+          <div class="mode-tabs" role="group" aria-label="Auswertung">
+            <button type="button" aria-pressed="true" id="singleMode">Einzelsymptom</button>
+            <button type="button" aria-pressed="false" id="bandMode">Anzahl der Symptome</button>
+          </div>
+          <div id="singlePanel">
+            <label for="symptom">Beschwerde</label>
+            <select id="symptom"></select>
+            <div class="symptom-outcomes" role="group" aria-label="Symptomstatus">
+              <button id="present" aria-pressed="true">Vorhanden <strong></strong><span></span></button>
+              <button id="absent" aria-pressed="false">Fehlt <strong></strong><span></span></button>
+            </div>
+            <p id="observations"></p>
+          </div>
+          <div id="bandPanel" hidden>
+            <details>
+              <summary>Welche 13 Beschwerden zählen?</summary>
+              <ul id="symptomList"></ul>
+              <p>Nur bei vollständiger Erhebung einordnen. Nicht erfragt bedeutet nicht fehlend.</p>
+            </details>
+            <div id="bands" role="group" aria-label="Anzahl der 13 Beschwerden und Nachtestwert"></div>
+            <p>Pro Gruppe gilt <strong>eine</strong> LR. Weder mit Einzelwerten noch mit anderen Gruppen multiplizieren.</p>
+          </div>
+          <p id="priorHint" class="units">Ausgangswert vor Berücksichtigung der Beschwerden. 5 % sind ein frei gewähltes Beispiel.</p>
+          <div class="prior-input">
+            <label for="prior">Prätestwahrscheinlichkeit (%)</label>
+            <input id="prior" inputmode="decimal" value="5" maxlength="12" aria-describedby="priorHint priorError">
+            <input type="range" min="0.000001" max="99.999999" step="any" value="5" aria-label="Prätestwahrscheinlichkeit in Prozent" id="priorSlider">
+          </div>
+        </div>
+        <div>
+          <h2 id="selectedTitle"></h2>
+          <p id="priorError" role="alert" hidden>Bitte einen Wert zwischen 0 und 100 % eingeben, ohne die beiden Grenzwerte.</p>
+          <canvas id="symptomChart" role="img"></canvas>
+          <p class="note" id="estimate"></p>
+          <p class="units" id="intervalNote">Die Spanne überträgt das 95%-Konfidenzintervall der LR auf den festen Ausgangswert. Sie erfasst nicht die Unsicherheit der Prätestannahme.</p>
+          <button type="button" id="resetStudy">Beispiel zurücksetzen</button>
+        </div>
+      </section>
+      <section class="reference-band columns" aria-label="Hintergrund der Studie">
+        <div>
+          <h2>Was leistet die Anamnese?</h2>
+          <p>81 % der Erkrankten und 41 % der Kontrollen berichteten Müdigkeit. Ihr Fehlen (LR− 0,33) sprach stärker gegen die Erkrankung als ihr Vorliegen (LR+ 1,96) dafür.</p>
+          <p>Von 34 Merkmalen waren 13 nach Korrektur für Mehrfachvergleiche häufiger. Im Median nannten Erkrankte fünf davon, Kontrollen zwei. Die Anzahl spiegelte die Höhe des TSH nicht zuverlässig wider.</p>
+          <details>
+            <summary>Aussagekraft und Grenzen des Scores</summary>
+            <p>Die Fläche unter der ROC-Kurve betrug 0,76 (95%-KI 0,72–0,80), mit Gewichtung jeweils 0,77 (0,73–0,82). Das ist keine Trefferquote. Auswahl und Prüfung erfolgten an denselben Personen.</p>
+            <p>5,7 % der Erkrankten nannten keine dieser Beschwerden. Nur 7,9 % der Erkrankten und 1,3 % der Kontrollen nannten mindestens zehn. Die Randgruppen sind entsprechend unsicher.</p>
+            <p>Die diagnostische Odds Ratio (DOR) beschreibt die Trennschärfe, nicht den Faktor für die Berechnung. Für den Vergleich ≥10 gegenüber 0 Beschwerden berichteten die Autoren eine Odds Ratio von 32,0 (95%-KI 8,6–126). Für 10–13 Symptome gilt dagegen die Gruppen-LR von 6,29.</p>
+          </details>
+        </div>
+        <div>
+          <h2>Für wen gelten die Zahlen?</h2>
+          <p>Dänische Fall-Kontroll-Studie: 140 neu Erkrankte (TSH im Median 54,5 mU/l) und 560 euthyreote Kontrollen, vergleichbar nach Alter, Geschlecht und Region. Das Verhältnis 1:4 wurde vorgegeben und liefert keine Prävalenz.</p>
+          <p>Rückblickende Selbstauskunft, unterschiedliche Fragezeiträume und mögliche Auswahlverzerrung. Die Beschwerden sind <a href="https://doi.org/10.1016/j.amjmed.2016.06.013">im höheren Alter weniger trennscharf</a>.</p>
+          <p><a href="https://doi.org/10.1530/EJE-14-0481">Carlé et al. (2014), European Journal of Endocrinology</a> · Tabelle 2 und Abbildung 3. Volltext abgeglichen, fachliche Freigabe offen.</p>
+          <a class="jump" href="../#untersuchung=hypothyreose">Körperliche Befunde</a>
+          <a class="jump" href="../#frage=thyroid-function">TSH und freie Hormone</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="../../src/thyroidSymptoms.ts"></script>
+  </body>
+</html>

@@ -28,7 +28,10 @@
   <section class="workbench" aria-labelledby="simulationTitle" tabindex="-1">
     <div class="sim-heading">
       <h2 id="simulationTitle">Ausgangswahrscheinlichkeit → Testinformation → Ergebnis</h2>
-      <a class="button" href="#testProfiles">LR-Vergleich</a>
+      <div class="sim-jumps">
+        <a class="button" href="#testProfiles">LR-Vergleich</a>
+        <a class="button" href="#informationsgewinn">Informationsgewinn</a>
+      </div>
     </div>
     <p id="simulationProfile"></p>
     <div class="simulation-grid">
@@ -42,6 +45,35 @@
       <section class="negative-panel"><h3>Negatives Testergebnis (LR−)</h3><canvas id="nomogramNegative" role="img"></canvas></section>
     </div>
     <p id="resultLine" class="result-line"></p><p id="resultAnnouncement" class="sr-only" aria-live="polite"></p>
+  </section>
+  <section class="band" id="informationsgewinn" tabindex="-1" aria-labelledby="informationTitle">
+    <h2 id="informationTitle">Was klärt ein neuer Befund?</h2>
+    <div class="scenario-grid">
+      <div>
+        <h3>Vier mögliche Diagnosen</h3>
+        <p>Im Lehrbeispiel von Willis schließen sich A bis D gegenseitig aus. Anfangs sind alle gleich wahrscheinlich. Ein Befund spricht für A. Der Rest verteilt sich gleichmäßig auf B, C und D.</p>
+        <div class="distribution" id="beforeFinding"><strong>Vorher</strong><div aria-hidden="true"></div><span>A bis D je 25 %</span></div>
+        <div class="distribution" id="afterFinding"><strong>Nachher</strong><div aria-hidden="true"></div><span>A 70 % · B, C und D je 10 %</span></div>
+        <label for="diagnosisShare">Wahrscheinlichkeit für A nach dem Befund</label>
+        <input type="range" min="25" max="100" step="3" value="70" id="diagnosisShare">
+        <p id="entropyResult">Unsicherheit: 2,00 → 1,36 Bit · Abnahme: 0,64 Bit</p>
+        <button id="resetEntropy" type="button">Beispiel mit 70 %</button>
+      </div>
+      <div>
+        <h3>Eine Verdachtsdiagnose: ja oder nein?</h3>
+        <p id="expectedBits"></p>
+        <button type="button" id="informationExample">1-mg-Dexamethason-Hemmtest in die Simulation übernehmen</button>
+        <p>Ein einzelnes Ergebnis kann zunächst mehr Unsicherheit schaffen. Der Mittelwert berücksichtigt, wie häufig positive und negative Ergebnisse zu erwarten sind. Er sagt nicht, ob die Untersuchung das Vorgehen verbessert.</p>
+        <details>
+          <summary>Wie hängen Bits und Wahrscheinlichkeit zusammen?</summary>
+          <p>Entropie misst, wie offen die Entscheidung zwischen den Möglichkeiten ist: H = −Σ p · log₂(p). Vier gleich wahrscheinliche Optionen ergeben 2 Bit, zwei ergeben 1 Bit. Die Differenz im Viererbeispiel gilt nur für den gezeigten Befund.</p>
+          <p>Ein Ereignis mit 1 % Wahrscheinlichkeit hat einen Überraschungswert von −log₂(0,01) ≈ 6,64 Bit. Ist es bei Erkrankten und Nichterkrankten gleich selten, ist die LR trotzdem 1.</p>
+          <p>Willis vergleicht auch 10 → 70 % mit 10 → 13 %. Im ersten Fall ist die Verschiebung größer. Bei nur zwei Möglichkeiten liegen aber beide Ergebnisse näher an 50 % als zuvor. Die Entropie steigt von 0,47 auf 0,88 bzw. 0,56 Bit.</p>
+          <p>Für den erwarteten Informationsgewinn ziehen wir die nach Ergebnishäufigkeit gewichtete Entropie nach dem Test von der Entropie vor dem Test ab.</p>
+        </details>
+        <p class="muted"><a href="https://doi.org/10.1093/fampra/cmag083">Willis (2026), Abb. 1–2 und Anhang</a> · Rechenbeispiel, keine klinischen Messdaten. <a href="https://doi.org/10.3390/e22010097">Benish (2020)</a> · mittlerer Informationsgewinn.</p>
+      </div>
+    </div>
   </section>
   <section class="band" id="testProfiles" tabindex="-1" aria-labelledby="examplesTitle">
     <h2 id="examplesTitle">Diagnostische Tests vergleichen</h2>

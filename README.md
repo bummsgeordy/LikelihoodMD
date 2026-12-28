@@ -27,6 +27,8 @@ Kategorische Befunde und klinische Abläufe bleiben ohne künstliche Posttestzah
 
 ## Ansichten
 
+- **[Anamnese bei Hypothyreose](https://likelihood.engert.me/rechner/hypothyreose/):** 34 Einzelmerkmale oder die Anzahl von 13 ausgewählten Beschwerden im Nomogramm. Die Gruppen-LR ersetzt die Einzelwerte. Der Startwert von 5 % ist ein frei gewähltes Lehrbeispiel.
+- **[Informationsgewinn](https://likelihood.engert.me/simulation/#informationsgewinn):** Wie verändert ein Befund die Unsicherheit zwischen vier Diagnosen? Daneben zeigt die Simulation den erwarteten Informationsgewinn vor einem binären Test, wenn Sensitivität und Spezifität gemeinsam vorliegen.
 - **Praxisbeispiele:** [Dexamethason-Hemmtest](https://likelihood.engert.me/tests/dexamethason-hemmtest/), [dritter Herzton](https://likelihood.engert.me/befunde/dritter-herzton/), [TRAK](https://likelihood.engert.me/tests/trak-morbus-basedow/) und [tTG-IgA](https://likelihood.engert.me/tests/zoeliakie-ttg-iga/). Jede Praxisfrage auf der Startseite öffnet direkt den voreingestellten Rechner. Die hier verlinkten Fachseiten erklären Testprofil, Grenzen und Quellen.
 - **Praxis:** 13 strukturierte Fragestellungen mit Voraussetzungen, Befundkonstellationen und Quellen. Primäre und zentrale Nebenniereninsuffizienz sowie die Achsenerholung nach Glukokortikoiden sind getrennt.
 - **Rechner:** Der LR-Vergleich stellt die Testprofile einer Erkrankung bei gleichem Prätest gegenüber. Eine Zeile öffnet die passenden Nomogramme, ohne den gemeinsamen Ausgangswert zu wechseln. Die reguläre Testauswahl berücksichtigt dagegen den jeweiligen Quellenkontext. Seltene Wahrscheinlichkeiten wie 0,006 % bleiben rechnerisch erhalten.

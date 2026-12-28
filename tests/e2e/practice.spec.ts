@@ -362,6 +362,8 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await tab.goto(origin + "/rechner/#untersuchung=hypothyreose");
     await expect(tab.locator("#physicalTopic")).toHaveText("Hypothyreose");
     await expect(tab.locator("#physicalNomogramPositive")).toBeVisible();
+    await tab.locator("#examHistory").click();
+    await expect(tab.locator("#symptomChart")).toHaveAttribute("aria-label", /9,4 %/);
     await tab.goto(origin + "/tests/dexamethason-hemmtest/");
     await tab.reload();
     await expect(tab.locator("#guideChart")).toHaveAttribute("aria-label", /35,6 %/);

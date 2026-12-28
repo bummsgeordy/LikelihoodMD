@@ -12,6 +12,7 @@ import {
   tryResolveLikelihoodRatios,
 } from "./lib/calculations";
 import { lectureCases } from "./lib/learning";
+import { expectedInformation, fourAlternatives } from "./lib/information";
 import { drawNomogramCanvases, prepareNomogramPrint } from "./ui/renderNomogram";
 import { renderFrequencyTree } from "./ui/frequencyTree";
 import { element as el, sourceLink } from "./ui/dom";
@@ -22,6 +23,32 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
   document.getElementById(id) as T;
 const input = (id: string) => $<HTMLInputElement>(id);
 const select = (id: string) => $<HTMLSelectElement>(id);
+const bits = (v: number, digits = 2) => v.toFixed(digits).replace(".", ",") + " Bit";
+const diagnosisShare = input("diagnosisShare");
+function drawDistribution(id: string, shares: number[]) {
+  const bar = $(id).querySelector("div")!;
+  bar.replaceChildren(...shares.map((share, i) => {
+    const part = el("span", share >= 0.1 ? "ABCD"[i] : "");
+    part.style.width = (100 * share) + "%";
+    return part;
+  }));
+}
+function showInformationExample() {
+  const example = fourAlternatives(diagnosisShare.valueAsNumber / 100);
+  drawDistribution("afterFinding", example.distribution);
+  $("afterFinding").querySelector(":scope > span")!.textContent =
+    "A " + diagnosisShare.value + " % · B, C und D je " + Math.round(100 * example.distribution[1]) + " %";
+  diagnosisShare.setAttribute("aria-valuetext", diagnosisShare.value + " %");
+  $("entropyResult").textContent = "Unsicherheit: " + bits(example.before) + " → " +
+    bits(example.after) + " · Abnahme: " + bits(example.reduction);
+}
+drawDistribution("beforeFinding", [0.25, 0.25, 0.25, 0.25]);
+diagnosisShare.oninput = showInformationExample;
+$("resetEntropy").onclick = () => {
+  diagnosisShare.value = diagnosisShare.defaultValue;
+  showInformationExample();
+};
+showInformationExample();
 const profiles = tests.flatMap((t) => t.evidenceProfiles);
 select("exampleSelect").add(
   new Option("Freies LR-Szenario (keine klinische Testgüte)", ""),
@@ -156,6 +183,7 @@ function render() {
   input("lrPositiveNumber").setAttribute("aria-invalid", String(plus === null));
   input("lrNegativeNumber").setAttribute("aria-invalid", String(minus === null));
   if (!valid) {
+    $("expectedBits").textContent = "Keine Berechnung bei ungültiger Eingabe.";
     $("parameterMode").textContent = "";
     $("resultAnnouncement").textContent = "";
     $("resultLine").textContent = "Keine Berechnung bei ungültiger Eingabe.";
@@ -185,6 +213,12 @@ function render() {
     { direction: "none" },
   );
   $("resultLine").textContent = summarize(profile, p);
+  const information = expectedInformation(profile, p);
+  $("expectedBits").textContent = information
+    ? $("simulationProfile").textContent + " bei " + formatPercent(p) + " Prätest: im Mittel " +
+      bits(information.before, 3) + " → " + bits(information.after, 3) +
+      ". Erwarteter Informationsgewinn: " + bits(information.reduction, 3) + "."
+    : "Für den Mittelwert verwenden wir nur Profile mit gemeinsam belegter Sensitivität und Spezifität. Für diese Auswahl fehlen solche Daten.";
   const other =
     mode === "profile"
       ? profiles.find(
@@ -297,6 +331,10 @@ document.querySelectorAll("input").forEach((i) =>
   }),
 );
 select("exampleSelect").addEventListener("change", selectExample);
+$("informationExample").onclick = () => {
+  select("exampleSelect").value = "dst-1mg-statpearls";
+  selectExample();
+};
 let exam: ReturnType<typeof import("./ui/physicalExam").mountPhysicalExam> | undefined;
 let findingId = thirdHeartSoundId;
 const examView = "#ansicht=untersuchung";

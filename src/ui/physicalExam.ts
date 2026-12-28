@@ -169,6 +169,7 @@ export function mountPhysicalExam(
         <button type="button" class="exam-link exam-down">LR-Vergleich</button>
       </div>
       <h2 id="physicalFindingHint"></h2>
+      <a id="examHistory" href="../rechner/hypothyreose/" hidden>Anamnese: Wie stark sprechen Beschwerden für eine Hypothyreose?</a>
       <p class="exam-context" id="physicalContext" hidden></p>
       <div class="exam-prior">
         <label for="physicalPretestNumber">Prätestwahrscheinlichkeit</label>
@@ -470,6 +471,7 @@ export function mountPhysicalExam(
       el("strong", topic.label),
     );
     at("#physicalFindingHint").textContent = selected.findingLabel;
+    at("#examHistory").hidden = selected.conditionId !== "hypothyreose";
     const isPrognosis = selected.endpointType === "prognosis";
     const priorLabel = isPrognosis ? "Ausgangsrisiko" : "Prätestwahrscheinlichkeit";
     at('label[for="physicalPretestNumber"]').textContent = priorLabel;
