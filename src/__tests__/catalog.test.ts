@@ -98,6 +98,9 @@ describe('catalog helpers', () => {
     }
   });
   it('keeps clinically incompatible groups separate', () => {
+    const practice = "ambulant-pneumologie";
+    expect(catalogContexts(tests[0] as DiagnosticTest, all, [practice], practice))
+      .toEqual([{ settingIds: [practice], assumption: undefined }]);
     const forTest = (id: string) => contexts((tests as DiagnosticTest[]).find(t => t.id === id)!);
     expect(forTest("ntprobnp-af").map(c => c.assumption?.id)).toEqual(["heart-failure-ntprobnp-af"]);
     expect(forTest("ntprobnp").flatMap(c => c.settingIds)).not.toContain("klinik-notaufnahme");

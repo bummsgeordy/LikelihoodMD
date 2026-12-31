@@ -17,6 +17,8 @@ test("Gemeinsamer Prätest, Sortierung und Sprung zum gewählten Nomogramm", asy
     expect(box.y).toBeGreaterThan(chart.y + chart.height);
     expect(await section.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
+  await expect(section.getByRole("button", {name: "Nach Fragestellung"})).toHaveAttribute("aria-pressed", "true");
+  await section.getByRole("button", {name: "Hohe LR+ zuerst"}).click();
   await expect(rows.first()).toHaveAttribute("data-profile", "lnsc-meta-analysis");
   await section.getByRole("button", {name: "Niedrige LR− zuerst"}).click();
   await expect(rows.first()).toHaveAttribute("data-profile", "dst-1mg-statpearls");
@@ -38,9 +40,14 @@ test("Gemeinsamer Prätest, Sortierung und Sprung zum gewählten Nomogramm", asy
   await page.locator('[data-finder="search"]').click();
   await page.locator("#conditionSelect").selectOption("primarer-hyperaldosteronismus");
   await page.locator("#settingSelect").selectOption("hausarztpraxis");
-  await section.locator('[data-profile="saline-infusion-lcms-prosaldo"]').click();
   await expect(page.locator("#pretestNumber")).toHaveValue("5,9");
-  await expect(page.locator("#summaryTest")).toContainText("Manuelle Arbeitsannahme");
+  const sit = section.locator('[data-profile="saline-infusion-lcms-prosaldo"]');
+  await expect(sit).toContainText("Andere Ausgangslage");
+  await expect(sit.locator(".lr-plot")).toBeHidden();
+  await sit.click();
+  await expect(page.locator("#pretestNumber")).toHaveValue("32,9");
+  await expect(page.locator("#summaryTest")).toContainText("Übertragene Studiendaten");
+  await expect(sit.locator(".lr-plot")).toBeVisible();
   await page.locator("#conditionSelect").selectOption("chronische-nierenkrankheit");
   await expect(rows).toHaveCount(0);
   expect((await section.boundingBox())!.width).toBeGreaterThan(300);

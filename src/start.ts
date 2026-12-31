@@ -41,7 +41,7 @@ function renderExample() {
       ? `Trotz negativem Test bleibt hier eine Wahrscheinlichkeit von ${formatPercent(postNegative)}.`
       : `Ein positiver Test erhöht die Wahrscheinlichkeit auf ${formatPercent(postPositive)}. Die Erkrankung ist damit noch nicht bestätigt.`;
   insight.textContent = "Fiktives Beispiel: " + takeaway;
-  previewLink.hash = prior === simulationExample.prior ? "" : `praetest=${prior * 100}`;
+  previewLink.hash = prior === simulationExample.prior ? "" : prior === .5 ? "beispiel=gleichstand" : "beispiel=selten";
 }
 
 function showResume() {

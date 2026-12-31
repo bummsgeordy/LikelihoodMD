@@ -131,8 +131,8 @@ describe("user data export", () => {
       },
     });
     expect(loadState()).toMatchObject({
-      pretestInputSource: "illustrative",
-      manualPretestPercent: 5,
+      pretestInputSource: "assumption",
+      manualPretestPercent: 0,
       pretestInputVersion: 2,
     });
   });
@@ -152,6 +152,17 @@ describe("user data export", () => {
     });
   });
 
+  it("distinguishes known, old and malformed physical priors", () => {
+    const saved: Record<string, unknown> = { ...defaultState, physicalInputSource: undefined, physicalPretestPercent: 12.5 };
+    vi.stubGlobal("window", { localStorage: { getItem: () => JSON.stringify(saved) } });
+    expect(loadState()).toMatchObject({physicalPretestPercent: 12.5, physicalInputSource: "restored"});
+    saved.physicalInputSource = "manual";
+    expect(loadState().physicalInputSource).toBe("manual");
+    for (const invalid of [-1, 120, "15", null]) {
+      saved.physicalPretestPercent = invalid;
+      expect(loadState()).toMatchObject({physicalPretestPercent: null, physicalInputSource: "unset"});
+    }
+  });
   it("does not replace a deliberately cleared input with an illustrative value after reload", () => {
     const previous = {
       ...defaultState,

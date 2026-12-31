@@ -7783,20 +7783,23 @@
     "id": "atemgeraeusche-und-stimmfremitus-reduced-vocal-fremitus-detecting-pleural-effusion-in-hosp",
     "systemId": "lunge-thorax",
     "conditionId": "atemgeraeusche-und-stimmfremitus",
-    "findingLabel": "Abgeschwächter Stimmfremitus bei stationärer Behandlung · Pleuraerguss",
+    "findingLabel": "Stimmfremitus oder Stimmresonanz? Zuordnung ungeklärt · Pleuraerguss",
+    "withheld": {
+      "reason": "Keine Rechnung: Der bisherige Eintrag nennt Stimmfremitus, die Zahlen entsprechen jedoch der abgehörten Stimmresonanz in der Vergleichsstudie. Bis zur Prüfung der Buchstelle bitte nach der tatsächlich verwendeten Methode unterscheiden.",
+      "alternatives": [
+        "pleuraerguss-reduced-tactile-fremitus",
+        "pleuraerguss-diminished-vocal-resonance"
+      ]
+    },
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
-      "value": 6.5,
-      "notReported": false,
-      "ciLow": 4.4,
-      "ciHigh": 9.6
+      "value": null,
+      "notReported": false
     },
     "lrNegative": {
-      "value": 0.3,
-      "notReported": false,
-      "ciLow": 0.2,
-      "ciHigh": 0.4
+      "value": null,
+      "notReported": false
     },
     "pretestRange": {
       "low": 20,
@@ -10138,7 +10141,7 @@
     "id": "copd-forced-expiratory-time-3-9-seconds",
     "systemId": "lunge-thorax",
     "conditionId": "copd",
-    "findingLabel": "Forcierte Exspirationszeit 3–9 s",
+    "findingLabel": "Forcierte Exspirationszeit 3 bis < 9 s",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -11470,7 +11473,7 @@
     "id": "pleuraerguss-reduced-tactile-fremitus",
     "systemId": "lunge-thorax",
     "conditionId": "pleuraerguss",
-    "findingLabel": "Abgeschwächter Stimmfremitus",
+    "findingLabel": "Abgeschwächter Stimmfremitus (getastet)",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {
@@ -11602,7 +11605,7 @@
     "id": "pleuraerguss-diminished-vocal-resonance",
     "systemId": "lunge-thorax",
     "conditionId": "pleuraerguss",
-    "findingLabel": "Abgeschwächte Stimmresonanz",
+    "findingLabel": "Abgeschwächte Stimmresonanz (abgehört)",
     "positiveCriterion": "Befund vorhanden bzw. Kriterium erfüllt",
     "negativeCriterion": "Befund nicht vorhanden bzw. Kriterium nicht erfüllt",
     "lrPositive": {

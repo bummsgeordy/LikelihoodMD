@@ -11,11 +11,13 @@ import {
 } from "./app/practice";
 import { renderPractice, renderProfileCategories } from "./ui/renderPractice";
 import { mountTestFinder } from "./ui/testFinder";
+import { mountCaseFinder } from "./ui/caseFinder";
 import { diagnosticExamples, heartSoundPriorPercent } from "./app/practiceExamples";
 import { testContext, type Hit } from "./app/testFinder";
 import { element, sourceLink } from "./ui/dom";
 import { purposeLabel, qualityLabel, renderResultEvidence } from "./ui/resultEvidence";
 import { mountTestComparison } from "./ui/lrComparison";
+import { priorScope } from "./app/lrComparison";
 import type { PracticeQuestion } from "./types";
 import clinicalSettingsRaw from "./data/clinical-settings.json";
 import conditionsRaw from "./data/conditions.json";
@@ -28,11 +30,11 @@ import {
   clamp,
   clampProbabilityPercent,
   describeResult,
+  decimalInput,
   formatPercent,
   formatRatio,
   likelihoodRatiosFromSensitivitySpecificity,
   tryResolveLikelihoodRatios,
-  posttestProbability,
   parseProbabilityPercent,
   parseRangePercent,
 } from "./lib/calculations";
@@ -42,6 +44,7 @@ import {
   estimateOriginLabel,
   isEligiblePretest,
   pretestRangeLabel,
+  posttestRanges,
   startingPretestInput,
   resolveAssumption,
   modifierPreviewProbability,
@@ -172,10 +175,16 @@ function exampleFragment() {
   const params = new URLSearchParams(location.hash.slice(1));
   return params.size === 1 ? params.get("beispiel") : null;
 }
-const topic = topicLink();
-const requestedExample = topic ? null : exampleFragment() ?? new URLSearchParams(location.search).get("beispiel");
+const directPractice = new URLSearchParams(location.hash.slice(1)).has("praxis");
+const topic = directPractice ? undefined : topicLink();
+const hashExamples = new URLSearchParams(location.hash.slice(1));
+const oldExamples = new URLSearchParams(location.search).getAll("beispiel");
+const requestedExample = directPractice || topic ? null :
+  hashExamples.has("beispiel") ? exampleFragment() ?? "" :
+  oldExamples.length > 1 ? "" : oldExamples[0] ?? null;
 const example = diagnosticExamples.find(item => item.slug === requestedExample);
 const heartSoundExample = requestedExample === "herzton";
+const invalidExample = requestedExample !== null && !example && !heartSoundExample;
 if (example) state.appMode = "diagnostic-tests";
 if (heartSoundExample) state.appMode = "physical-exam";
 let selectedCatalogRowKey = "";
@@ -217,6 +226,7 @@ app.innerHTML = `
       </section>
     </header>
 
+    <div id="caseFinder"></div>
     <div class="clinical-path">
       <span class="clinical-origin"><a href="https://piav.engert.me/symptome/" referrerpolicy="no-referrer" title="Symptome und Befunde in TANTE PIAV erkunden">Symptom</a> <span>→ Verdachts<wbr>diagnose</span></span>
       <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
@@ -246,6 +256,9 @@ app.innerHTML = `
             <button type="button" data-finder="questions" aria-pressed="false">C · Fragen</button>
           </div>
           <div id="finderAreas" role="group" aria-label="Fachgebiete"></div>
+          <details id="finderCases">
+            <summary>Ambulante Pneumologie · 4 Praxisfragen</summary>
+          </details>
           <div id="finderSearch" hidden>
             <label class="finder-query"><input type="search" id="testQuery" autocomplete="off" placeholder="z. B. Atemnot, D-Dimer, ARR" aria-label="Beschwerde, Erkrankung oder Test"></label>
             <p class="finder-info" id="matchCount" role="status"></p>
@@ -351,7 +364,7 @@ app.innerHTML = `
               <input id="pretestRange" type="range" min="0" max="100" step="any">
               <button id="pretestSuggestionMarker" class="pretest-suggestion-marker" type="button" aria-label="Vorgeschlagene Prätestwahrscheinlichkeit übernehmen"></button>
             </div>
-            <input id="pretestNumber" class="pretest-number-input" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent">
+            <input id="pretestNumber" class="pretest-number-input" type="text" inputmode="decimal" autocomplete="off" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="pretestSuggestionHint pretestInputError">
           </div>
           <p id="pretestInputError" class="warning" role="status"></p><p class="pretest-suggestion-hint" id="pretestSuggestionHint"></p>
           <button id="useExamplePretestButton" class="secondary-button compact-button hidden" type="button">Lehrbeispiel mit 5 % verwenden</button>
@@ -489,7 +502,7 @@ app.innerHTML = `
         </div>
         <p class="muted">Korrekturen bleiben lokale Vorschläge. Eine Quellenangabe ersetzt keine fachliche Freigabe.</p>
         <div class="admin-filter-grid">
-          <div class="field full"><label for="catalogSearchInput">Textsuche</label><input id="catalogSearchInput" type="search" placeholder="Erkrankung, Test, Quelle, Setting, Begründung ..."></div>
+          <div class="field full"><label for="catalogSearchInput">Textsuche</label><input id="catalogSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Erkrankung, Test, Quelle, Setting, Begründung ..."></div>
           <div class="field"><label for="catalogDomainFilter">Datenbereich</label><select id="catalogDomainFilter"><option value="all">Alle</option><option value="diagnostic-tests">Diagnostische Tests</option><option value="physical-exam">Körperliche Untersuchung</option></select></div>
           <div class="field"><label for="catalogConditionFilter">Erkrankung</label><select id="catalogConditionFilter"></select></div>
           <div class="field"><label for="catalogSettingFilter">Setting</label><select id="catalogSettingFilter"></select></div>
@@ -862,6 +875,7 @@ function settingIdForLabel(setting: string): string {
   if (normalized.includes("hausarzt")) return "hausarztpraxis";
   if (normalized.includes("notaufnahme")) return "klinik-notaufnahme";
   if (normalized.includes("kardiologie")) return "ambulant-kardiologie";
+  if (normalized.includes("pneumologie")) return "ambulant-pneumologie";
   if (normalized.includes("endokrinologie")) return "ambulant-endokrinologie";
   if (normalized.includes("diabetologie")) return "ambulant-diabetologie";
   if (normalized.includes("nephrologie") || normalized.includes("hypertonie"))
@@ -912,9 +926,13 @@ function settingsForCondition(conditionId: string): ClinicalSetting[] {
       .filter((assumption) => assumption.conditionId === conditionId)
       .map((assumption) => assumption.settingId),
   );
-  return allSettings().filter(
+  const settings = allSettings().filter(
     (setting) => generalIds.has(setting.id) || conditionIds.has(setting.id),
   );
+  if (conditionId !== "tiefe-venenthrombose") return settings;
+  return settings.map(setting => setting.id === "klinik-notaufnahme"
+    ? { ...setting, label: setting.label + " · TVT-Modell: mittlere Wahrscheinlichkeit" }
+    : setting);
 }
 
 function ensureSettingMatchesCondition(conditionId: string): void {
@@ -942,7 +960,7 @@ function getSelectedCondition(): ClinicalCondition {
 
 function getSelectedSetting(): ClinicalSetting {
   return (
-    allSettings().find((setting) => setting.id === state.selectedSettingId) ??
+    settingsForCondition(state.selectedConditionId).find((setting) => setting.id === state.selectedSettingId) ??
     allSettings()[0]
   );
 }
@@ -1023,10 +1041,11 @@ function resolvePretestAssumption(): PretestResolution {
 
 function resetPretestForContext(): void {
   $("pretestInputError").textContent = "";
-  Object.assign(
-    state,
-    startingPretestInput(resolvePretestAssumption().assumption),
-  );
+  const next = startingPretestInput(resolvePretestAssumption().assumption);
+  Object.assign(state, next);
+  // The field can receive focus and a selection before the scheduled chart render.
+  controls.pretestNumber.value = next.pretestInputSource === "unset"
+    ? "" : formatPretestPercentInput(next.manualPretestPercent, true);
   state.pretestInterferencesOpen = false;
 }
 
@@ -1131,46 +1150,15 @@ function modifierImpact(
   };
 }
 
-function snapPretestPercent(percent: number): number {
-  return clampProbabilityPercent(percent);
-}
-function parsePretestPercentInput(value: string): number | null {
-  return parseProbabilityPercent(value);
-}
-function formatPretestPercentInput(percent: number): string {
-  return Number.isFinite(percent)
-    ? percent.toLocaleString("de-DE", {
-        maximumFractionDigits: 8,
-        useGrouping: false,
-      })
-    : "";
+
+function formatPretestPercentInput(percent: number, sourced = false): string {
+  // Avoid implying that a study proportion estimates an individual to ten decimals.
+  return sourced && percent >= 0.1 && percent < 99.995
+    ? percent.toLocaleString("de-DE", { maximumFractionDigits: 2, useGrouping: false })
+    : decimalInput(percent);
 }
 
-function commitPretestNumberInput(options: {
-  snap: boolean;
-  render: boolean;
-}): void {
-  const parsed = parsePretestPercentInput(controls.pretestNumber.value);
-  if (
-    (parsed == null && state.pretestInputSource === "unset") ||
-    (parsed === state.manualPretestPercent &&
-      state.pretestInputSource !== "unset")
-  )
-    return;
-  if (parsed == null) {
-    controls.pretestNumber.value = formatPretestPercentInput(Number.NaN);
-    state.pretestInputSource = "unset";
-    saveAndRender();
-    return;
-  }
-  state.pretestInputSource = "manual";
-  state.manualPretestPercent = options.snap
-    ? snapPretestPercent(parsed)
-    : clampProbabilityPercent(parsed);
-  if (options.render) {
-    saveAndRender();
-  }
-}
+
 
 function useSuggestedPretest(): void {
   const resolution = resolvePretestAssumption();
@@ -1448,8 +1436,11 @@ function loadCatalogFilters(): void {
     const parsed = JSON.parse(
       window.localStorage.getItem(CATALOG_FILTER_KEY) ?? "{}",
     ) as Record<string, string>;
-    controls.catalogSearchInput.value =
-      parsed.search ?? controls.catalogSearchInput.value;
+    // Keep filters, but do not restore or retain free text from older versions.
+    if ("search" in parsed) {
+      delete parsed.search;
+      window.localStorage.setItem(CATALOG_FILTER_KEY, JSON.stringify(parsed));
+    }
     controls.catalogDomainFilter.value =
       parsed.domain ?? controls.catalogDomainFilter.value;
     controls.catalogConditionFilter.value =
@@ -1475,7 +1466,6 @@ function loadCatalogFilters(): void {
 
 function saveCatalogFilters(): void {
   const filters = {
-      search: controls.catalogSearchInput.value,
       domain: controls.catalogDomainFilter.value,
       conditionId: controls.catalogConditionFilter.value,
       settingId: controls.catalogSettingFilter.value,
@@ -1494,7 +1484,7 @@ function saveCatalogFilters(): void {
 }
 
 function setBar(element: HTMLElement, probability: number): void {
-  element.style.width = `${Number.isFinite(probability) ? clamp(probability * 100, 0, 100).toFixed(1) : 0}%`;
+  element.style.width = `${Number.isFinite(probability) ? clamp(probability * 100, 0, 100) : 0}%`;
 }
 
 function renderScenarioBanner(profile: EvidenceProfile): void {
@@ -1578,7 +1568,9 @@ function renderPretestInputHint(resolution: PretestResolution): void {
     resolution.assumption.sourceCheck?.status === "verified"
       ? "Für diese Kategorie ist kein numerischer Startwert vorgesehen."
       : state.pretestInputSource === "unset"
-        ? "Prätest noch nicht festgelegt."
+        ? (getSelectedSetting().reason ?? (state.selectedTestId === "compression-ultrasound-dvt"
+          ? "Für proximale TVT fehlt in dieser Auswahl ein eigener Ausgangswert. Keine Übernahme aus allen Beinvenenthrombosen oder nach D-Dimer."
+          : "Prätest noch nicht festgelegt."))
         : state.pretestInputSource === "manual"
           ? "Manuelle Arbeitsannahme; nicht als gemessene Prävalenz ausgewiesen."
           : state.pretestInputSource === "illustrative"
@@ -1587,7 +1579,13 @@ function renderPretestInputHint(resolution: PretestResolution): void {
               ? "Startreferenz der genannten Population; keine individuelle Verlaufs- oder Rezidivwahrscheinlichkeit."
               : resolution.assumption.origin === "expert-estimate"
                 ? "Unvalidierte Arbeitsannahme, keine gemessene Prävalenz."
-                : "Startwert gilt nur für die unten genannte Population.";
+                : resolution.assumption.settingId === "general"
+                  ? "Übertragene Referenz, keine Messung im gewählten Setting. Vergleichbarkeit prüfen."
+                  : "Startwert gilt nur für die unten genannte Population.";
+  if (state.pretestInputSource !== "unset" &&
+      (state.manualPretestPercent === 0 || state.manualPretestPercent === 100)) {
+    controls.pretestSuggestionHint.textContent += " Bei 0 oder 100 % kann keine endliche positive LR die Annahme ändern. Das ist keine diagnostische Gewissheit.";
+  }
   controls.pretestSuggestionHint.classList.toggle(
     "is-example",
     state.pretestInputSource === "illustrative",
@@ -2591,7 +2589,7 @@ function catalogRows(): CatalogRow[] {
     );
     if (!test) return [];
     const conditionId = conditionIdForTest(test);
-    const contexts = catalogTools!.catalogContexts(test, assumptions, settingsForCondition(conditionId).map(s => s.id));
+    const contexts = catalogTools!.catalogContexts(test, assumptions, settingsForCondition(conditionId).map(s => s.id), controls.catalogSettingFilter.value);
     const ratios = tryResolveLikelihoodRatios(profile);
     return contexts.map(({ assumption, settingIds }) => {
       const eligible = assumption && isEligiblePretest(assumption);
@@ -2602,7 +2600,7 @@ function catalogRows(): CatalogRow[] {
       const cells = [
         "Test / Evidenzprofil",
         test.condition,
-        assumption?.setting ?? "Keine Prätest-Annahme",
+        assumption?.setting ?? (clinicalSettings.find(s => s.id === settingIds[0] && s.manualOnly)?.label ?? "") + " · Keine Prätest-Annahme",
         eligible ? formatPercent(assumption.probability) : "–",
         modifierSummaryForCondition(conditionId, test.id),
         test.name,
@@ -2679,15 +2677,15 @@ function catalogRows(): CatalogRow[] {
       "Körperlicher Befund",
       condition?.label ?? finding.conditionId,
       system?.label ?? finding.systemId,
-      `McGee: ${formatPhysicalPretestRange(finding)}`,
+      finding.withheld ? "–" : `McGee: ${formatPhysicalPretestRange(finding)}`,
       "–",
       finding.findingLabel,
       finding.endpointType === "prognosis" ? "Prognose nach McGee" : "Untersuchungsbefund nach McGee",
       finding.positiveCriterion,
       "–",
       "–",
-      formatPhysicalLr(finding.lrPositive),
-      formatPhysicalLr(finding.lrNegative),
+      finding.withheld ? "zurückgestellt" : formatPhysicalLr(finding.lrPositive),
+      finding.withheld ? "zurückgestellt" : formatPhysicalLr(finding.lrNegative),
       "nicht berichtet",
       reviewLabel(finding.reviewStatus),
       qualityLabel("unclear"),
@@ -2720,8 +2718,8 @@ function catalogRows(): CatalogRow[] {
       detail: {
         title: `Körperlicher Befund: ${finding.findingLabel}`,
         sources: source,
-        population: `Prätestbereich nach McGee: ${formatPhysicalPretestRange(finding)}.`,
-        rationale: `Kriterium erfüllt: LR+ ${formatPhysicalLr(finding.lrPositive)}. Kriterium nicht erfüllt: LR− ${formatPhysicalLr(finding.lrNegative)}.`,
+        population: finding.withheld ? "Zuordnung offen" : `Prätestbereich nach McGee: ${formatPhysicalPretestRange(finding)}.`,
+        rationale: finding.withheld?.reason ?? `Kriterium erfüllt: LR+ ${formatPhysicalLr(finding.lrPositive)}. Kriterium nicht erfüllt: LR− ${formatPhysicalLr(finding.lrNegative)}.`,
         limitations: finding.limitations,
         reviewNote: finding.reviewNote,
       },
@@ -3129,41 +3127,28 @@ function renderPosttestUncertainty(
     state.pretestInputSource === "assumption" &&
     assumption.probability != null &&
     Math.abs(result.pretestProbability - assumption.probability) < 1e-12;
-  const pretestLow = usesSuggestedPretest
-    ? (assumption.rangeLow ?? result.pretestProbability)
-    : result.pretestProbability;
-  const pretestHigh = usesSuggestedPretest
-    ? (assumption.rangeHigh ?? result.pretestProbability)
-    : result.pretestProbability;
-  const positiveLow = profile.lrPositiveInterval?.low ?? result.lrPositive;
-  const positiveHigh = profile.lrPositiveInterval?.high ?? result.lrPositive;
-  const negativeLow = profile.lrNegativeInterval?.low ?? result.lrNegative;
-  const negativeHigh = profile.lrNegativeInterval?.high ?? result.lrNegative;
-  const hasRange =
-    (usesSuggestedPretest && assumption.rangeLow != null) ||
-    (usesSuggestedPretest && assumption.rangeHigh != null) ||
-    profile.lrPositiveInterval != null ||
-    profile.lrNegativeInterval != null;
-  controls.uncertaintySummary.classList.toggle("hidden", !hasRange);
-  if (!hasRange) return;
-  const postPositiveLow = posttestProbability(pretestLow, positiveLow);
-  const postPositiveHigh = posttestProbability(pretestHigh, positiveHigh);
-  const postNegativeLow = posttestProbability(pretestLow, negativeLow);
-  const postNegativeHigh = posttestProbability(pretestHigh, negativeHigh);
-  const variesPretest = pretestLow !== pretestHigh;
-  const variesLR = positiveLow !== positiveHigh || negativeLow !== negativeHigh;
-  const bounds = (low: number, high: number) => {
+  const prior = usesSuggestedPretest && assumption.rangeLow != null && assumption.rangeHigh != null
+    ? {low: assumption.rangeLow, high: assumption.rangeHigh} : undefined;
+  const positive = posttestRanges(result.pretestProbability, result.lrPositive, prior, profile.lrPositiveInterval);
+  const negative = posttestRanges(result.pretestProbability, result.lrNegative, prior, profile.lrNegativeInterval);
+  const bounds = ({ low, high }: { low: number; high: number }) => {
     const from = formatPercent(low);
     const to = formatPercent(high);
     return from === to ? from : from + "–" + to;
   };
-  $("positiveRange").textContent = bounds(postPositiveLow, postPositiveHigh);
-  $("negativeRange").textContent = bounds(postNegativeLow, postNegativeHigh);
-  $("rangeBasis").textContent = variesPretest && variesLR
-    ? "Kombinierte Grenzen von Prätestbereich und LR-Intervallen, kein gemeinsames 95-%-Konfidenzintervall."
-    : variesPretest
-      ? "Die Ausgangswahrscheinlichkeit variiert im angegebenen Prätestbereich. Die LR bleiben gleich."
-      : "Die Ausgangswahrscheinlichkeit bleibt gleich. Die Spanne ergibt sich aus den verfügbaren LR-Intervallen.";
+  const describe = ({varyingPrior, varyingLR}: ReturnType<typeof posttestRanges>) => [
+    varyingPrior && "Vortest variiert: " + bounds(varyingPrior),
+    varyingLR && "LR variiert: " + bounds(varyingLR),
+  ].filter(Boolean).join("\n");
+  const show = Boolean(positive.varyingPrior || positive.varyingLR || negative.varyingLR);
+  controls.uncertaintySummary.classList.toggle("hidden", !show);
+  $("positiveRange").textContent = show ? describe(positive) || "Keine Spanne belegt" : "";
+  $("negativeRange").textContent = show ? describe(negative) || "Keine Spanne belegt" : "";
+  $("rangeBasis").textContent = !show ? "" : [
+    positive.varyingPrior && pretestRangeLabel(assumption) + " bei fester LR.",
+    (positive.varyingLR || negative.varyingLR) && "LR-Intervall bei festem Vortestwert.",
+    "Kein individuelles Vertrauensintervall.",
+  ].filter(Boolean).join(" ");
 }
 
 function drawNomogram(result: CalculationResult): void {
@@ -3202,17 +3187,16 @@ function currentCalculation(): {
   const test = getSelectedTest();
   const profile = getSelectedProfile();
   const pretestResolution = resolvePretestAssumption();
-  const manualProbability =
-    state.pretestInputSource === "unset"
-      ? Number.NaN
-      : state.manualPretestPercent / 100;
-  const outcome = calculateProfileOutcome(profile, manualProbability);
+  const pretestProbability = state.pretestInputSource === "assumption"
+    ? pretestResolution.probability
+    : state.pretestInputSource === "unset" ? Number.NaN : state.manualPretestPercent / 100;
+  const outcome = calculateProfileOutcome(profile, pretestProbability);
   return {
     test,
     profile,
     assumption: pretestResolution.assumption,
     pretestResolution,
-    pretestProbability: manualProbability,
+    pretestProbability,
     result: outcome.status === "computed" ? outcome.result : null,
     notComputableReason:
       outcome.status === "not-computable" ? outcome.reason : undefined,
@@ -3243,12 +3227,13 @@ function updateExamContinuation() {
 function renderPhysicalMain(): void {
   if (!examModule) return;
   if (!exam) {
-    exam = examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent) => {
+    exam = examModule.mountPhysicalExam(controls.physicalExamGrid, (finding, percent, source) => {
       const changed = state.selectedPhysicalFindingId !== finding.id;
       state.selectedPhysicalSystemId = finding.systemId;
       state.selectedPhysicalConditionId = finding.conditionId;
       state.selectedPhysicalFindingId = finding.id;
       state.physicalPretestPercent = percent;
+      state.physicalInputSource = source;
       if (changed) updateExamContinuation();
       persistState();
     });
@@ -3261,7 +3246,7 @@ function renderPhysicalMain(): void {
     };
     controls.physicalExamGrid.querySelector(".exam-charts")!.after(button);
   }
-  exam.restore(state.selectedPhysicalFindingId, state.physicalPretestPercent ?? null);
+  exam.restore(state.selectedPhysicalFindingId, state.physicalPretestPercent ?? null, state.physicalInputSource);
   updateExamContinuation();
 }
 function renderMode(): void {
@@ -3332,9 +3317,17 @@ function selectCondition(id: string, question?: PracticeQuestion): void {
   saveAndRender();
 }
 
+function testScope(testId: string, assumptions = normalizedAssumptions()) {
+  const { selectedConditionId, selectedSettingId } = state;
+  const source = resolveAssumption(assumptions, selectedConditionId, selectedSettingId, testId);
+  const scoped = source ?? assumptions.find(a => a.conditionId === selectedConditionId &&
+    a.settingId === "general" && a.applicableTestIds?.includes(testId));
+  return priorScope(testId, scoped?.id);
+}
+
 function selectTest(id: string, profileId?: string): void {
   if (!orderedTestsForCondition(state.selectedConditionId).some(t => t.id === id)) return;
-  const previousAssumption = resolvePretestAssumption().assumption.id;
+  const previousScope = testScope(state.selectedTestId);
   const profiles = profilesForTest(id);
   const preferred = profileId ?? (state.selectedTestId === id ? state.selectedEvidenceProfileId : undefined);
   if (state.selectedTestId !== id) state.selectedFindingCategory = undefined;
@@ -3342,8 +3335,10 @@ function selectTest(id: string, profileId?: string): void {
   state.selectedEvidenceProfileId =
     profiles.find(p => p.id === preferred)?.id ??
     profiles.find(p => p.isDefault)?.id ?? profiles[0]?.id;
-  if (resolvePretestAssumption().assumption.id !== previousAssumption)
+  if (testScope(id) !== previousScope) {
+    state.selectedModifierIds = [];
     resetPretestForContext();
+  }
   saveAndRender();
 }
 
@@ -3364,6 +3359,7 @@ function selectHit(hit: Hit): void {
     requestAnimationFrame(() => jumpTo(controls.nomogramCard));
 }
 
+const openPracticeCase = mountCaseFinder($("caseFinder"), prepareCaseReference, startCalculator);
 const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, (context, question) => {
   const previous = currentPracticeQuestion();
   state.clinicalContext = context;
@@ -3375,7 +3371,7 @@ const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, (
     resetPretestForContext();
   }
   saveAndRender();
-});
+}, openPracticeCase);
 
 function updatePracticePanel(): void {
   const q = currentPracticeQuestion();
@@ -3441,10 +3437,7 @@ function renderMain(probabilityOnly = false): void {
   // Apply sourced defaults only after lazy data arrive; never replace a manual/cleared input.
   if (!startupAssumptionApplied && curatedAssumptions.length > 0) {
     startupAssumptionApplied = true;
-    if (
-      state.pretestInputSource === "illustrative" ||
-      state.pretestInputSource === "assumption"
-    ) {
+    if (state.pretestInputSource === "assumption") {
       resetPretestForContext();
     }
   }
@@ -3479,20 +3472,22 @@ function renderMain(probabilityOnly = false): void {
   );
   controls.pretestNumber.setAttribute(
     "aria-invalid",
-    String(
-      state.pretestInputSource === "unset" &&
-        profile.calculationMode === "binary-lr",
-    ),
+    String(Boolean($("pretestInputError").textContent)),
   );
   if (state.pretestInputSource !== "unset") {
     $("pretestInputError").textContent = "";
     controls.pretestNumber.removeAttribute("aria-invalid");
   }
-  if (document.activeElement !== controls.pretestNumber) {
-    controls.pretestNumber.value =
-      state.pretestInputSource === "unset"
-        ? ""
-        : formatPretestPercentInput(pretestProbability * 100);
+  // An input event may already have followed a context change in this frame.
+  // Preserve partial decimals and invalid text for correction, not an earlier prior.
+  const field = controls.pretestNumber;
+  const editing = document.activeElement === field && state.pretestInputSource === "manual"
+    && parseProbabilityPercent(field.value) === state.manualPretestPercent;
+  if (!editing && !$("pretestInputError").textContent) {
+    const value = state.pretestInputSource === "unset" ? ""
+      : state.pretestInputSource === "assumption" ? formatPretestPercentInput(pretestProbability * 100, true)
+      : decimalInput(state.manualPretestPercent);
+    if (field.value !== value) field.value = value;
   }
   controls.pretestValue.textContent = formatPercent(pretestProbability);
   setBar(controls.pretestBar, pretestProbability);
@@ -3511,7 +3506,7 @@ function renderMain(probabilityOnly = false): void {
   if (result) {
     const origin =
       state.pretestInputSource === "assumption"
-        ? estimateOriginLabel(assumption)
+        ? pretestResolution.title
         : pretestInputLabel(state.pretestInputSource);
     $("summaryTest").textContent = test.condition + " · " + origin;
     $("summaryPre").textContent = formatPercent(result.pretestProbability);
@@ -3563,6 +3558,8 @@ function renderMain(probabilityOnly = false): void {
     renderPosttestUncertainty(profile, assumption, result);
     drawNomogram(result);
   } else {
+    for (const id of ["summaryTest", "summaryPre", "summaryPositive", "summaryNegative", "positiveRange", "negativeRange", "rangeBasis"])
+      $(id).replaceChildren();
     const modeLabel =
       profile.calculationMode === "categorical"
         ? "Kategorische Risikoklassifikation"
@@ -3621,8 +3618,11 @@ function renderMain(probabilityOnly = false): void {
   ].filter(Boolean).join(" · ");
   const tests = orderedTestsForCondition(state.selectedConditionId);
   const testIds = new Set(tests.map(t => t.id));
+  const assumptions = normalizedAssumptions();
+  const activeScope = testScope(test.id, assumptions);
   updateTestComparison({
     tests,
+    sharedTestIds: new Set(tests.filter(t => testScope(t.id, assumptions) === activeScope).map(t => t.id)),
     profiles: allProfiles().filter(p => testIds.has(p.testId)),
     selected: profile.id,
     pretest: pretestProbability,
@@ -3918,10 +3918,10 @@ function saveProfile(kind: "custom" | "scenario"): void {
   state.customEvidenceProfiles = [...state.customEvidenceProfiles, profile];
   state.appMode = "diagnostic-tests";
   if (test.conditionId !== state.selectedConditionId) setCondition(test.conditionId);
-  const previous = resolvePretestAssumption().assumption.id;
+  const previous = testScope(state.selectedTestId);
   state.selectedTestId = profile.testId;
   state.selectedEvidenceProfileId = profile.id;
-  if (resolvePretestAssumption().assumption.id !== previous) resetPretestForContext();
+  if (testScope(state.selectedTestId) !== previous) resetPretestForContext();
   saveAndNotify(
     messageEl,
     kind === "scenario"
@@ -4194,7 +4194,8 @@ function selectCatalogItem(kind: CatalogRowKind, id: string, settingId?: string)
     state.selectedPhysicalSystemId = finding.systemId;
     state.selectedPhysicalConditionId = finding.conditionId;
     state.selectedPhysicalFindingId = finding.id;
-    state.physicalPretestPercent = defaultState.physicalPretestPercent;
+    state.physicalPretestPercent = null;
+    state.physicalInputSource = "unset";
   } else {
     const profile = kind === "profile" ? item as EvidenceProfile : undefined;
     const assumption = kind === "assumption" ? normalizeAssumption(item as PretestAssumption) : undefined;
@@ -4628,6 +4629,7 @@ async function switchView(view: CalculatorState["appMode"] | "admin", conditionI
   }
   if (request !== viewRequest) return;
   status.hidden = true;
+  $("inhalt").classList.remove("bad-shortcut");
   if (view === "admin") return openDrawer("data");
   if (conditionId && !openTopic({ kind: "erkrankung", id: conditionId })) return;
   state.appMode = view;
@@ -4649,6 +4651,14 @@ function jumpTo(section: HTMLElement) {
   section.focus({preventScroll:true});
   section.scrollIntoView({block:"start"});
 }
+// In-page jumps should not add a detour between a case and its reference.
+for (const link of document.querySelectorAll<HTMLAnchorElement>(".finder-jump, .finder-back")) {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    jumpTo($(link.hash.slice(1)));
+  };
+}
 const chartButtons = document.querySelectorAll<HTMLButtonElement>("#probabilitySummary button");
 function selectChart(target: string) {
   for (const other of chartButtons)
@@ -4666,14 +4676,7 @@ for (const button of chartButtons) button.onclick = () => {
 $("backToTestCompare").onclick = $("toTestCompare").onclick = () => jumpTo($("testCompare"));
 $("toResults").onclick = () => jumpTo($("resultsCard"));
 const updateTestComparison = mountTestComparison($("testCompare"), profile => {
-  const oldContext = resolvePretestAssumption().assumption.id;
-  state.selectedTestId = profile.testId;
-  state.selectedEvidenceProfileId = profile.id;
-  // Keep the shared input, not the attribution to a different study group.
-  if (state.pretestInputSource === "assumption" &&
-      oldContext !== resolvePretestAssumption().assumption.id)
-    state.pretestInputSource = "manual";
-  saveAndRender();
+  selectTest(profile.testId, profile.id);
   requestAnimationFrame(() => jumpTo(controls.nomogramCard));
 }, setPretestFromSlider);
 controls.testSelect.addEventListener("change", () => {
@@ -4706,17 +4709,7 @@ controls.adminConditionSelect.addEventListener("change", () => {
   selectCondition(controls.adminConditionSelect.value);
 });
 controls.adminTestSelect.addEventListener("change", () => {
-  const previousAssumptionId = resolvePretestAssumption().assumption.id;
-  state.selectedTestId = controls.adminTestSelect.value;
-  const profiles = profilesForTest(state.selectedTestId);
-  state.selectedEvidenceProfileId =
-    profiles.find((profile) => profile.isDefault)?.id ??
-    profiles[0]?.id ??
-    state.selectedEvidenceProfileId;
-  if (resolvePretestAssumption().assumption.id !== previousAssumptionId) {
-    resetPretestForContext();
-  }
-  saveAndRender();
+  selectTest(controls.adminTestSelect.value);
 });
 controls.adminProfileSelect.addEventListener("change", () => {
   state.selectedEvidenceProfileId = controls.adminProfileSelect.value;
@@ -4814,31 +4807,23 @@ controls.profileSelect.addEventListener("change", () => {
 function setPretestFromSlider(percent: number) {
   $("pretestInputError").textContent = "";
   state.pretestInputSource = "manual";
-  state.manualPretestPercent = snapPretestPercent(percent);
+  state.manualPretestPercent = percent;
   saveAndRender("probability");
 }
 controls.pretestRange.addEventListener("input", () => setPretestFromSlider(controls.pretestRange.valueAsNumber));
 controls.pretestNumber.addEventListener("input", () => {
-  const parsed = parsePretestPercentInput(controls.pretestNumber.value);
-  controls.pretestNumber.setAttribute("aria-invalid", String(parsed == null));
+  const parsed = parseProbabilityPercent(controls.pretestNumber.value);
   state.pretestInputSource = parsed == null ? "unset" : "manual";
-  if (parsed != null) state.manualPretestPercent = parsed;
+  state.manualPretestPercent = parsed ?? 0;
   $("pretestInputError").textContent =
-    parsed == null
+    parsed == null && controls.pretestNumber.value.trim()
       ? "Gültigen Wert zwischen 0 und 100 % eingeben. Keine Rechnung mit ungültigem Wert."
       : "";
   saveAndRender("probability");
 });
-controls.pretestNumber.addEventListener("change", () => {
-  commitPretestNumberInput({ snap: false, render: true });
-});
-controls.pretestNumber.addEventListener("blur", () => {
-  commitPretestNumberInput({ snap: false, render: true });
-});
 controls.pretestNumber.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
-    commitPretestNumberInput({ snap: false, render: true });
     controls.pretestNumber.blur();
   }
 });
@@ -4989,33 +4974,57 @@ function redrawTestCharts() {
   if (result) drawNomogram(result);
 }
 prepareNomogramPrint(redrawTestCharts);
-window.addEventListener("resize", () => {
-  if (resizeFrame != null) return;
+// Reading layout inside the observer can trigger a second layout while WebKit
+// is still presenting the first frame. Hidden charts report a zero width.
+new ResizeObserver(([entry]) => {
+  if (!entry.contentRect.width || resizeFrame != null) return;
   resizeFrame = window.requestAnimationFrame(() => {
     resizeFrame = null;
-    redrawTestCharts();
+    if (controls.nomogramCard.getClientRects().length) redrawTestCharts();
   });
-});
+}).observe(controls.nomogramCard);
 
 // Only public catalogue IDs travel in the fragment, never inputs or test results.
-function topicLink() {
-  const params = new URLSearchParams(location.hash.slice(1));
-  const kind = (["erkrankung", "frage", "untersuchung"] as const).find(key => params.has(key));
+function topicLink(hash = location.hash) {
+  const params = new URLSearchParams(hash.slice(1));
+  const kind = (["erkrankung", "frage", "untersuchung", "befund", "testprofil"] as const).find(key => params.has(key));
   return kind && { kind, id: params.size === 1 ? params.get(kind) : null };
 }
 
 function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
   if (!id) return;
-  if (kind === "untersuchung") {
+  if (kind === "untersuchung" || kind === "befund") {
     const topic = physicalConditions.find(item => item.id === id);
-    const finding = topic && groupFindings(physicalFindings, topic)[0]?.[1][0];
+    const finding = kind === "befund" ? physicalFindings.find(row => row.id === id)
+      : topic && groupFindings(physicalFindings, topic)[0]?.[1][0];
     if (!finding) return;
     state.appMode = "physical-exam";
+    if (finding.id !== state.selectedPhysicalFindingId) {
+      state.physicalPretestPercent = null;
+      state.physicalInputSource = "unset";
+    }
     state.selectedPhysicalSystemId = finding.systemId;
     state.selectedPhysicalConditionId = finding.conditionId;
     state.selectedPhysicalFindingId = finding.id;
-    state.physicalPretestPercent = defaultState.physicalPretestPercent;
-    return "physicalCompare";
+    return kind === "befund" ? "physicalDetail" : "physicalCompare";
+  }
+  if (kind === "testprofil") {
+    const profile = curatedTests.flatMap(test => test.evidenceProfiles).find(row => row.id === id);
+    const test = curatedTests.find(row => row.id === profile?.testId);
+    if (!profile || !test) return;
+    const { question, allowed } = testContext(test, practiceQuestions, "hausarztpraxis");
+    if (!allowed) return;
+    state.appMode = "diagnostic-tests";
+    if (state.selectedEvidenceProfileId !== id || state.selectedTestId !== test.id ||
+        state.selectedConditionId !== test.conditionId || state.selectedSettingId !== "hausarztpraxis" ||
+        currentPracticeQuestion()?.id !== question?.id) {
+      state.selectedSettingId = "hausarztpraxis";
+      setCondition(test.conditionId, question);
+      state.selectedTestId = test.id;
+      state.selectedEvidenceProfileId = id;
+      resetPretestForContext();
+    }
+    return "settingsTitle";
   }
   const question = kind === "frage" ? practiceQuestions.find(item => item.id === id) : undefined;
   const conditionId = kind === "frage" ? question?.conditionId : id;
@@ -5030,8 +5039,56 @@ function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
   return "settingsTitle";
 }
 
+async function prepareCaseReference(hash: string) {
+  const target = topicLink(hash);
+  if (!target || (target.kind !== "befund" && target.kind !== "testprofil")) throw Error("Keine Referenz");
+  const physical = target.kind === "befund";
+  await (physical ? ensurePhysicalFindings() : ensureContextData());
+  if (physical ? !physicalFindings.some(row => row.id === target.id) :
+    !curatedTests.some(test => test.evidenceProfiles.some(profile => profile.id === target.id) &&
+      testContext(test, practiceQuestions, "hausarztpraxis").allowed)) throw Error("Keine passende Referenz");
+  const restoreExam = exam?.captureSearch();
+  const restoreFinder = finder.captureSearch();
+  const previous = { ...state };
+  const initialPriorApplied = startupAssumptionApplied;
+  const previousChart = controls.nomogramCard.dataset.chart;
+  const invalidShortcut = $("inhalt").classList.contains("bad-shortcut");
+  return {
+    show() {
+      const destination = openTopic(target);
+      if (!destination) throw Error("Referenz nicht gefunden");
+      $("inhalt").classList.remove("bad-shortcut");
+      if (physical) exam?.clearSearch();
+      else {
+        finder.reset();
+        selectChart(target.id === "d-dimer-dvt-high-sensitivity" ? "nomogramNegative" : "nomogramPositive");
+      }
+      practiceRenderKey = "";
+      syncDiagnosticChain();
+      render();
+      persistState();
+      $("loadingStatus").hidden = true;
+      jumpTo($(destination));
+    },
+    restore() {
+      // Revert navigation, not user data added in the meantime.
+      const { customTests, customEvidenceProfiles, customAssumptions, customModifiers } = state;
+      state = { ...previous, customTests, customEvidenceProfiles, customAssumptions, customModifiers };
+      $("inhalt").classList.toggle("bad-shortcut", invalidShortcut);
+      if (invalidShortcut) $("loadingStatus").hidden = false;
+      startupAssumptionApplied = initialPriorApplied;
+      selectChart(previousChart ?? "nomogramPositive");
+      practiceRenderKey = "";
+      render();
+      restoreExam?.();
+      restoreFinder();
+      persistState();
+    },
+  };
+}
+
 async function prepareCalculator() {
-  const needsExam = topic ? topic.kind === "untersuchung" : state.appMode === "physical-exam";
+  const needsExam = topic ? topic.kind === "untersuchung" || topic.kind === "befund" : state.appMode === "physical-exam";
   await (needsExam ? ensurePhysicalFindings() : ensureContextData());
   const destination = topic && openTopic(topic);
   if (topic && !destination)
@@ -5040,13 +5097,22 @@ async function prepareCalculator() {
 }
 
 const viewButtons = [controls.physicalModeTab, controls.diagnosticModeTab, controls.drawerOpenButton];
-for (const button of viewButtons) button.disabled = true;
+let calculatorStarted = false;
 // A second shortcut can arrive while the first view's data is still loading.
 const initialHash = location.hash;
 window.addEventListener("hashchange", () => {
-  if (topicLink() || exampleFragment()) location.reload();
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  if (!fragment.has("praxis") && (topicLink() || fragment.has("beispiel"))) location.reload();
 });
-void prepareCalculator()
+// A public case link does not require either of the large calculator catalogues.
+if (directPractice) $("loadingStatus").hidden = true;
+else startCalculator();
+function startCalculator() {
+  if (calculatorStarted) return;
+  calculatorStarted = true;
+  $("loadingStatus").hidden = false;
+  for (const button of viewButtons) button.disabled = true;
+  void prepareCalculator()
   .then((destination) => {
     if (location.hash !== initialHash && (topicLink() || exampleFragment())) return;
     if (example) {
@@ -5061,14 +5127,21 @@ void prepareCalculator()
       state.selectedPhysicalConditionId = finding.conditionId;
       state.selectedPhysicalFindingId = finding.id;
       state.physicalPretestPercent = heartSoundPriorPercent;
+      state.physicalInputSource = "illustrative";
     }
     syncDiagnosticChain();
     render();
-    if (topic && !destination) {
-      $("loadingStatus").textContent = "Das verlinkte Thema ist nicht verfügbar. Die bisherige Auswahl bleibt bestehen.";
-    } else {
-      $("loadingStatus").hidden = true;
+    if (invalidExample || (topic && !destination)) {
+      // Do not reload the same broken shortcut on returning from a valid practice case.
+      history.replaceState(null, "", location.pathname);
+      $("inhalt").classList.add("bad-shortcut");
+      const resume = element("button", "Zur bisherigen Auswahl", "secondary-button");
+      resume.type = "button";
+      resume.onclick = () => void switchView(state.appMode);
+      $("loadingStatus").replaceChildren("Das verlinkte Thema ist nicht verfügbar. ", resume);
+      return;
     }
+    $("loadingStatus").hidden = true;
     if (example || heartSoundExample || destination) {
       // Consume the shortcut once so a reload keeps subsequent manual changes.
       persistState();
@@ -5087,3 +5160,4 @@ void prepareCalculator()
   .finally(() => {
     for (const button of viewButtons) button.disabled = false;
   });
+}

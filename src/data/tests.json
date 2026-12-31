@@ -456,16 +456,44 @@
         "label": "ARR-Screening, methodenabhängiger Leitlinienkontext",
         "kind": "curated",
         "method": "ARR-Screening",
-        "cutoff": "Orientierung 2025 bei Immunoassay: Aldosteron >=10 ng/dl mit PRA <=1 ng/ml/h und ARR >20; bei direktem Renin <=8,2 mIU/l ARR >2,5 (ng/dl)/(mIU/l). LC-MS/MS-Grenzen etwa 25% niedriger; lokale Assay-Grenzen gehen vor.",
-        "procedure": "Aldosteron und Renin morgens nach etwa 2 h aufrechter Aktivität und 15 min Sitzen bestimmen; Kalium gleichzeitig messen, Natriumrestriktion zuvor vermeiden und Medikation, Einheiten sowie Assay dokumentieren.",
+        "cutoff": "Orientierung 2025 für Aldosteron in ng/dl. Immunoassay: ≥10 und entweder PRA ≤1 ng/ml/h mit Quotient >20 oder DRC ≤8,2 mU/l mit Quotient >2,5. LC-MS/MS: ≥7,5 und bei denselben Reninbedingungen Quotient >15 (PRA) bzw. >1,8 (DRC). Lokale Verfahren und Grenzwerte beachten.",
+        "procedure": "Aldosteron und Renin morgens im Sitzen nach Laborprotokoll bestimmen. Kalium gleichzeitig messen, zuvor keine Kochsalzrestriktion. Medikation, Reninmethode, Einheiten und Assay dokumentieren.",
         "sensitivity": null,
         "specificity": null,
         "population": "Erwachsene mit Hypertonie; die Leitlinie 2025 schlägt ein Screening aller Menschen mit Hypertonie unter Berücksichtigung lokaler Ressourcen vor.",
         "rationale": "Leitliniennahes Standardprofil ohne universelle Testgüte: niedriges oder supprimiertes Renin und dazu inadäquat hohes Aldosteron sind gemeinsam mit ARR, Assay, Einheit und Prätestwahrscheinlichkeit zu interpretieren.",
         "limitations": "Medikamente, Natriumzufuhr, Kalium, Körperposition, Tageszeit, Reninmethode, Einheit und Laborverfahren verändern die Aussagekraft deutlich; ein globales LR-Paar ist nicht übertragbar.",
-        "lastReviewed": "2026-07-12",
+        "lastReviewed": "2026-12-31",
         "isDefault": true,
         "sources": [
+          {
+            "kind": "Leitlinie",
+            "title": "Adler et al. · Endocrine Society",
+            "year": 2025,
+            "url": "https://doi.org/10.1210/clinem/dgaf284",
+            "note": "Empfehlung 3, Tab. 5–7: Getrennte Einheiten und Methoden; Wiederholungsmessung und Medikationsstrategie je nach Sicherheit und Verdacht."
+          },
+          {
+            "kind": "Leitlinie",
+            "title": "Berichtigung zur Renineinheit",
+            "year": 2025,
+            "url": "https://doi.org/10.1210/clinem/dgaf472",
+            "note": "Abb. 1, S. 2457: Direktes Renin in mU/l, nicht mU/ml."
+          },
+          {
+            "kind": "Studie",
+            "title": "Nussberger et al. · Aliskiren bei Hypertonie",
+            "year": 2007,
+            "url": "https://doi.org/10.1111/j.1742-1241.2007.01473.x",
+            "note": "Abstract, Methoden und Ergebnisse: 569 Personen mit leichter bis mäßiger Hypertonie, acht Wochen. Aktivität sinkt, Konzentration steigt. Keine PA-Validierung."
+          },
+          {
+            "kind": "Lehrtext",
+            "title": "ARUP Consult · Primärer Aldosteronismus",
+            "year": 2026,
+            "url": "https://arupconsult.com/content/aldosteronism",
+            "note": "Reninmessung, Stand Januar 2026: Mögliche Gegenrichtung der Verzerrung bei PRA und DRC. Laboreinordnung, kein eigener Grenzwert."
+          },
           {
             "title": "Primary aldosteronism - Nature Reviews Disease Primers",
             "year": 2026,
@@ -551,7 +579,7 @@
         "purpose": "screening",
         "specimen": "Plasma/Serum je nach Labor",
         "preanalytics": [
-          "Morgens nach etwa 2 h aufrechter Aktivität und 15 min Sitzen messen; Abweichungen dokumentieren",
+          "Morgens im Sitzen nach örtlichem Abnahmeprotokoll messen, Haltung und Zeitpunkt dokumentieren",
           "Keine Natriumrestriktion in den Tagen vor der Messung; Natriumzufuhr und Volumenstatus dokumentieren",
           "Kalium, Alter, Nierenfunktion, Assay, Reninmethode und Einheiten dokumentieren",
           "Kalium vor Testung korrigieren; Hypokaliämie kann Aldosteron senken",
@@ -562,8 +590,9 @@
         ],
         "medicationInterferences": [
           "MRAs und ENaC-Inhibitoren erhöhen Renin und können ARR falsch niedrig machen",
-          "Kalium-wasting und kaliumsparende Diuretika erhöhen Renin und können ARR falsch negativ machen",
-          "ACE-Hemmer, AT1-Blocker und direkte Renininhibitoren erhöhen Renin und können ARR senken",
+          "Kaliumverlierende und kaliumsparende Diuretika können Renin erhöhen und den Quotienten falsch niedrig ausfallen lassen",
+          "ACE-Hemmer und Sartane können Renin erhöhen und den Quotienten senken",
+          "Aliskiren: Die direkte Reninkonzentration (DRC) kann steigen, die Plasma-Reninaktivität (PRA) sinken. Der Quotient kann mit DRC falsch niedrig, mit PRA falsch hoch ausfallen.",
           "Betablocker und zentrale Alpha-2-Agonisten supprimieren Renin und können ARR falsch positiv machen",
           "NSAR können Renin supprimieren und ARR erhöhen",
           "Dihydropyridin-Calciumantagonisten können ARR senken; Verapamil, Hydralazin und Alpha-Blocker gelten oft als weniger störend",
@@ -586,8 +615,8 @@
           "Ein hoher ARR unter störenden Medikamenten kann trotzdem bedeutsam sein, wenn Aldosteron inadäquat hoch und Renin supprimiert bleibt.",
           "Ein negativer ARR unter MRA, Diuretikum, ACE-Hemmer oder ARB schließt PA bei hoher Prätestwahrscheinlichkeit nicht sicher aus.",
           "Bei schwerer Hypertonie/Hypokaliämie darf Medikamentenpause nicht mechanisch erzwungen werden; Sicherheit und lokaler Pfad gehen vor.",
-          "Normokaliämie schließt PA nicht aus; weniger als etwa 25-30% der Betroffenen sind dokumentiert hypokaliämisch.",
-          "LC-MS/MS misst Aldosteron häufig etwa 25% niedriger als Immunoassays; Grenzwerte sind nicht austauschbar."
+          "Ein normaler Kaliumwert schließt einen primären Aldosteronismus nicht aus.",
+          "Aldosteron und Quotient haben je nach Messverfahren andere Grenzwerte. Keine pauschale Umrechnung."
         ],
         "intendedUse": "screening",
         "preanalyticRisk": "high",
@@ -597,9 +626,9 @@
         "nonComputableReason": "Es gibt kein universelles methoden-, assay- und cut-off-unabhängiges ARR-LR-Paar. Aldosteron, Renin, ARR und Prätestwahrscheinlichkeit müssen gemeinsam interpretiert werden.",
         "sourceCheck": {
           "status": "restricted",
-          "checkedAt": "2026-09-05",
-          "location": "Aktueller Überblick zu PA als Spektrum, breitem Screening, assay-spezifischen ARR-Grenzen, Wiederholungsmessungen und probabilistischer Subtypisierung.",
-          "note": "Bestandsprofil: rechnerisch geprüft, vollständiger erneuter fachlicher Quellenabgleich offen. Keine menschliche Freigabe."
+          "checkedAt": "2026-12-31",
+          "location": "Endocrine Society 2025, Empfehlung 3, Tab. 5–7 und Korrektur zu Abb. 1. Reninhemmung: Nussberger (Abstract), ARUP (Januar 2026). Kein einheitliches quantitatives Profil.",
+          "note": "Bei Änderungen von Assay, Einheit oder Leitlinie bzw. neuen Validierungsdaten erneut prüfen. Keine menschliche Freigabe."
         }
       },
       {
@@ -608,16 +637,16 @@
         "kind": "curated",
         "purpose": "screening",
         "specimen": "Plasma/Serum je nach Labor",
-        "method": "Aldosteron/direct-renin-concentration ratio",
-        "cutoff": "labor-, einheiten- und methodeabhängig",
-        "procedure": "Wie ARR; direkte Reninkonzentration und Einheiten explizit dokumentieren.",
+        "method": "Aldosteron geteilt durch direkte Reninkonzentration (DRC), nicht durch Reninaktivität",
+        "cutoff": "Unterschiedliche Schwellen von 26,35 bis 59,66 (ng/l)/(ng/l) im Review. Keine Schwelle für ng/dl je mU/l oder für PRA.",
+        "procedure": "Studien überwiegend in aufrechter Position; Einnahme oder Pausieren von Blutdruckmitteln unterschiedlich. Positiv nach jeweiliger Studienschwelle, Vergleich mit unterschiedlichen Bestätigungstests.",
         "sensitivity": 0.89,
         "specificity": 0.96,
         "lrPositive": 22.249999999999982,
         "lrNegative": 0.11458333333333333,
-        "population": "Patienten mit Verdacht auf primären Hyperaldosteronismus in Studien zur direkten Reninkonzentration.",
-        "rationale": "Li et al., Ergebnisse: gepoolte Sensitivität 89 %, Spezifität 96 % für direkte Reninkonzentration. Erhebliche Heterogenität.",
-        "limitations": "Nur direkte Reninkonzentration, nicht Plasma-Renin-Aktivität. Keine einheitliche Schwelle. Medikation, Kalium, Entnahme und Einheiten prüfen.",
+        "population": "9 Studien, 974 Personen. Teils normotensive Kontrollen, einmal nur aldosteronproduzierende Adenome als Fälle. Keine unselektierte Praxisstichprobe.",
+        "rationale": "Li et al., 2016: 89 % Sensitivität, 96 % Spezifität. LR daraus abgeleitet, nicht für einen konkreten Laborgrenzwert validiert.",
+        "limitations": "Starke Heterogenität durch Auswahl, Messbedingungen und Schwellen. Spezifität: 95-%-KI 95–97 % im Ergebnisteil, 95–98 % in Abstract und Diskussion. Keine eindeutige Obergrenze.",
         "preanalytics": [
           "Kalium, Natriumzufuhr, Körperhaltung, Uhrzeit, Alter und Nierenfunktion dokumentieren",
           "Kalium vor Testung korrigieren; Hypokaliämie kann Aldosteron senken",
@@ -632,11 +661,46 @@
         ],
         "sources": [
           {
-            "title": "Diagnostic accuracy of aldosterone/direct renin concentration ratio for primary aldosteronism",
-            "year": 2016,
-            "url": "https://journals.sagepub.com/doi/10.1177/1470320316657450",
             "kind": "Review",
-            "note": "Li et al., Ergebnisse: gepoolte Sensitivität 89 %, Spezifität 96 % für direkte Reninkonzentration. Erhebliche Heterogenität."
+            "title": "Aldosterone/direct renin concentration ratio as a screening test for primary aldosteronism: A meta-analysis",
+            "year": 2016,
+            "url": "https://doi.org/10.1177/1470320316657450",
+            "note": "Li et al., Tab. 1 und Ergebnisse zu Abb. 2a: 9 Studien, Sensitivität 89 % (95-%-KI 84–93 %), Spezifität 96 %. Unterschiedliche Grenzwerte und Bestätigungsverfahren."
+          },
+          {
+            "kind": "Leitlinie",
+            "title": "Adler et al. · Endocrine Society",
+            "year": 2025,
+            "url": "https://doi.org/10.1210/clinem/dgaf284",
+            "note": "Empfehlung 3, Tab. 5–7: Getrennte Einheiten und Methoden; Wiederholungsmessung und Medikationsstrategie je nach Sicherheit und Verdacht."
+          },
+          {
+            "kind": "Leitlinie",
+            "title": "Berichtigung zur Renineinheit",
+            "year": 2025,
+            "url": "https://doi.org/10.1210/clinem/dgaf472",
+            "note": "Abb. 1, S. 2457: Direktes Renin in mU/l, nicht mU/ml."
+          },
+          {
+            "kind": "Studie",
+            "title": "Nussberger et al. · Aliskiren bei Hypertonie",
+            "year": 2007,
+            "url": "https://doi.org/10.1111/j.1742-1241.2007.01473.x",
+            "note": "Abstract, Methoden und Ergebnisse: 569 Personen mit leichter bis mäßiger Hypertonie, acht Wochen. Aktivität sinkt, Konzentration steigt. Keine PA-Validierung."
+          },
+          {
+            "kind": "Lehrtext",
+            "title": "ARUP Consult · Primärer Aldosteronismus",
+            "year": 2026,
+            "url": "https://arupconsult.com/content/aldosteronism",
+            "note": "Reninmessung, Stand Januar 2026: Mögliche Gegenrichtung der Verzerrung bei PRA und DRC. Laboreinordnung, kein eigener Grenzwert."
+          },
+          {
+            "kind": "Review",
+            "title": "Systematische Übersicht zur direkten Reninkonzentration",
+            "year": 2022,
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35845504/",
+            "note": "Abstract, Ergebnisse: Andere gepoolte Testgüte. Kein lokaler Kalibrationsdatensatz."
           },
           {
             "title": "Primary aldosteronism - Nature Reviews Disease Primers",
@@ -692,17 +756,18 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
-        "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
+        "lastReviewed": "2026-12-31",
+        "reviewNote": "Rechenbeispiel aus gepoolten Punktschätzern. Intervallkonflikt und Übertragbarkeit fachlich prüfen.",
         "testId": "arr",
         "intendedUse": "screening",
         "preanalyticRisk": "high",
-        "applicabilityWarning": "Nur direkte Reninkonzentration, nicht Plasma-Renin-Aktivität. Keine einheitliche Schwelle. Medikation, Kalium, Entnahme und Einheiten prüfen.",
+        "applicabilityWarning": "Rechenbeispiel aus Studien mit direkter Reninkonzentration. Nicht auf PRA, einzelne Assays oder eine gestörte Messung übertragen.",
         "reviewPriority": "high",
         "medicationInterferences": [
           "MRAs und ENaC-Inhibitoren erhöhen Renin und können ARR falsch niedrig machen",
-          "Kalium-wasting und kaliumsparende Diuretika erhöhen Renin und können ARR falsch negativ machen",
-          "ACE-Hemmer, AT1-Blocker und direkte Renininhibitoren erhöhen Renin und können ARR senken",
+          "Kaliumverlierende und kaliumsparende Diuretika können Renin erhöhen und den Quotienten falsch niedrig ausfallen lassen",
+          "ACE-Hemmer und Sartane können Renin erhöhen und den Quotienten senken",
+          "Aliskiren: Die direkte Reninkonzentration (DRC) kann steigen, die Plasma-Reninaktivität (PRA) sinken. Der Quotient kann mit DRC falsch niedrig, mit PRA falsch hoch ausfallen.",
           "Betablocker und zentrale Alpha-2-Agonisten supprimieren Renin und können ARR falsch positiv machen",
           "NSAR können Renin supprimieren und ARR erhöhen",
           "Dihydropyridin-Calciumantagonisten können ARR senken; Verapamil, Hydralazin und Alpha-Blocker gelten oft als weniger störend",
@@ -725,17 +790,13 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
-          "location": "Li et al., Ergebnisse: gepoolte Sensitivität 89 %, Spezifität 96 % für direkte Reninkonzentration. Erhebliche Heterogenität.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "checkedAt": "2026-12-31",
+          "location": "Li et al., Tab. 1 und Ergebnisse zu Abb. 2a: 9 Studien, Sensitivität 89 % (95-%-KI 84–93 %), Spezifität 96 %. Unterschiedliche Grenzwerte und Bestätigungsverfahren.",
+          "note": "Abgeglichen sind die verwendeten Punktwerte und das Sensitivitätsintervall. Widerspruch beim Spezifitätsintervall zwischen Abstract und Ergebnissen, daher kein Wert dafür im Rechenmodell. Erneut prüfen bei Berichtigung oder methodengleicher Validierung. Keine menschliche Freigabe."
         },
         "sensitivityInterval": {
           "low": 0.84,
           "high": 0.93
-        },
-        "specificityInterval": {
-          "low": 0.95,
-          "high": 0.98
         }
       }
     ],
@@ -1087,23 +1148,23 @@
         "kind": "curated",
         "method": "NT-proBNP",
         "cutoff": "≥125 pg/ml",
-        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
-        "sensitivity": 0.946,
-        "specificity": 0.5,
-        "lrPositive": 1.892,
-        "lrNegative": 0.1080000000000001,
-        "population": "Englische Primärversorgung, Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
-        "rationale": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-        "limitations": "Keine Schwelle für akute Dyspnoe. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
-        "lastReviewed": "2026-12-27",
+        "procedure": "In der Hausarztpraxis dokumentierter NT-proBNP-Bluttest. Diagnosefenster ab dem zuletzt erfassten Peptidtest. Kein einheitlich vorgegebenes Messsystem in den Routinedaten.",
+        "sensitivity": 0.9462461432979088,
+        "specificity": 0.5001136670408207,
+        "lrPositive": 1.8929226124195302,
+        "lrNegative": 0.1074832787917065,
+        "population": "Englische Primärversorgung ab 45 Jahren ohne bekannte Herzinsuffizienz, NT-proBNP in der Patientenakte (2004–2018). Erfasst wurde eine dokumentierte Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Eine Messung, zwei Auswertungen derselben Gruppe. Bei ≥125 pg/ml: 94,6 % Sensitivität und 50,0 % Spezifität. Keine zwei unabhängigen Tests.",
+        "limitations": "Keine Schwelle für akute Dyspnoe. Keine einheitliche Echokardiographie bei allen; Fälle unterhalb der Überweisungsschwelle können fehlen. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
+        "lastReviewed": "2026-12-31",
         "isDefault": true,
         "sources": [
           {
             "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
             "year": 2023,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
+            "url": "https://doi.org/10.3399/BJGP.2022.0278",
             "kind": "Studie",
-            "note": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
+            "note": "Taylor et al., Tab. 3, NT-proBNP ≥125 pg/ml: 13.801 richtig positiv, 784 falsch negativ, 70.365 falsch positiv, 70.397 richtig negativ."
           },
           {
             "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
@@ -1176,9 +1237,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-27",
-          "location": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-          "note": "Testgüte und LR-Intervalle aus der Gesamtgruppe mit NT-proBNP. Keine Anwendung für akute Dyspnoe."
+          "checkedAt": "2026-12-31",
+          "location": "Taylor et al., Tab. 3, NT-proBNP ≥125 pg/ml: 13.801 richtig positiv, 784 falsch negativ, 70.365 falsch positiv, 70.397 richtig negativ.",
+          "note": "Berechnung aus den Zellzahlen, LR-Intervalle aus Tab. 3. Abgleich mit den Teilgruppen von Jones, Tab. 2, nicht unabhängig repliziert. Bei aktualisierter Verifikation oder anderem Zeitfenster erneut prüfen."
         },
         "sensitivityInterval": {
           "low": 0.942,
@@ -1204,23 +1265,23 @@
         "kind": "curated",
         "method": "NT-proBNP",
         "cutoff": "≥400 pg/ml",
-        "procedure": "Blutentnahme für NT-proBNP nach lokalem Laborstandard.",
-        "sensitivity": 0.817,
-        "specificity": 0.803,
-        "lrPositive": 4.147208121827412,
-        "lrNegative": 0.22789539227895397,
-        "population": "Englische Primärversorgung, Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
-        "rationale": "Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-        "limitations": "Keine Schwelle für akute Dyspnoe. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
-        "lastReviewed": "2026-12-27",
+        "procedure": "In der Hausarztpraxis dokumentierter NT-proBNP-Bluttest. Diagnosefenster ab dem zuletzt erfassten Peptidtest. Kein einheitlich vorgegebenes Messsystem in den Routinedaten.",
+        "sensitivity": 0.8167980802194035,
+        "specificity": 0.8025887668546909,
+        "lrPositive": 4.137546112273057,
+        "lrNegative": 0.22826374769554345,
+        "population": "Englische Primärversorgung ab 45 Jahren ohne bekannte Herzinsuffizienz, NT-proBNP in der Patientenakte (2004–2018). Erfasst wurde eine dokumentierte Herzinsuffizienzdiagnose binnen sechs Monaten.",
+        "rationale": "Eine Messung, zwei Auswertungen derselben Gruppe. Bei ≥400 pg/ml: 81,7 % Sensitivität und 80,3 % Spezifität. Keine zwei unabhängigen Tests.",
+        "limitations": "Keine Schwelle für akute Dyspnoe. Keine einheitliche Echokardiographie bei allen; Fälle unterhalb der Überweisungsschwelle können fehlen. Alter, Vorhofflimmern und Niereninsuffizienz können die Werte erhöhen, Adipositas kann sie senken.",
+        "lastReviewed": "2026-12-31",
         "isDefault": false,
         "sources": [
           {
             "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
             "year": 2023,
-            "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
+            "url": "https://doi.org/10.3399/BJGP.2022.0278",
             "kind": "Studie",
-            "note": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%."
+            "note": "Taylor et al., Tab. 3, NT-proBNP ≥400 pg/ml: 11.913 richtig positiv, 2.672 falsch negativ, 27.788 falsch positiv, 112.974 richtig negativ."
           },
           {
             "title": "Jones et al.: NT-proBNP testing for heart failure diagnosis in people with atrial fibrillation: A diagnostic accuracy study",
@@ -1293,9 +1354,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-27",
-          "location": "Tabelle 3, Primärversorgungsstudie: ESC-125-pg/ml-Schwelle Sensitivität 94,6%/Spezifität 50,0%; NICE-400-pg/ml-Schwelle 81,7%/80,3%.",
-          "note": "Testgüte und LR-Intervalle aus der Gesamtgruppe mit NT-proBNP. Keine Anwendung für akute Dyspnoe."
+          "checkedAt": "2026-12-31",
+          "location": "Taylor et al., Tab. 3, NT-proBNP ≥400 pg/ml: 11.913 richtig positiv, 2.672 falsch negativ, 27.788 falsch positiv, 112.974 richtig negativ.",
+          "note": "Berechnung aus den Zellzahlen, LR-Intervalle aus Tab. 3. Abgleich mit den Teilgruppen von Jones, Tab. 2, nicht unabhängig repliziert. Bei aktualisierter Verifikation oder anderem Zeitfenster erneut prüfen."
         },
         "sensitivityInterval": {
           "low": 0.81,
@@ -2567,7 +2628,7 @@
     "name": "D-Dimer bei Verdacht auf TVT",
     "category": "Innere Medizin / Akutmedizin",
     "condition": "Tiefe Venenthrombose",
-    "description": "Hochsensitives D-Dimer als Rule-out-Test bei niedriger oder mittlerer klinischer Wahrscheinlichkeit für TVT.",
+    "description": "Hochsensitiver D-Dimer-Test im Ausschlusspfad bei klinisch unwahrscheinlicher Beinvenenthrombose.",
     "evidenceProfiles": [
       {
         "id": "d-dimer-dvt-high-sensitivity",
@@ -2578,12 +2639,12 @@
         "specimen": "Citratplasma",
         "method": "D-Dimer, hochsensitiver Assay",
         "cutoff": "Hochsensitiver Assay, konventionelle studienspezifische Schwellen, häufig 500 µg/l FEU.",
-        "procedure": "Klinische Wahrscheinlichkeit mit 2-Level-Wells-TVT einschätzen; D-Dimer bei niedriger/mittlerer Wahrscheinlichkeit nutzen, bei hoher Wahrscheinlichkeit primär Sonographie.",
+        "procedure": "Bei direkt verfügbarer qualifizierter Sonografie hat diese in der deutschen Leitlinie Vorrang. Im zweistufigen TVT-Wells-Pfad bei ≤1 Punkt hochsensitives D-Dimer, ab 2 Punkten primär Sonografie.",
         "sensitivity": 0.961,
         "specificity": 0.357,
         "lrPositive": 1.494556765163297,
         "lrNegative": 0.1092436974789917,
-        "population": "Verdacht auf erstmalige tiefe Beinvenenthrombose.",
+        "population": "Erwachsene mit Verdacht auf erstmalige tiefe Beinvenenthrombose. 16 Studien, verschiedene hochsensitive Assays. Referenz: Sonografie und/oder klinischer Verlauf.",
         "rationale": "Metaanalyse, Ergebnisse der Einzeltests: D-Dimer 96,1 % / 35,7 %.",
         "limitations": "Für niedrige klinische Wahrscheinlichkeit. Bei mittlerer Wahrscheinlichkeit (ASH-Modell 25 %) oder hoher Wahrscheinlichkeit primär Ultraschall. Keine altersadjustierte Auswertung.",
         "preanalytics": [
@@ -2609,7 +2670,7 @@
           "präanalytische Probenprobleme wie falsches Citratverhältnis oder verzögerte Verarbeitung nach Laborvorgabe"
         ],
         "interpretationCautions": [
-          "D-Dimer ist ein Rule-out-Baustein, kein Rule-in-Test.",
+          "Ein erhöhter Wert beweist keine TVT. Die LR gelten nicht für einen altersangepassten Grenzwert.",
           "Bei hoher klinischer Wahrscheinlichkeit soll D-Dimer die Bildgebung nicht ersetzen oder verzögern.",
           "Ein positives D-Dimer ist erwartbar unspezifisch; der Nutzen entsteht vor allem aus einem negativen Test in geeigneter Vortestwahrscheinlichkeit."
         ],
@@ -2633,7 +2694,7 @@
             "year": 2018,
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
             "kind": "Leitlinie",
-            "note": "Empfiehlt diagnostische Strategien nach Prätestwahrscheinlichkeit; D-Dimer ist vor allem bei niedriger/mittlerer Wahrscheinlichkeit ein Rule-out-Test."
+            "note": "Empfehlungen 5–7: D-Dimer bei niedriger klinischer Wahrscheinlichkeit; im mittleren Stratum mit 25 % primär Ultraschall. Nicht mit dem zweistufigen Wells-Pfad gleichsetzen."
           },
           {
             "title": "NICE NG158: Venous thromboembolic diseases",
@@ -2650,18 +2711,18 @@
             "note": "Labororientierter Review zu D-Dimer-Nutzen als Rule-out-Test, begrenztem PPV und Assay-/Cut-off-Herausforderungen."
           },
           {
-            "title": "Diagnosis of Pulmonary Embolism: A Review of Evidence-Based Approaches",
-            "year": 2024,
-            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11242034/",
-            "kind": "Review",
-            "note": "Übersicht zu PE-Diagnostik mit klinischer Wahrscheinlichkeit, D-Dimer, alters- und wahrscheinlichkeitsadjustierten Cut-offs."
+            "title": "Le Gal et al. · ADJUST-DVT",
+            "year": 2026,
+            "url": "https://doi.org/10.1001/jama.2025.21561",
+            "kind": "Studie",
+            "note": "Abgrenzung: altersangepasste Strategie bei nicht hoher Wahrscheinlichkeit in der Notaufnahme, keine Quelle der hier verwendeten Testgüte."
           }
         ],
         "isDefault": true,
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-27",
+        "lastReviewed": "2026-12-31",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "rule_out",
         "preanalyticRisk": "moderate",
@@ -2675,9 +2736,9 @@
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-27",
+          "checkedAt": "2026-12-31",
           "location": "Metaanalyse, Ergebnisse der Einzeltests: D-Dimer 96,1 % / 35,7 %.",
-          "note": "Einzeltestgüte abgeglichen. Nur die zum Assay und zur klinischen Strategie gehörenden Schwellen verwenden."
+          "note": "Bhatt et al., Methoden und Ergebnisse D-Dimer: Ausschluss isolierter Wadenstudien, verschiedene Referenzverfahren und Schwellen. Keine bedingte LR nach einem Score."
         },
         "sensitivityInterval": {
           "low": 0.926,
@@ -2855,9 +2916,9 @@
         "specificity": 0.985,
         "lrPositive": 60.06666666666661,
         "lrNegative": 0.10050761421319794,
-        "population": "Erstverdacht auf eine proximale tiefe Beinvenenthrombose.",
+        "population": "Erwachsene mit TVT-Verdacht, Ziel nur proximale TVT. 13 Studien mit 4.036 Teilnehmenden, Referenz Phlebografie, teils zusätzlich klinischer Verlauf.",
         "rationale": "Metaanalyse, Ergebnisse der Einzeltests: Proximale Kompressionssonografie 90,1 % / 98,5 %.",
-        "limitations": "Kein Ganzbein- oder serielles Protokoll. Ein unauffälliger proximaler Befund erfasst isolierte distale Thrombosen nicht zuverlässig.",
+        "limitations": "Kein Ganzbein- oder serielles Protokoll. Kein Ausschluss isolierter distaler TVT. Nur eine Ausgangsannahme für proximale TVT verwenden, keine bedingte Testgüte nach D-Dimer.",
         "preanalytics": [
           "Wells-/klinische Wahrscheinlichkeit und D-Dimer-Kontext vor der Untersuchung dokumentieren",
           "Proximale versus Ganzbein-Strategie klar angeben",
@@ -2914,19 +2975,19 @@
         "reviewStatus": "needs-review",
         "evidenceQuality": "moderate",
         "dataCompleteness": "partial",
-        "lastReviewed": "2026-12-20",
+        "lastReviewed": "2026-12-31",
         "reviewNote": "Zahlen mit der angegebenen Quelle abgeglichen. Fachliche Freigabe offen.",
         "intendedUse": "confirmation",
         "preanalyticRisk": "moderate",
-        "applicabilityWarning": "Kein Ganzbein- oder serielles Protokoll. Ein unauffälliger proximaler Befund erfasst isolierte distale Thrombosen nicht zuverlässig.",
+        "applicabilityWarning": "Kein Ganzbein- oder serielles Protokoll. Kein Ausschluss isolierter distaler TVT. Nur eine Ausgangsannahme für proximale TVT verwenden, keine bedingte Testgüte nach D-Dimer.",
         "reviewPriority": "medium",
         "calculationMode": "binary-lr",
         "lrDerivation": "derived",
         "sourceCheck": {
           "status": "verified",
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-31",
           "location": "Metaanalyse, Ergebnisse der Einzeltests: Proximale Kompressionssonografie 90,1 % / 98,5 %.",
-          "note": "Abgleich der Testgüte für diese Studienpopulation. Übertragbarkeit und menschliche Freigabe offen."
+          "note": "Bhatt et al., Methoden und Ergebnisse Proximal compression US: Zieldefinition, Referenz und Kennzahlen des Einzeltests. Nicht auf alle Lokalisationen übertragbar."
         },
         "sensitivityInterval": {
           "low": 0.865,

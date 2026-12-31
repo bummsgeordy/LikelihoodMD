@@ -1,10 +1,11 @@
 import { tryResolveLikelihoodRatios } from "../lib/calculations";
 import type { DiagnosticTest, EvidenceProfile, PhysicalFinding } from "../types";
 
-export type Order = "positive" | "negative";
+export type Order = "context" | "positive" | "negative";
 
 // Missing directions sort last, including when neither row reports that LR.
 export function byEvidence(a: number | undefined, b: number | undefined, order: Order) {
+  if (order === "context") return 0;
   const score = (lr?: number) =>
     lr != null && Number.isFinite(lr) && lr > 0
       ? order === "positive" ? -lr : lr
@@ -67,7 +68,12 @@ export function comparisonGroups(
   const field = order === "positive" ? "lrPositive" : "lrNegative";
   for (const rows of groups.values())
     rows.sort((a, b) => byEvidence(a[field], b[field], order));
-  return new Map([...groups].sort(([, a], [, b]) =>
-    byEvidence(a[0][field], b[0][field], order),
-  ));
+  // A larger LR in another population is not grounds to promote that group.
+  return groups;
+}
+
+// With no sourced prior, a change of endpoint or selected population still matters.
+// In particular, "DVT" is not interchangeable with "proximal DVT".
+export function priorScope(testId: string, assumptionId?: string) {
+  return [assumptionId ?? "", contexts[testId] ?? ""].join("|");
 }

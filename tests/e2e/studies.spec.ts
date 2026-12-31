@@ -96,7 +96,7 @@ test("Willis: gleiche Messung, zwei Schwellen und Übernahme ins Nomogramm", asy
   await page.locator("#compareThresholds").click();
   await expect(page.locator("#profile")).toHaveValue("ntprobnp-125");
   await expect(page.locator("#thresholds tbody tr").first().locator("td")).toHaveText(["5,4", "18,3"]);
-  await expect(page.locator("#thresholds tbody tr").nth(1).locator("td")).toHaveText(["450", "177,3"]);
+  await expect(page.locator("#thresholds tbody tr").nth(1).locator("td")).toHaveText(["449,9", "177,7"]);
   await expect(page.locator("#consequences")).toContainText("400 pg/ml verringert");
   await page.locator("#profile").selectOption("ntprobnp-af-125");
   await expect(page.locator("#thresholds tbody tr").first().locator("td")).toHaveText(["1,2", "6,8"]);

@@ -40,14 +40,17 @@ export function posttestProbability(
     return Number.NaN;
   if (pretestProbability === 0 || pretestProbability === 1)
     return pretestProbability;
+  if (likelihoodRatio === 1) return pretestProbability;
   // Work in log odds to retain very small probabilities and avoid overflow.
   const logOdds =
     Math.log(pretestProbability) -
     Math.log1p(-pretestProbability) +
     Math.log(likelihoodRatio);
-  return logOdds >= 0
+  const result = logOdds >= 0
     ? 1 / (1 + Math.exp(-logOdds))
     : Math.exp(logOdds) / (1 + Math.exp(logOdds));
+  // A finite positive LR cannot turn an interior prior into certainty.
+  return result === 1 ? 1 - Number.EPSILON / 2 : result === 0 ? Number.MIN_VALUE : result;
 }
 
 export function isProbability(value: unknown): value is number {
@@ -63,7 +66,15 @@ export function parseProbabilityPercent(value: string): number | null {
   const normalized = value.trim().replace(",", ".");
   if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return null;
   const number = Number(normalized);
+  if ((number / 100 === 0 && /[1-9]/.test(normalized)) ||
+      (number === 100 && !/^0*100(?:\.0*)?$/.test(normalized))) return null;
   return isProbability(number / 100) ? number : null;
+}
+
+// Editable fields must round-trip without exponent notation or rounding to 0/100.
+const inputFormat = new Intl.NumberFormat("de-DE", { maximumSignificantDigits: 17, useGrouping: false });
+export function decimalInput(value: number): string {
+  return Number.isFinite(value) ? inputFormat.format(value) : "";
 }
 
 export function parseRangePercent(value: string): { rangeLow?: number; rangeHigh?: number } | null {
@@ -80,6 +91,8 @@ export function likelihoodRatiosFromSensitivitySpecificity(
   sensitivity: number,
   specificity: number,
 ): { lrPositive: number; lrNegative: number } {
+  if (!isProbability(sensitivity) || !isProbability(specificity))
+    return { lrPositive: NaN, lrNegative: NaN };
   return {
     lrPositive:
       specificity < 1
@@ -90,6 +103,25 @@ export function likelihoodRatiosFromSensitivitySpecificity(
         ? (1 - sensitivity) / specificity
         : Number.POSITIVE_INFINITY,
   };
+}
+
+// Only observed counts, never reconstructed from a rounded LR.
+export function likelihoodRatiosFromCounts({ tp, fn, fp, tn }: {
+  tp: number; fn: number; fp: number; tn: number;
+}) {
+  if (![tp, fn, fp, tn, tp + fn + fp + tn].every(n => Number.isSafeInteger(n) && n > 0))
+    return null;
+  return {
+    lrPositive: (tp / (tp + fn)) / (fp / (tn + fp)),
+    lrNegative: (fn / (tp + fn)) / (tn / (tn + fp)),
+  };
+}
+
+// The two results of a binary test cannot both favour the same hypothesis.
+// Either polarity is possible; a neutral demonstration has two LRs of 1.
+export function validBinaryRatios(positive: number, negative: number): boolean {
+  return Number.isFinite(positive) && Number.isFinite(negative) && positive > 0 && negative > 0 &&
+    ((positive === 1 && negative === 1) || (positive > 1 && negative < 1) || (positive < 1 && negative > 1));
 }
 
 export function tryResolveLikelihoodRatios(
@@ -118,10 +150,7 @@ export function tryResolveLikelihoodRatios(
   } else {
     return null;
   }
-  return Number.isFinite(ratios.lrPositive) &&
-    Number.isFinite(ratios.lrNegative) &&
-    ratios.lrPositive > 0 &&
-    ratios.lrNegative > 0
+  return validBinaryRatios(ratios.lrPositive, ratios.lrNegative)
     ? ratios
     : null;
 }
@@ -233,7 +262,7 @@ export function describeResult(
   const change = (post: number) => {
     if (!Number.isFinite(post)) return "LR nicht berichtet";
     const delta = (post - result.pretestProbability) * 100;
-    if (Math.abs(delta) < 1e-12) return "unverändert";
+    if (delta === 0) return "unverändert";
     const amount =
       Math.abs(delta) < 0.001
         ? "unter 0,001"
@@ -246,8 +275,9 @@ export function describeResult(
 }
 
 export function formatPercent(probability: number | null, digits = 1): string {
-  if (probability == null || !Number.isFinite(probability)) return "–";
+  if (!isProbability(probability)) return "–";
   const percent = probability * 100;
+  if (probability === Number.MIN_VALUE) return "<0,001 %";
   if (percent !== 0 && Math.abs(percent) < 0.001)
     return `${percent.toExponential(1).replace(".", ",")} %`;
   if (probability < 1 && probability > 0.99999) return ">99,999 %";

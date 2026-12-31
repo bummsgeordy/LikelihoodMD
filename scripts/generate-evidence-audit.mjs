@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { cases } from '../src/app/caseIndex.ts';
+import { scenarios } from '../src/data/cases.ts';
 
 const root = process.cwd();
 const tests = JSON.parse(fs.readFileSync(path.join(root, 'src/data/tests.json'), 'utf8'));
@@ -10,12 +12,20 @@ const chains = JSON.parse(fs.readFileSync(path.join(root, 'src/data/diagnostic-c
 const guidance = JSON.parse(fs.readFileSync(path.join(root, 'src/data/condition-guidance.json'), 'utf8'));
 const questions = JSON.parse(fs.readFileSync(path.join(root, 'src/data/practice-questions.json'), 'utf8'));
 const gaps = JSON.parse(fs.readFileSync(path.join(root, 'src/data/pretest-evidence-gaps.json'), 'utf8'));
-const settings = JSON.parse(fs.readFileSync(path.join(root, 'src/data/clinical-settings.json'), 'utf8'));
+const allSettings = JSON.parse(fs.readFileSync(path.join(root, 'src/data/clinical-settings.json'), 'utf8'));
+const settings = allSettings.filter(s => !s.manualOnly);
 const conditions = JSON.parse(fs.readFileSync(path.join(root, 'src/data/conditions.json'), 'utf8'));
 const sourceStatus = check => ({verified:'Fundstelle abgeglichen',restricted:'Eingeschränkt / offen',withdrawn:'Numerische Nutzung zurückgezogen'})[check?.status] ?? 'Nicht einzeln geprüft';
 const profiles = tests.flatMap(test =>
   test.evidenceProfiles.map(profile => ({ test, profile }))
 );
+
+const checkDates = [
+  ...profiles.map(row => row.profile), ...assumptions, ...modifiers, ...chains, ...guidance, ...questions,
+  ...Object.values(scenarios).flatMap(item => item.sources),
+].map(row => row.sourceCheck?.checkedAt).filter(Boolean);
+const latestCheck = checkDates.sort().at(-1);
+const testNames = new Map(tests.map(test => [test.id, test.name]));
 
 const modeCounts = Object.fromEntries(
   ['binary-lr', 'categorical', 'workflow-only'].map(mode => [
@@ -49,7 +59,8 @@ const settingRows = conditions.map(condition => {
   const cells = [...settings, {id: 'general'}].map(setting => {
     const item = base.find(a => a.settingId === setting.id);
     if (!item || item.probability == null) return '–';
-    const mark = item.startingPoint?.basis === 'working-estimate' ? ' (A)' : '';
+    let mark = item.startingPoint?.basis === 'working-estimate' ? ' (A)' : '';
+    if (item.excludedTestIds?.length) mark += ' †';
     return '[' + percent(item.probability) + mark + '](' + item.sources[0].url + ')';
   });
   return '| ' + [escapeCell(condition.label), ...cells].join(' | ') + ' |';
@@ -62,7 +73,9 @@ const assumptionRows = assumptions
       ? `${(assumption.rangeLow * 100).toLocaleString('de-DE', {maximumFractionDigits:6})}–${(assumption.rangeHigh * 100).toLocaleString('de-DE', {maximumFractionDigits:6})} % (${rangeKindLabel(assumption.rangeKind)})`
       : '–';
     const point = assumption.probability == null ? 'Kein Punktwert' : `${(assumption.probability * 100).toLocaleString('de-DE', {maximumFractionDigits:6})} %`;
-    return `| ${escapeCell(assumption.condition)} | ${escapeCell(assumption.setting)}: ${escapeCell(assumption.population)} | ${point}; ${startingBasisLabel(assumption.startingPoint?.basis)} | ${range} | ${escapeCell(assumption.startingPoint?.justification ?? assumption.rationale)} | ${escapeCell(assumption.origin)}; ${sourceStatus(assumption.sourceCheck)}: ${escapeCell(assumption.sourceCheck?.location)} | ${source} | ${assumption.reviewStatus} |`;
+    const exceptions = assumption.excludedTestIds?.map(id => escapeCell(testNames.get(id) ?? id)).join('; ');
+    const excluded = exceptions ? ' **Nicht für:** ' + exceptions + '.' : '';
+    return `| ${escapeCell(assumption.condition)} | ${escapeCell(assumption.setting)}: ${escapeCell(assumption.population)} | ${point}; ${startingBasisLabel(assumption.startingPoint?.basis)} | ${range} | ${escapeCell(assumption.startingPoint?.justification ?? assumption.rationale)}${excluded} | ${escapeCell(assumption.origin)}; ${sourceStatus(assumption.sourceCheck)}: ${escapeCell(assumption.sourceCheck?.location)} | ${source} | ${assumption.reviewStatus} |`;
   });
 
 const chainRows = chains
@@ -79,7 +92,7 @@ const missingNegative = findings.filter(finding => finding.lrNegative.notReporte
 
 const document = `# Evidenz-Audit
 
-Stand: 2026-12-27 · Datenschema v7
+Jüngster dokumentierter Quellenabgleich: ${latestCheck} · Datenschema v7
 
 Dieser Bericht dokumentiert den maschinell prüfbaren Stand der kuratierten Daten. Ein Quellenabgleich oder eine strukturelle Prüfung setzt einen Eintrag **nicht** automatisch auf \`reviewed\`. Die fachliche Einzelprüfung durch einen benannten Reviewer bleibt erforderlich.
 
@@ -121,7 +134,9 @@ Eine Quellenprüfung bestätigt bei einer Arbeitsannahme den klinischen Kontext,
 
 ### Grundannahmen nach Setting
 
-Jede Zahl verlinkt auf die erste Quelle. **(A)** kennzeichnet eine Arbeitsannahme. **–** bedeutet: keine eigene Grundannahme in diesem Setting. Dann dient die letzte Spalte als ausdrücklich settingübergreifende Referenz. Die Werte gelten **nur für die unten beschriebene Population**, nicht für alle Praxisbesucher. Sie können sich auf verschiedene Zielgrößen oder Zeiträume beziehen und sind keine Rangliste der Fachgebiete.
+${allSettings.filter(s => s.manualOnly).map(s => `**${s.label}** (ohne Vorgabe und ohne Rückgriff auf die allgemeine Referenz): ${s.reason}`).join('\n\n')}
+
+Jede Zahl verlinkt auf die erste Quelle. **(A)** kennzeichnet eine Arbeitsannahme. **†** bedeutet, dass für einzelne Tests Ausnahmen gelten (siehe Populationen und Fundstellen). **–** bedeutet: keine eigene Grundannahme in diesem Setting. Die letzte Spalte enthält settingübergreifende Referenzen, sofern diese zur Frage passen. Die Werte gelten **nur für die unten beschriebene Population**, nicht für alle Praxisbesucher. Sie können sich auf verschiedene Zielgrößen oder Zeiträume beziehen und sind keine Rangliste der Fachgebiete.
 
 | Erkrankung | ${settings.map(s => escapeCell(s.label.replace('Ambulant: ', ''))).join(' | ')} | Allgemeine Referenz |
 |---|${settings.map(() => '---|').join('')}---|
@@ -168,12 +183,24 @@ ${questions.length} strukturierte Fragen; Quellenabgleich und menschliche Freiga
 |---|---|---|---|---|
 ${questions.map(q => `| ${escapeCell(q.label)} | ${escapeCell(q.sourceCheck?.location)} | ${sources(q.sources)} | ${sourceStatus(q.sourceCheck)} | ${q.reviewStatus} |`).join('\n')}
 
+## Ambulante Fallbeispiele
+
+${cases.length} Einstiege in ${new Set(cases.map(c => c[1])).size} Perspektiven. Situationen und Varianten sind redaktionelle Beispiele, keine beobachteten Fälle. Die Prüfung umfasst die jeweils bezeichnete Fundstelle. Eingeschränkter Zugriff oder Abstract-Abgleich ist kein Volltexturteil. Angegeben ist der Quellenabgleich, nicht das Datum einer ärztlichen Freigabe.
+
+| Frage / Status | Beleg und Fundstelle | Aussage und Grenze | Abgleich | Erneute Prüfung |
+|---|---|---|---|---|
+${cases.flatMap(([id, field, title]) => scenarios[id].sources.map(s => {
+  const check = s.sourceCheck;
+  return `| ${field}: [${escapeCell(title)}](https://likelihood.engert.me/rechner/#praxis=${id}) · ${scenarios[id].reviewStatus} | ${sources([s])}, ${escapeCell(check.location)} | ${escapeCell(s.note)} | ${check.checkedAt}, ${sourceStatus(check)} | ${escapeCell(s.recheck)} |`;
+})).join('\n')}
+
 ## Körperliche Untersuchung nach McGee
 
 - Befunde insgesamt: ${findings.length}
 - Prioritäre Einzelprüfung LR+ ≥ 10: ${strongRuleIn}
 - Prioritäre Einzelprüfung LR− ≤ 0,1: ${strongRuleOut}
 - LR− nicht berichtet: ${missingNegative}
+- Zuordnung unklar, beide LR zurückgestellt: ${findings.filter(f => f.withheld).length}. ${findings.filter(f => f.withheld).map(f => f.findingLabel + " (" + f.source.sourceBox + "). " + f.withheld.reason).join(" ")}
 - Öffentlicher Status: alle Einträge \`needs-review\`
 
 Die Zahlenkombinationen aus LR, KI und Prätestbereich wurden den Buchseiten in Tabelle 71.1 (6. Auflage) zugeordnet. Das ist keine Validierung jedes einzelnen Befundkriteriums anhand der Primärstudien. Fragestellungen, Befundkriterien und Buchverweise wurden [sprachlich vereinheitlicht](BEFUNDSPRACHE.md). Diese redaktionelle Prüfung ist keine fachliche Freigabe der LR oder ihrer Übertragbarkeit. Vor einer breiteren Wiederverwendung bleiben fachliche und urheberrechtliche Einzelprüfungen erforderlich.

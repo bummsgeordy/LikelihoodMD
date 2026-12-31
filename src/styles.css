@@ -595,8 +595,8 @@ input[type="range"] {
   padding: 8px 10px;
   margin: 8px 0;
 }
-#pretestRange[data-unset="true"]::-webkit-slider-thumb { opacity: 0; }
-#pretestRange[data-unset="true"]::-moz-range-thumb { opacity: 0; }
+:is(#pretestRange, #physicalPretestRange)[data-unset="true"]::-webkit-slider-thumb { opacity: 0; }
+:is(#pretestRange, #physicalPretestRange)[data-unset="true"]::-moz-range-thumb { opacity: 0; }
 
 .nomogram-panel {
   min-width: 0;
@@ -649,6 +649,7 @@ input[type="range"] {
   line-height: 1.4;
 }
 .uncertainty-summary p { margin: .25rem 0 0; }
+.result-ranges b { display: block; white-space: pre-line; font-weight: 600; }
 .result-ranges {
   display: flex;
   flex-wrap: wrap;

@@ -48,7 +48,7 @@ export function searchCatalogue(
   const words = normalized(term).split(" ").filter(Boolean);
   const match = (text: string) => {
     const haystack = normalized(text);
-    return words.every(w => w.length <= 2
+    return words.every(w => w.length <= 2 || /^(ana|arr|ige)$/.test(w)
       ? haystack.split(" ").includes(w)
       : haystack.includes(w) || haystack.replaceAll(" ", "").includes(w));
   };

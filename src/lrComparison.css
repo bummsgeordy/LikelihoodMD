@@ -140,6 +140,8 @@
 .lr-test b:first-of-type, .lr-test .lr-values span:first-child { color: var(--yes); }
 .lr-test b:last-of-type, .lr-test .lr-values span:last-child { color: var(--no); }
 .lr-test-name small { color: var(--secondary); display: block; margin-top: 2px; font-size: 13px; }
+.lr-test.lr-without-prior .lr-values { grid-column: 1 / -1; white-space: normal; }
+.lr-test.lr-without-prior .lr-values span:first-child { color: var(--secondary); }
 @container (max-width: 470px) {
   .lr-test-name { grid-column: 1/-1; }
   .lr-rows button.lr-test { grid-template-columns: 1fr auto auto; column-gap: 0; }

@@ -49,8 +49,11 @@ const priorButtons = document.querySelectorAll<HTMLButtonElement>("[data-prior]"
 const slider = at<HTMLInputElement>("infoPrior");
 const threshold = at<HTMLInputElement>("decisionThreshold");
 let lastTest: string | undefined;
-const simulationURL = new URL("simulation/", document.querySelector<HTMLAnchorElement>(".site-home")!.href);
 let prior = examplePrior("10");
+
+export function currentTeachingExample() {
+  return { profileId: select.value, percent: prior * 100 };
+}
 
 function plot(id: string, label: string, value: number, baseline: number, uncertainty = false) {
   const root = at(id);
@@ -172,8 +175,6 @@ function updateProfile() {
     study.append(line);
   }
   if (profile.reviewStatus === "needs-review") study.append("Fachliche Freigabe ausstehend.");
-  at<HTMLAnchorElement>("openSimulation").href = simulationURL.href + "#profil=" + encodeURIComponent(profile.id) +
-    "&praetest=" + Number((prior * 100).toFixed(10));
 }
 
 drawDistribution("beforeFinding", [0.25, 0.25, 0.25, 0.25]);

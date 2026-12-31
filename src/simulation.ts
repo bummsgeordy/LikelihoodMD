@@ -1,16 +1,19 @@
 import "./simulation.css";
 import { examplePrior, simulationExample, teachingProfiles } from "./lib/simulationExample";
 import "./information.css";
-import { showTeachingProfile } from "./information";
+import { currentTeachingExample, showTeachingProfile } from "./information";
+import { priorScope } from "./app/lrComparison";
 import { dDimerWarning } from "./app/practice";
 import testsRaw from "./data/tests.json";
 import type { DiagnosticTest, EvidenceProfile } from "./types";
 import {
   calculateProfileOutcome,
   formatPercent,
+  decimalInput,
   formatRatio,
   parseProbabilityPercent,
   tryResolveLikelihoodRatios,
+  validBinaryRatios,
 } from "./lib/calculations";
 import { lectureCases } from "./lib/learning";
 import { expectedInformation } from "./lib/information";
@@ -58,7 +61,7 @@ let active: EvidenceProfile | undefined;
 let frame: number | undefined;
 let caseStep = 0;
 const numberText = (n: number) =>
-  n.toLocaleString("de-DE", { maximumFractionDigits: 8, useGrouping: false });
+  n.toLocaleString("de-DE", { maximumFractionDigits: 11, useGrouping: false });
 const logSlider = (value: number, min: number, max: number) =>
   (Math.log(value / min) / Math.log(max / min)) * 1000;
 const fromSlider = (value: number, min: number, max: number) =>
@@ -66,8 +69,11 @@ const fromSlider = (value: number, min: number, max: number) =>
 const preset = new URLSearchParams(location.hash.slice(1));
 const initialProfile = profiles.find(p => p.id === preset.get("profil") && tryResolveLikelihoodRatios(p) && expectedInformation(p, 0.5));
 const initialPercent = parseProbabilityPercent(preset.get("praetest") ?? "");
-const initialPrior = initialProfile && initialPercent !== null ? initialPercent / 100 : examplePrior(preset.get("praetest") ?? "");
-input("pretestNumber").value = numberText(initialPrior * 100);
+const publicPrior = preset.get("beispiel") === "selten" ? "1" : preset.get("beispiel") === "gleichstand" ? "50" : "";
+const initialPrior = initialProfile && initialPercent !== null ? initialPercent / 100 : examplePrior(publicPrior || preset.get("praetest") || "");
+if (preset.has("praetest") || preset.has("profil"))
+  history.replaceState(history.state, "", location.pathname + location.search);
+input("pretestNumber").value = decimalInput(initialProfile && initialPercent !== null ? initialPercent : initialPrior * 100);
 if (parseProbabilityPercent(input("comparisonNumber").value) === initialPrior * 100)
   input("comparisonNumber").value = initialPrior === 0.5 ? "10" : "50";
 input("lrPositiveNumber").value = numberText(simulationExample.positive);
@@ -133,7 +139,8 @@ function render() {
   const percent = parseProbabilityPercent(input("pretestNumber").value),
     plus = parseLR(input("lrPositiveNumber").value),
     minus = parseLR(input("lrNegativeNumber").value);
-  const valid = percent !== null && plus !== null && minus !== null;
+  const pairConflict = plus !== null && minus !== null && !validBinaryRatios(plus, minus);
+  const valid = percent !== null && plus !== null && minus !== null && !pairConflict;
   const canCompareProfiles = select("comparisonProfile").options.length > 0;
   const comparison = select("comparisonMode");
   comparison.querySelector<HTMLOptionElement>('option[value="profile"]')!.disabled = !canCompareProfiles;
@@ -150,17 +157,23 @@ function render() {
     const matching = tests.filter(t => t.conditionId === condition);
     updateTestComparison({
       tests: matching,
+      sharedTestIds: new Set(matching.filter(t => priorScope(t.id) === priorScope(active!.testId)).map(t => t.id)),
       profiles: matching.flatMap(t => t.evidenceProfiles),
       selected: active.id,
       pretest: percent == null ? NaN : percent / 100,
     });
   }
-  $("inputError").textContent = valid
-    ? dDimerWarning(active?.testId ?? "", percent / 100)
-    : "Gültige Prätestwahrscheinlichkeit (0–100 %) und positive, endliche LR-Werte erforderlich.";
+  $("inputError").textContent = pairConflict
+    ? "Kein gültiges binäres LR-Paar: Eine LR muss über und die andere unter 1 liegen. Sind beide 1, ändert sich nichts."
+    : !valid ? "Prätest 0–100 % und zwei LR größer als 0 bis maximal 100.000 erforderlich."
+    : percent === 0 || percent === 100
+      ? "Mathematischer Grenzfall: Eine endliche positive LR kann 0 oder 100 % nicht verändern. Keine diagnostische Gewissheit."
+      : dDimerWarning(active?.testId ?? "", percent / 100);
   input("pretestNumber").setAttribute("aria-invalid", String(percent === null));
-  input("lrPositiveNumber").setAttribute("aria-invalid", String(plus === null));
-  input("lrNegativeNumber").setAttribute("aria-invalid", String(minus === null));
+  input("lrPositiveNumber").setAttribute("aria-invalid", String(plus === null || pairConflict));
+  input("lrNegativeNumber").setAttribute("aria-invalid", String(minus === null || pairConflict));
+  for (const panel of document.querySelectorAll<HTMLElement>(".simulation-grid :is(.positive-panel,.negative-panel)"))
+    panel.hidden = !valid;
   if (!valid) {
     $("simulationBits").textContent = "Keine Berechnung bei ungültiger Eingabe.";
     $("parameterMode").textContent = "";
@@ -180,7 +193,7 @@ function render() {
     profile = active ?? hypothetical(plus, minus),
     outcome = calculateProfileOutcome(profile, p);
   $("parameterMode").textContent = active
-    ? "Katalogprofil. Eine LR-Änderung wechselt in ein freies Szenario."
+    ? "Katalogprofil mit hypothetischem Prätestwert. Eine LR-Änderung wechselt in ein freies Szenario."
     : "Hypothetisches LR-Szenario; kein klinischer Standard.";
   if (outcome.status !== "computed") return;
   drawNomogramCanvases(
@@ -363,12 +376,11 @@ $("showInformation").onclick = event => {
 $("openSimulation").onclick = event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  const url = $<HTMLAnchorElement>("openSimulation").href;
-  const example = new URLSearchParams(new URL(url).hash.slice(1));
-  select("exampleSelect").value = example.get("profil")!;
-  input("pretestNumber").value = numberText(Number(example.get("praetest")));
+  const { profileId, percent } = currentTeachingExample();
+  select("exampleSelect").value = profileId;
+  input("pretestNumber").value = numberText(percent);
   selectExample();
-  switchView(false, url);
+  switchView(false);
 };
 window.addEventListener("popstate", syncView);
 for (const id of ["comparisonMode", "comparisonProfile"])

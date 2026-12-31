@@ -1,13 +1,14 @@
 import type { DataCompleteness, DiagnosticTest, EvidenceProfileKind, EvidenceQuality, PretestAssumption, ReviewStatus } from '../types';
-import { resolveAssumption } from './pretest';
+import { isManualSetting, resolveAssumption } from './pretest';
 import { applicableTests, modifierApplies } from './practice';
 
 // Keep one row per actual reference population, not a Cartesian product of tests and settings.
-export function catalogContexts(test: DiagnosticTest, assumptions: PretestAssumption[], settingIds: string[]) {
+export function catalogContexts(test: DiagnosticTest, assumptions: PretestAssumption[], settingIds: string[], filter?: string) {
   const contexts = new Map<string, {settingIds: string[]; assumption?: PretestAssumption}>();
   for (const settingId of settingIds) {
     if (!applicableTests([test], test.conditionId, undefined, settingId).length) continue;
     const assumption = resolveAssumption(assumptions, test.conditionId, settingId, test.id);
+    if (!assumption && isManualSetting(settingId) && filter !== settingId) continue;
     const key = assumption?.id ?? "";
     const existing = contexts.get(key);
     if (existing) existing.settingIds.push(settingId);

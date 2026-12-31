@@ -9,10 +9,10 @@ export function sortControls(change: (order: Order) => void) {
   const switches = el("div", "", "lr-sort");
   switches.setAttribute("role", "group");
   switches.setAttribute("aria-label", "Aussagekraft je Zielgröße sortieren");
-  for (const order of ["positive", "negative"] as const) {
-    const b = el("button", order === "positive" ? "Hohe LR+ zuerst" : "Niedrige LR− zuerst");
+  for (const order of ["context", "positive", "negative"] as const) {
+    const b = el("button", order === "context" ? "Nach Fragestellung" : order === "positive" ? "Hohe LR+ zuerst" : "Niedrige LR− zuerst");
     b.type = "button";
-    b.setAttribute("aria-pressed", String(order === "positive"));
+    b.setAttribute("aria-pressed", String(order === "context"));
     b.onclick = () => {
       for (const item of switches.children)
         item.setAttribute("aria-pressed", String(item === b));
@@ -44,18 +44,20 @@ export function attachProbabilityPlot(row: HTMLButtonElement, ratios: number[]) 
     return { line, value, lr, sign: i ? "LR−" : "LR+" };
   });
   row.append(plot, values);
-  function update(pretest: number) {
-    plot.hidden = !isProbability(pretest);
+  function update(pretest: number, separate = false) {
+    plot.hidden = separate || !isProbability(pretest);
     for (const { line, value, lr, sign } of markers) {
-      const post = posttestProbability(pretest, lr);
+      const post = separate ? Number.NaN : posttestProbability(pretest, lr);
       line.hidden = !isProbability(post);
       if (!line.hidden) {
         line.style.left = Math.min(pretest, post) * 100 + "%";
         line.style.width = Math.abs(post - pretest) * 100 + "%";
         line.classList.toggle("before", post < pretest);
       }
-      value.textContent = !Number.isFinite(lr)
+      value.textContent = separate ? (sign === "LR+" ? "Andere Ausgangslage · Profil öffnen" : "")
+        : !Number.isFinite(lr)
         ? sign + " nicht berichtet"
+        : !isProbability(post) ? (sign === "LR+" ? "Vortestwert fehlt" : "")
         : sign + " → " + formatPercent(post);
     }
   }
@@ -82,9 +84,9 @@ export function mountTestComparison(
   const hint = el("p", "", "lr-hint");
   const legend = el("div", "", "lr-legend");
   legend.append(el("span","Prätest"), el("span","Positiv"), el("span","Negativ"), el("span","Posttest 0–100 %"));
-  let order: Order = "positive";
+  let order: Order = "context";
   let entries: ReturnType<typeof attachProbabilityPlot>[] = [];
-  type Input = { tests: DiagnosticTest[]; profiles: EvidenceProfile[]; selected?: string; pretest: number };
+  type Input = { tests: DiagnosticTest[]; profiles: EvidenceProfile[]; selected?: string; pretest: number; sharedTestIds?: Set<string> };
   let current: Input;
   const tools = sortControls(next => {
     order = next;
@@ -95,7 +97,8 @@ export function mountTestComparison(
   function update(input: Input, force = false) {
     const {tests, profiles, selected, pretest} = input;
     const rebuild = force || !current ||
-      tests.length !== current.tests.length || tests.some((t, i) => t !== current.tests[i]) ||
+      tests.length !== current.tests.length || tests.some((t, i) => t !== current.tests[i] ||
+        input.sharedTestIds?.has(t.id) !== current.sharedTestIds?.has(t.id)) ||
       profiles.length !== current.profiles.length || profiles.some((p, i) => p !== current.profiles[i]);
     current = input;
     if (rebuild) {
@@ -104,13 +107,16 @@ export function mountTestComparison(
       entries = [];
       rows.replaceChildren();
       target.textContent = tests[0]?.condition ?? "";
-      for (const [label, group] of groups) {
+      const matches = (group: NonNullable<ReturnType<typeof groups.get>>) =>
+        group.some(entry => input.sharedTestIds?.has(entry.test.id));
+      for (const [label, group] of [...groups].sort((a, b) => Number(matches(b[1])) - Number(matches(a[1])))) {
         if (label) rows.append(el("h4", label));
         for (const {test, profile, lrPositive, lrNegative} of group) {
           included.add(profile.id);
           const row = el("button", "", "lr-test");
           row.type = "button";
           row.dataset.profile = profile.id;
+          row.dataset.test = test.id;
           const name = el("span", "", "lr-test-name");
           name.append(el("strong", test.name), el("small", profile.label));
           row.append(name);
@@ -141,16 +147,20 @@ export function mountTestComparison(
       }
       slider.hidden = tools.hidden = legend.hidden = !entries.length;
       hint.textContent = entries.length
-        ? "Einzeltests bei gleichem Prätest. Sortiert innerhalb jeder Gruppe. Unterschiedliche Populationen und Grenzwerte begrenzen den Vergleich. Keine Testkette oder Empfehlung zur Testwahl."
+        ? "Gleicher Vortestwert nur für dieselbe Zielfrage. Sortierung innerhalb der Gruppen. Unterschiedliche Populationen und Grenzwerte begrenzen den Vergleich. Keine Testkette oder Empfehlung zur Testwahl."
         : "Für diese Fragestellung fehlt ein belastbares LR-Paar. Hier ist keine Rangfolge möglich.";
     }
     baseline.textContent = isProbability(pretest) ? "Prätest " + formatPercent(pretest) : "Prätest fehlt";
+    slider.hidden = legend.hidden = !isProbability(pretest) || !entries.some(entry =>
+      !input.sharedTestIds || input.sharedTestIds.has(entry.row.dataset.test!));
     slider.value = String(isProbability(pretest) ? pretest * 100 : 0);
     slider.setAttribute("aria-valuetext", baseline.textContent);
     rows.style.setProperty("--prior", (isProbability(pretest) ? pretest * 100 : 0) + "%");
     for (const entry of entries) {
       entry.row.setAttribute("aria-pressed", String(entry.row.dataset.profile === selected));
-      entry.update(pretest);
+      const separate = input.sharedTestIds != null && !input.sharedTestIds.has(entry.row.dataset.test!);
+      entry.row.classList.toggle("lr-without-prior", separate || !isProbability(pretest));
+      entry.update(pretest, separate);
     }
   }
   return update;

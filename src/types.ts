@@ -37,6 +37,8 @@ export interface ReviewMetadata {
 export interface ClinicalSetting {
   id: string;
   label: string;
+  manualOnly?: boolean;
+  reason?: string;
 }
 
 export interface ClinicalCondition {
@@ -226,6 +228,7 @@ export interface PhysicalFinding {
   negativeCriterion: string;
   lrPositive: PhysicalLikelihoodRatio;
   lrNegative: PhysicalLikelihoodRatio;
+  withheld?: { reason: string; alternatives: string[] };
   pretestRange: PhysicalPretestRange;
   source: {
     title: string;
@@ -270,6 +273,7 @@ export interface CalculatorState {
   selectedPhysicalConditionId?: string;
   selectedPhysicalFindingId?: string;
   physicalPretestPercent?: number | null;
+  physicalInputSource?: "illustrative" | "manual" | "restored" | "unset";
 }
 
 export interface DiagnosticChainStage {

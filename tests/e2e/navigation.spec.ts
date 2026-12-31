@@ -51,6 +51,33 @@ test("Infotabellen halten Grenzwerte bei großer Schrift in ihrer Zelle", async 
       .filter(el => el.scrollWidth > el.clientWidth + 1)
       .map(el => el.textContent?.trim()));
     expect(overflow, route).toEqual([]);
+    const failures = await page.locator(".table-pan").evaluateAll(panes => {
+      const bad: string[] = [];
+      for (const w of panes) {
+        const headers = w.querySelectorAll<HTMLTableCellElement>("thead th");
+        const bounds = w.getBoundingClientRect();
+        const sticky = getComputedStyle(headers[0]).position === "sticky";
+        if (w.scrollWidth > w.clientWidth + 1 && (w.tabIndex !== 0 || !sticky)) bad.push("Scrollzugang");
+        for (const row of w.querySelectorAll<HTMLTableRowElement>("tr")) {
+          for (const cell of row.cells) {
+            if (!cell.clientWidth) continue;
+            const label = cell.textContent!.trim();
+            if (cell.tagName === "TD" && (row.cells[0].scope !== "row" || headers[cell.cellIndex]?.scope !== "col")) {
+              bad.push("Zuordnung " + label);
+            }
+            const left = bounds.left + (sticky && cell.cellIndex ? row.cells[0].getBoundingClientRect().width : 0);
+            w.scrollLeft += cell.getBoundingClientRect().left - left;
+            const rect = cell.getBoundingClientRect();
+            if (cell.scrollHeight > cell.clientHeight + 1 || rect.left < left - 1 || rect.right > bounds.right + 1) {
+              bad.push("Verdeckt " + label);
+            }
+          }
+        }
+        w.scrollLeft = 0;
+      }
+      return bad;
+    });
+    expect(failures, route).toEqual([]);
     await pane.focus();
     await expect(pane).toBeFocused();
     const edge = await pane.evaluate(el => {

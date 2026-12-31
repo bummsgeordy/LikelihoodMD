@@ -109,6 +109,7 @@ export default defineConfig({
             .replace("<main ", '<main id="inhalt" tabindex="-1" ')
             .replace("</body>", footer(root) + "\n  </body>")
             .replace("</head>", `
+    <meta name="referrer" content="same-origin">
     <link rel="canonical" href="${site}${page.path}" />
     ${siteName}
     <meta name="theme-color" content="#205d4b" />

@@ -4,6 +4,13 @@ import type {
   PretestAssumption,
 } from "../types";
 import { posttestProbability } from "../lib/calculations.ts";
+import settings from "../data/clinical-settings.json" with { type: "json" };
+
+const manualSettings = new Set(settings.filter(s => s.manualOnly).map(s => s.id));
+
+export function isManualSetting(id: string) {
+  return manualSettings.has(id);
+}
 
 export const ILLUSTRATIVE_PRETEST_PERCENT = 5;
 type PretestInput = Pick<
@@ -47,7 +54,8 @@ export function restorePretestInput(
       pretestInputVersion: 2,
     };
   }
-  return illustrativePretestInput();
+  // The actual value is resolved from the current population once the data are loaded.
+  return { manualPretestPercent: 0, pretestInputSource: "assumption", pretestInputVersion: 2 };
 }
 
 export function pretestInputLabel(
@@ -116,6 +124,11 @@ export function resolveAssumption(
       (!testId || !item.excludedTestIds?.includes(testId)),
   );
   const scoped = candidates.filter((item) => item.applicableTestIds);
+  if (isManualSetting(settingId)) {
+    // A user-supplied local estimate must match the selected setting and test.
+    return scoped.find(item => item.settingId === settingId) ??
+      candidates.find(item => item.settingId === settingId && !scoped.length) ?? null;
+  }
   return (
     scoped.find((item) => item.settingId === settingId) ??
     scoped.find((item) => item.evidenceLevel === "fallback") ??
@@ -128,25 +141,32 @@ export function resolveAssumption(
 export function startingPretestInput(
   assumption: PretestAssumption | null,
 ): PretestInput {
-  if (
-    assumption?.probability === null &&
-    assumption.sourceCheck?.status === "verified"
-  ) {
+  if (!assumption || !isEligiblePretest(assumption)) {
     return {
       manualPretestPercent: 0,
       pretestInputSource: "unset",
       pretestInputVersion: 2,
     };
   }
-  return assumption && isEligiblePretest(assumption)
-    ? {
-        manualPretestPercent: Number(
-          (assumption.probability! * 100).toPrecision(12),
-        ),
-        pretestInputSource: "assumption",
-        pretestInputVersion: 2,
-      }
-    : illustrativePretestInput();
+  return {
+    manualPretestPercent: assumption.probability! * 100,
+    pretestInputSource: "assumption",
+    pretestInputVersion: 2,
+  };
+}
+
+type Limits = { low: number; high: number };
+
+/** Change one input at a time. Neither scenario is an individual confidence interval. */
+export function posttestRanges(p: number, lr: number, prior?: Limits, interval?: Limits) {
+  if (!Number.isFinite(posttestProbability(p, lr))) return {};
+  const varyingPrior = prior && 0 <= prior.low && prior.low < prior.high && prior.high <= 1
+    ? { low: posttestProbability(prior.low, lr), high: posttestProbability(prior.high, lr) }
+    : undefined;
+  const varyingLR = interval && 0 < interval.low && interval.low < interval.high && Number.isFinite(interval.high)
+    ? { low: posttestProbability(p, interval.low), high: posttestProbability(p, interval.high) }
+    : undefined;
+  return { varyingPrior, varyingLR };
 }
 
 export function modifierPreviewProbability(

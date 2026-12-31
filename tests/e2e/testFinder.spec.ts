@@ -18,7 +18,8 @@ test("Gebiete, Suche und Fragen verwenden dieselbe Auswahl", async ({page}) => {
   const search = page.locator("#testQuery");
   await expect(search).toBeFocused();
   await search.fill("D-Dimer");
-  await expect(page.locator('#testHits [data-test="d-dimer-pe"]')).toBeDisabled();
+  await expect(page.locator('#testHits [data-test="d-dimer-pe"]')).toHaveCount(0);
+  await expect(page.locator('#testHits [data-excluded="d-dimer-pe"]')).toContainText("Bildgebung");
   await buttons.nth(2).click();
   await expect(page.locator("#questionSelect")).toHaveValue("condition:lungenembolie");
   await expect(page.locator("#pretestNumber")).toHaveValue("38,2");

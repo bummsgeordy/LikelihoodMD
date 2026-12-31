@@ -11,7 +11,7 @@ import type {
   UserDataExport,
 } from "../types";
 import { likelihoodRatiosFromSensitivitySpecificity } from "./calculations";
-import { illustrativePretestInput, restorePretestInput } from "../app/pretest";
+import { restorePretestInput } from "../app/pretest";
 import {
   validateDiagnosticTest,
   validateEvidenceProfile,
@@ -206,7 +206,9 @@ export const defaultState: CalculatorState = {
   selectedAssumptionId: "cushing-endocrine-direct",
   selectedSettingId: "ambulant-endokrinologie",
   selectedConditionId: "cushing-syndrom-hyperkortisolismus",
-  ...illustrativePretestInput(),
+  manualPretestPercent: 0,
+  pretestInputSource: "assumption",
+  pretestInputVersion: 2,
   clinicalContext: "suspicion",
   selectedModifierIds: [],
   modifierListExpanded: false,
@@ -222,6 +224,7 @@ export const defaultState: CalculatorState = {
   selectedPhysicalConditionId: "cushing-syndrom",
   selectedPhysicalFindingId: "cushing-syndrom-red-or-blue-striae",
   physicalPretestPercent: 20,
+  physicalInputSource: "illustrative",
 };
 
 function migrateLegacyTest(test: Record<string, unknown>): {
@@ -375,6 +378,20 @@ function migrateLegacyState(parsed: Record<string, unknown>): CalculatorState {
   return migrated;
 }
 
+function restorePhysicalInput(saved: Partial<CalculatorState>) {
+  const { physicalPretestPercent: value, physicalInputSource: source } = saved;
+  if (value === undefined && !saved.selectedPhysicalFindingId) {
+    return { physicalPretestPercent: defaultState.physicalPretestPercent, physicalInputSource: defaultState.physicalInputSource };
+  }
+  if (source === "unset" || typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 100)
+    return { physicalPretestPercent: null, physicalInputSource: "unset" } as const;
+  // Old sessions stored the value but not whether it was a preset or a user input.
+  return {
+    physicalPretestPercent: value,
+    physicalInputSource: source === "manual" || source === "illustrative" ? source : "restored",
+  } as const;
+}
+
 export function loadState(onUnreadable?: (raw: string | null) => void): CalculatorState {
   let raw: string | null = null;
   try {
@@ -404,6 +421,7 @@ export function loadState(onUnreadable?: (raw: string | null) => void): Calculat
         // Sessions from before the mode switch contained only diagnostic tests.
         appMode: parsed.appMode === "physical-exam" ? "physical-exam" : "diagnostic-tests",
         ...restorePretestInput(parsed),
+        ...restorePhysicalInput(parsed),
         clinicalContext: [
           "screening",
           "suspicion",

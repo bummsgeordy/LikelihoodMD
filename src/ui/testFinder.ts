@@ -1,14 +1,17 @@
 import {
-  Activity, ChevronDown, ChevronRight, HeartPulse, LayoutGrid, Microscope, ScanLine, Search,
+  Activity, ChevronRight, HeartPulse, LayoutGrid, Microscope, ScanLine, Search,
   Stethoscope, TestTubeDiagonal, createElement, type IconNode,
 } from "lucide";
 import { groupConditions, searchCatalogue, testContext, type Hit } from "../app/testFinder";
-import { contextLabels, type practiceIndex } from "../app/practice";
+import { contextLabels, dvtUltrasoundNote, type practiceIndex } from "../app/practice";
 import { tryResolveLikelihoodRatios } from "../lib/calculations";
 import type {
   ClinicalCondition, ClinicalContext, DiagnosticTest, EvidenceProfile, PracticeQuestion,
 } from "../types";
 import { element as el } from "./dom";
+import { nativePicker } from "./nativePicker";
+import { caseLinks } from "./caseLinks";
+import { cases as practiceCases, findCase, respiratory, searchCases, type CaseId } from "../app/caseIndex";
 
 const symbols: Record<string, IconNode> = {
   Nebenniere: Activity, Schilddrüse: ScanLine, "Hypophyse & Hormone": TestTubeDiagonal,
@@ -52,10 +55,13 @@ export function mountTestFinder(
   chooseCondition: (id: string, question?: PracticeQuestion) => void,
   chooseHit: (hit: Hit) => void,
   chooseContext: (context: ClinicalContext, question?: PracticeQuestion) => void,
+  openCase: (id: CaseId, trigger: HTMLElement) => void,
 ) {
   const at = <T extends HTMLElement = HTMLElement>(id: string) => host.querySelector<T>("#" + id)!;
   const modes = host.querySelectorAll<HTMLButtonElement>("[data-finder]");
   const areas = at("finderAreas");
+  const linked = at<HTMLDetailsElement>("finderCases");
+  linked.append(caseLinks(respiratory));
   const search = at<HTMLInputElement>("testQuery");
   const hits = at("testHits");
   const rows = at("testRows");
@@ -68,20 +74,7 @@ export function mountTestFinder(
   let compact = false;
   let input: Selection;
 
-  // Keep the native picker and its keyboard support, but allow long labels to wrap.
-  const captions = Array.from(document.querySelectorAll<HTMLSelectElement>("#practicePanel select, #profileSelect"), select => {
-    const shell = el("span", "", "finder-picker");
-    const caption = el("span");
-    caption.setAttribute("aria-hidden", "true");
-    select.replaceWith(shell);
-    shell.append(select, caption, icon(ChevronDown));
-    const sync = () => {
-      caption.textContent = select.selectedOptions[0]?.textContent ?? "";
-      shell.hidden = select.hidden;
-    };
-    select.addEventListener("change", sync);
-    return sync;
-  });
+  const captions = Array.from(document.querySelectorAll<HTMLSelectElement>("#practicePanel select, #profileSelect"), nativePicker);
 
   function populateConditions() {
     condition.replaceChildren();
@@ -99,24 +92,34 @@ export function mountTestFinder(
     for (const btn of modes)
       btn.setAttribute("aria-pressed", String(btn.dataset.finder === mode));
     areas.hidden = mode !== "areas";
+    linked.hidden = mode !== "areas";
     at("finderSearch").hidden = mode !== "search";
     at("questionField").hidden = mode !== "questions";
-    at("conditionField").hidden = mode === "questions";
     const searching = mode === "search" && !!search.value.trim();
+    const browsing = searching || (linked.open && !linked.hidden);
+    at("conditionField").hidden = mode === "questions" || browsing;
+    host.closest("#calculatorGrid")!.classList.toggle("finding-test", browsing);
     const list = !compact || input.choices.length === 1;
-    testSelect.hidden = list || searching;
-    rows.hidden = !list || searching;
+    testSelect.hidden = list || browsing;
+    rows.hidden = !list || browsing;
     density.hidden = input.choices.length < 2;
     density.textContent = list ? "Kompakt" : "Als Liste";
-    at("testCount").parentElement!.hidden = searching;
+    at("testCount").parentElement!.hidden = browsing;
     for (const sync of captions) sync();
   }
 
   for (const btn of modes) btn.onclick = () => {
     mode = btn.dataset.finder!;
+    if (mode !== "areas") linked.open = false;
     populateConditions();
     layout();
     if (mode === "search") search.focus();
+  };
+  linked.ontoggle = () => {
+    if (!input) return;
+    layout();
+    for (const tile of areas.querySelectorAll<HTMLButtonElement>("button"))
+      tile.setAttribute("aria-pressed", String(!linked.open && tile.dataset.current === "true"));
   };
   density.onclick = () => { compact = !compact; layout(); };
 
@@ -130,15 +133,28 @@ export function mountTestFinder(
       return;
     }
     const results = searchCatalogue(query, input.index, input.questions, input.tests, input.profiles);
-    count.textContent = results.length
-      ? results.length + " Treffer · keine diagnostische Rangfolge"
+    const relevant = searchCases(query);
+    const n = results.length + relevant.length;
+    count.textContent = n
+      ? n + " Treffer · keine diagnostische Rangfolge"
       : "Keine Treffer. Anderen Suchbegriff wählen.";
+    if (relevant.length) hits.append(caseLinks(relevant, true));
     for (const hit of results) {
       const { test, profile, question, conditionId } = hit;
       const available = !test || testContext(test, input.questions, input.setting, input.question).allowed;
       const subtitle = test
         ? [test.condition, profile?.label, !available && "Nicht im gewählten Setting"].filter(Boolean).join(" · ")
         : question ? "Klinische Frage" : "Erkrankung";
+      if (!available) {
+        const reason = test?.id === "d-dimer-dvt" ? dvtUltrasoundNote(input.setting) : "";
+        const fallback = test?.id.startsWith("d-dimer")
+          ? "Bei dieser Ausgangslage zuerst die Bildgebung im Abklärungspfad prüfen."
+          : "Die Population dieses Profils passt hier nicht.";
+        const note = el("p", hit.label + ": " + subtitle + ". " + (reason || fallback), "finder-info");
+        note.dataset.excluded = test!.id;
+        hits.append(note);
+        continue;
+      }
       const item = choice(hit.label, subtitle, () => {
         search.value = "";
         search.blur();
@@ -148,8 +164,7 @@ export function mountTestFinder(
       if (test) item.dataset.test = test.id;
       else if (question) item.dataset.question = question.id;
       else item.dataset.condition = conditionId;
-      item.disabled = !available;
-      if (available) item.append(icon(ChevronRight));
+      item.append(icon(ChevronRight));
       hits.append(item);
     }
     hits.scrollTop = 0;
@@ -158,7 +173,8 @@ export function mountTestFinder(
   search.oninput = populateHits;
   search.onkeydown = event => {
     if (event.isComposing) return;
-    const first = hits.querySelector<HTMLButtonElement>("button:enabled");
+    if (event.key === "Escape") { search.value = ""; populateHits(); }
+    const first = hits.querySelector<HTMLElement>("a, button:enabled");
     if (event.key === "Enter") first?.click();
     if (event.key === "ArrowDown" && first) {
       event.preventDefault();
@@ -194,6 +210,13 @@ export function mountTestFinder(
     chooseContext((dataset.context ?? value) as ClinicalContext, input.questions.find(q => q.id === dataset.question));
   };
   question.onchange = () => {
+    if (question.value.startsWith("praxis:")) {
+      const destination = findCase(question.value.slice(7));
+      question.value = input.question?.id ?? "condition:" + input.test.conditionId;
+      for (const sync of captions) sync();
+      if (destination) openCase(destination[0], question);
+      return;
+    }
     const q = input.questions.find(q => q.id === question.value);
     if (q) chooseCondition(q.conditionId, q);
     else chooseCondition(question.value.slice("condition:".length));
@@ -210,9 +233,13 @@ export function mountTestFinder(
     for (const {label, members} of groupConditions(conditions)) {
       const active = members.some(c => c.id === test.conditionId);
       const tile = choice(label, members.length + (members.length === 1 ? " Thema" : " Themen"),
-        () => { if (!active) chooseCondition(members[0].id); });
+        () => {
+          linked.open = false;
+          if (!active) chooseCondition(members[0].id);
+        });
       tile.prepend(icon(symbols[label] ?? LayoutGrid));
-      tile.setAttribute("aria-pressed", String(active));
+      tile.dataset.current = String(active);
+      tile.setAttribute("aria-pressed", String(active && !linked.open));
       areas.append(tile);
     }
     if (focusedArea) areas.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true});
@@ -223,7 +250,10 @@ export function mountTestFinder(
     const diseases = el("optgroup");
     diseases.label = "Erkrankungen";
     for (const c of conditions) diseases.append(new Option(c.label, "condition:" + c.id));
-    question.replaceChildren(cases, diseases);
+    const examples = el("optgroup");
+    examples.label = "Praxisfragen mit Beispielen";
+    for (const [id,, title] of practiceCases) examples.append(new Option(title, "praxis:" + id));
+    question.replaceChildren(cases, examples, diseases);
     question.value = input.question?.id ?? "condition:" + test.conditionId;
     at("questionIndication").textContent = input.question?.indication ?? "";
     populateContexts();
@@ -254,8 +284,22 @@ export function mountTestFinder(
   }
   return {
     update,
+    captureSearch() {
+      const current = { mode, compact, text: search.value, open: linked.open, top: hits.scrollTop };
+      return () => {
+        mode = current.mode;
+        compact = current.compact;
+        search.value = current.text;
+        linked.open = current.open;
+        if (!input) return;
+        populateConditions();
+        populateHits();
+        hits.scrollTop = current.top;
+      };
+    },
     reset(initialMode: "areas" | "questions" = "areas") {
       mode = initialMode;
+      linked.open = false;
       search.value = "";
       compact = false;
       if (input) populateHits();

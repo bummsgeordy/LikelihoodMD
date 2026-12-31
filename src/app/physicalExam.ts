@@ -40,7 +40,7 @@ export function findingResult(
   pretestProbability: number,
 ) {
   const ratio = (lr: PhysicalLikelihoodRatio) =>
-    lr.notReported ? NaN : (lr.value ?? NaN);
+    finding.withheld || lr.notReported ? NaN : (lr.value ?? NaN);
   const lrPositive = ratio(finding.lrPositive);
   const lrNegative = ratio(finding.lrNegative);
   return {
@@ -108,6 +108,32 @@ export function findingParts(finding: PhysicalFinding) {
   return { name, endpoint };
 }
 
+const effusionOrder = [
+  "pleuraerguss-dullness-by-conventional-percussion",
+  "pleuraerguss-decreased-or-absent-breath-sounds",
+  "pleuraerguss-reduced-tactile-fremitus",
+];
+
+const effusionLabels = {
+  unclear: "Ungeklärte Zuordnung",
+  ventilated: "Pleuraerguss · nur unter maschineller Beatmung",
+  guarino: "Spezialverfahren · andere Auswahl und Methode",
+  clinical: "Pleuraerguss · Einzelzeichen, Studiengruppen können abweichen",
+};
+
+export function effusionGroup(finding: PhysicalFinding) {
+  if (finding.conditionId !== "pleuraerguss" && findingParts(finding).endpoint !== "Pleuraerguss") return;
+  if (finding.withheld) return "unclear";
+  if (finding.findingLabel.includes("maschineller Beatmung")) return "ventilated";
+  return finding.id.includes("guarino") ? "guarino" : "clinical";
+}
+
+export function physicalTarget(finding: PhysicalFinding) {
+  const { conditionId, endpointType } = finding;
+  const target = findingParts(finding).endpoint ?? "";
+  return [conditionId, endpointType, target, effusionGroup(finding)].join(":");
+}
+
 export function groupFindings(
   findings: PhysicalFinding[],
   question: PhysicalCondition,
@@ -115,15 +141,24 @@ export function groupFindings(
   const groups = new Map<string, PhysicalFinding[]>();
   for (const finding of findings) {
     if (finding.conditionId !== question.id) continue;
-    const target = findingParts(finding).endpoint ?? question.label;
+    const effusion = effusionGroup(finding);
+    const target = effusion ? effusionLabels[effusion] : findingParts(finding).endpoint ?? question.label;
     if (!groups.has(target)) groups.set(target, []);
     groups.get(target)!.push(finding);
+  }
+  if (question.id === "pleuraerguss") {
+    const rank = (f: PhysicalFinding) => {
+      const i = effusionOrder.indexOf(f.id);
+      return i < 0 ? effusionOrder.length : i;
+    };
+    for (const group of groups.values()) group.sort((a,b) => rank(a) - rank(b));
   }
   // The foot infection link is diagnostic. Do not start with the amputation prognosis.
   const primary = question.id === "diabetischer-fuss" ? "Osteomyelitis" : question.label;
   // A complication of a known condition is not a test for that condition.
   const rank = ([target, rows]: [string, PhysicalFinding[]]) =>
-    rows[0].endpointType === "prognosis" ? 2 : target.startsWith(primary) ? 0 : 1;
+    rows[0].withheld ? 3 : rows[0].endpointType === "prognosis" ? 2
+      : effusionGroup(rows[0]) === "ventilated" ? 1 : target.startsWith(primary) ? 0 : 1;
   return [...groups].sort((a, b) => rank(a) - rank(b));
 }
 
@@ -166,7 +201,7 @@ export function createFindingSearch(
     return entries
       .filter(({ index }) =>
         words.every((word) =>
-          word.length <= 2
+          word.length <= 2 || /^(ana|arr|ige)$/.test(word)
             ? (" " + index + " ").includes(" " + word + " ")
             : index.includes(word),
         ),

@@ -1,6 +1,6 @@
 # Praxis- und Lehrreview
 
-Stand: 27. Dezember 2026. Zweck: erwachsene ambulante Versorgung als Lern- und Nachschlagekontext. Die Inventur mit Quellen und offenen Punkten steht im [Evidenz-Audit](EVIDENCE_AUDIT.md).
+Ergänzt am 31. Dezember 2026. Zweck: erwachsene ambulante Versorgung als Lern- und Nachschlagekontext. Die Inventur mit Quellen und offenen Punkten steht im [Evidenz-Audit](EVIDENCE_AUDIT.md).
 
 ## Umfang und Grenzen
 
@@ -21,6 +21,15 @@ Die Strukturprüfung umfasst sämtliche kuratierten Datensammlungen. Bei den 34 
 | Schilddrüse | Die Malignitätsraten im [ACR-Entwicklungsdatensatz, Tabelle 1](https://doi.org/10.1210/jendso/bvaa031) sind keine lokalen Prävalenzen. Bei [MIBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC9221758/) ist die Einheit der vorselektierte Knoten, nicht die Person. Die [Dopplerstudie](https://pmc.ncbi.nlm.nih.gov/articles/PMC10522265/) betrifft die Abgrenzung Basedow gegenüber Thyreoiditis. |
 | Stabile KHK | Anatomische Obstruktion und funktionelle Ischämie nicht gleichsetzen. Schwelle und Referenzverfahren bei [PROMISE](https://pubmed.ncbi.nlm.nih.gov/30520944/), [COME-CCT](https://doi.org/10.1186/s13244-024-01702-y) und [Stress-MRT](https://pmc.ncbi.nlm.nih.gov/articles/PMC7391397/) getrennt ausgewiesen. Beim MRT vorrangig [Ricci et al., Abb. 1A](https://doi.org/10.1001/jamacardio.2023.1290): 30 Studien mit 7496 Personen, anatomischer Referenzstandard, nicht FFR. [ESC 2024](https://doi.org/10.1093/eurheartj/ehae177). |
 
+## Ambulante Praxisfragen
+
+Die Ergänzung vom 31. Dezember betrifft die [15 Fallbeispiele](EVIDENCE_AUDIT.md#ambulante-fallbeispiele), ihre Verweise und unmittelbar berührte Rechnerprofile. Keine Wiederholung des gesamten früheren Reviews. Die Fälle sind konstruiert. Ein Fachfilter liefert keine Prävalenz.
+
+- **Erguss:** Die [Studie mit 68 Thoraxseiten](https://doi.org/10.1186/s13089-021-00241-7) und die [Studie mit 278 stationär Behandelten ab 12 Jahren](https://doi.org/10.1016/j.rmed.2006.07.014) sind getrennte Beispiele. Unterschiedliche Referenzverfahren, Spektren und Zähleinheiten verbieten einen direkten Leistungsvergleich. Im zweiten Beispiel trennt Tabelle 3 tastbaren Fremitus von auskultierter Stimmresonanz. Ein Buchverweis (Box 30.1) bezeichnet Fremitus, dessen Werte jedoch zur Resonanz passen. Die Rechnung ruht bis zur Kontrolle des Originalkriteriums, seiner Quelle und beider LR. ID und Links auf die zwei unterscheidbaren Befunde bleiben erhalten. Keine Aussage über einen Fehler im Buch.
+- **Rasseln:** Ein beidseitiges Klettverschlussgeräusch war mit einem fibrotischen HRCT-Muster assoziiert. Die [Fall-Kontroll-Auswertung](https://doi.org/10.1186/s12890-018-0670-0) liefert keine Praxisprävalenz und keine diagnostische LR für IPF. Das Intervall der Assoziation ist im Text und in Tabelle 2 nicht einheitlich.
+- **Testwahl:** NT-proBNP im ambulanten Verlauf und bei akuter Luftnot, ARR nach Messmethode und TVT nach klinischem Verdacht werden getrennt. Eine Häufigkeit für alle TVT ist kein Startwert für die Frage nach einer proximalen TVT. Die TVT-Stufen sind Modellannahmen, keine gemessenen Praxisprävalenzen.
+- **Rechnen:** Nur für das beobachtete Kriterium und eine ausdrücklich gewählte Ausgangswahrscheinlichkeit. Ein aus einer LR-Spanne errechneter Bereich hält diese Wahrscheinlichkeit fest. Ein Wechsel der Ausgangsannahme ist ein eigenes Szenario. Fehlende Werte oder konkurrierende Bezugsgruppen ergeben keine gemeinsame Zahl.
+
 ## Volltextabgleich vom 28. Dezember 2026
 
 - [Carlé et al., Eur J Endocrinol 2014;171:593–602](https://doi.org/10.1530/EJE-14-0481): Tabelle 2, 34 anamnestische Merkmale mit Häufigkeiten, LR für Vorliegen und Fehlen sowie diagnostischer Odds Ratio und 95%-Intervallen. Abbildung 3: sechs disjunkte Gruppen für die Anzahl der 13 ausgewählten Symptome. Keine Multiplikation korrelierter Beschwerden. Eigene Ansicht außerhalb der körperlichen Befunde und des Laborkatalogs. Die Fall-Kontroll-Auswahl (140:560) liefert keinen Prätestwert. Ziel ist eine manifeste Autoimmunhypothyreose; Auswahl und Auswertung des Scores erfolgten in derselben Stichprobe. [Altersanalyse derselben Kohorte](https://doi.org/10.1016/j.amjmed.2016.06.013), keine unabhängige Validierung.
@@ -33,7 +42,7 @@ Die Quellenprüfung ist keine fachliche Freigabe. Die beiden Ergänzungen verän
 | Bereich | Änderung und Beleg |
 |---|---|
 | Seltene Erkrankungen | Die Rechengrenze von 0,1 % entfällt. Eingabe, Darstellung und Bayes-Logik sind getrennt. Fehlende Eingaben führen zu keiner Rechnung. |
-| Prätestdaten | [Übersicht über sechs Settings und 24 Krankheitsbilder](EVIDENCE_AUDIT.md#grundannahmen-nach-setting). Bei Arbeitsannahmen begründen Quellen den klinischen Kontext, nicht die Prozentzahl. Zwei Kategorien ohne Punktwert. Keine Übernahme aus einer anderen Erkrankung. |
+| Prätestdaten | [Sechs Settings mit Grundannahmen und 24 Krankheitsbilder](EVIDENCE_AUDIT.md#grundannahmen-nach-setting). Hinzu kommt die ambulante Pneumologie ohne Vorgabe. Bei Arbeitsannahmen begründen Quellen den klinischen Kontext, nicht die Prozentzahl. Zwei Kategorien ohne Punktwert. Keine Übernahme aus einer anderen Erkrankung. |
 | Calcitonin | Die untere KI-Grenze 99,7 % ist kein Sensitivitäts-Punktwert. Im Review wurden für 10 pg/ml Sensitivität 100 % (95-%-KI 99,7–100) und Spezifität 97,2 % (95,9–98,6) berichtet; unzureichende Verifikation negativer Fälle in 15/16 Studien begrenzt den Ausschluss. Keine numerische Bayes-Nutzung dieses Profils. [Cochrane 2020](https://www.cochrane.org/evidence/CD010159_calcitonin-testing-detection-medullary-thyroid-cancer-patients-thyroid-nodules). |
 | Akromegalie | Typischer Phänotyp und IGF-1 >1,3 × altersbezogener ULN sind von unklaren Konstellationen getrennt. Wiederholung und ggf. OGTT bei unklaren Befunden; kein genereller OGTT-Zwang. [Konsensus 2024](https://doi.org/10.1007/s11102-023-01360-1). |
 | Nebenniereninsuffizienz | Primärer Verdacht und Achsenerholung nach Glukokortikoiden sind eigene Abläufe. Bei Steroidreduktion kein routinemäßiger Stimulationstest; morgendliches Cortisol nur im geeigneten Kontext. [ESE/Endocrine Society 2024](https://www.endocrine.org/clinical-practice-guidelines/glucocorticoid-induced-adrenal-insufficiency). |

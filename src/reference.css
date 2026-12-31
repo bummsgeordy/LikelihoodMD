@@ -81,7 +81,7 @@
   .table-pan:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
   /* With larger text, keep each range intact and pan only the table. */
   .table-pan table { min-width: 17rem; }
-  .table-pan[tabindex] .matrix th:first-child {
+  .table-pan[tabindex] th:first-child {
     position: sticky;
     left: 0;
     box-shadow: 1px 0 var(--border);
@@ -176,7 +176,14 @@
   .risk-table tr > :first-child { width: 21%; }
   .risk-table span { display: block; font-size: .8rem; }
   .table-pan .diagnostic-table { min-width: 12.5rem; }
-  .table-pan .category-table { min-width: 14rem; }
+  .table-pan .category-table { min-width: 11.5rem; }
+  .table-pan .numbers { min-width: 10.5rem; }
+  .table-pan :is(.numbers th:first-child, .category-table td:last-child) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  /* Leave room for one complete value next to the pinned row header. */
+  .table-pan .numbers tr > :first-child { width: 36%; }
   .reference .diagnostic-table tr > :first-child { width: 30%; }
   .diagnostic-table .margin-cell { display: none; }
   .matrix strong { font-size: 1.15rem; }

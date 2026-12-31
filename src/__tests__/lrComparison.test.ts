@@ -98,6 +98,10 @@ describe("LR-Vergleich", () => {
   it("unterscheidet in allen Standardsettings die Grundannahme von einer Evidenzlücke", () => {
     for (const c of conditions) for (const setting of settings) {
       const match = resolveAssumption(pretest as PretestAssumption[], c.id, setting.id)!;
+      if (setting.manualOnly) {
+        expect(match).toBeNull();
+        continue;
+      }
       const gap = gaps.some(g => g.conditionId === c.id && g.settingIds.includes(setting.id));
       expect(match.settingId, c.label + " / " + setting.label).toBe(gap ? "general" : setting.id);
       expect(match.sources[0].url).toMatch(/^https:\/\//);

@@ -316,16 +316,16 @@
     "setting": "Hausarztpraxis",
     "settingId": "hausarztpraxis",
     "evidenceLevel": "direct",
-    "population": "Englische Primärversorgung, NT-proBNP bei Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
-    "probability": 0.094,
+    "population": "Englische Primärversorgung ab 45 Jahren, NT-proBNP-Messung ohne bekannte Herzinsuffizienz. Dokumentierte Diagnose binnen sechs Monaten.",
+    "probability": 0.09388658937732947,
     "rationale": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
     "limitations": "Keine akute Dyspnoe. Routinedaten können unterhalb der Überweisungsschwelle Fälle übersehen. Vorhofflimmern, Alter und Nierenfunktion beachten.",
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-31",
     "sources": [
       {
         "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
         "year": 2023,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
+        "url": "https://doi.org/10.3399/BJGP.2022.0278",
         "kind": "Studie",
         "note": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
       }
@@ -338,9 +338,9 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-12-20",
-      "location": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
-      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
+      "checkedAt": "2026-12-31",
+      "location": "Taylor et al., Methoden, Tab. 2–3: 14.585 von 155.347 (9,4 %) in der NT-proBNP-Gruppe.",
+      "note": "Anteil aus dokumentierten Zählwerten, nicht als individuelle Präzision zu verstehen. Bei anderer Versorgungspopulation, Methode oder Beobachtungsdauer neu prüfen."
     },
     "startingPoint": {
       "basis": "reported",
@@ -354,16 +354,16 @@
     "setting": "Allgemeine Erkrankungsannahme",
     "settingId": "general",
     "evidenceLevel": "fallback",
-    "population": "Englische Primärversorgung, NT-proBNP bei Verdacht auf Herzinsuffizienz. Diagnose innerhalb von sechs Monaten.",
-    "probability": 0.094,
+    "population": "Englische Primärversorgung ab 45 Jahren, NT-proBNP-Messung ohne bekannte Herzinsuffizienz. Dokumentierte Diagnose binnen sechs Monaten.",
+    "probability": 0.09388658937732947,
     "rationale": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
     "limitations": "Keine akute Dyspnoe. Routinedaten können unterhalb der Überweisungsschwelle Fälle übersehen. Vorhofflimmern, Alter und Nierenfunktion beachten.",
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-31",
     "sources": [
       {
         "title": "Natriuretic peptide testing and heart failure diagnosis in primary care: diagnostic accuracy study",
         "year": 2023,
-        "url": "https://pubmed.ncbi.nlm.nih.gov/36543554/",
+        "url": "https://doi.org/10.3399/BJGP.2022.0278",
         "kind": "Studie",
         "note": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten."
       }
@@ -376,9 +376,9 @@
     "origin": "transferred-cohort",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-12-20",
-      "location": "Taylor et al., NT-proBNP-Gruppe: 14.585 von 155.347 (9,4 %) mit Herzinsuffizienzdiagnose innerhalb von sechs Monaten.",
-      "note": "Studienpopulation und Zahlenwert abgeglichen, keine Validierung für die einzelne Praxis."
+      "checkedAt": "2026-12-31",
+      "location": "Taylor et al., Methoden, Tab. 2–3: 14.585 von 155.347 (9,4 %) in der NT-proBNP-Gruppe.",
+      "note": "Anteil aus dokumentierten Zählwerten, nicht als individuelle Präzision zu verstehen. Bei anderer Versorgungspopulation, Methode oder Beobachtungsdauer neu prüfen."
     },
     "startingPoint": {
       "basis": "reported",
@@ -773,7 +773,7 @@
     "population": "Verdacht auf erstmalige Bein-TVT bei niedriger klinischer Wahrscheinlichkeit, vor D-Dimer.",
     "probability": 0.1,
     "rationale": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht.",
-    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
+    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit. Keine gesonderte Schätzung für eine proximale TVT.",
     "sources": [
       {
         "title": "ASH 2018 guidelines: Diagnosis of venous thromboembolism",
@@ -787,19 +787,22 @@
     "dataCompleteness": "partial",
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-31",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
     "origin": "guideline-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-31",
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
     "startingPoint": {
       "basis": "reported",
       "justification": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht."
-    }
+    },
+    "excludedTestIds": [
+      "compression-ultrasound-dvt"
+    ]
   },
   {
     "id": "dvt-ed-direct",
@@ -811,7 +814,7 @@
     "population": "Verdacht auf erstmalige Bein-TVT mit mittlerer klinischer Wahrscheinlichkeit, vor Bildgebung.",
     "probability": 0.25,
     "rationale": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht.",
-    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung.",
+    "limitations": "Validierten Score und klinischen Kontext prüfen. Nicht für Rezidiv, Schwangerschaft oder instabile Personen; keine individuelle Scoreberechnung. Keine gesonderte Schätzung für eine proximale TVT.",
     "sources": [
       {
         "title": "ASH 2018 guidelines: Diagnosis of venous thromboembolism",
@@ -825,12 +828,12 @@
     "dataCompleteness": "partial",
     "kind": "curated",
     "reviewStatus": "needs-review",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-31",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
     "origin": "guideline-estimate",
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-31",
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
       "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
     },
@@ -840,7 +843,10 @@
     "startingPoint": {
       "basis": "reported",
       "justification": "Lehr-/Modellwert des entsprechenden ASH-Risikostratums; das Versorgungssetting allein bestimmt die Kategorie nicht."
-    }
+    },
+    "excludedTestIds": [
+      "compression-ultrasound-dvt"
+    ]
   },
   {
     "id": "pe-general-fallback",
@@ -2422,10 +2428,10 @@
     "probability": 0.1,
     "population": "Erstmaliger TVT-Verdacht mit niedriger klinischer Wahrscheinlichkeit, nach validierter Einschätzung.",
     "rationale": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet.",
-    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit.",
+    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Der Modellwert markiert die Obergrenze des niedrigen Stratums, keine persönliche Mindestwahrscheinlichkeit. Auch für die proximale Sonografie nur Modellwert, weder gemessener Anteil proximaler TVT noch Wahrscheinlichkeit nach D-Dimer. Die drei Gruppen entsprechen nicht dem zweistufigen Wells-Schema.",
     "origin": "guideline-estimate",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-31",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
@@ -2436,13 +2442,20 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
         "kind": "Leitlinie",
         "note": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen."
+      },
+      {
+        "title": "Bhatt et al. · Testgüte bei TVT-Verdacht",
+        "year": 2020,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160276/",
+        "kind": "Review",
+        "note": "Methoden: Modellwerte für die Einzeltests. Bei proximaler Kompressionssonografie nur proximale TVT als Ziel."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-31",
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "note": "Modellanker für den Einzeltest abgeglichen mit Bhatt et al., Methoden (PTP). Nicht auf eine Auswahl nach Vorbefund übertragen."
     },
     "startingPoint": {
       "basis": "reported",
@@ -2460,10 +2473,10 @@
     "probability": 0.25,
     "population": "Erstmaliger TVT-Verdacht mit mittlerer klinischer Wahrscheinlichkeit, nach validierter Einschätzung.",
     "rationale": "Modellanker des ASH-Stratums; nicht aus dem Setting oder einzelnen Symptomen automatisch abgeleitet.",
-    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung.",
+    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Auch für die proximale Sonografie nur Modellwert, weder gemessener Anteil proximaler TVT noch Wahrscheinlichkeit nach D-Dimer. Die drei Gruppen entsprechen nicht dem zweistufigen Wells-Schema.",
     "origin": "guideline-estimate",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-31",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
@@ -2474,13 +2487,20 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
         "kind": "Leitlinie",
         "note": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen."
+      },
+      {
+        "title": "Bhatt et al. · Testgüte bei TVT-Verdacht",
+        "year": 2020,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160276/",
+        "kind": "Review",
+        "note": "Methoden: Modellwerte für die Einzeltests. Bei proximaler Kompressionssonografie nur proximale TVT als Ziel."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-31",
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "note": "Modellanker für den Einzeltest abgeglichen mit Bhatt et al., Methoden (PTP). Nicht auf eine Auswahl nach Vorbefund übertragen."
     },
     "rangeLow": 0.15,
     "rangeHigh": 0.35,
@@ -2501,10 +2521,10 @@
     "probability": 0.5,
     "population": "Erstmaliger TVT-Verdacht mit hoher klinischer Wahrscheinlichkeit, nach validierter Einschätzung.",
     "rationale": "50 % als unterer Modellanker des hohen ASH-Stratums (≥50 %).",
-    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung.",
+    "limitations": "Kein Score-Rechner. Hohes Risiko: D-Dimer ist kein geeigneter alleiniger Ausschlusstest; Standardpfad mit Bildgebung. Auch für die proximale Sonografie nur Modellwert, weder gemessener Anteil proximaler TVT noch Wahrscheinlichkeit nach D-Dimer. Die drei Gruppen entsprechen nicht dem zweistufigen Wells-Schema.",
     "origin": "guideline-estimate",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-09-05",
+    "lastReviewed": "2026-12-31",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Quellenabgleich dokumentiert; menschliche fachliche Freigabe ausstehend.",
@@ -2515,13 +2535,20 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258916/",
         "kind": "Leitlinie",
         "note": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen."
+      },
+      {
+        "title": "Bhatt et al. · Testgüte bei TVT-Verdacht",
+        "year": 2020,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160276/",
+        "kind": "Review",
+        "note": "Methoden: Modellwerte für die Einzeltests. Bei proximaler Kompressionssonografie nur proximale TVT als Ziel."
       }
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-09-05",
+      "checkedAt": "2026-12-31",
       "location": "Abstract/Empfehlungen 1–7: PE niedrig ≤5 %, mittel 20 % (±10 %), hoch ≥50 %; TVT ≤10 %, 25 % (±10 %), ≥50 %. Modellpopulationen.",
-      "note": "Quellenzahl bzw. dokumentierte Übertragung geprüft; keine Validierung in der lokalen Praxis."
+      "note": "Modellanker für den Einzeltest abgeglichen mit Bhatt et al., Methoden (PTP). Nicht auf eine Auswahl nach Vorbefund übertragen."
     },
     "startingPoint": {
       "basis": "reported",
@@ -3273,10 +3300,10 @@
     "probability": 0.18,
     "population": "Hausärztlicher Verdacht auf Beinvenenthrombose bei Symptomen, Niederlande.",
     "rationale": "18 % in der externen Validierungskohorte (532 Personen).",
-    "limitations": "Vor der klinischen Risikoeinteilung. Kein individueller Score und keine D-Dimer-Indikation. Wenn bekannt, passendes Risikostratum wählen.",
+    "limitations": "Vor der klinischen Risikoeinteilung. Kein individueller Score und keine D-Dimer-Indikation. Wenn bekannt, passendes Risikostratum wählen. Keine gesonderte Schätzung für eine proximale TVT.",
     "origin": "transferred-cohort",
     "evidenceQuality": "moderate",
-    "lastReviewed": "2026-12-20",
+    "lastReviewed": "2026-12-31",
     "reviewStatus": "needs-review",
     "dataCompleteness": "partial",
     "reviewNote": "Übertragung fachlich noch nicht freigegeben.",
@@ -3291,14 +3318,17 @@
     ],
     "sourceCheck": {
       "status": "verified",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-31",
       "location": "J Fam Pract, S. 614–615: Validierung 18 %, Entwicklung 22 %.",
-      "note": "Quellenwert geprüft, Übertragbarkeit auf die lokale Population offen."
+      "note": "Validierung vor Risikoeinteilung; wiederholte Sonografie als Referenz, kein gesonderter Anteil proximaler TVT. Nicht auf eine Auswahl nach D-Dimer übertragen."
     },
     "startingPoint": {
       "basis": "reported",
       "justification": "18 % in der externen Validierungskohorte (532 Personen)."
-    }
+    },
+    "excludedTestIds": [
+      "compression-ultrasound-dvt"
+    ]
   },
   {
     "id": "pe-primary-care-suspicion",

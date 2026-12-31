@@ -95,6 +95,9 @@ test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   await regions.getByRole("button", { name: /^Herzinsuffizienz/ }).click();
   await expect(page.locator("#physicalTopic")).toHaveText("Herzinsuffizienz");
   await expect(page.locator("#physicalRows .exam-row")).toHaveCount(11);
+  await expect(page.locator("#physicalPretestNumber")).toHaveValue("");
+  await expect(page.locator("#physicalNomogramPositive")).toBeHidden();
+  await page.locator("#physicalDemo").click();
   await expect(page.locator("#physicalPostPositiveValue")).toHaveText("66,1 %");
   await expect(page.locator("#physicalPostNegativeValue")).toHaveText("18,4 %");
   await expectVisibleChart(page, "Positive");
@@ -124,6 +127,8 @@ test("Körpersysteme, Auswahl und beide Nomogramme bleiben synchron", async ({
   await expect(page.locator("#physicalPretestNumber")).toHaveValue("12,3");
   await search.fill("Blasser Rand der Lidbindehaut");
   await search.press("Enter");
+  await expect(page.locator("#physicalPretestNumber")).toHaveValue("");
+  await page.locator("#physicalDemo").click();
   await expect(page.locator("#physicalLrNegative")).toContainText(
     "nicht berichtet",
   );

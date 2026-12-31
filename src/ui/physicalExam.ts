@@ -24,20 +24,25 @@ import {
 } from "lucide";
 import catalog from "virtual:physical-catalog";
 import { unpackFindings } from "../lib/physicalCatalog";
+import { respiratory, searchCases } from "../app/caseIndex";
+import { caseLink, caseLinks } from "./caseLinks";
 import { physicalContext } from "../app/physicalContext";
 import conditions from "../data/physical-conditions.json";
 import systems from "../data/physical-systems.json";
 import type { PhysicalFinding } from "../types";
 import {
   createFindingSearch,
+  effusionGroup,
   findingParts,
   findingResult,
   formatPhysicalPretestRange,
   groupFindings,
+  physicalTarget,
   physicalSourceCitation,
 } from "../app/physicalExam";
 import {
   describeResult,
+  decimalInput,
   formatPercent,
   formatRatio,
   isProbability,
@@ -60,8 +65,6 @@ const symbols: Record<string, IconNode> = {
 };
 const icon = (node: IconNode) =>
   createElement(node, { "aria-hidden": "true", width: "18", height: "18" });
-const number = (n: number) =>
-  n.toLocaleString("de-DE", { maximumFractionDigits: 8, useGrouping: false });
 const sides = ["Positive", "Negative"] as const;
 const signs = ["LR+", "LR−"];
 const labels = ["Kriterium erfüllt", "Nicht erfüllt"];
@@ -89,13 +92,14 @@ function findingRow(
   }
   row.append(text);
   [finding.lrPositive, finding.lrNegative].forEach((lr, i) => {
-    const value = lr.value == null || lr.notReported ? null : number(lr.value);
+    const value = lr.value == null || lr.notReported ? null : decimalInput(lr.value);
+    const unavailable = finding.withheld ? "zurückgestellt" : "nicht berichtet";
     const cell = el("span", value ?? "–", "exam-lr");
     cell.setAttribute(
       "aria-label",
-      signs[i] + " " + (value ?? "nicht berichtet"),
+      signs[i] + " " + (value ?? unavailable),
     );
-    if (!value) cell.title = "Nicht berichtet";
+    if (!value) cell.title = unavailable;
     row.append(cell);
   });
   row.append(icon(ChevronRight));
@@ -104,6 +108,7 @@ function findingRow(
 
 function comparisonRow(finding: PhysicalFinding, select: () => void) {
   const row = findingRow(finding, select);
+  row.dataset.target = physicalTarget(finding);
   const { lrPositive, lrNegative } = findingResult(finding, NaN);
   return attachProbabilityPlot(row, [lrPositive, lrNegative]);
 }
@@ -114,16 +119,19 @@ function listHeading(title: string) {
   return h;
 }
 
+type PriorSource = "illustrative" | "manual" | "restored" | "unset";
+
 export function mountPhysicalExam(
   root: HTMLElement,
-  onChange: (finding: PhysicalFinding, percent: number | null) => void,
+  onChange: (finding: PhysicalFinding, percent: number | null, source: PriorSource) => void,
 ) {
   const search = createFindingSearch(findings, conditions, systems);
   const compact = matchMedia("(max-width: 900px)");
   let selected = findings[0];
   let percent: number | null = null;
   let direction = 0;
-  let order: Order = "positive";
+  let order: Order = "context";
+  let source: PriorSource = "unset";
   let frame = 0;
   let comparisons: ReturnType<typeof comparisonRow>[] = [];
   let regionId = "";
@@ -170,24 +178,30 @@ export function mountPhysicalExam(
       <h2 id="physicalFindingHint"></h2>
       <a id="examHistory" href="../rechner/hypothyreose/" hidden>Anamnese: Wie stark sprechen Beschwerden für eine Hypothyreose?</a>
       <p class="exam-context" id="physicalContext" hidden></p>
+      <div id="physicalRelated"></div>
+      <div id="physicalCalculation">
       <div class="exam-prior">
         <label for="physicalPretestNumber">Prätestwahrscheinlichkeit</label>
         <input id="physicalPretestRange" type="range" min="0" max="100" step="any" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="physicalPretestHint">
-        <div><input id="physicalPretestNumber" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="physicalPretestHint"> %</div>
+        <div><input id="physicalPretestNumber" type="text" inputmode="decimal" autocomplete="off" aria-label="Prätestwahrscheinlichkeit in Prozent" aria-describedby="physicalPretestHint"> %</div>
         <p class="exam-note" id="physicalPretestHint"></p>
       </div>
-      <p class="exam-alert" role="status" hidden>Bitte eine Prätestwahrscheinlichkeit von 0 bis 100 % eingeben.</p>
+      <button type="button" class="exam-link" id="physicalDemo">Lehrbeispiel mit 20 %</button>
+      <p class="exam-alert" role="status" hidden></p>
       <div class="exam-between">
         <h3 id="physicalNomogramTitle">Nomogramm</h3>
         <span id="physicalPretestValue"></span>
       </div>
       <div class="exam-charts"></div>
+      </div>
       <details class="exam-source">
         <summary>Befund, Evidenz und Quelle</summary>
         <p id="physicalInterpretation"></p>
         <div id="physicalDetails"></div>
-        <p>LR+ gilt, wenn das Kriterium erfüllt ist. Bei „Puls nicht tastbar“ gilt daher LR+ beim fehlenden und LR− beim tastbaren Puls.</p>
-        <p>Für natürliche Häufigkeiten pro 1.000 Personen fehlen hier direkte Angaben zu Sensitivität und Spezifität.</p>
+        <div id="physicalMethod">
+          <p>LR+ gilt, wenn das Kriterium erfüllt ist. Bei „Puls nicht tastbar“ gilt daher LR+ beim fehlenden und LR− beim tastbaren Puls.</p>
+          <p>Für natürliche Häufigkeiten pro 1.000 Personen fehlen hier direkte Angaben zu Sensitivität und Spezifität.</p>
+        </div>
       </details>
       <p class="exam-credit"></p>
     </section>`;
@@ -238,7 +252,8 @@ export function mountPhysicalExam(
   }
   const up = at("button.exam-up");
   const down = at("button.exam-down");
-  up.append(icon(ArrowUp));
+  const upLabel = el("span", up.textContent ?? "");
+  up.replaceChildren(upLabel, icon(ArrowUp));
   down.prepend(icon(ChartNoAxesColumn));
   up.onclick = () => moveTo(detail);
   down.onclick = () => moveTo(comparison);
@@ -255,9 +270,14 @@ export function mountPhysicalExam(
     questions.hidden = true;
     regionPicker.open = false;
     showResults();
+    if (physicalTarget(finding) !== physicalTarget(selected)) {
+      percent = null;
+      source = "unset";
+    }
     setSelection(finding, percent);
-    onChange(selected, percent);
-    if (compact.matches) moveTo(origin === "question" ? comparison : detail);
+    onChange(selected, percent, source);
+    if (finding.withheld) moveTo(detail);
+    else if (compact.matches) moveTo(origin === "question" ? comparison : detail);
     else if (origin !== "list") {
       const active = list.querySelector<HTMLButtonElement>(
         '[aria-pressed="true"]',
@@ -279,13 +299,26 @@ export function mountPhysicalExam(
     regionPicker.hidden = !!text;
     comparison.hidden = !!text || (!questions.hidden && regionPicker.open);
     down.hidden = comparison.hidden;
+    detail.hidden = comparison.hidden;
+    root.classList.toggle("exam-browsing", detail.hidden);
     const hits = text ? search(text) : findings;
     count.textContent = hits.length + (text ? " Treffer" : " Befunde");
     matches.replaceChildren();
-    if (!text) return;
+    if (!text) {
+      scheduleDraw();
+      return;
+    }
+    const themes = searchCases(text);
+    if (themes.length) {
+      matches.append(caseLinks(themes, true));
+      count.textContent = themes.length + (themes.length === 1 ? " Frage" : " Fragen") +
+        " · " + hits.length + (hits.length === 1 ? " Befund" : " Befunde");
+    }
     if (!hits.length) {
       matches.append(
-        el("p", "Kein Treffer. Anderen Begriff oder ein Kürzel versuchen."),
+        el("p", themes.length
+          ? "Kein gleich definierter Einzelbefund mit eigener LR. Die Praxisfrage erläutert die Abgrenzung."
+          : "Kein Treffer. Anderen Begriff oder ein Kürzel versuchen."),
       );
       return;
     }
@@ -336,10 +369,11 @@ export function mountPhysicalExam(
   };
   query.oninput = showResults;
   query.onkeydown = (event) => {
+    if (event.isComposing) return;
     if (event.key === "Escape") resetSearch();
     if (event.key === "ArrowDown" || event.key === "Enter") {
       event.preventDefault();
-      const first = matches.querySelector("button");
+      const first = matches.querySelector<HTMLElement>("a, button");
       if (event.key === "ArrowDown") first?.focus();
       else first?.click();
     }
@@ -348,11 +382,9 @@ export function mountPhysicalExam(
     if (event.key === "Escape") resetSearch();
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      const current = document.activeElement;
-      const sibling =
-        event.key === "ArrowDown"
-          ? current?.nextElementSibling
-          : current?.previousElementSibling;
+      const items = [...matches.querySelectorAll<HTMLElement>("a, button")];
+      const index = items.findIndex(item => item === document.activeElement);
+      const sibling = items[index + (event.key === "ArrowDown" ? 1 : -1)];
       if (sibling instanceof HTMLElement) sibling.focus();
       else if (event.key === "ArrowUp") query.focus();
     }
@@ -397,7 +429,11 @@ export function mountPhysicalExam(
       );
       links.append(link);
     }
-    questions.append(back, links);
+    questions.append(back);
+    if (id === "lunge-thorax") {
+      questions.append(el("h3", "Ambulante Pneumologie"), caseLinks(respiratory), el("h3", "Einzelbefunde nach Thema"));
+    }
+    questions.append(links);
   }
   for (const system of systems) {
     const tile = button("", "exam-system", () => showRegion(system.id));
@@ -418,7 +454,7 @@ export function mountPhysicalExam(
     at("#physicalTopic").textContent = topic.label;
     comparisons = [];
     list.replaceChildren();
-    const groups = groupFindings(findings, topic);
+    const groups = groupFindings(findings.filter(f => !f.withheld), topic);
     for (const [endpoint, group] of groups) {
       if (groups.length > 1 || endpoint !== topic.label) {
         const prefix = group[0].endpointType === "prognosis" ? "Prognose: " : "";
@@ -476,8 +512,22 @@ export function mountPhysicalExam(
     at('label[for="physicalPretestNumber"]').textContent = priorLabel;
     input.setAttribute("aria-label", priorLabel + " in Prozent");
     range.setAttribute("aria-label", priorLabel + " in Prozent");
-    at("#physicalPretestHint").textContent =
-      "Rechenbeispiel, keine Vorgabe. In den Studien: " + formatPhysicalPretestRange(selected) + ".";
+    const related = at("#physicalRelated");
+    related.replaceChildren();
+    at("#physicalCalculation").hidden = !!selected.withheld;
+    at("#physicalMethod").hidden = !!selected.withheld;
+    upLabel.textContent = selected.withheld ? "Zur Einordnung" : "Nomogramm";
+    for (const id of selected.withheld?.alternatives ?? []) {
+      const alternative = findings.find(f => f.id === id);
+      if (alternative) related.append(button(alternative.findingLabel, "exam-link", () => {
+        choose(alternative, "list");
+        moveTo(detail);
+      }));
+    }
+    if (effusionGroup(selected)) related.append(caseLink("pleuraerguss", true));
+    if (/rasselgeräusch/i.test(selected.findingLabel)) related.append(caseLink("knisterrasseln", true));
+    if (selected.conditionId === "copd" || selected.id.includes("early-inspiratory") ||
+        selected.findingLabel.startsWith("Atemgeräusch-Score")) related.append(caseLink("obstruktion"));
     const { hint, comparison } = physicalContext(selected);
     const contextNote = at("#physicalContext");
     contextNote.hidden = !hint;
@@ -503,7 +553,7 @@ export function mountPhysicalExam(
           : formatRatio(ratio.value));
       panel.caption.textContent =
         ratio.ciLow != null && ratio.ciHigh != null
-          ? `95 %-KI: ${number(ratio.ciLow)}–${number(ratio.ciHigh)}`
+          ? `95 %-KI: ${decimalInput(ratio.ciLow)}–${decimalInput(ratio.ciHigh)}`
           : "";
     });
     if (selected.lrNegative.notReported) direction = 0;
@@ -514,20 +564,37 @@ export function mountPhysicalExam(
     if (!root.getClientRects().length) return;
     const p = percent == null ? NaN : percent / 100;
     const result = findingResult(selected, p);
-    at("#physicalInterpretation").textContent = describeResult(
+    at("#physicalInterpretation").textContent = selected.withheld ? "" : describeResult(
       result,
       ...labels,
     );
     const valid = isProbability(p);
     const singleChart = compact.matches && !printingNomograms();
-    alert.hidden = valid;
-    input.setAttribute("aria-invalid", String(!valid));
+    const invalid = !valid && !!input.value;
+    alert.hidden = valid && p !== 0 && p !== 1;
+    alert.textContent = !valid
+      ? invalid ? "Bitte eine Wahrscheinlichkeit von 0 bis 100 % eingeben."
+        : "Keine Annahme für dieses Ziel. Wert eingeben oder Lehrbeispiel wählen."
+      : alert.hidden ? "" : "Bei 0 oder 100 % kann keine endliche positive LR die Annahme ändern.";
+    input.setAttribute("aria-invalid", String(invalid));
+    at("#physicalDemo").hidden = valid;
+    at("#physicalPretestHint").textContent =
+      (source === "manual" ? "Eigene Annahme." : source === "illustrative" ? "Lehrbeispiel, keine Prävalenz."
+        : source === "restored" ? "Früherer Wert, Herkunft unklar. Bitte prüfen." : "Prätest offen.") +
+      " Studienbereich laut Buch: " + formatPhysicalPretestRange(selected) + ".";
+    range.setAttribute("aria-valuetext", valid ? formatPercent(p) : "Nicht festgelegt");
+    range.dataset.unset = String(!valid);
+    if (!valid) range.value = "0";
     if (valid && Number(range.value) !== percent) range.value = String(percent);
     at("#physicalPretestValue").textContent =
       (selected.endpointType === "prognosis" ? "Ausgangsrisiko " : "Prätest ") + formatPercent(p);
     at("#physicalBaseline").textContent = formatPercent(p);
     comparison.style.setProperty("--prior", (valid ? p * 100 : 0) + "%");
-    for (const item of comparisons) item.update(p);
+    for (const item of comparisons) {
+      const separate = item.row.dataset.target !== physicalTarget(selected);
+      item.row.classList.toggle("lr-without-prior", separate || !valid);
+      item.update(p, separate);
+    }
     panels.forEach(({ tab, output, canvas, message }, i) => {
       const lr = i ? result.lrNegative : result.lrPositive;
       const post = i
@@ -539,6 +606,10 @@ export function mountPhysicalExam(
       tab.setAttribute("aria-pressed", String(show));
       tab.disabled = !singleChart || !Number.isFinite(lr);
       canvas.hidden = !show || !available;
+      if (!available) {
+        canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.setAttribute("aria-label", valid ? "Für diese Richtung fehlt die LR." : "Vortestwert fehlt.");
+      }
       message.hidden = available || !show || !valid;
       message.textContent = available
         ? ""
@@ -562,9 +633,9 @@ export function mountPhysicalExam(
     const newQuestion =
       !comparisons.length || selected.conditionId !== finding.conditionId;
     selected = finding;
-    percent = value;
-    if (document.activeElement !== input)
-      input.value = value == null ? "" : number(value);
+    percent = finding.withheld ? null : value;
+    if (changed || document.activeElement !== input)
+      input.value = percent == null ? "" : decimalInput(percent);
     if (newQuestion) showComparison();
     if (changed) describe();
     updateRegions();
@@ -588,14 +659,20 @@ export function mountPhysicalExam(
       draw();
     });
   }
-  function changePercent(value: number | null) {
+  function changePercent(value: number | null, origin: PriorSource = "manual") {
     percent = value;
-    onChange(selected, percent);
+    source = percent == null ? "unset" : origin;
+    onChange(selected, percent, source);
     scheduleDraw();
   }
+  at("#physicalDemo").onclick = () => {
+    input.value = "20";
+    changePercent(20, "illustrative");
+    input.focus({ preventScroll: true });
+  };
   range.oninput = () => {
     const value = Number(range.value);
-    input.value = number(value);
+    input.value = decimalInput(value);
     changePercent(value);
   };
   input.oninput = () => changePercent(parseProbabilityPercent(input.value));
@@ -607,8 +684,30 @@ export function mountPhysicalExam(
   prepareNomogramPrint(draw);
   showResults();
   return {
-    restore(id: string | undefined, percent: number | null) {
-      const finding = findings.find((f) => f.id === id) ?? findings[0];
+    captureSearch() {
+      const current = { text: query.value, region: regionId, open: regionPicker.open, previousQuery, direction };
+      return () => {
+        query.value = current.text;
+        regionPicker.open = current.open;
+        if (regionId !== current.region) showRegion(current.region);
+        previousQuery = current.previousQuery;
+        direction = current.direction;
+        showResults();
+      };
+    },
+    clearSearch() {
+      query.value = previousQuery = "";
+      if (regionId) showRegion(regionId);
+      showResults();
+    },
+    restore(id: string | undefined, percent: number | null, origin: PriorSource = "manual") {
+      source = percent == null ? "unset" : origin;
+      const saved = findings.find((f) => f.id === id);
+      if (!saved) {
+        percent = null;
+        source = "unset";
+      }
+      const finding = saved ?? findings[0];
       if (selected.id !== finding.id) {
         query.value = previousQuery = "";
         if (regionId) showRegion(regionId);

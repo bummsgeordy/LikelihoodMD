@@ -27,7 +27,14 @@ export function applicableQuestion(
   return matching.find((q) => q.id === selectedId) ?? matching[0];
 }
 
-const ultrasoundFirst = new Set(["dvt-ptp-high", "dvt-ptp-intermediate", "klinik-notaufnahme"]);
+// The existing ED example explicitly models intermediate suspicion, not all ED patients.
+export function dvtUltrasoundNote(settingId: string): string {
+  if (settingId === "klinik-notaufnahme")
+    return "Dieses Beispiel setzt mittlere TVT-Wahrscheinlichkeit voraus. Der Ort allein legt sie nicht fest. Für eine andere Ausgangslage die passende TVT-Gruppe wählen.";
+  if (settingId === "dvt-ptp-intermediate" || settingId === "dvt-ptp-high")
+    return "Für diese TVT-Modellgruppe ist der D-Dimer-Pfad nicht vorgesehen. Die Abklärung beginnt mit Ultraschall.";
+  return "";
+}
 
 export function applicableTests(
   tests: DiagnosticTest[],
@@ -42,7 +49,7 @@ export function applicableTests(
     )
       return false;
     if (t.id === "d-dimer-pe") return settingId !== "pe-ptp-high";
-    if (t.id === "d-dimer-dvt") return !ultrasoundFirst.has(settingId);
+    if (t.id === "d-dimer-dvt") return !dvtUltrasoundNote(settingId);
     if (t.id === "lung-ultrasound-b-lines-hf")
       return settingId === "klinik-notaufnahme";
     if (["ntprobnp", "ntprobnp-af", "ntprobnp-no-af", "echocardiography-hf"].includes(t.id))
@@ -63,7 +70,7 @@ export function dDimerWarning(testId: string, prior: number): string {
   if (testId === "d-dimer-pe" && prior >= 0.5)
     return "Nur Rechenbeispiel: Bei hohem Verdacht auf Lungenembolie schließen negative D-Dimere eine Embolie nicht sicher aus. In dieser Situation beginnt die Abklärung mit Bildgebung.";
   if (testId === "d-dimer-dvt" && prior >= 0.25)
-    return "Nur Rechenbeispiel: Bei dieser Ausgangswahrscheinlichkeit sieht das ASH-Modell primär einen Ultraschall vor. Ein negativer D-Dimer-Test allein genügt hier nicht.";
+    return "Nur Rechenbeispiel: In den ASH-Modellgruppen mit 25 % bzw. ≥50 % TVT beginnt die Abklärung mit Ultraschall. Der eingegebene Prozentwert ersetzt keine klinische Risikoeinteilung. Nicht allein per D-Dimer ausschließen.";
   return "";
 }
 
@@ -82,8 +89,8 @@ export function chainContextNote(
   const first = chain.stages[0]?.testId;
   if (first === "d-dimer-pe" && settingId === "pe-ptp-high")
     return "Bei hohem klinischem Verdacht ist der gezeigte D-Dimer-Pfad nicht anwendbar. Die Abklärung beginnt mit Bildgebung.";
-  if (first === "d-dimer-dvt" && ultrasoundFirst.has(settingId))
-    return "Für diese Auswahl ist der D-Dimer-Pfad nicht vorgesehen. Die Abklärung beginnt mit Ultraschall.";
+  if (first === "d-dimer-dvt" && dvtUltrasoundNote(settingId))
+    return dvtUltrasoundNote(settingId);
   return dDimerWarning(first, prior);
 }
 

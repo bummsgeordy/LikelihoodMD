@@ -235,6 +235,7 @@ test("Datenkatalog und statische Unterseiten sind erreichbar", async ({
   await expect(page.locator("#catalogTableBody tr").first()).toBeVisible();
   await page.locator("#catalogSearchInput").fill("Troponin");
   await expect(page.locator("#catalogTableBody")).toContainText("Troponin");
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain("Troponin");
 
   await page.goto("/info/vierfeldertafel/index.html");
   await expect(

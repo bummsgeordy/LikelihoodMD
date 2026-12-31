@@ -22,5 +22,11 @@
   {
     "id": "ambulant-nephrologie",
     "label": "Ambulant: Nephrologie / Hypertonie"
+  },
+  {
+    "id": "ambulant-pneumologie",
+    "label": "Ambulant: Pneumologie",
+    "manualOnly": true,
+    "reason": "Für die pneumologische Praxis ist hier keine passende Ausgangshäufigkeit hinterlegt. Das Fachgebiet allein bestimmt die Wahrscheinlichkeit nicht."
   }
 ]

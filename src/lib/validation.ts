@@ -15,6 +15,8 @@ import {
   type PretestAssumption,
   type ReviewMetadata,
 } from "../types";
+import { validBinaryRatios } from "./calculations";
+import { validWithholding } from "./physicalCatalog";
 
 export interface ValidationIssue {
   field: string;
@@ -303,6 +305,9 @@ export function validateEvidenceProfile(
         field: "calculationMode",
         message: "LR 1/1 darf nicht als Platzhalter verwendet werden.",
       });
+    } else if (profile.lrDerivation === "reported" && hasRatios &&
+      !validBinaryRatios(profile.lrPositive!, profile.lrNegative!)) {
+      issues.push({field: "lrNegative", message: "Bei binären Tests müssen die beiden LR auf verschiedenen Seiten von 1 liegen."});
     }
     if (hasAccuracy) {
       const lrPositive =
@@ -1035,6 +1040,13 @@ export function validatePhysicalData(
         field: `${prefix}.source.sourcePage`,
         message: "Quellseite fehlt.",
       });
+    if (finding.withheld !== undefined) {
+      if (!validWithholding(finding, findings)) issues.push({
+        field: `${prefix}.withheld`,
+        message: "Zurückgestellte Befunde brauchen eine Begründung und gültige Verweise statt LR.",
+      });
+      return;
+    }
     issues.push(...lrIssues(finding.lrPositive, `${prefix}.lrPositive`));
     issues.push(...lrIssues(finding.lrNegative, `${prefix}.lrNegative`));
     if (finding.lrPositive?.notReported && finding.lrNegative?.notReported) {

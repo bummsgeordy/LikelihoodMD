@@ -7,10 +7,12 @@ import {
   createFindingSearch,
   findingResult,
   groupFindings,
+  physicalTarget,
   physicalSourceCitation,
   thirdHeartSoundId,
 } from "../app/physicalExam";
 import { physicalContext } from "../app/physicalContext";
+import { validWithholding } from "../lib/physicalCatalog";
 
 const findings = data as PhysicalFinding[];
 
@@ -29,6 +31,32 @@ it("keeps the appendix folio and independent comparison study separate from the 
 const search = createFindingSearch(findings, conditions, systems);
 
 describe("Körperliche Untersuchung", () => {
+  it("verwechselt getastete mit abgehörter Stimmübertragung auch im alten Direktlink nicht", () => {
+    const disputed = findings.filter(f => f.withheld);
+    expect(disputed).toHaveLength(1);
+    const f = disputed[0];
+    expect(validWithholding(f, findings)).toBe(true);
+    expect(validWithholding(f, [f])).toBe(false);
+    const stale = { ...f, lrPositive: { value: 6.5, notReported: false } };
+    expect(validWithholding(stale, findings)).toBe(false);
+    expect(findingResult(stale, 0.2).postPositiveProbability).toBeNaN();
+    expect(findingResult(f, 0.2).postNegativeProbability).toBeNaN();
+    expect(f.withheld!.alternatives.map(id => findings.find(row => row.id === id)?.findingLabel))
+      .toEqual([expect.stringContaining("getastet"), expect.stringContaining("abgehört")]);
+  });
+
+  it("trennt beide Katalogzugänge zur Beatmung von der Spontanatmung", () => {
+    const ventilated = search("Atemgeräusch Beatmung Pleuraerguss");
+    expect(ventilated).toHaveLength(2);
+    for (const f of ventilated) {
+      const standard = findings.find(row => row.conditionId === f.conditionId &&
+        row.findingLabel.startsWith("Abgeschwächtes oder fehlendes Atemgeräusch"))!;
+      expect(physicalTarget(standard)).not.toBe(physicalTarget(f));
+      expect(physicalContext(f).hint).toContain("Beatmung");
+      expect(physicalContext(f).comparison?.url).toContain("10.1097/");
+    }
+  });
+
   it("trennt Krankheitsnachweis, Prognose und einzelne Scoreklassen", () => {
     const prognosis = search("Prognose");
     expect(prognosis).toHaveLength(70);
