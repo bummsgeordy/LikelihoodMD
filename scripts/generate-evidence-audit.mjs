@@ -1,7 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { cases } from '../src/app/caseIndex.ts';
-import { scenarios } from '../src/data/cases.ts';
 
 const root = process.cwd();
 const tests = JSON.parse(fs.readFileSync(path.join(root, 'src/data/tests.json'), 'utf8'));
@@ -22,7 +20,6 @@ const profiles = tests.flatMap(test =>
 
 const checkDates = [
   ...profiles.map(row => row.profile), ...assumptions, ...modifiers, ...chains, ...guidance, ...questions,
-  ...Object.values(scenarios).flatMap(item => item.sources),
 ].map(row => row.sourceCheck?.checkedAt).filter(Boolean);
 const latestCheck = checkDates.sort().at(-1);
 const testNames = new Map(tests.map(test => [test.id, test.name]));
@@ -175,24 +172,13 @@ ${guidance.map(g => `| ${escapeCell(conditionNames.get(g.conditionId))} | ${sour
 |---|---|---|
 ${gaps.map(g => `| ${escapeCell(conditionNames.get(g.conditionId))} | ${escapeCell(g.summary)} | ${sources(g.searchedSources)} |`).join('\n')}
 
-## Praxisfragen
+## Klinische Fragestellungen
 
 ${questions.length} strukturierte Fragen; Quellenabgleich und menschliche Freigabe bleiben getrennt.
 
 | Frage | Fundstelle | Quellen | Quellenprüfung | Menschlicher Review |
 |---|---|---|---|---|
 ${questions.map(q => `| ${escapeCell(q.label)} | ${escapeCell(q.sourceCheck?.location)} | ${sources(q.sources)} | ${sourceStatus(q.sourceCheck)} | ${q.reviewStatus} |`).join('\n')}
-
-## Ambulante Fallbeispiele
-
-${cases.length} Einstiege in ${new Set(cases.map(c => c[1])).size} Perspektiven. Situationen und Varianten sind redaktionelle Beispiele, keine beobachteten Fälle. Die Prüfung umfasst die jeweils bezeichnete Fundstelle. Eingeschränkter Zugriff oder Abstract-Abgleich ist kein Volltexturteil. Angegeben ist der Quellenabgleich, nicht das Datum einer ärztlichen Freigabe.
-
-| Frage / Status | Beleg und Fundstelle | Aussage und Grenze | Abgleich | Erneute Prüfung |
-|---|---|---|---|---|
-${cases.flatMap(([id, field, title]) => scenarios[id].sources.map(s => {
-  const check = s.sourceCheck;
-  return `| ${field}: [${escapeCell(title)}](https://likelihood.engert.me/rechner/#praxis=${id}) · ${scenarios[id].reviewStatus} | ${sources([s])}, ${escapeCell(check.location)} | ${escapeCell(s.note)} | ${check.checkedAt}, ${sourceStatus(check)} | ${escapeCell(s.recheck)} |`;
-})).join('\n')}
 
 ## Körperliche Untersuchung nach McGee
 

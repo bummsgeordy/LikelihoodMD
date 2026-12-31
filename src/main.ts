@@ -11,7 +11,6 @@ import {
 } from "./app/practice";
 import { renderPractice, renderProfileCategories } from "./ui/renderPractice";
 import { mountTestFinder } from "./ui/testFinder";
-import { mountCaseFinder } from "./ui/caseFinder";
 import { diagnosticExamples, heartSoundPriorPercent } from "./app/practiceExamples";
 import { testContext, type Hit } from "./app/testFinder";
 import { element, sourceLink } from "./ui/dom";
@@ -175,11 +174,10 @@ function exampleFragment() {
   const params = new URLSearchParams(location.hash.slice(1));
   return params.size === 1 ? params.get("beispiel") : null;
 }
-const directPractice = new URLSearchParams(location.hash.slice(1)).has("praxis");
-const topic = directPractice ? undefined : topicLink();
+const topic = topicLink();
 const hashExamples = new URLSearchParams(location.hash.slice(1));
 const oldExamples = new URLSearchParams(location.search).getAll("beispiel");
-const requestedExample = directPractice || topic ? null :
+const requestedExample = topic ? null :
   hashExamples.has("beispiel") ? exampleFragment() ?? "" :
   oldExamples.length > 1 ? "" : oldExamples[0] ?? null;
 const example = diagnosticExamples.find(item => item.slug === requestedExample);
@@ -226,7 +224,6 @@ app.innerHTML = `
       </section>
     </header>
 
-    <div id="caseFinder"></div>
     <div class="clinical-path">
       <span class="clinical-origin"><a href="https://piav.engert.me/symptome/" referrerpolicy="no-referrer" title="Symptome und Befunde in TANTE PIAV erkunden">Symptom</a> <span>→ Verdachts<wbr>diagnose</span></span>
       <nav class="mode-tabs" role="tablist" aria-label="Verdachtsdiagnose prüfen">
@@ -256,9 +253,6 @@ app.innerHTML = `
             <button type="button" data-finder="questions" aria-pressed="false">C · Fragen</button>
           </div>
           <div id="finderAreas" role="group" aria-label="Fachgebiete"></div>
-          <details id="finderCases">
-            <summary>Ambulante Pneumologie · 4 Praxisfragen</summary>
-          </details>
           <div id="finderSearch" hidden>
             <label class="finder-query"><input type="search" id="testQuery" autocomplete="off" placeholder="z. B. Atemnot, D-Dimer, ARR" aria-label="Beschwerde, Erkrankung oder Test"></label>
             <p class="finder-info" id="matchCount" role="status"></p>
@@ -3359,7 +3353,6 @@ function selectHit(hit: Hit): void {
     requestAnimationFrame(() => jumpTo(controls.nomogramCard));
 }
 
-const openPracticeCase = mountCaseFinder($("caseFinder"), prepareCaseReference, startCalculator);
 const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, (context, question) => {
   const previous = currentPracticeQuestion();
   state.clinicalContext = context;
@@ -3371,7 +3364,7 @@ const finder = mountTestFinder($("practicePanel"), selectCondition, selectHit, (
     resetPretestForContext();
   }
   saveAndRender();
-}, openPracticeCase);
+});
 
 function updatePracticePanel(): void {
   const q = currentPracticeQuestion();
@@ -4651,7 +4644,7 @@ function jumpTo(section: HTMLElement) {
   section.focus({preventScroll:true});
   section.scrollIntoView({block:"start"});
 }
-// In-page jumps should not add a detour between a case and its reference.
+// Keep in-page jumps out of the browser history.
 for (const link of document.querySelectorAll<HTMLAnchorElement>(".finder-jump, .finder-back")) {
   link.onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -4985,8 +4978,8 @@ new ResizeObserver(([entry]) => {
 }).observe(controls.nomogramCard);
 
 // Only public catalogue IDs travel in the fragment, never inputs or test results.
-function topicLink(hash = location.hash) {
-  const params = new URLSearchParams(hash.slice(1));
+function topicLink() {
+  const params = new URLSearchParams(location.hash.slice(1));
   const kind = (["erkrankung", "frage", "untersuchung", "befund", "testprofil"] as const).find(key => params.has(key));
   return kind && { kind, id: params.size === 1 ? params.get(kind) : null };
 }
@@ -5039,54 +5032,6 @@ function openTopic({ kind, id }: NonNullable<ReturnType<typeof topicLink>>) {
   return "settingsTitle";
 }
 
-async function prepareCaseReference(hash: string) {
-  const target = topicLink(hash);
-  if (!target || (target.kind !== "befund" && target.kind !== "testprofil")) throw Error("Keine Referenz");
-  const physical = target.kind === "befund";
-  await (physical ? ensurePhysicalFindings() : ensureContextData());
-  if (physical ? !physicalFindings.some(row => row.id === target.id) :
-    !curatedTests.some(test => test.evidenceProfiles.some(profile => profile.id === target.id) &&
-      testContext(test, practiceQuestions, "hausarztpraxis").allowed)) throw Error("Keine passende Referenz");
-  const restoreExam = exam?.captureSearch();
-  const restoreFinder = finder.captureSearch();
-  const previous = { ...state };
-  const initialPriorApplied = startupAssumptionApplied;
-  const previousChart = controls.nomogramCard.dataset.chart;
-  const invalidShortcut = $("inhalt").classList.contains("bad-shortcut");
-  return {
-    show() {
-      const destination = openTopic(target);
-      if (!destination) throw Error("Referenz nicht gefunden");
-      $("inhalt").classList.remove("bad-shortcut");
-      if (physical) exam?.clearSearch();
-      else {
-        finder.reset();
-        selectChart(target.id === "d-dimer-dvt-high-sensitivity" ? "nomogramNegative" : "nomogramPositive");
-      }
-      practiceRenderKey = "";
-      syncDiagnosticChain();
-      render();
-      persistState();
-      $("loadingStatus").hidden = true;
-      jumpTo($(destination));
-    },
-    restore() {
-      // Revert navigation, not user data added in the meantime.
-      const { customTests, customEvidenceProfiles, customAssumptions, customModifiers } = state;
-      state = { ...previous, customTests, customEvidenceProfiles, customAssumptions, customModifiers };
-      $("inhalt").classList.toggle("bad-shortcut", invalidShortcut);
-      if (invalidShortcut) $("loadingStatus").hidden = false;
-      startupAssumptionApplied = initialPriorApplied;
-      selectChart(previousChart ?? "nomogramPositive");
-      practiceRenderKey = "";
-      render();
-      restoreExam?.();
-      restoreFinder();
-      persistState();
-    },
-  };
-}
-
 async function prepareCalculator() {
   const needsExam = topic ? topic.kind === "untersuchung" || topic.kind === "befund" : state.appMode === "physical-exam";
   await (needsExam ? ensurePhysicalFindings() : ensureContextData());
@@ -5097,22 +5042,14 @@ async function prepareCalculator() {
 }
 
 const viewButtons = [controls.physicalModeTab, controls.diagnosticModeTab, controls.drawerOpenButton];
-let calculatorStarted = false;
+for (const button of viewButtons) button.disabled = true;
 // A second shortcut can arrive while the first view's data is still loading.
 const initialHash = location.hash;
 window.addEventListener("hashchange", () => {
   const fragment = new URLSearchParams(location.hash.slice(1));
-  if (!fragment.has("praxis") && (topicLink() || fragment.has("beispiel"))) location.reload();
+  if (topicLink() || fragment.has("beispiel") || fragment.has("praxis")) location.reload();
 });
-// A public case link does not require either of the large calculator catalogues.
-if (directPractice) $("loadingStatus").hidden = true;
-else startCalculator();
-function startCalculator() {
-  if (calculatorStarted) return;
-  calculatorStarted = true;
-  $("loadingStatus").hidden = false;
-  for (const button of viewButtons) button.disabled = true;
-  void prepareCalculator()
+void prepareCalculator()
   .then((destination) => {
     if (location.hash !== initialHash && (topicLink() || exampleFragment())) return;
     if (example) {
@@ -5131,8 +5068,7 @@ function startCalculator() {
     }
     syncDiagnosticChain();
     render();
-    if (invalidExample || (topic && !destination)) {
-      // Do not reload the same broken shortcut on returning from a valid practice case.
+    if (hashExamples.has("praxis") || invalidExample || (topic && !destination)) {
       history.replaceState(null, "", location.pathname);
       $("inhalt").classList.add("bad-shortcut");
       const resume = element("button", "Zur bisherigen Auswahl", "secondary-button");
@@ -5160,4 +5096,3 @@ function startCalculator() {
   .finally(() => {
     for (const button of viewButtons) button.disabled = false;
   });
-}

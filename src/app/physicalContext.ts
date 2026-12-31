@@ -80,7 +80,7 @@ export function physicalContext(finding: PhysicalFinding): FindingContext {
     return {
       hint: finding.withheld?.reason ?? (crackles
         ? "Hier bedeutet vorhanden: Rasselgeräusche hörbar. Sie senken den Ergussverdacht in dieser Gruppe. Das ist keine Aussage über eine Lungenfibrose."
-        : "Buchwert, keine validierte LR für die Hausarztpraxis. Einzelzeichen hängen zusammen. Die Praxisfrage zeigt separate Studiendaten und Bildgebung."),
+        : "Buchwert, keine validierte LR für die Hausarztpraxis. Einzelzeichen hängen zusammen."),
       comparison: {
         title: "Kalantri et al. 2007, Tabelle 3",
         url: "https://doi.org/10.1016/j.rmed.2006.07.014",

@@ -2,9 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { cases } from '../src/app/caseIndex.ts';
-import { scenarios } from '../src/data/cases.ts';
-import { likelihoodRatiosFromCounts, validBinaryRatios } from '../src/lib/calculations.ts';
 import { validWithholding } from '../src/lib/physicalCatalog.ts';
 
 const root = process.cwd();
@@ -513,52 +510,9 @@ practiceQuestions.forEach(question => {
   validateReview(question, prefix);
 });
 
-const ids = new Set(cases.map(([id]) => id));
-if (ids.size !== cases.length || ids.size !== Object.keys(scenarios).length)
-  errors.push('Praxisfragen: doppelte oder verwaiste Kennung');
-for (const [id, field, title] of cases) {
-  const c = scenarios[id];
-  if (!c || !/^[a-z0-9-]+$/.test(id) || !field || !title) {
-    errors.push('Ungültiger Fragenindex: ' + id);
-    continue;
-  }
-  const key = 'Praxisfrage ' + id;
-  if (![c.situation,c.target,c.prior,c.followUp,c.method].every(hasText) ||
-      c.variants.length < 2 || !reviewStatuses.has(c.reviewStatus)) errors.push(key + ': unvollständig');
-  validateSources(c.sources, key);
-  for (const { url, sourceCheck: check, recheck } of c.sources) {
-    if (!URL.canParse(url) || new URL(url).protocol !== 'https:' ||
-        !['verified','restricted'].includes(check?.status) || !isoDatePattern.test(check.checkedAt) ||
-        ![check.location,check.note,recheck].every(hasText)) errors.push(key + ': Quellenprüfung fehlt oder ungültig: ' + url);
-  }
-  for (const v of c.variants) {
-    const prefix = key + ' / ' + v.label;
-    if (![v.label, v.finding, v.answer, v.limit].every(hasText)) errors.push(prefix + ': unvollständiges Beispiel');
-    if (v.link && !ids.has(v.link)) errors.push(prefix + ': unbekannter Fall');
-    if (v.findingId && !physicalFindings.some(f => f.id === v.findingId && !f.withheld)) errors.push(prefix + ': Buchbefund fehlt oder ist zurückgestellt');
-    if (v.profileId && !tests.some(t => t.evidenceProfiles.some(p => p.id === v.profileId && p.sourceCheck?.status !== 'withdrawn')))
-      errors.push(prefix + ': Profil fehlt oder zurückgezogen');
-    const s = v.study;
-    if (!s) continue;
-    const pair = s.counts ? likelihoodRatiosFromCounts(s.counts) : s.reported;
-    if (!c.sources.includes(s.source) || s.source.sourceCheck.status !== 'verified' ||
-        ![s.positive,s.negative,s.unit,s.outcome,s.population].every(hasText) || !!s.counts === !!s.reported ||
-        !pair || !validBinaryRatios(pair.lrPositive, pair.lrNegative) ||
-        (pair.lrPositive === 1 && pair.lrNegative === 1)) {
-      errors.push(prefix + ': unbelegte oder ungültige Testgüte');
-      continue;
-    }
-    if (s.counts) {
-      for (const [ci, value] of [[s.positiveCI,pair.lrPositive],[s.negativeCI,pair.lrNegative]])
-        if (!(ci?.length === 2 && 0 < ci[0] && ci[0] <= value && value <= ci[1] && Number.isFinite(ci[1])))
-          errors.push(prefix + ': ungültiges LR-Intervall');
-    }
-  }
-}
-
 if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
 
-console.log(`Validated ${conditions.length} conditions, ${tests.length} tests, ${assumptions.length} canonical pretest assumptions, ${pretestEvidenceGaps.length} pretest evidence gap groups, ${modifiers.length} clinical modifiers, ${diagnosticChains.length} diagnostic chains, ${conditionGuidance.length} condition guidance entries, ${practiceQuestions.length} practice questions, ${cases.length} outpatient examples and ${physicalFindings.length} physical findings.`);
+console.log(`Validated ${conditions.length} conditions, ${tests.length} tests, ${assumptions.length} canonical pretest assumptions, ${pretestEvidenceGaps.length} pretest evidence gap groups, ${modifiers.length} clinical modifiers, ${diagnosticChains.length} diagnostic chains, ${conditionGuidance.length} condition guidance entries, ${practiceQuestions.length} practice questions and ${physicalFindings.length} physical findings.`);

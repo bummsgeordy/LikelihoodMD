@@ -1,39 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { findCase, searchCases } from "../app/caseIndex";
 import { decimalInput, describeResult, formatPercent, likelihoodRatiosFromCounts, likelihoodRatiosFromSensitivitySpecificity, parseProbabilityPercent, posttestProbability, validBinaryRatios } from "../lib/calculations";
-import { lungCases } from "../data/lungCases";
-import { ambulatoryCases } from "../data/ambulatoryCases";
 import tests from "../data/tests.json";
 import assumptions from "../data/pretest-assumptions.json";
 import type { DiagnosticTest } from "../types";
-
-describe("Themen sind keine Indexbefunde", () => {
-  it.each(["Rasseln", "Rasselgeräusche", "Rasselgeraeusche", "feinblasig", "frühinspiratorisch",
-    "spätinspiratorisch", "Knisterrasseln", "Sklerosiphonie", "Sklerophonie", "Velcro crackles",
-    "Velcro-Crackles", "fruehinspiratorisch", "spät inspiratorisch", "RG", "spätes Knistern",
-    "früh-inspiratorische Rasselgeräusche", "feinblasige RG", "feine basale Rasselgeräusche"])("%s", term => {
-    expect(searchCases(term).map(([id]) => id)).toContain("knisterrasseln");
-    expect(findCase(term)).toBeUndefined();
-  });
-
-  it("findet die vier unterschiedlichen Lungenfragen ohne Rechenprofil", () => {
-    for (const [q, key] of Object.entries({ FEV1: "obstruktion", "Klopfschall": "pleuraerguss",
-      ILD: "knisterrasseln", Pricktest: "allergietest", "FEV₁/FVC": "obstruktion",
-      "Stimmresonanz": "pleuraerguss", "gedämpfter Klopfschall": "pleuraerguss" })) {
-      expect(searchCases(q, "Pneumologie")[0][0]).toBe(key);
-      expect(searchCases(q, "Diabetologie")).toHaveLength(0);
-    }
-    expect(searchCases("", "Pneumologie")).toHaveLength(4);
-  });
-  it("erkennt Kürzel unabhängig von ähnlich geschriebenen Wortteilen", () => {
-    for (const [q, key] of Object.entries({ ANA: "ana", ARR: "arr", IgE: "allergietest",
-      "positiver Pricktest": "allergietest", "Allergietest positiv ohne Symptome": "allergietest",
-      "Asthma oder COPD": "obstruktion", "FEV 1": "obstruktion", "Honigwabenmuster": "knisterrasseln" }))
-      expect(searchCases(q).map(([id]) => id), q).toEqual([key]);
-    expect(searchCases("oder")).toHaveLength(0);
-    expect(searchCases("")).toHaveLength(15);
-  });
-});
 
 describe("Rechnen ohne künstliche Sicherheit", () => {
   it("prüft binäre Paare, ohne die Richtung eines Einzelzeichens zu erzwingen", () => {
@@ -79,26 +48,6 @@ describe("Rechnen ohne künstliche Sicherheit", () => {
     expect(formatPercent(posttestProbability(.2, Number.MIN_VALUE))).toBe("<0,001 %");
     expect([0, 1].map(p => posttestProbability(p, 4))).toEqual([0, 1]);
   });
-  it("reproduziert Walsh, Tab. 2 gegen Tab. 3, ohne gerundete Werte weiterzurechnen", () => {
-    const tests = lungCases.pleuraerguss.variants.flatMap(v => v.study?.source.title.startsWith("Walsh") ? [v.study] : []);
-    expect(tests).toHaveLength(2);
-    for (const [i, study] of tests.entries()) {
-      const pair = likelihoodRatiosFromCounts(study.counts)!;
-      expect(pair.lrPositive).toBeCloseTo([1.13, 4.08][i], 2);
-      expect(pair.lrNegative).toBeCloseTo([0.36, 0.38][i], 2);
-      expect(study.counts.tp + study.counts.fn).toEqual(50);
-      expect(study.counts.fp + study.counts.tn).toEqual(18);
-    }
-  });
-  it("prüft Kalantri, Tab. 3, getrennt von Thoraxseiten und Buchwerten", () => {
-    const study = lungCases.pleuraerguss.variants.find(v => v.label === "Atemgeräusch")!.study!;
-    expect(study.source.url).toContain("10.1016/j.rmed.2006.07.014");
-    const pair = likelihoodRatiosFromCounts(study.counts)!;
-    expect(pair.lrPositive).toBeCloseTo(5.24, 2);
-    expect(pair.lrNegative).toBeCloseTo(0.15, 2);
-    expect(study.counts.tp + study.counts.fn).toEqual(57);
-    expect(study.counts.fp + study.counts.tn).toEqual(221);
-  });
   it("berechnet die NT-proBNP-Schwellen aus Taylor Tab. 3 und gleicht die Teilgruppen aus Jones Tab. 2 ab", () => {
     const profiles = (tests as DiagnosticTest[]).flatMap(t => t.evidenceProfiles);
     const prior = assumptions.find(a => a.id === "heart-failure-primary-care-direct")!.probability!;
@@ -117,23 +66,6 @@ describe("Rechnen ohne künstliche Sicherheit", () => {
       expect(af.sensitivity! * 4168 + noAf.sensitivity! * 10417).toBeCloseTo(tp, 8);
       expect(af.specificity! * 13235 + noAf.specificity! * 127527).toBeCloseTo(tn, 8);
     }
-  });
-  it("verwendet bei Calprotectin >50 µg/g die erste Zeile der Originaltabelle und beim Ausgangsfall LR−", () => {
-    const [regular, ...variants] = ambulatoryCases.calprotectin.variants;
-    const { counts, initialResult, positive } = regular.study!;
-    expect(counts).toEqual({tp: 195, fn: 15, fp: 2219, tn: 3541});
-    expect(positive).toBe(">50 µg/g");
-    expect(initialResult).toBe("negative");
-    const pair = likelihoodRatiosFromCounts(counts)!;
-    expect(pair.lrPositive).toBeCloseTo(2.41035, 5);
-    expect(pair.lrNegative).toBeCloseTo(.11619, 5);
-    expect(variants.every(v => !v.study)).toBe(true);
-  });
-  it("nutzt bei Beschwerden die berichtete kombinierte Urinregel ohne rekonstruierte Zellzahlen", () => {
-    const [symptoms, ...others] = ambulatoryCases.urintest.variants;
-    expect(symptoms.study!.reported).toEqual({lrPositive: 2.2, lrNegative: .4});
-    expect(symptoms.study).not.toHaveProperty("counts");
-    expect(others.every(v => !v.study)).toBe(true);
   });
   it("hält die Leitlinien-Schwellen vom DRC-Studienprofil und der strittigen KI-Grenze getrennt", () => {
     const profiles = tests.find(t => t.id === "arr")!.evidenceProfiles;

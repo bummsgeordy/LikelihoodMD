@@ -366,11 +366,6 @@ test("Produktions-PWA lädt auch zuvor ungeöffnete Unterseiten und Befunde offl
     await expect(tab.locator("#physicalNomogramPositive")).toBeVisible();
     await tab.locator("#examHistory").click();
     await expect(tab.locator("#symptomChart")).toHaveAttribute("aria-label", /9,4 %/);
-    await tab.goto(origin + "/rechner/#praxis=pleuraerguss");
-    await expect(tab.locator(".case-answer")).toContainText("Dämpfung");
-    await tab.locator(".case-study summary").click();
-    await tab.locator(".case-study input").fill("12,5");
-    await expect(tab.locator(".case-study .case-result")).toContainText("12,5 % →");
     await tab.goto(origin + "/simulation/informationsgewinn/");
     await expect(tab.locator("#expectedBits")).toContainText("0,272 Bit");
     await tab.locator("#testMode").click();

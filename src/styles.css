@@ -598,6 +598,12 @@ input[type="range"] {
 :is(#pretestRange, #physicalPretestRange)[data-unset="true"]::-webkit-slider-thumb { opacity: 0; }
 :is(#pretestRange, #physicalPretestRange)[data-unset="true"]::-moz-range-thumb { opacity: 0; }
 
+.bad-shortcut :is(#physicalExamGrid, #calculatorGrid) { display: none !important; }
+.calculator-grid.finding-test { grid-template-columns: minmax(0, 1fr); }
+.calculator-grid.finding-test .calculator-column-secondary,
+.calculator-grid.finding-test .calculator-column-primary > :not(.settings-card),
+.calculator-grid.finding-test :is(#jumpResult,#toTestCompare,#practiceSteps,#thyroidSymptoms,.finder-context) { display: none; }
+
 .nomogram-panel {
   min-width: 0;
 }

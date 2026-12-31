@@ -24,15 +24,12 @@ import {
 } from "lucide";
 import catalog from "virtual:physical-catalog";
 import { unpackFindings } from "../lib/physicalCatalog";
-import { respiratory, searchCases } from "../app/caseIndex";
-import { caseLink, caseLinks } from "./caseLinks";
 import { physicalContext } from "../app/physicalContext";
 import conditions from "../data/physical-conditions.json";
 import systems from "../data/physical-systems.json";
 import type { PhysicalFinding } from "../types";
 import {
   createFindingSearch,
-  effusionGroup,
   findingParts,
   findingResult,
   formatPhysicalPretestRange,
@@ -308,18 +305,8 @@ export function mountPhysicalExam(
       scheduleDraw();
       return;
     }
-    const themes = searchCases(text);
-    if (themes.length) {
-      matches.append(caseLinks(themes, true));
-      count.textContent = themes.length + (themes.length === 1 ? " Frage" : " Fragen") +
-        " · " + hits.length + (hits.length === 1 ? " Befund" : " Befunde");
-    }
     if (!hits.length) {
-      matches.append(
-        el("p", themes.length
-          ? "Kein gleich definierter Einzelbefund mit eigener LR. Die Praxisfrage erläutert die Abgrenzung."
-          : "Kein Treffer. Anderen Begriff oder ein Kürzel versuchen."),
-      );
+      matches.append(el("p", "Kein Treffer. Anderen Begriff oder ein Kürzel versuchen."));
       return;
     }
     const results = el("div", "", "exam-scroll");
@@ -429,11 +416,7 @@ export function mountPhysicalExam(
       );
       links.append(link);
     }
-    questions.append(back);
-    if (id === "lunge-thorax") {
-      questions.append(el("h3", "Ambulante Pneumologie"), caseLinks(respiratory), el("h3", "Einzelbefunde nach Thema"));
-    }
-    questions.append(links);
+    questions.append(back, links);
   }
   for (const system of systems) {
     const tile = button("", "exam-system", () => showRegion(system.id));
@@ -524,10 +507,6 @@ export function mountPhysicalExam(
         moveTo(detail);
       }));
     }
-    if (effusionGroup(selected)) related.append(caseLink("pleuraerguss", true));
-    if (/rasselgeräusch/i.test(selected.findingLabel)) related.append(caseLink("knisterrasseln", true));
-    if (selected.conditionId === "copd" || selected.id.includes("early-inspiratory") ||
-        selected.findingLabel.startsWith("Atemgeräusch-Score")) related.append(caseLink("obstruktion"));
     const { hint, comparison } = physicalContext(selected);
     const contextNote = at("#physicalContext");
     contextNote.hidden = !hint;
@@ -684,22 +663,6 @@ export function mountPhysicalExam(
   prepareNomogramPrint(draw);
   showResults();
   return {
-    captureSearch() {
-      const current = { text: query.value, region: regionId, open: regionPicker.open, previousQuery, direction };
-      return () => {
-        query.value = current.text;
-        regionPicker.open = current.open;
-        if (regionId !== current.region) showRegion(current.region);
-        previousQuery = current.previousQuery;
-        direction = current.direction;
-        showResults();
-      };
-    },
-    clearSearch() {
-      query.value = previousQuery = "";
-      if (regionId) showRegion(regionId);
-      showResults();
-    },
     restore(id: string | undefined, percent: number | null, origin: PriorSource = "manual") {
       source = percent == null ? "unset" : origin;
       const saved = findings.find((f) => f.id === id);

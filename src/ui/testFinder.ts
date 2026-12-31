@@ -10,8 +10,6 @@ import type {
 } from "../types";
 import { element as el } from "./dom";
 import { nativePicker } from "./nativePicker";
-import { caseLinks } from "./caseLinks";
-import { cases as practiceCases, findCase, respiratory, searchCases, type CaseId } from "../app/caseIndex";
 
 const symbols: Record<string, IconNode> = {
   Nebenniere: Activity, Schilddrüse: ScanLine, "Hypophyse & Hormone": TestTubeDiagonal,
@@ -55,13 +53,10 @@ export function mountTestFinder(
   chooseCondition: (id: string, question?: PracticeQuestion) => void,
   chooseHit: (hit: Hit) => void,
   chooseContext: (context: ClinicalContext, question?: PracticeQuestion) => void,
-  openCase: (id: CaseId, trigger: HTMLElement) => void,
 ) {
   const at = <T extends HTMLElement = HTMLElement>(id: string) => host.querySelector<T>("#" + id)!;
   const modes = host.querySelectorAll<HTMLButtonElement>("[data-finder]");
   const areas = at("finderAreas");
-  const linked = at<HTMLDetailsElement>("finderCases");
-  linked.append(caseLinks(respiratory));
   const search = at<HTMLInputElement>("testQuery");
   const hits = at("testHits");
   const rows = at("testRows");
@@ -92,11 +87,9 @@ export function mountTestFinder(
     for (const btn of modes)
       btn.setAttribute("aria-pressed", String(btn.dataset.finder === mode));
     areas.hidden = mode !== "areas";
-    linked.hidden = mode !== "areas";
     at("finderSearch").hidden = mode !== "search";
     at("questionField").hidden = mode !== "questions";
-    const searching = mode === "search" && !!search.value.trim();
-    const browsing = searching || (linked.open && !linked.hidden);
+    const browsing = mode === "search" && !!search.value.trim();
     at("conditionField").hidden = mode === "questions" || browsing;
     host.closest("#calculatorGrid")!.classList.toggle("finding-test", browsing);
     const list = !compact || input.choices.length === 1;
@@ -110,16 +103,9 @@ export function mountTestFinder(
 
   for (const btn of modes) btn.onclick = () => {
     mode = btn.dataset.finder!;
-    if (mode !== "areas") linked.open = false;
     populateConditions();
     layout();
     if (mode === "search") search.focus();
-  };
-  linked.ontoggle = () => {
-    if (!input) return;
-    layout();
-    for (const tile of areas.querySelectorAll<HTMLButtonElement>("button"))
-      tile.setAttribute("aria-pressed", String(!linked.open && tile.dataset.current === "true"));
   };
   density.onclick = () => { compact = !compact; layout(); };
 
@@ -133,12 +119,10 @@ export function mountTestFinder(
       return;
     }
     const results = searchCatalogue(query, input.index, input.questions, input.tests, input.profiles);
-    const relevant = searchCases(query);
-    const n = results.length + relevant.length;
+    const n = results.length;
     count.textContent = n
       ? n + " Treffer · keine diagnostische Rangfolge"
       : "Keine Treffer. Anderen Suchbegriff wählen.";
-    if (relevant.length) hits.append(caseLinks(relevant, true));
     for (const hit of results) {
       const { test, profile, question, conditionId } = hit;
       const available = !test || testContext(test, input.questions, input.setting, input.question).allowed;
@@ -210,13 +194,6 @@ export function mountTestFinder(
     chooseContext((dataset.context ?? value) as ClinicalContext, input.questions.find(q => q.id === dataset.question));
   };
   question.onchange = () => {
-    if (question.value.startsWith("praxis:")) {
-      const destination = findCase(question.value.slice(7));
-      question.value = input.question?.id ?? "condition:" + input.test.conditionId;
-      for (const sync of captions) sync();
-      if (destination) openCase(destination[0], question);
-      return;
-    }
     const q = input.questions.find(q => q.id === question.value);
     if (q) chooseCondition(q.conditionId, q);
     else chooseCondition(question.value.slice("condition:".length));
@@ -234,12 +211,10 @@ export function mountTestFinder(
       const active = members.some(c => c.id === test.conditionId);
       const tile = choice(label, members.length + (members.length === 1 ? " Thema" : " Themen"),
         () => {
-          linked.open = false;
           if (!active) chooseCondition(members[0].id);
         });
       tile.prepend(icon(symbols[label] ?? LayoutGrid));
-      tile.dataset.current = String(active);
-      tile.setAttribute("aria-pressed", String(active && !linked.open));
+      tile.setAttribute("aria-pressed", String(active));
       areas.append(tile);
     }
     if (focusedArea) areas.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({preventScroll:true});
@@ -250,10 +225,7 @@ export function mountTestFinder(
     const diseases = el("optgroup");
     diseases.label = "Erkrankungen";
     for (const c of conditions) diseases.append(new Option(c.label, "condition:" + c.id));
-    const examples = el("optgroup");
-    examples.label = "Praxisfragen mit Beispielen";
-    for (const [id,, title] of practiceCases) examples.append(new Option(title, "praxis:" + id));
-    question.replaceChildren(cases, examples, diseases);
+    question.replaceChildren(cases, diseases);
     question.value = input.question?.id ?? "condition:" + test.conditionId;
     at("questionIndication").textContent = input.question?.indication ?? "";
     populateContexts();
@@ -284,22 +256,8 @@ export function mountTestFinder(
   }
   return {
     update,
-    captureSearch() {
-      const current = { mode, compact, text: search.value, open: linked.open, top: hits.scrollTop };
-      return () => {
-        mode = current.mode;
-        compact = current.compact;
-        search.value = current.text;
-        linked.open = current.open;
-        if (!input) return;
-        populateConditions();
-        populateHits();
-        hits.scrollTop = current.top;
-      };
-    },
     reset(initialMode: "areas" | "questions" = "areas") {
       mode = initialMode;
-      linked.open = false;
       search.value = "";
       compact = false;
       if (input) populateHits();

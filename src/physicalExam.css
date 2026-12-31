@@ -786,3 +786,6 @@
     display: grid !important;
   }
 }
+.exam.exam-browsing { grid-template-columns: minmax(0, 1fr); }
+#physicalRelated:empty { display: none; }
+.exam .lr-without-prior .lr-values span:first-child { color: var(--muted); }
